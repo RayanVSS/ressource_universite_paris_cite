@@ -1,0 +1,328 @@
+%\documentclass[11pt,answers]{exam}
+\documentclass[11pt]{exam}
+\input{tdmacros}
+\usepackage[utf8]{inputenc}
+%\printanswers
+
+\newcommand{\field}[1]{\mathbb{#1}}
+\newcommand{\R}{\field{R}}
+\newcommand{\C}{\field{C}}
+%\newcommand{\N}{\field{N}}
+%\newcommand{\Z}{\field{Z}}
+\newcommand{\Q}{\field{Q}}
+\newcommand{\EE}{\field{E}}
+\newcommand{\FF}{\field{F}}
+\newcommand{\GG}{\field{G}}
+\renewcommand{\L}{\field{L}}
+
+\newcommand{\G}{{\mathcal G}}
+\newcommand{\e}{{\mathcal E}}
+\newcommand{\F}{{\mathcal F}}
+\newcommand{\Loi}{{\mathcal L}}
+\newcommand{\n}{{\mathcal N}}
+\newcommand{\A}{{\mathcal A}}
+\newcommand{\B}{{\mathcal B}}
+\newcommand{\V}{{\mathcal V}}
+\newcommand{\W}{{\mathcal V}}
+\newcommand{\M}{{\mathcal M}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\CC}{\mathcal{C}}
+\newcommand{\X}{\mathcal{X}}
+
+\newcommand{\set}[1]{\left\{#1\right\}}
+
+\usepackage{fancyvrb}
+
+%\newcommand{\vrai}{\ifcorr \item[$\boxtimes$] \else \item[$\square$] \fi}
+\newcommand{\faux}{\item[$\square$]}
+\newcommand{\vrai}{\item[$\square$]}
+
+\rhead{\textsf{BD6 \\ 2021-2022}} 
+\lhead{{\sf  Examen du 24 juin 2022 \\ 2h30 \quad \textbf{Documents autoris\'es : trois feuilles A4 recto-verso et personnelles. Les ordinateurs et les t\'el\'ephones mobiles sont interdits.}
+%\notd
+}}
+
+\newif\ifcorr
+\corrtrue % commenter pour enlever correction
+
+\renewcommand{\arraystretch}{1.5}
+\newcommand{\sel}[2]{\sigma_{\tt #1}\left(\tt #2\right)}
+\newcommand{\pro}[2]{\pi_{\tt #1}\left(\tt{\tt #2}\right)}
+\newcommand{\join}[3]{\tt{#2}\bowtie_{\tt #1}\tt{#3}}
+
+\begin{document}
+
+
+
+
+%{\bf
+%	Nom~: \hspace{4cm} Pr\'enom~:%\textbf{SUJET A}
+%}
+
+\vspace{2cm}
+
+\noindent Donnez les r\'eponses sur le sujet que vous joindrez \`a votre copie.\\
+
+
+
+\section{R\'eseau social : contraintes et requ\^{e}tes}
+
+Dans tous les exercices suivants, on fixe une base de donn\'ees utilis\'ee par un r\'eseau social. 	
+La base de donn\'ees respecte le sch\'ema ci-dessous, où les clefs primaires sont soulign\'ees et les
+clefs \'etrang\`eres list\'ees \`a la suite.
+
+\medskip
+
+\fbox{
+	\begin{minipage}{0.9\textwidth}
+	{\tt
+		user(\underline{\smash{id}}, name, surname, birth$\_$year, cityU)\\
+		place(\underline{\smash{id}}, name, category, cityP)\\
+		follow(\underline{\smash{idU1,idU2}}, date)\\
+		like(\underline{\smash{idU, idP}}, date)
+	}
+
+	\smallskip
+	Clefs \'etrang\`eres : {\tt idU1}, {\tt idU2} dans {\tt follow} et {\tt idU} dans {\tt like} font r\'ef\'erence \`a {\tt id} dans {\tt user} ; {\tt idP} dans {\tt like} fait r\'ef\'erence \`a {\tt id} dans {\tt place}.
+	\end{minipage}
+}
+
+
+\medskip
+
+
+Les donn\'ees concernant les utilisateurs du r\'eseau social sont stock\'ees dans la table {\tt user}. Certains lieux sont par ailleurs r\'ef\'erenc\'es dans la table {\tt place}. Ils peuvent avoir diverses cat\'egories telles que {\tt restaurant}, {\tt concert hall}, {\tt shop}, etc. Les utilisateurs peuvent se suivre mutuellement (table {\tt follow}, o\`u {\tt idU1} suit {\tt idU2}) ou aimer des lieux (table  {\tt like}, o\`u l'utilisateur {\tt idU1} aime le lieu {\tt idP}).
+
+
+\medskip
+
+
+
+\subsection*{Exercice 1 : Lecture du sch\'ema relationnel}    
+
+Pour chacune des questions suivantes, \'ecrivez \verb|autorisé| si le sch\'ema permet les situations d\'ecrites et \verb|interdit| sinon.
+\medskip
+
+\begin{enumerate}[\bf 1)]
+%\item Un lieu n'a pas de cat\'egorie.
+%\begin{solutionorbox}[0.6cm]  \verb|autoris\'e|  \end{solutionorbox}
+\item Deux restaurants ({\tt category=`restaurant'}) situ\'es dans la m\^{e}me ville peuvent avoir le m\^{e}me nom.
+\begin{solutionorbox}[0.6cm] \verb|interdit|  \end{solutionorbox}
+\item On peut enregistrer le fait qu'une personne aime un lieu \`a deux dates diff\'erentes.
+\begin{solutionorbox}[0.6cm] \verb|interdit|  \end{solutionorbox}
+\item Une personne peut suivre une autre personne qui ne la suit pas.
+\begin{solutionorbox}[0.6cm]  \verb|autorisé| \end{solutionorbox}
+\end{enumerate}
+
+
+\subsection*{Exercice 2 : cr\'eation des tables}
+
+
+Pour chacune des questions suivantes, dites quels choix faire (contraintes, types de donn\'ees, etc.) 
+\`a la cr\'eation des tables pour obtenir les comportements voulus.
+
+La syntaxe SQL pr\'ecise n'est pas obligatoire : indiquez seulement la nature du choix, et les tables
+et attributs concern\'es.
+
+\medskip
+
+\begin{enumerate}[\bf 1)]
+
+%\item Toutes les stations ont des noms diff\'erents.
+%\begin{solutionorbox}[3cm]  1  \end{solutionorbox}
+\item Dans une m\^{e}me ville deux lieux diff\'erents ne peuvent avoir le m\^{e}me nom.
+\begin{solutionorbox}[3cm]  Ajouter une contrainte d'unicit\'e sur ce couple d'attributs.  \end{solutionorbox}
+\item La cat\'egorie d'un lieu est forc\'ement renseign\'ee.
+\begin{solutionorbox}[3cm]  Ajouter une contrainte de non nullit\'e sur \verb|category|.  \end{solutionorbox}
+\item Si un lieu disparait de la base de donn\'ees, cette modification est automatiquement r\'epercut\'ee dans l'ensemble de la base de donn\'ees.
+\begin{solutionorbox}[3cm]  Supprimer la contrainte de clef \'etrang\`ere et la r\'ecr\'eer en sp\'ecifiant ON DELETE CASCADE.  \end{solutionorbox}
+\item  Il n'y a aucun utilisateur n\'e avant le vingti\`eme si\`ecle.
+
+\begin{solutionorbox}[3cm]   
+La contrainte de v\'erification suivante suffit \`a emp\^{e}cher cette contrainte :
+ \begin{verbatim}
+ALTER TABLE user ADD CONSTRAINT birth CHECK(date > 1899);
+\end{verbatim}
+\end{solutionorbox}
+\end{enumerate}
+
+
+
+\medskip
+
+
+
+\subsection*{Exercice 3 : requ\^{e}tes SQL}
+
+Proposez des requ\^{e}tes SQL permettant d'extraire les informations demand\'ees. 
+
+\medskip
+
+
+
+\begin{enumerate}[\bf 1)]
+
+
+
+\item Les noms des lieux dont la cat\'egorie n'est pas renseign\'ee.
+
+\begin{solutionorbox}[3cm]  
+\begin{verbatim}
+SELECT name
+FROM place
+WHERE category IS NULL;
+\end{verbatim}  \end{solutionorbox}
+\item La liste des utilisateurs qui aiment un restaurant situ\'e hors de leur ville (tableau r\'esultat : {\tt name, surname}).
+
+
+\begin{solutionorbox}[3cm]  \begin{verbatim}
+SELECT name, surname
+FROM user U, like L, place P
+WHERE P.id=L.idP
+AND L.idU=U.id
+AND U.cityU<>P.cityP
+AND P.category=`restaurant' ;
+\end{verbatim}
+\end{solutionorbox}
+
+\medskip
+\item La liste des utilisateurs qui n'ont aucun follower.
+
+\begin{solutionorbox}[3cm]\begin{verbatim}
+SELECT id FROM user
+WHERE id NOT IN
+(SELECT idU2 FROM follow);
+\end{verbatim} \end{solutionorbox}
+%\item L'heure de d\'epart du prochain m\'etro au d\'epart du terminus de la ligne 14, sachant qu'il est 03:00 heure du matin.
+
+%\begin{solutionorbox}[5cm] \begin{verbatim}
+%SELECT deptime FROM route R1 WHERE line=14 AND R1.deptime > 03:00
+%AND NOT EXISTS
+%(SELECT * FROM route R2
+%WHERE R2.line=14
+%AND R2.deptime > 03:00
+%AND R1.deptime<>R2.deptime 
+%AND R2.deptime<R1.deptime);
+%\end{verbatim}\end{solutionorbox}
+\medskip
+\item Le ou les utilisateurs qui ont le plus de followers.
+
+\begin{solutionorbox}[3cm]  \begin{verbatim}
+WITH score AS (SELECT idU2, count(idU1) as nb
+	               FROM follow
+	               GROUP BY idU2)
+SELECT idU2 FROM score WHERE nb = (SELECT MAX(nb) FROM score);
+\end{verbatim}
+\end{solutionorbox}
+
+
+\medskip
+
+\item Pour chaque utilisateur comptant au moins 10 followers, son nombre de followers (tableau r\'esultat : (\verb|idU|, \verb|nb|)). Les r\'esultats doivent \^{e}tre tri\'es dans l'ordre d\'ecroissant du nombre total de followers.
+
+\begin{solutionorbox}[5cm]\begin{verbatim}
+SELECT idU2 as idU, COUNT(idU1) as nb
+FROM follow
+GROUP BY idU2
+HAVING COUNT(idU1)>9
+ORDER BY COUNT(idU1) DESC;
+\end{verbatim} \end{solutionorbox}
+\end{enumerate}
+
+
+%La liste des lignes non automatiques de plus de 5 stations, avec pour chacune son nombre total de stations, tri\'ee par nombre total de stations.
+
+
+\subsection*{Exercice 4 : vues et requ\^{e}tes r\'ecursives avec postgres}
+
+\begin{enumerate}[\bf 1)]
+\item Afin d'am\'eliorer l'efficacit\'e de la d\'etection des faux profils dans notre base de donn\'ees, la vue suivante est cr\'e\'ee (avec {\tt requ\^{e}te 3.3} la requ\^{e}te demand\'ee \`a la question 3 de l'exercice 3):
+
+\begin{verbatim}
+CREATE VIEW bot(id) AS  
+(requête 3.3);
+\end{verbatim}
+
+Un utilisateur classifi\'e par le syst\`eme comme fantôme voit son compte bloqu\'e. Il fait donc un recours pour que son compte soit rétabli : le pauvre n'a juste pas d'amis... Un stagiaire essaie alors de modifier la vue \verb|bot| afin de r\'eint\'egrer l'utilisateur (dont l'identifiant est 42). Il utilise la requ\^{e}te suivante :
+
+\begin{verbatim}
+DELETE FROM bot WHERE id=42 ;
+\end{verbatim}
+Que se passe-t-il ? Expliquez bien les raisons du comportement observ\'e. Expliquez \'egalement au stagiaire comment am\'eliorer sa solution.
+\begin{solutionorbox}[5cm]  La mise \`a jour de la table \verb|user| via la vue est refus\'ee puisque la vue comporte une sous-requ\^{e}te (ou de l'agr\'egation, selon la mani\`ere dont vous avez r\'epondu \`a la question 3 de l'exercice 3). On peut par exemple pr\'econiser au stagiaire de cr\'eer une nouvelle table \verb|not_bot| r\'ef\'erençant les utilisateurs ayant fait un recours. Il pourra alors supprimer la vue existante et la recr\'eer en sp\'ecifiant que les utilisateurs fantômes ne doivent pas appartenir \`a cette table.
+ \end{solutionorbox}
+
+\medskip
+
+%\item Proposez une requ\^{e}tes SQL retournant les couples de stations accessibles via une autre station pendant la gr\`eve. La r\'eponse contiendra par exemple le couple form\'e par les stations Bercy et Biblioth\`eque François Mitterand, toutes deux sur la ligne automatique 14 et s\'epar\'ees uniquement par la station Cour-St-\'Emilion. Elle contiendra \'egalement le couple form\'ee par la station Louvre Rivoli, situ\'ee sur la ligne automatique 1 et la station Pyramides, situ\'ee sur la ligne 14. En effet la station Châtelet, qui est sur la ligne 1, est accessible depuis la station Louvre Rivoli en une seule \'etape (i.e., sans passer par une autre station) et la station Pyramides est \'egalement accessible en une seule \'etape depuis la station Châtelet, qui est sur la ligne 14. Vous utiliserez la vue d\'efinie \`a la question pr\'ec\'edente et vous retournerez les identifiants de station (et non les noms).
+%\begin{solutionorbox}[5cm]  1  \end{solutionorbox}
+\item Proposez une requ\^{e}te SQL retournant les utilisateurs $u_n$ connect\'es \`a l'utilisateur 66 par une cha\^{i}ne de followers $u_1, u_2, ..., u_{n-1}$, i.e., les utilisateurs $u_n$ tels que 66 suit $u_1$, $u_1$ suit $u_2$, ..., $u_{n-1}$ suit $u_n$. Vous retournerez seulement les identifiants d'utilisateur.
+\begin{solutionorbox}[5cm] \begin{verbatim}
+WITH RECURSIVE Access(idU) AS
+(
+SELECT idU2 FROM follow WHERE idU1=66
+UNION
+SELECT F.idU2
+FROM follow F, Access A
+WHERE F.idU1 = A.idU
+)
+SELECT *  FROM Access ;
+\end{verbatim}  \end{solutionorbox}
+
+
+
+
+\end{enumerate}
+
+
+
+
+
+\subsection*{Exercice 5 : requ\^{e}tes en alg\`ebre relationnelle}
+
+Proposez des requ\^{e}tes d'alg\`ebre relationnelle permettant d'extraire les informations demand\'ees.
+\medskip
+
+
+
+\begin{enumerate}[\bf 1)]
+\item Les utilisateurs qui n'ont aucun follower (tableau r\'esultat : {\tt id}).
+\begin{solutionorbox}[3cm] 
+$$ \pi_{id}(user) - \pi_{id}(\rho_{id \leftarrow id2}(follow))$$
+
+ \end{solutionorbox}
+
+\item Les noms et pr\'enoms des personnes qui aiment le lieu {\tt `Ravenink'} dans la cat\'egorie {\tt`tatoo'}.
+\begin{solutionorbox}[3cm]  
+
+$$\pi_{name,surname}( \rho_{idU \leftarrow id}(user) \bowtie like \bowtie_{idP=id} \sigma_{name= `Ravenink' \wedge category=`tatoo'}(place)) $$
+
+
+ \end{solutionorbox}
+
+%\item Les lignes dont toutes les stations sont accessibles aux personnes \`a mobilit\'e r\'eduite. \\
+%(\underline{Indice} : si vous avez compris l'op\'eration alg\'ebrique de division, c'est le moment de l'utiliser. Il est \'egalement possible d'\'ecrire la requ\^{e}te sans cet op\'erateur.)
+%\begin{solutionorbox}[4cm]  1  \end{solutionorbox}
+\end{enumerate}
+
+
+
+\section{Mod\'elisation : reverse engineering, enrichissement et am\'elioration du sch\'ema}
+
+
+\begin{enumerate}
+\item Proposez une mod\'elisation E/R correspondant au sch\'ema relationnel d\'ecrit pr\'ec\'edemment. On pr\'ecisera les entit\'es, les identifiants, les associations, on indiquera pour chaque association les cardinalit\'es. Listez les contraintes externes avec soin et expliquez comment les impl\'ementer lorsque ceci est possible avec les notions vues en cours. 
+
+
+%\begin{solutionorbox}[3cm] 
+ %\end{solutionorbox}
+\item On d\'ecide d'\'etendre les possibilit\'es offertes par le r\'eseau social. D\'esormais les utilisateurs pourront publier des posts. On enregistrera l'auteur, le contenu (au format  {\tt text}), ainsi que la date des posts. Tout post pourra \^{e}tre aim\'e par un utilisateur, \`a la condition qu'il n'en soit pas l'auteur. Par ailleurs, on d\'ecide de raffiner la cat\'egorisation des lieux en autorisant un m\^{e}me lieu \`a appartenir \`a plusieurs cat\'egories (ainsi, `RavenInk' appartiendra non seulement \`a la cat\'egorie {\tt tatoo}, mais aussi \`a la cat\'egorie {\tt shop}). Un m\^{e}me lieu ne pourra cependant pas appartenir \`a plus de quatre cat\'egories diff\'erentes. Chaque cat\'egorie aura non seulement un nom, mais \'egalement une description. Enfin, les posts pourront \^{e}tre tagu\'es avec le m\^{e}me type de cat\'egories que celles qualifiant les lieux.
+Modifiez le sch\'ema E/R que vous avez propos\'e afin d'accommoder ces nouveaux besoins. N'oubliez pas de lister les contraintes externes.
+%\begin{solutionorbox}[3cm] 
+ %\end{solutionorbox}
+ \item Proposez une traduction de votre diagramme dans le mod\`ele relationnel. Pr\'ecisez les clefs primaires et les contraintes r\'ef\'erentielles (en particulier les clefs \'etrang\`eres). Si certaines contraintes du mod\`ele n'ont pas pu \^{e}tre implement\'ees, pr\'ecisez-le.
+%\begin{solutionorbox}[3cm] 
+ %\end{solutionorbox}
+ \end{enumerate}
+\end{document}
+

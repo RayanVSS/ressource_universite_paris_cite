@@ -1,0 +1,608 @@
+%\documentclass[11pt,noanswers]{exam}
+\documentclass[11pt]{exam}
+\input{tdmacros}
+\usepackage[utf8]{inputenc}
+
+%\printanswers
+
+\newcommand{\field}[1]{\mathbb{#1}}
+\newcommand{\R}{\field{R}}
+\newcommand{\C}{\field{C}}
+\newcommand{\Q}{\field{Q}}
+\newcommand{\EE}{\field{E}}
+\newcommand{\FF}{\field{F}}
+\newcommand{\GG}{\field{G}}
+\renewcommand{\L}{\field{L}}
+
+\newcommand{\G}{{\mathcal G}}
+\newcommand{\e}{{\mathcal E}}
+\newcommand{\F}{{\mathcal F}}
+\newcommand{\Loi}{{\mathcal L}}
+\newcommand{\n}{{\mathcal N}}
+\newcommand{\A}{{\mathcal A}}
+\newcommand{\B}{{\mathcal B}}
+\newcommand{\V}{{\mathcal V}}
+\newcommand{\W}{{\mathcal V}}
+\newcommand{\M}{{\mathcal M}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\CC}{\mathcal{C}}
+\newcommand{\X}{\mathcal{X}}
+
+\newcommand{\set}[1]{\left\{#1\right\}}
+
+\usepackage{fancyvrb}
+
+\newcommand{\faux}{\item[$\square$]}
+\newcommand{\vrai}{\item[$\square$]}
+
+\rhead{\textsf{BD6 \\ 2025-2026}}
+\lhead{{\sf  Examen \\ 2h \quad \textbf{Documents autorisés : trois feuilles A4 recto-verso et personnelles. Les ordinateurs et les téléphones mobiles sont interdits.}
+}}
+
+\newif\ifcorr
+\corrtrue % commenter pour enlever correction
+
+%\noprintanswers
+\renewcommand{\arraystretch}{1.5}
+\newcommand{\sel}[2]{\sigma_{\tt #1}\left(\tt #2\right)}
+\newcommand{\pro}[2]{\pi_{\tt #1}\left(\tt{\tt #2}\right)}
+\newcommand{\join}[3]{\tt{#2}\bowtie_{\tt #1}\tt{#3}}
+
+\begin{document}
+
+\vspace{2cm}
+
+\noindent Le sujet comprend deux parties interdépendantes. Lisez bien l'intégralité du sujet avant de commencer. Donnez les réponses sur le sujet que vous joindrez à votre copie.\\
+
+
+
+\section{Inégalités de genre : contraintes et requêtes}
+
+Dans tous les exercices suivants, on fixe une base de données utilisée pour
+recenser des \textbf{enquêtes sur les inégalités de genre}, les organisations qui
+les commanditent, et les indicateurs mesurés dans chaque pays.
+La base de données respecte le schéma ci-dessous, où les clefs primaires sont soulignées et les
+clefs étrangères listées à la suite.
+
+\medskip
+
+\fbox{
+  \begin{minipage}{0.9\textwidth}
+  {\tt
+    country(\underline{\smash{idC}}, name, region, income\_group)\\
+    organization(\underline{\smash{idO}}, name, type, hq\_country)\\
+    survey(\underline{\smash{idS}}, idO, title, year, methodology)\\
+    indicator(\underline{\smash{idI}}, label, domain, unit)\\
+    measure(\underline{\smash{idS, idI, idC}}, value, gender, margin\_error)
+  }
+
+  \smallskip
+  Clefs étrangères : {\tt idO} dans {\tt survey} fait référence à {\tt idO} dans {\tt organization} ;
+  {\tt idS} dans {\tt measure} fait référence à {\tt idS} dans {\tt survey} ;
+  {\tt idI} dans {\tt measure} fait référence à {\tt idI} dans {\tt indicator} ;
+  {\tt idC} dans {\tt measure} fait référence à {\tt idC} dans {\tt country}.
+  \end{minipage}
+}
+
+\medskip
+
+Chaque \verb|country| est identifié par un code, possède un nom, appartient à une
+région géographique (par exemple \verb|'Europe'|, \verb|'Asie du Sud'|) et à un groupe
+de revenu (\verb|income_group|, par exemple \verb|'HIC'| pour \emph{high-income}).
+Une \verb|organization| est l'entité (ONG, agence onusienne, institut de recherche\ldots)
+qui commande ou produit des enquêtes ; son siège est indiqué par \verb|hq_country|.
+Une \verb|survey| représente une enquête particulière réalisée par une organisation
+pour une année donnée, avec une méthodologie renseignée.
+Un \verb|indicator| décrit une mesure thématique (par exemple \emph{taux d'emploi
+féminin}, \emph{écart salarial}, \emph{taux de scolarisation}) ; \verb|domain|
+précise le domaine (éducation, santé, économie\ldots) et \verb|unit| l'unité de mesure
+(pourcentage, indice, ratio\ldots).
+Enfin, \verb|measure| enregistre la valeur relevée pour un triplet
+(enquête, indicateur, pays) ; \verb|gender| précise si la mesure concerne les femmes
+(\verb|'F'|), les hommes (\verb|'M'|) ou le total (\verb|'T'|) ; \verb|margin_error|
+est la marge d'erreur associée (peut être \verb|NULL| si non renseignée).
+
+\medskip
+
+
+\subsection*{Exercice 1 : Lecture du schéma relationnel}
+
+Pour chacune des questions suivantes, écrivez \verb|autorisé| si le schéma permet les situations
+décrites et \verb|interdit| sinon.
+\medskip
+
+\begin{enumerate}[\bf 1)]
+\item Une même organisation publie deux enquêtes portant exactement le même titre et la même année.
+\begin{solutionorbox}[2.5cm]
+autorisé — la clef primaire de \verb|survey| est \verb|idS| (identifiant artificiel) ; aucune contrainte d'unicité n'est imposée sur le triplet \verb|(idO, title, year)|. Pour l'interdire, il faudrait ajouter \verb|UNIQUE(idO, title, year)|.
+\end{solutionorbox}
+
+\item Un indicateur est mesuré deux fois dans la même enquête pour le même pays mais avec des genres différents (par exemple \verb|'F'| et \verb|'M'|).
+\begin{solutionorbox}[2.5cm]
+autorisé — la clef primaire de \verb|measure| est \verb|(idS, idI, idC)|, qui n'inclut pas \verb|gender|. Deux tuples peuvent donc partager \verb|(idS, idI, idC)| avec des valeurs de \verb|gender| distinctes. Pour l'interdire, il faudrait intégrer \verb|gender| dans la clef primaire ou ajouter \verb|UNIQUE(idS, idI, idC, gender)|.
+\end{solutionorbox}
+
+\item Un pays apparaît dans \verb|measure| sans figurer dans \verb|country|.
+\begin{solutionorbox}[2.5cm]
+interdit — \verb|idC| dans \verb|measure| est une clef étrangère faisant référence à \verb|idC| dans \verb|country|. Toute valeur de \verb|idC| dans \verb|measure| doit donc exister dans \verb|country|.
+\end{solutionorbox}
+\end{enumerate}
+
+
+\subsection*{Exercice 2 : création des tables}
+
+Pour chacune des questions suivantes, dites quels choix faire (contraintes, types de données,
+etc.) à la création des tables pour obtenir les comportements voulus. Si cela ne vous semble pas possible avec le type de contraintes vues en cours, dites-le.
+
+La syntaxe SQL précise n'est pas obligatoire : indiquez seulement la nature du choix, et les
+tables et attributs concernés.
+
+\begin{enumerate}[\bf 1)]
+\item L'attribut \verb|gender| dans \verb|measure| ne peut prendre que les valeurs \verb|'F'|, \verb|'M'| ou \verb|'T'|.
+\begin{solutionorbox}[3cm]
+Ajouter une contrainte \verb|CHECK(gender IN ('F', 'M', 'T'))| sur l'attribut \verb|gender| dans \verb|measure|. On peut également le déclarer \verb|NOT NULL| pour garantir qu'il est toujours renseigné.
+\end{solutionorbox}
+
+\item La valeur (\verb|value|) relevée pour un triplet dans \verb|measure| (enquête, indicateur pays) pour un total \verb|T| est approximativement égale à la somme des valeurs du même triplet pour \verb|F| et \verb|M|.
+\begin{solutionorbox}[3cm]
+
+\end{solutionorbox}
+
+\item Si une enquête est supprimée, toutes les mesures qui lui sont associées sont automatiquement supprimées.
+\begin{solutionorbox}[3cm]
+Déclarer la clef étrangère \verb|idS| dans \verb|measure| avec \verb|ON DELETE CASCADE|.
+\end{solutionorbox}
+\end{enumerate}
+
+
+
+\subsection*{Exercice 3 : requêtes SQL}
+
+Proposez des requêtes SQL permettant d'extraire les informations demandées.
+
+\medskip
+
+\begin{enumerate}[\bf 1)]
+
+\item Les pays (nom et région) pour lesquels aucune mesure n'a été enregistrée dans la base.
+
+\begin{solutionorbox}[5cm]
+\begin{verbatim}
+SELECT name, region FROM country
+WHERE idC NOT IN (SELECT idC FROM measure);
+\end{verbatim}
+Ou, avec \verb|NOT EXISTS| :
+\begin{verbatim}
+SELECT C.name, C.region
+FROM country C
+WHERE NOT EXISTS
+  (SELECT * FROM measure M WHERE M.idC = C.idC);
+\end{verbatim}
+\end{solutionorbox}
+
+\item Pour chaque domaine d'indicateur (\verb|domain|), le nombre d'indicateurs distincts
+et la liste des unités de mesure distinctes utilisées
+(tableau résultat : (\verb|domain|, \verb|nb_indicators|, \verb|nb_units|)).
+
+\begin{solutionorbox}[5cm]
+\begin{verbatim}
+SELECT domain,
+       COUNT(*)              AS nb_indicators,
+       COUNT(DISTINCT unit)  AS nb_units
+FROM indicator
+GROUP BY domain;
+\end{verbatim}
+\end{solutionorbox}
+
+\item Les paires de pays \textbf{distincts} appartenant à la \textbf{même région} et au même
+\verb|income_group|, triées par région puis par nom de pays.
+On retournera seulement les paires ordonnées (i.e., \verb|(A,B)| mais pas \verb|(B,A)|).
+(Tableau résultat : (\verb|name1|, \verb|name2|, \verb|region|, \verb|income_group|).)
+
+\begin{solutionorbox}[6cm]
+\begin{verbatim}
+SELECT C1.name AS name1,
+       C2.name AS name2,
+       C1.region,
+       C1.income_group
+FROM country C1
+JOIN country C2
+  ON C1.region       = C2.region
+ AND C1.income_group = C2.income_group
+ AND C1.idC < C2.idC
+ORDER BY C1.region, C1.name;
+\end{verbatim}
+Il s'agit d'une \textbf{auto-jointure} (\emph{self join}) de \verb|country| avec
+elle-même. La condition \verb|C1.idC < C2.idC| garantit que chaque paire
+n'apparaît qu'une fois et qu'on exclut les paires d'un pays avec lui-même.
+\end{solutionorbox}
+
+\item Les organisations ayant mesuré \textbf{tous} les indicateurs du domaine
+\verb|'économie'|, c'est-à-dire celles dont les enquêtes couvrent, au total, chacun
+des indicateurs de ce domaine dans au moins un pays.
+(Tableau résultat : (\verb|idO|, \verb|name|).)
+
+\begin{solutionorbox}[8cm]
+On utilise une \textbf{condition de totalité} exprimée par une double négation.
+Intuition : une organisation couvre tous les indicateurs économiques si et seulement
+si il n'existe pas d'indicateur économique qu'elle n'a pas mesuré.
+\begin{verbatim}
+SELECT O.idO, O.name
+FROM organization O
+WHERE NOT EXISTS (
+  -- indicateur économique non couvert par O
+  SELECT I.idI FROM indicator I
+  WHERE I.domain = 'économie'
+    AND NOT EXISTS (
+      -- mesure de cet indicateur dans une enquête de O
+      SELECT * FROM measure M
+      JOIN survey S ON M.idS = S.idS
+      WHERE S.idO  = O.idO
+        AND M.idI  = I.idI
+    )
+);
+\end{verbatim}
+\end{solutionorbox}
+
+\end{enumerate}
+
+
+\subsection*{Exercice 4 : vues et requêtes récursives avec postgres}
+
+On souhaite modéliser une relation de \emph{similitude thématique} entre indicateurs :
+deux indicateurs sont \emph{thématiquement proches} s'ils appartiennent au même domaine
+et ont été mesurés \textbf{en même temps} (même enquête, même pays).
+Un analyste crée la vue suivante :
+
+\begin{verbatim}
+CREATE VIEW close_indicators AS
+(SELECT M1.idI AS indA, M2.idI AS indB, M1.idS AS survey
+ FROM measure M1 JOIN measure M2
+      ON M1.idS = M2.idS AND M1.idC = M2.idC
+ WHERE M1.idI <> M2.idI
+   AND EXISTS (
+     SELECT * FROM indicator I1, indicator I2
+     WHERE I1.idI = M1.idI AND I2.idI = M2.idI
+       AND I1.domain = I2.domain));
+\end{verbatim}
+
+\medskip
+
+\begin{enumerate}[\bf 1)]
+
+\item La vue \verb|close_indicators| contient des paires orientées (le couple
+\verb|(A,B)| et le couple \verb|(B,A)| peuvent tous deux apparaître).
+Proposez une requête SQL utilisant cette vue pour obtenir tous les indicateurs
+thématiquement proches de l'indicateur ``Taux d'emploi féminin'' (identifiant 7),
+\textbf{sans doublon} et \textbf{dans les deux sens}.
+Vous retournerez seulement les identifiants d'indicateurs voisins.
+
+\begin{solutionorbox}[5cm]
+\begin{verbatim}
+SELECT indB AS voisin FROM close_indicators WHERE indA = 7
+UNION
+SELECT indA AS voisin FROM close_indicators WHERE indB = 7;
+\end{verbatim}
+L'opérateur \verb|UNION| (sans \verb|ALL|) élimine les doublons. La première branche récupère les indicateurs proches de 7 dans le sens \verb|A→B|, la seconde dans le sens \verb|B→A|.
+\end{solutionorbox}
+
+\item Proposez une requête SQL \textbf{récursive} retournant tous les indicateurs
+atteignables depuis l'indicateur 7 par une chaîne de proximités thématiques
+(en suivant les arcs dans les \textbf{deux sens}, avec un nombre arbitraire d'étapes).
+Vous retournerez seulement les identifiants d'indicateurs (en excluant le point de départ 7).
+
+\begin{solutionorbox}[9cm]
+\begin{verbatim}
+WITH RECURSIVE Reachable(ind, visited) AS
+(
+  -- cas de base : voisins directs de 7
+  SELECT indB, ARRAY[7, indB]
+  FROM close_indicators WHERE indA = 7
+  UNION
+  SELECT indA, ARRAY[7, indA]
+  FROM close_indicators WHERE indB = 7
+  UNION
+  -- cas récursif : voisins des nœuds déjà atteints (sens A→B)
+  SELECT CI.indB, R.visited || CI.indB
+  FROM close_indicators CI JOIN Reachable R ON CI.indA = R.ind
+  WHERE NOT (CI.indB = ANY(R.visited))
+  UNION
+  -- cas récursif : voisins des nœuds déjà atteints (sens B→A)
+  SELECT CI.indA, R.visited || CI.indA
+  FROM close_indicators CI JOIN Reachable R ON CI.indB = R.ind
+  WHERE NOT (CI.indA = ANY(R.visited))
+)
+SELECT DISTINCT ind FROM Reachable WHERE ind <> 7;
+\end{verbatim}
+Le tableau \verb|visited| (de type \verb|ARRAY| PostgreSQL) mémorise les identifiants
+déjà visités sur le chemin courant. La clause \verb|WHERE NOT (... = ANY(...))|
+empêche de revisiter un nœud déjà présent, garantissant la terminaison même si le
+graphe de proximité contient des cycles. Le \verb|SELECT DISTINCT| final élimine les
+doublons introduits par les différents chemins menant au même indicateur.
+\end{solutionorbox}
+
+\item La requête récursive ci-dessus termine-t-elle sur toute instance ? Justifiez.
+
+\begin{solutionorbox}[5cm]
+Oui, grâce au tableau \verb|visited|. À chaque étape récursive, un nouvel indicateur
+n'est ajouté que s'il n'a pas encore été visité sur le chemin courant. Comme le
+nombre d'indicateurs est fini, chaque branche de la récursion ne peut s'allonger
+qu'un nombre borné de fois. La récursion se termine donc nécessairement, même si le
+graphe de proximité est cyclique.
+
+Sans ce mécanisme (version naïve sans \verb|visited|), PostgreSQL pourrait boucler
+indéfiniment sur un cycle \verb|A↔B↔A|, car \verb|WITH RECURSIVE| n'effectue pas
+de détection automatique de cycles.
+\end{solutionorbox}
+
+\end{enumerate}
+
+
+\subsection*{Exercice 5 : fonctions de fenêtrage}
+
+\begin{enumerate}[\bf 1)]
+
+\item Expliquez ce que calcule la requête suivante :
+
+\begin{verbatim}
+SELECT M.idC,
+       I.label,
+       S.year,
+       M.value,
+       RANK() OVER (
+           PARTITION BY M.idI, S.year
+           ORDER BY M.value DESC
+       ) AS country_rank
+FROM measure M
+JOIN survey  S ON M.idS = S.idS
+JOIN indicator I ON M.idI = I.idI
+WHERE M.gender = 'F'
+ORDER BY M.idI, S.year, country_rank;
+\end{verbatim}
+
+\begin{solutionorbox}[8cm]
+La requête classe les pays selon la valeur mesurée pour les femmes
+(\verb|gender = 'F'|), indicateur par indicateur et année par année.
+
+Plus précisément, pour chaque triplet (indicateur, année, pays), elle retourne :
+l'identifiant du pays, le libellé de l'indicateur, l'année de l'enquête, la valeur
+mesurée, et le \textbf{rang} de ce pays parmi tous les pays ayant une mesure pour
+ce même indicateur et cette même année, classés du pays avec la valeur la plus élevée
+(rang 1) à la plus faible.
+
+La clause \verb|PARTITION BY M.idI, S.year| définit des fenêtres indépendantes : le
+classement repart à 1 pour chaque combinaison (indicateur, année). La clause
+\verb|ORDER BY M.value DESC| détermine l'ordre du classement à l'intérieur de chaque
+fenêtre. La fonction \verb|RANK()| (et non \verb|ROW_NUMBER()|) attribue le même rang
+à deux pays ayant la même valeur, et saute le rang suivant (par exemple, deux pays à
+égalité au rang 2 sont tous deux classés 2, et le rang 3 est sauté).
+
+Le résultat permet donc de comparer le positionnement relatif de chaque pays sur
+chaque indicateur féminin, pour chaque vague d'enquête.
+\end{solutionorbox}
+
+
+\end{enumerate}
+
+
+\subsection*{Exercice 6 : requêtes en algèbre relationnelle}
+
+Proposez des requêtes d'algèbre relationnelle permettant d'extraire les informations
+demandées.
+\medskip
+
+\begin{enumerate}[\bf 1)]
+
+\item Le nom des organisations ayant produit au moins une enquête portant sur un pays
+de la région \verb|'Europe'|.
+\begin{solutionorbox}[5cm]
+$$\pi_{\tt name}\!\left(\,{\tt organization}
+  \bowtie
+  \pi_{\tt idO}\!\left({\tt survey}
+    \bowtie
+    \pi_{\tt idS}\!\left({\tt measure}
+      \bowtie
+      \sigma_{\tt region='Europe'}({\tt country})\right)\right)\right)$$
+\end{solutionorbox}
+
+\newpage
+
+\item Les pays pour lesquels \textbf{aucun} indicateur du domaine \verb|'santé'|
+n'a jamais été mesuré.
+\begin{solutionorbox}[5cm]
+$$\pi_{\tt idC}({\tt country})
+  - \pi_{\tt idC}\!\left(
+    \sigma_{\tt domain='santé'}({\tt indicator})
+    \bowtie
+    {\tt measure}
+  \right)$$
+puis jointure avec \verb|country| pour récupérer le nom.
+\end{solutionorbox}
+\end{enumerate}
+
+\newpage
+
+\section{Modélisation : reverse engineering, enrichissement et amélioration du schéma}
+
+
+\begin{enumerate}
+\item Proposer une modélisation E/R correspondant au schéma relationnel décrit précédemment.
+On précisera les entités, les identifiants, les associations, on indiquera pour chaque
+association les cardinalités. Listez les contraintes externes avec soin et expliquez comment
+les implémenter lorsque ceci est possible avec les notions vues en cours. Vous pouvez si
+nécessaire critiquer ce schéma et suggérer comment l'améliorer.
+
+\begin{solutionorbox}[17cm]
+On identifie quatre entités~:
+\textbf{Country}~(\verb|idC|, \verb|name|, \verb|region|, \verb|income_group|),
+\textbf{Organization}~(\verb|idO|, \verb|name|, \verb|type|, \verb|hq_country|),
+\textbf{Indicator}~(\verb|idI|, \verb|label|, \verb|domain|, \verb|unit|),
+\textbf{Survey}~(\verb|idS|, \verb|title|, \verb|year|, \verb|methodology|).
+
+\verb|Measure| est une \textbf{entité faible} identifiée par le triplet
+\verb|(idS, idI, idC)|, avec discriminants \verb|idI| et \verb|idC| et
+attributs \verb|value|, \verb|gender|, \verb|margin_error|. Elle dépend
+existentiellement de \textbf{Survey}.
+
+Les associations sont~:
+\begin{itemize}
+  \item Organization--Survey (1-n) : une organisation produit de zéro à plusieurs
+        enquêtes ; chaque enquête est produite par exactement une organisation.
+  \item Survey--Measure--Country--Indicator : association ternaire 
+        (ou deux associations binaires via \verb|Measure|).
+\end{itemize}
+
+L'attribut \verb|hq_country| dans \verb|Organization| pourrait référencer
+\verb|idC| dans \verb|Country| (clef étrangère) si l'on souhaite une cohérence
+référentielle ; en l'état il s'agit d'un simple champ texte.
+
+Contraintes externes~:
+\begin{itemize}
+  \item \verb|CHECK(gender IN ('F','M','T'))| et \verb|NOT NULL| sur \verb|gender|~;
+  \item \verb|CHECK(margin_error IS NULL OR margin_error > 0)|~;
+  \item \verb|CHECK(year >= 1900 AND year <= 2100)| ou similaire~;
+  \item unicité \verb|UNIQUE(idO, title, year)| dans \verb|survey| si l'on souhaite
+        éviter les doublons d'enquête~;
+  \item \verb|CHECK(income_group IN ('LIC','LMIC','UMIC','HIC'))| si les groupes
+        de revenu sont issus d'un référentiel fermé (classification Banque mondiale)~;
+  \item \verb|CHECK(latitude BETWEEN -90 AND 90)| etc., si des coordonnées GPS
+        étaient ajoutées.
+\end{itemize}
+
+Critique du schéma~: \verb|gender| dans \verb|measure| permet en l'état qu'un
+triplet \verb|(idS, idI, idC)| n'apparaisse qu'une seule fois, ce qui interdit
+d'enregistrer à la fois la mesure féminine et masculine (la clef ne comprend pas
+\verb|gender|). Il faudrait intégrer \verb|gender| à la clef primaire.
+\end{solutionorbox}
+
+\item Les gestionnaires de la base souhaitent enrichir le schéma pour suivre les
+\textbf{politiques publiques} mises en œuvre dans chaque pays en réponse aux
+inégalités mesurées. Une politique publique est adoptée dans un pays à une date
+donnée et vise un ou plusieurs indicateurs. Elle possède un intitulé, un budget
+alloué et un statut (en projet, active, terminée). Il existe deux types de
+politiques~: les \textbf{lois} (avec un numéro de texte officiel et une chambre
+législative) et les \textbf{programmes} (avec un organisme porteur et un nombre
+de bénéficiaires cibles). Par ailleurs, chaque politique peut faire l'objet de
+plusieurs \textbf{évaluations}~; une évaluation est identifiée par la politique
+concernée et sa date de publication, et enregistre le nom de l'évaluateur ainsi
+qu'un score d'efficacité (entre 0 et 10).
+
+Modifiez le schéma E/R que vous avez proposé afin d'accommoder ces nouveaux besoins.
+N'oubliez pas de lister les contraintes externes et d'indiquer comment les implémenter
+lorsque c'est possible.
+
+Proposez une traduction de votre diagramme enrichi dans le modèle relationnel. Précisez les
+clefs primaires et les contraintes référentielles (en particulier les clefs étrangères).
+
+\end{enumerate}
+
+\begin{solutionorbox}[17cm]
+On introduit une entité \textbf{Policy}~(\verb|idP|, \verb|idC|, \verb|title|,
+\verb|adoption_date|, \verb|budget|, \verb|status|) reliée à \textbf{Country}
+par une association 1-n (une politique est adoptée dans exactement un pays).
+
+\textbf{Association Policy--Indicator}~: une politique peut cibler plusieurs
+indicateurs et un indicateur peut être ciblé par plusieurs politiques — association
+n-n représentée par la table \verb|policyIndicator(\underline{idP, idI})|.
+
+\textbf{Héritage}~: \textbf{Policy} est spécialisée en deux sous-entités
+disjointes et couvrantes~:
+\begin{itemize}
+  \item \textbf{Law}~(\verb|idP|, \verb|text_number|, \verb|chamber|)~;
+  \item \textbf{Program}~(\verb|idP|, \verb|lead_org|, \verb|target_count|).
+\end{itemize}
+Chaque politique est exactement l'une ou l'autre (couverture totale, disjonction).
+
+\textbf{Entité faible}~: \textbf{Evaluation} est identifiée par
+\verb|(idP, eval_date)|, avec discriminant \verb|eval_date| et attributs
+\verb|evaluator| et \verb|efficiency_score|.
+
+Traduction relationnelle~:
+
+\fbox{
+  \begin{minipage}{0.88\textwidth}
+  {\tt
+    policy(\underline{\smash{idP}}, idC, title, adoption\_date, budget, status)\\
+    law(\underline{\smash{idP}}, text\_number, chamber)\\
+    program\_policy(\underline{\smash{idP}}, lead\_org, target\_count)\\
+    policyIndicator(\underline{\smash{idP, idI}})\\
+    evaluation(\underline{\smash{idP, eval\_date}}, evaluator, efficiency\_score)
+  }
+  \end{minipage}
+}
+
+\medskip
+Clefs étrangères~:
+\begin{itemize}
+  \item \verb|idC| dans \verb|policy| $\to$ \verb|idC| dans \verb|country|~;
+  \item \verb|idP| dans \verb|law| et \verb|program_policy| $\to$ \verb|idP| dans
+        \verb|policy| (\verb|ON DELETE CASCADE|)~;
+  \item \verb|idP| dans \verb|policyIndicator| $\to$ \verb|idP| dans
+        \verb|policy| (\verb|ON DELETE CASCADE|)~;
+  \item \verb|idI| dans \verb|policyIndicator| $\to$ \verb|idI| dans
+        \verb|indicator|~;
+  \item \verb|idP| dans \verb|evaluation| $\to$ \verb|idP| dans
+        \verb|policy| (\verb|ON DELETE CASCADE|).
+\end{itemize}
+
+Contraintes externes~:
+\begin{itemize}
+  \item \verb|CHECK(status IN ('en projet','active','terminée'))|~;
+  \item \verb|CHECK(budget >= 0)| (ou \verb|> 0| selon la sémantique)~;
+  \item \verb|CHECK(efficiency_score BETWEEN 0 AND 10)|~;
+  \item \verb|CHECK(target_count > 0)|~;
+  \item disjonction de l'héritage~: un même \verb|idP| ne peut apparaître à la
+        fois dans \verb|law| et \verb|program_policy| — cette contrainte n'est pas
+        exprimable directement en SQL standard et nécessite un trigger ou une
+        contrainte applicative.
+\end{itemize}
+\end{solutionorbox}
+
+
+
+\end{document}
+
+\item Proposez une requête SQL utilisant une fonction de fenêtrage pour calculer,
+pour chaque pays et chaque indicateur, \textbf{l'écart entre la valeur féminine et la valeur
+masculine} telle que mesurée dans la même enquête, ainsi que l'évolution de cet écart
+d'une année à l'autre (différence avec l'année précédente, ou \verb|NULL| si c'est la
+première mesure disponible pour ce couple pays-indicateur).
+(Tableau résultat : (\verb|idC|, \verb|idI|, \verb|year|, \verb|gap_FM|, \verb|gap_evolution|).)
+
+\begin{solutionorbox}[10cm]
+On procède en deux étapes : d'abord calculer l'écart F$-$M par auto-jointure sur
+\verb|measure|, puis appliquer \verb|LAG| pour l'évolution.
+\begin{verbatim}
+WITH gaps AS (
+  SELECT MF.idC,
+         MF.idI,
+         S.year,
+         MF.value - MM.value AS gap_FM
+  FROM measure MF
+  JOIN measure MM
+    ON MF.idS   = MM.idS    -- même enquête
+   AND MF.idC   = MM.idC    -- même pays
+   AND MF.idI   = MM.idI    -- même indicateur
+   AND MF.gender = 'F'
+   AND MM.gender = 'M'
+  JOIN survey S ON MF.idS = S.idS
+)
+SELECT idC,
+       idI,
+       year,
+       gap_FM,
+       gap_FM - LAG(gap_FM) OVER (
+           PARTITION BY idC, idI
+           ORDER BY year
+       ) AS gap_evolution
+FROM gaps
+ORDER BY idI, idC, year;
+\end{verbatim}
+La CTE \verb|gaps| calcule l'écart F$-$M pour chaque (enquête, pays, indicateur)
+par une auto-jointure sur \verb|measure|.
+La fonction de fenêtrage \verb|LAG(gap_FM) OVER (PARTITION BY idC, idI ORDER BY year)|
+retourne la valeur de \verb|gap_FM| de l'année précédente pour le même couple
+(pays, indicateur). La soustraction donne l'évolution ; elle vaut \verb|NULL| pour
+la première année disponible, ce qui est le comportement par défaut de \verb|LAG|.
+\end{solutionorbox}
+

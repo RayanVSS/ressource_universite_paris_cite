@@ -1,0 +1,82 @@
+TP - Protocoles et services Internet - M2-SRI
+Protocoles et services Internet - TP 1
+Sujet
+Il est propos� de r�aliser un client pour le service
+FTP
+.
+Le service FTP
+Le protocole FTP est d�crit par la
+RFC
+959
+, on pourra s'y reporter pour y trouver les informations officielles
+concernant ce protocole. Une interpr�tation de la RFC est disponible dans le
+support de
+cours
+.
+1.
+Il est demand� de r�aliser dans un langage de
+programmation de votre choix (plus facile en Java!) un 
+programme client
+FTP
+impl�mentant au moins:
+l'identification d'un utilisateur,
+les commandes de parcours de l'arborescence,
+les commandes de transferts (
+RETR
+et
+STOR
+).
+2.
+L'application cliente devra �tre disponible en mode
+graphique (bien plus facile en Java!).
+3 (long et difficile?).
+L'application client devra �tre
+capable de g�rer des «caches» d'arborescences distantes
+permettant � l'utilisateur de se d�placer sur un serveur
+off-line
+,
+puis de se connecter afin de r�aliser les transferts demand�s; minimisant
+ainsi le temps de parcours habituellement affect� aux sessions.
+Java et le r�seau (ou
+comment j'me connecte en Java m'sieur ?
+)
+Ceci �tant normalement suppos� acquis, la documentation de l'API
+java.net
+devrait suffire (en particulier celle de la classe
+java.net.Socket
+).
+C et le r�seau (ou
+comment j'me connecte en C m'sieur ?
+)
+Cette API �tant un peu complexe (la norme
+SUSv3
+peut �tre consult�e), il est recommand�
+de chercher un peu sur Internet. Un bon point de d�part peut �tre le mot
+socket
+. Toutefois, vous sont fournis, et devraient �tre
+suffisants, 
+deux programmes illustrant tr�s simplement l'usage de l'interface des sockets
+en C permettant � deux programmes de communiquer:
+la partie
+cliente
+,
+la partie
+serveur
+.
+Le TP devra �tre r�dig� (sous la forme de documents HTML) et rendu avec les
+codes sources des programmes; ce au plus une semaine apr�s la s�ance.
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/tp1.html
+
+Liens de la page :
+RFC
+959 : http://www.liafa.jussieu.fr/~yunes/biblios/internet.html#postel1
+support de
+cours : http://www.liafa.jussieu.fr/~yunes/internet/ftp/
+java.net : http://www.liafa.jussieu.fr/~yunes/Java/docs/api/java/net/package-summary.html
+java.net.Socket : http://www.liafa.jussieu.fr/~yunes/Java/docs/api/java/net/Socket.html
+SUSv3 : http://www.unix.org/
+cliente : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/client.c
+serveur : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/server.c
+ : http://validator.w3.org/check/referer
+ : http://jigsaw.w3.org/css-validator/

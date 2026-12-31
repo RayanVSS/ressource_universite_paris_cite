@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+
+<html dir="ltr" xml:lang="fr-FR" lang="fr-FR">
+
+  <head>
+    <meta charset="utf8" />
+    <title>Visages (projet)</title>
+    <meta name="author" content="Christophe Prieur" />
+    <style>
+      article,aside,details,figcaption,figure,
+      footer,header,hgroup,menu,nav,section { 
+        display:block;
+      }
+      
+
+/*__ body __*/
+
+html, body {
+	margin: 0;
+	padding: 0
+}
+
+body {
+	background-color: white;
+	color: #555555; 
+	font-size: small;
+	font-family: sans-serif;
+}
+
+body.doc {
+    padding: 2ex 2em;
+    text-align: justify;
+}
+
+/*__ Structure __*/
+
+h1, h2, h3 {
+    color: #333;
+}
+
+section h1 {
+    font-size: 1.2em;
+    font-weight: bold;
+}
+
+section.example h1 {
+    margin-bottom: 0;
+    font-size: 1em;
+    font-weight: bold
+}
+
+/*__ blocks __*/
+
+section.intro .text {
+    margin: 0 40% 0 0;
+}
+
+section.intro .illustration {
+    float: right;
+    margin: 0 2em;
+    text-align: center;
+}
+
+/*__ lists __*/
+
+.feed dl dt {
+    font-size: 1em;
+}
+
+li { margin-bottom: 1.2ex; }
+li li { margin-bottom: 0ex; }
+
+li.espace { padding-top: 1.5ex; }
+
+dt {
+    margin: 1ex 0;
+}
+
+dl dt {
+    font-size: 1.2em;
+}
+
+/*__ inline __*/
+a, a:visited {
+    color: #345B9E;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+dfn { font-style: italic; }
+
+table {
+    border-collapse: collapse;
+}
+
+.corr {
+    color: red;
+}
+
+/*__ Code __*/
+
+pre {
+    font-family: Consolas, Menlo, Monaco, monospace, serif;
+    background-color: #eee;
+    padding: 5px;
+    margin-right: 5em;
+    overflow: auto;
+}
+
+      div.algo {
+        border: solid thin gray;
+        width: 70%;
+        padding: 1ex 2em;
+        background-color: #f5fdff;
+     }
+
+/*__ Tables __*/
+
+table, th, td
+{
+    border: solid thin black;
+}
+
+td{ 
+    text-align: right;
+    padding: 0.5ex 0.5em;
+}
+
+td.text, table.text td
+{
+    text-align: left;
+}
+
+/*__ perso __*/
+
+#prieur {
+    vertical-align:middle;
+    height:1.5ex;
+}
+
+footer#signature
+{
+    position: fixed;
+    bottom: 0;
+    right: 0;
+    width: 100%;
+    background-color: white;
+    text-align: right;
+    border-top: 1px solid #ddd; 
+    padding-top: 1ex;
+    padding-right: 1em;
+    font-size: small;
+    font-family: sans-serif;
+    color: gray;
+}
+
+		  body {
+		    padding: 2ex 2em;
+		  }
+
+		  h1 {
+		    margin: 0 0 2ex 0;
+		    border: 0;
+		    padding: 0;
+		  }
+
+		  h1, h2, h3 { color: #345B9E; }
+
+		  dt { 
+		      font-weight: bold;
+		      color: #345B9E;
+		   }
+      
+
+body
+{
+    font-family: sans-serif;
+    color: #333333;
+}
+
+.refs
+{
+    position: fixed;
+    width: 10em;
+    left: 0px;
+    top: 0px;
+    height: 100%;
+    border-right: thin solid gray;
+    padding: 1ex;
+}
+
+.refs h1
+{
+    font-size: larger;
+    font-family: bold;
+    color: #9C2C2C;
+}
+
+.refs ul
+{
+    list-style: none;
+    padding: 0;
+}
+
+.refs ul li
+{
+    margin: 0;
+    padding: 2px;
+    vertical-align: middle;
+}
+
+.refs a
+{
+    text-decoration: none;
+    display: block;
+    line-height: 1.5em;
+}
+.refs a:hover
+{
+    background: #999
+}
+
+body
+{
+    padding-left: 13em;
+}
+
+.exos li
+{
+    margin: 1ex 0;
+}
+
+p.corrige
+{
+    margin: 2em;
+    border: 1px solid #993333;
+    padding: .5em;
+    background-color: #dfdddd;
+}
+
+.update
+{
+    color: red;
+}
+
+.algo .new,
+.update
+{
+    color: red;
+}
+
+.algo .false,
+.update.false
+{
+    text-decoration: line-through;
+    color: red;
+}
+
+div.vrac
+{ display: none; }
+
+div.hint
+{
+    float: right;
+    margin: 0 10em;
+    border: solid thin green;
+    padding: .3ex 1em;
+    color: green;
+}
+
+      .imgsource {
+        font-size: .8em;
+        font-style: italic;
+        font-weight: normal;
+      }
+
+      figure {
+        text-align: center;
+      }
+      figcaption {
+        font-weight: bold;
+      }
+
+    </style>
+  </head>
+
+  <body>
+
+    <nav class="refs">
+      <h1>Ressources</h1>
+      <ul>
+	<li><a href="http://docs.oracle.com/javase/tutorial/2d/images/index.html">Tutoriel images</a></li>
+	<li><a href="http://docs.oracle.com/javase/7/docs/api/index.html?java/awt/image/BufferedImage.html"><code>BufferedImage</code></a></li>
+	<li><a href="http://docs.oracle.com/javase/7/docs/api/index.html?javax/imageio/ImageIO.html"><code>ImageIO</code></a></li>
+      </ul>
+    </nav>
+
+    <div class="main">
+
+<h1>Visages et regards</h1>
+
+<p>Certains logiciels de stockage de photos comportent désormais une fonctionnalité de reconnaissance de visages (<i>face recognition</i> en anglais).  À chaque visage détecté dans une photo peut être associée une personne (un nom, voire une fiche dans le carnet d'adresses), ce qui permet de rechercher des photos d'une personne donnée, etc.</p>
+
+<figure>
+  <img src="http://cdn-static.zdnet.com/i/story/60/01/050247/zdnet-facebook-photo-tag-suggestions.jpg">
+  <figcaption>fig. 1 : reconnaissance de visages <span class="imgsource">(source <a href="http://www.zdnet.com/blog/btl/facebook-photo-tag-suggestions-whats-so-bad-about-them-anyway/50247">ZDnet</a>)</span></figcaption>
+</figure>
+
+<p><strong>L'objectif de ce projet</strong> est de réaliser des utilitaires de manipulation des
+  photos contenant des visages.  La reconnaissance des visages n'est
+  pas faite dans le projet, on peut récupérer les visages identifiés par le logiciel Picasa.
+Le projet comporte les principaux objectifs suivants :</p>
+
+<ol>
+<li>Récupération des visages</li>
+<li>Constitution d'un grand corpus de visages à partir du web</li>
+<li>Détection des yeux</li>
+<li>Utilitaires et jeux</li>
+</ol>
+
+<p>
+Le dernier objectif est obligatoires.  Pour les
+autres, vous choisirez les priorités que vous souhaitez leur donner.
+</p>
+
+<p>
+  <strong>L'objectif n'est pas</strong>
+  de réaliser une interface graphique pour manipuler des images.  L'interface graphique est une option possible tout à fait intéressante, mais n'est ni indispensable, ni prioritaire.
+</p>
+
+<h2>Récupération des visages</h2>
+
+<p>On utilisera Picasa pour détecter les visages, mais le principe est généralisable à d'autres outils (logiciels ou API).  Picasa n'étant pas installé dans les salles de TP, son utilisation n'est pas obligatoire.  Elle est cependant recommandé pour ceux qui ont la possibilité de l'installer sur un ordinateur personnel.
+</p>
+
+<p>Les informations sur les visages (les <em>métadonnées</em>) sont stockées sur le disque dur (parfois dans le fichier de la photo) par le logiciel qui les a calculées et collectées.  Le premier objectif du projet consiste à enregistrer dans un fichier image chaque visage identifié dans chaque photo d'un certain dossier du disque dur.</p>
+
+<p>Picasa utilise deux méthodes alternatives pour enregistrer les visages d'une photo :</p>
+
+<ul>
+<li>Par défaut, il les enregistre dans un fichier .picasa.ini dans le répertoire de la photo</li>
+<li>depuis la version 3.9, il est possible de le configurer pour qu'il enregistre les métadonnées dans le fichier de la photo.</li>
+</ul>
+
+<h3>Extensions possibles</h3>
+
+<ul>
+<li><p><strong>Remettre les visages sur les photos exportées</strong> et redimensionnées par Picasa.
+Lorsqu'on redimensionne une photo sur Picasa, les visages sont perdus.  Pourtant, les métadonnées pourraient facilement être réintégrées dans la nouvelle photo.  </p></li>
+<li><p><strong>Gérer un autre logiciel</strong> (par exemple iPhoto, d'Apple)</p></li>
+<li><p>Plutôt qu'un logiciel, <strong>utiliser une API</strong>
+    (bibliothèque de fonctions) de reconnaissance de visages en java</p></li>
+</ul>
+
+<h2>Constitution d'un gros corpus de visages à partir du web</h2>
+
+<p>Pour faire des tests en grandeur nature, et obtenir des résultats intéressants, les programmes réalisés devront être utilisés sur un gros corpus de visages.  La constitution de ce corpus fera partie intégrante du projet.</p>
+
+<p>Vous devrez écrire un script (dans le langage de votre choix : bash avec wget, php, python, R, etc.) pour extraire une grande quantité de visages depuis un ou plusieurs sites web de votre choix (wikimedia, facebook, un site d'université, etc.)  Attention aux questions juridiques : l'utilisation de ce corpus devra possiblement être limitée à votre usage privé.</p>
+
+<h2>Détection des yeux</h2>
+
+<p>Étant donné une photo contenant uniquement un visage, vous devrez mettre au point une méthode de détection des yeux.</p>
+
+<h3>Le principe</h3>
+
+<p>Si on se focalise sur la moitié supérieure de la photo, localiser la position de chacun des deux yeux sur l'axe horizontal peut se faire en calculant la moyenne des intensités lumineuses de chaque colonne de pixels (voir figure Y1).</p>
+
+<figure>
+  <img src="../Documents/Figures/fig-yh.png">
+  <figcaption>fig. Y1 : position horizontale</figcaption>
+</figure>
+
+<p>La position verticale de chaque oeil peut se calculer de la
+  même manière (voir figure Y2).</p>
+
+<figure>
+  <img src="../Documents/Figures/fig-yv.png">
+  <figcaption>fig. Y2 : position verticale</figcaption>
+</figure>
+
+<h3>Validation</h3>
+
+<p>Le projet devra comporter une partie permettant d'évaluer partiellement la méthode de détection en utilisant le corpus.</p>
+
+<h3>Extensions possibles</h3>
+
+<ul>
+<li>Redresser un visage en calculant l'inclinaison à partir de la
+  position des yeux l'un par rapport à l'autre.</li>
+<li>Détecter d'autres parties du visage.</li>
+</ul>
+
+<h2>Utilitaires et jeux</h2>
+
+<p>Une fois qu'une collection de visages a été constituée, il est
+  possible d'imaginer de nombreuses applications, utilitaires ou
+  ludiques.  Vous en réaliserez au moins une.  La liste ci-dessous
+  n'est donnée qu'à titre d'exemple.</p>
+
+<ul>
+<li>outil de vérification de la détection des yeux : un programme qui choisit un échantillon aléatoire de visages parmi le corpus (par exemple 20, 50 ou même 100) et les "extrait" pour vérification visuelle par un humain.</li>
+<li>construire une image-affiche avec un grand nombre de visages ou d'yeux (par exemple pour l'outil de vérification)</li>
+<li>corriger les yeux rouges causés par un flash</li>
+<li>faire deviner à l'utilisateur une personne à partir de ses yeux</li>
+<li>classer les yeux par couleur, forme, etc.</li>
+<li>échanger les deux yeux d'un visage</li>
+<li>construire un visage par symétrie entre les deux yeux</li>
+<li>assembler des visages avec des morceaux de plusieurs visages</li>
+<li>créer un gif animé (avec un outil existant) à partir de l'évolution dans le temps des visages d'une personne nommée dans les métadonnées</li>
+</ul>
+
+<h2>Infos utiles</h2>
+
+<h3>Sur les métadonnées de Picasa</h3>
+
+<p>Il y a une grande quantité de blogs et forums sur lesquels on peut
+  glaner des infos sur les métadonnées que Picasa utilise, et leur
+  format, notamment
+  le <a href="https://productforums.google.com/forum/#!forum/picasa">forum
+    picasa</a>.</p>
+
+<p>
+Le .picasa.ini est à peu près intégralement décodé ici : <a href="https://gist.github.com/fbuchinger/1073823">fbuchinger/.picasa.ini</a>.
+</p>
+<p>
+Pour le format des métadonnées dans les photos, il faut fouiller un peu plus.
+Un début d'indications là : <a href="https://sites.google.com/site/picasastartersite/other-tools/put-existing-face-tags-into-photos">put face tags into photos</a>,
+mais je n'ai pas trouvé une jolie référence bien propre et
+complète.</p>
+
+<h3>Sur la manipulation d'images en Java</h3>
+
+<p>
+  Voir le tutoriel java <a href="http://docs.oracle.com/javase/tutorial/2d/images/index.html">Working with images</a>.
+  On utilise la classe <a href="http://docs.oracle.com/javase/7/docs/api/index.html?java/awt/image/BufferedImage.html"><code>BufferedImage</code></a>, avec les méthodes ci-dessous.
+</p>
+
+<dl>
+  <dt><code>ImageIO.read</code>, <code>ImageIO.write</code></dt>
+  <dd>(de la classe <a href="http://docs.oracle.com/javase/7/docs/api/index.html?javax/imageio/ImageIO.html"><code>ImageIO</code></a>)
+    pour charger ou sauvegarder une image
+  </dd>
+  <dt><code>getRGB</code>, <code>setRGB</code></dt>
+  <dd>pour connaître ou modifier la couleur d'un pixel</dd>
+</dl>
+
+<hr>
+
+    </div>
+
+    <footer id="signature">
+      <address><a href="http://liafa.fr/~prieur">Christophe Prieur</a></address>
+      <!-- hhmts start -->Last modified: Thu Sep 26 16:25:52 CEST 2013 <!-- hhmts end -->
+    </footer>
+  </body>
+	
+</html>

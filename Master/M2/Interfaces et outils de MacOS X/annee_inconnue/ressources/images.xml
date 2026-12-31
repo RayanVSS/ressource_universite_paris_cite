@@ -1,0 +1,59 @@
+<?xml version = "1.0" encoding="UTF-8" standalone="yes" ?>
+<list>
+  <category title="Animaux" url="http://yunes.informatique.univ-paris-diderot.fr/raw/ios/datas">
+    <item>
+      <image>saintbernard.jpg</image>
+      <thumbnail>saintbernard_i64.jpg</thumbnail>
+      <title>Saint-Bernard</title>
+      <weblink>https://fr.wikipedia.org/wiki/Saint-bernard</weblink>
+    </item>
+    <item>
+      <image>labrador.jpg</image>
+      <thumbnail>labrador_i64.jpg</thumbnail>
+      <title>Labrador</title>
+      <weblink>https://fr.wikipedia.org/wiki/Labrador_retriever</weblink>
+    </item>
+  </category>
+  <category title="Plats" url="http://yunes.informatique.univ-paris-diderot.fr/raw/ios/datas">
+    <item>
+      <image>hamburger.jpg</image>
+      <thumbnail>hamburger_i64.jpg</thumbnail>
+      <title>Hamburger</title>
+      <weblink>https://fr.wikipedia.org/wiki/Hamburger</weblink>
+    </item>
+    <item>
+      <image>mafe.jpg</image>
+      <thumbnail>mafe_i64.jpg</thumbnail>
+      <title>Mafé</title>
+      <weblink>https://fr.wikipedia.org/wiki/Mafé</weblink>
+    </item>
+    <item>
+      <image>pastilla.jpg</image>
+      <thumbnail>pastilla_i64.jpg</thumbnail>
+      <title>Pastilla</title>
+      <weblink>https://fr.wikipedia.org/wiki/Pastilla</weblink>
+    </item>
+    <item>
+      <image>sushi.png</image>
+      <title>Sushi</title>
+      <weblink>https://fr.wikipedia.org/wiki/Sushi</weblink>
+    </item>
+  </category>
+  <category title="Sports" url="http://yunes.informatique.univ-paris-diderot.fr/raw/ios/datas">
+    <item>
+      <image>ski.jpg</image>
+      <thumbnail>ski_i64.jpg</thumbnail>
+      <title>Ski alpin</title>
+    </item>
+    <item>
+      <image>hockey.jpg</image>
+      <thumbnail>hockey_i64.jpg</thumbnail>
+      <title>Hockey sur gazon</title>
+    </item>
+    <item>
+      <image>voile.jpg</image>
+      <thumbnail>voile_i64.jpg</thumbnail>
+      <title>Voile</title>
+    </item>
+  </category>
+</list>

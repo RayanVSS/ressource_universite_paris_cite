@@ -1,0 +1,76 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{babel}
+\usepackage{epsfig}
+\usepackage{url}
+\usepackage{a4wide}
+\usepackage[francais]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{enumerate}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+% \usepackage{url}
+% \usepackage{graphicx,hyperref}
+\usepackage{enumerate}
+
+% \usepackage{tikz}
+% \usetikzlibrary{arrows}
+
+\newtheorem{exercice}{Exercice}
+
+\begin{document}
+\begin{center}
+{\huge Bases de Données - TP 8}
+\medskip
+
+{\Large Licence 3 d'Informatique 2025-2026}
+\medskip
+
+
+\end{center}
+
+\medskip
+
+\hrule
+\medskip
+\begin{center}
+{\bf Requêtes récursives en SQL}
+\end{center}
+\medskip
+\hrule
+
+\
+\subsection*{Un petit calcul pour commencer}
+
+\'Ecrire des requêtes récursives calculant les quantités suivantes:
+
+\begin{itemize}
+
+\item \'Ecrire une requête qui renvoie une table des cent premiers termes de la suite de Fibonacci. On rappelle que cette suite $(u_n)$ est définie par:
+  $$u_0=1, \quad u_1= 1, \quad \forall n\in\mathbb{N}, u_{n+2}=u_{n+1}+u_n$$
+
+  (Vous pourrez vous inspirer du calcul de la somme des entiers vu en cours).
+  
+\end{itemize}
+
+
+\paragraph{Schéma}La base représente un ensemble d'aéroports ainsi que les vols reliant ces différents aéroports. Elle est composée de deux tables:
+\begin{itemize}
+\item
+  {\tt Aeroport(\underline{codeaero},nom,ville)} donnant la liste des aéroports et,
+\item 
+  {\tt Vols(\underline{numvol},aerodep$^*$,aeroarr$^*$,hpdep,hpar,international)} donnant la liste des vols, munis des aéroports de départ et d'arrivée, des heures de départ et d'arrivée, et d'un booléan précisant si le vol est international. 
+\end{itemize}
+\begin{enumerate}
+\item \'Ecrire une requête qui renvoie toutes les villes accessibles sans escale depuis Paris.
+\item \'Ecrire une requête (recursive) qui renvoie toutes les villes accessibles, avec ou sans escales, depuis Paris. Que se passe-t-il si on l'écrit avec un UNION ALL ?
+\item Même chose que la question d'avant, en précisant le nombre minimal d'escale nécessaire pour atteindre chaque ville depuis Paris. Enfin, préciser le nombre de jours nécessaire pour le voyage le plus court vers chaque destination.
+\item \'Ecrire une requête récursive qui renvoie toutes les villes accessibles depuis Toulouse en au plus 3 escales.
+\item \'Ecrire une requête récursive qui renvoie toutes les villes accessibles depuis Toulouse en au plus 3 escales, en ne prenant que des vols internationaux.
+\item \'Ecrire une requête qui renvoie toutes les villes accessibles avec ou sans escales depuis Sydney, sans passer par Paris.
+\item \'Ecrire une requête qui renvoie les villes qui ne sont pas accessibles depuis Hong Kong.
+\item \'Ecrire une requête qui renvoie tous les vols avec deux escales ne passant jamais deux fois par le même aéroport. Arrivez-vous à l'écrire avec une requête récursive ?
+\item On cherche à trouver des chemins hamiltoniens, c'est-à-dire des chemins qui font escale dans tous les aéroports une seule fois et revient à l'aéroport de départ (une sorte de tour du monde...). \'Ecrire une requête qui renvoie les chemins hamiltoniens. (Indice : on pourra utiliser des ARRAY).
+\end{enumerate}
+\end{document}
+

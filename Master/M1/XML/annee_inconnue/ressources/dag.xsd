@@ -1,0 +1,18 @@
+<?xml version="1.0"?> <!-- version="1.1" très peu supporté :(( -->
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+	<xsd:element name="Animal" abstract="true"/>
+	<xsd:element name="Buteoninae" substitutionGroup="Animal"/>
+	<xsd:element name="Caracal" substitutionGroup="Animal"/>
+	<xsd:element name="Delphinidae" substitutionGroup="Animal"/>
+	<xsd:element name="Epervier" substitutionGroup="Buteoninae" final="#all"/>
+	<xsd:element name="Faucon" substitutionGroup="Buteoninae"/>
+	<xsd:element name="Griffon" substitutionGroup="Faucon" "Caracal" final="#all"/>
+			<!-- choisir une unique tête pour 1.0 -->
+	<xsd:element name="Taxonomie">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element ref="Animal" maxOccurs="unbounded"/>
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+</xsd:schema>

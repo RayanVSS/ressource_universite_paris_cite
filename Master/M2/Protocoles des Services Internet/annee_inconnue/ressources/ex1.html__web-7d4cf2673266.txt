@@ -1,0 +1,11 @@
+Exemple JavaScript
+Exemple JavaScript
+Avec un bon navigateur
+(
+le votre n'est pas configur� pour supporter JavaScript
+)
+on peut r�aliser des documents personnalis�s et m�me dynamiques.
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/javascript/ex1.html
+
+Liens de la page :

@@ -1,0 +1,53 @@
+All Classes
+JavaScript is disabled on your browser.
+Skip navigation links
+Package
+Class
+Tree
+Deprecated
+Index
+Help
+All Classes
+SEARCH:
+JavaScript is disabled on your browser.
+All Classes
+Class Summary
+Class
+Description
+AccessEntry
+The
+AccessEntry
+class represents entries of Apache access.log files.
+UserAgent
+This
+UserAgent
+class roughly represents userparsed user-agent strings.
+Skip navigation links
+Package
+Class
+Tree
+Deprecated
+Index
+Help
+All Classes
+JavaScript is disabled on your browser.
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/allclasses-index.html
+
+Liens de la page :
+Skip navigation links : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/allclasses-index.html#skip.navbar.top
+Package : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/fr/yunes/package-summary.html
+Tree : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/overview-tree.html
+Deprecated : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/deprecated-list.html
+Index : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/index-files/index-1.html
+Help : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/help-doc.html
+All Classes : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/allclasses.html
+AccessEntry : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/fr/yunes/AccessEntry.html
+UserAgent : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/fr/yunes/UserAgent.html
+Skip navigation links : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/allclasses-index.html#skip.navbar.bottom
+Package : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/fr/yunes/package-summary.html
+Tree : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/overview-tree.html
+Deprecated : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/deprecated-list.html
+Index : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/index-files/index-1.html
+Help : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/help-doc.html
+All Classes : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/allclasses.html

@@ -1,0 +1,158 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[francais]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{enumerate}
+
+% \usepackage{amsmath}
+% \usepackage{url}
+% \usepackage{graphicx,hyperref}
+% \usepackage{enumerate}
+
+% \usepackage{tikz}
+% \usetikzlibrary{arrows}
+
+\newtheorem{exercice}{Exercice}
+
+\begin{document}
+\begin{center}
+{\huge Bases de Données - TP 6}
+\medskip
+
+{\Large Licence 3 d'Informatique 2024-2025}
+\medskip
+
+
+\end{center}
+
+\medskip
+
+\hrule
+\medskip
+\begin{center}
+{\bf\Large  Requêtes en SQL}
+\end{center}
+\medskip
+\hrule
+
+\medskip
+
+\subsection*{La base de données Tennis}
+
+\paragraph{Schéma}
+Soit la base de schéma:
+\medskip
+
+{\scshape
+{\bfseries Joueurtennis}(\underline{NuJoueur}, Nom, Prenom, AnNaiss, Nationalite)
+
+{\bfseries Rencontre}(NuGagnant,  \underline{NuPerdant, LieuTournoi, Annee})%, Score)
+
+{\bfseries Gain}(\underline{NuJoueur, LieuTournoi, Annee}, Prime, Sponsor)
+}
+
+\medskip
+Les attributs {\scshape NuGagnant, NuPerdant} et {\scshape NuJoueur} sont définis sur le même domaine. Les clés des relations sont soulignées. 
+
+\begin{center}
+\textbf{Attention : }On suppose que tous les joueurs ayant participé à un tournoi ont reçu un prime.
+\end{center}
+
+%Quelle pourrait être une modélisation E/R qui produit les trois tables précédentes ?
+\medskip
+Récupérez les fichiers  
+\verb+joueurtennis.dat+, \verb+rencontre.dat+ et 
+\verb+gain.dat+
+sur \verb+Moodle+.
+Ensuite utilisez le fichier \verb+TP6.1.sql+ pour charger la base de données.
+%(Vous trouverez tous ces fichiers directement sur nivose dans le répertoire \texttt{/ens/zielonka/BD/BD6/TP6/}). 
+%{\bf ATTENTION:} Pour que cela fonctionne, il faut utiliser 
+%l'option \verb+--local_infile+ en lançant \verb+mysql+ !
+
+%\begin{exercice}
+Donnez les requêtes suivantes en SQL:
+
+\begin{enumerate}[(a)]
+ \item Nom et année de la naissance des joueurs ayant participé à Roland Garros en 1994.
+ \item Nom et nationalité des joueurs ayant  participé à la fois au tournoi de Roland Garros et à celui de Wimbledon, en 1992.
+ \item Nom et nationalité des joueurs ayant été sponsorisés par Peugeot et ayant gagné à Roland Garros au moins un match (avec un sponsor quelconque).
+ \item Numéros des joueurs qui ont toujours perdu à Wimbledon et toujours gagné à Roland Garros.
+ \item Liste des vainqueurs de tournoi, mentionnant le nom du joueur avec le lieu et l'année du tournoi qu'il a gagné.
+\item Nom des joueurs ayant participé à tous les tournois disputés en 1992.
+\item Nombre de rencontres en total.
+\item Liste des tournois et années avec le nombre de joueurs participants.
+\item Numéros des joueurs ayant eu au moins deux sponsors.
+Donnez deux solutions (une avec \verb+count+ et une sans).
+\item Numéros des joueurs ayant eu exactement deux sponsors.
+Donnez deux solutions (une avec \verb+count+ et une sans).
+\item Les moyennes des primes gagnées par année.
+\item Valeur de la plus forte prime attribuée lors d'un tournoi en 1992, et noms des joueurs qui l'ont touchée.
+\item Somme gagnée en 1992 par chaque joueur, pour l'ensemble des tournois auxquels il a
+participé (présentation par ordre de gain décroissant).
+\item Noms des pays qui ont eu un vainqueur de tournoi chaque année.
+\end{enumerate}
+%\end{exercice}
+
+\medskip
+
+\subsection*{La base de données ``Bitcoin Blockchain''}
+
+\paragraph{Schéma}Soit la base de schéma:
+
+{\bf personne}(\underline{nom}, naissance)
+
+{\bf adresse}(\underline{adresseid}, nom, soldeinitial)
+
+{\bf bloc}(\underline{blocid}, bloctime)
+
+{\bf transfert}(\underline{txid}, blocid)
+
+{\bf entree}(\underline{txid, adresseid}, montant)
+
+{\bf sortie}(\underline{txid, adresseid}, montant)
+
+\vspace{2ex}
+On garde dans la table {\bf personne} le nom et la date de naissance de chaque 
+personne. On suppose que les personnes sont identifiées par leur nom et que 
+le nom est donc unique. La table {\bf adresse} contient une liste 
+d'adresses bancaires, chacune pouvant appartenir à une personne. On note 
+également le solde initial de chaque adresse (le solde avant tout transfert).
+
+On représente notre système bancaire comme suit. Un \emph{bloc} est un ensemble
+de \emph{transferts} qui ont eu lieu au même moment (attribut `bloctime'). 
+Dans la table {\bf transfert}, on inscrit le bloc à laquelle appartient chaque
+transfert.
+
+Un transfert est composée d'entrées (qui retirent de l'argent de certaines
+adresses), ainsi que de sorties (qui ajoutent de l'argent à certaines adresses).
+Dans les tables {\bf entree} et {\bf sortie}, on a un attribut `txid' qui 
+représente le transfert dans laquelle apparaît l'entrée ou la sortie.
+Pour un transfert donné, la somme des montants des entrées est égale à la somme 
+des montants des sorties.
+Utiliser le fichier \verb+TP6.2.sql+ pour charger la base de données.
+
+Exprimer les requêtes suivantes en SQL.
+
+\begin{enumerate}[(a)]
+\item Donnez les adresses qui appartiennent à Adalberto.
+\item Donnez les entrées du transfert numéro 1.
+\item Donnez les numéros des transferts ayant eu lieu en juillet 2013.
+\item Donnez le nombre de personnes dont le nom commence par un 'A'.
+\item Donnez le nombre de transferts dans laquelle l'adresse '1FpqQn' a participé.
+\item Donnez le montant total des transferts de 2014.
+\item Donnez la somme des montant pour chaque transfert.
+\item Donnez la liste des transferts dont le montant total est strictement supérieur à 10000 et dont le txid est strictement supérieur à 100.
+\item Donnez le montant total qu'il y a sur l'adresse '1FpqQn'.
+\item Donnez le nombre d'adresses utilisées en 2013 mais pas en octobre 2014.
+\item Donnez les numéros des transferts qui ont strictement plus d'entrées que de sorties.
+\item Assurez-vous que pour chaque transfert, la somme des montants égale la somme des sorties.
+\item Donnez le montant total qu'il y a sur les adresses d'Abby.
+\item Donnez la liste des noms avec leur solde final correspondant.
+\item Donnez les noms de la paire (ou des paires) de personnes ayant participé aux plus de transferts l'un avec l'autre.
+\end{enumerate}
+
+\end{document}
+
+
+\end{document}

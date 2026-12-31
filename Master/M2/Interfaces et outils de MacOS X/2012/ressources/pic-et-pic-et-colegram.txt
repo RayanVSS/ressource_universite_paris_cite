@@ -1,0 +1,116 @@
+Pic et pic et colégram – Webspace de JBY
+Webspace de JBY
+Rechercher :
+Accueil
+Enseignement
+Recherche
+Contact
+English
+yunes
+mac
+,
+tp
+6 janvier 2012
+Comments Disabled
+Pic et pic et colégram
+But : Un diaporama iOS vachement plus mieux que tout ce qui a été fait jusqu’à présent puisqu’il va faire apparaître des composants chouettes…
+Technologies : quelques objets particuliers de l’UIKit, (Woody Wood) PickerView,
+Des données de Diaporama organisées autrement.
+Modifier le code de sorte que
+des
+diaporamas puissent être affichés. Pour cela, Utiliser une structure à trois dimensions (type, sous-type, image) via des
+NSArrays
+, et dans laquelle :
+le
+type
+est le type générique d’un ensemble de Diaporamas :
+Montagne
+,
+Mer
+, …
+le
+sous-type
+raffine le type en proposant diverses déclinaisons, exemple pour
+Montagne
+:
+Alpes
+,
+Rocheuses
+, etc
+image
+est une image appartenant au diaporama de
+type
+et
+sous-type
+correspondant.
+Idem pour la musique mais avec une simple liste de musiques/sons… La liste devra être une liste de couples (
+nom
+,
+fichier
+), le
+nom
+servira à l’affichage, et le
+fichier
+désignera le nom du fichier contenant la musique.
+Si l’interface est trop chargée : réfléchir à son allègement (écran secondaire, un seul
+PickerView
+additionné de
+Label
+s, autres composants, etc.).
+Les structures de données peuvent éventuellement être reconstruites par analyse de la structure de répertoires contenus dans l’application (attention à la distinction entre répertoires et groupes…)
+Une configuration plus complexe
+Modifier la partie configuration de l’application de sorte que deux
+UIPickerView
+soient utilisés afin de présenter : pour l’un les choix de type/sous-type des diaporamas, pour l’autre les musiques/sons possibles. Consulter la documentation de
+UIPIckerView
+et observer que deux délégués sont utilisés :
+le
+dataSource
+de type
+UIPickerViewDataSource
+et dont le rôle est de fournir des informations sur la composition structurelle du composant (nombre de
+colonnes
+,
+nombre d’éléments par colonne
+)
+le
+delegate
+de type
+UIPickerViewDelegate
+chargé de fournir les données à afficher dans la
+PickerView
+(
+pickerView:titleForRow:forComponent:
+) et de répondre à la sélection par l’utilisateur (
+pickerView:didSelectRow:inComponent:
+)
+mac
+tp
+Previous Post
+Storyboard et Segue…
+Next Post
+Diaporama
+Copyright 2026 Webspace de JBY
+WordPress theme designed by
+Siteturner
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/pic-et-pic-et-colegram
+
+Liens de la page :
+Webspace de JBY : https://yunes.informatique.univ-paris-diderot.fr/
+ : https://yunes.informatique.univ-paris-diderot.fr/pic-et-pic-et-colegram#nav
+ : https://yunes.informatique.univ-paris-diderot.fr/pic-et-pic-et-colegram#hide
+Accueil : https://yunes.informatique.univ-paris-diderot.fr/
+Enseignement : https://yunes.informatique.univ-paris-diderot.fr/accueil/enseignement/
+Recherche : https://yunes.informatique.univ-paris-diderot.fr/accueil/recherche/
+Contact : https://yunes.informatique.univ-paris-diderot.fr/accueil/contact/
+English : https://yunes.informatique.univ-paris-diderot.fr/en/jbys-webspace/
+yunes : https://yunes.informatique.univ-paris-diderot.fr/author/yunes/
+mac : https://yunes.informatique.univ-paris-diderot.fr/category/mac/
+tp : https://yunes.informatique.univ-paris-diderot.fr/category/mac/tp/
+6 janvier 2012 : https://yunes.informatique.univ-paris-diderot.fr/pic-et-pic-et-colegram/
+mac : https://yunes.informatique.univ-paris-diderot.fr/tag/mac/
+tp : https://yunes.informatique.univ-paris-diderot.fr/tag/tp/
+Previous PostStoryboard et Segue… : https://yunes.informatique.univ-paris-diderot.fr/storyboard-et-segue/
+Next PostDiaporama : https://yunes.informatique.univ-paris-diderot.fr/diaporama/
+Siteturner : http://siteturner.com

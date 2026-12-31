@@ -1,0 +1,776 @@
+Cours Internet - Cours HTTP
+Le Web
+L'hypertexte
+Le Web
+Le protocole HTTP
+HTTP/0.9
+HTTP/1.0
+HTTP/1.1
+Le langage HTML
+Le langage CSS1
+Les langages XML/XSL
+JavaScript
+Bibliographie
+L'auteur de cette page est :
+Jean-Baptiste Yunes
+L'hypertexte
+Ce mot d�signe un type de documents dans lesquels le texte est agr�ment�
+non seulement d'annotations, d'index, sommaires ou r�f�rences mais surtout de
+renvois � d'autre documents. �videmment c'est la forme num�rique d'un tel
+texte qui est ainsi nomm�e, car il est alors possible de rendre ais�e la
+navigation � travers les liens relationnels �tablis. Le texte n'est alors
+plus con�u lin�airement mais fragment� en composantes li�es par des relations
+s�mantiques. De plus, ce qui diff�rencie un texte habituel (par exemple celui
+d'une encyclop�die) d'un hypertexte c'est la possibilit� qu'offre le second
+d'�voluer au cours du temps. Cette �volution peut �videmment concerner le
+fond mais aussi les relations entre les fragments.
+De nombreuses autres caract�ristiques propres aux hypertextes peuvent �tre
+d�gag�es comme par exemple la possibilit� de cr�er des textes g�n�riques pour
+lesquels la consultation n'est faite que sur des instances g�n�r�es en
+temps-r��l. Ou encore la d�localisation des fragments qui contribue � une
+possible r�partition dans l'espace.
+L'hypertexte peut �tre encore �tendu en hyperm�dia. Cette fois-ci il ne
+s'agit plus de texte mais de fragments de documents en tout genre (sonores,
+graphiques fixes ou anim�s..) toujours li�s entre eux.
+Il existe un article que chaque sp�cialiste de l'hypertexte consid�re
+comme fondateur : c'est
+"As we may
+think"
+de Vannevar Bush paru en 1945! Mais vous pouvez aussi consulter
+The Electronic Labyrinth
+.
+De nombreuses applications ou produits sont aujourd'hui hypertextes ou
+hyperm�dia : syst�mes d'aide aux utilisateurs pour les logiciels les plus
+courants, dictionnaire ou encyclop�dies num�ris�es, CD-ROM, DVD...
+L'application de ces diff�rents concepts a conduit aujourd'hui � ce que
+l'on appelle la Toile ou World Wide Web, qui n'est autre qu'un syst�me
+hyperm�dia � l'�chelle de la plan�te (vision optimiste ou id�aliste) sinon �
+l'�chelle du monde dit d�velopp� (vision plus r�aliste dans laquelle se pose
+�videmment le probl�me de l'exclusion technologique et culturelle).
+Le Web
+Il s'agit d'une construction applicative coop�rante fonctionnant sur le
+r�seau Internet. Un ensemble de serveurs fournissent � la demande des
+documents typ�s (texte simple ou balis�, image fixe ou anim�e, etc.) aux
+clients d�sirant de les consulter. Nombre de ces documents contiennent des
+r�f�rences � d'autres documents que l'on peut obtenir aupr�s d'un autre
+serveur que la source premi�re. Chacun de ses documents �tant alors vu comme
+un fragment du document constitu� par l'ensemble des fragments obtenus par le
+parcours it�ratif de tous les liens. �videmment une telle tentative est par
+nature vou�e � l'�chec car les documents se modifient au cours du temps (et
+donc les liens qu'ils contiennent), voire disparaissent. Il n'est pas
+pensable d'obtenir, en g�n�ral, l'instantan� d'un document : c'est un objet
+vivant dont on ne peut saisir la totalit�.
+Il existe une organisation internationale charg�e du d�veloppement du Web
+nomm�
+W3C
+(World Wide Web consortium)
+h�berg� par trois instituts : le
+MIT/LCS
+(Laboratory of Computer Science du
+Massachusett Institute of Technology) aux �tats-Unis, l'
+INRIA
+(Institut National de Recherche en
+Informatique et en Automatique) en France et l'
+Universit� de Keio
+au Japon. Plusieurs
+centaines de partenaires participent aux activit�s du consortium :
+sp�cifications, logiciels, outils, normalisation...
+Les documents g�n�ralement typ�s en HTML sont donc �chang�s en utilisant
+le protocole HTTP.
+Le protocole HTTP
+Ce protocole est normalis� par diff�rents documents :
+RFC 1945
+et
+RFC 2616
+qui en d�finissent trois
+versions :
+0.9 qui n'est autre que le protocole d�finit � l'origine par Tim
+    Berners-Lee,
+1.0 qui apporte de tr�s nombreuses fonctionnalit�s (typage des
+    documents, codage du contenu, identification, ...)
+1.1 maintenant la plus avanc�e qui permet de r�aliser diff�rentes
+    n�gociations, d'obtenir des canaux persistants, etc.
+Le port TCP par d�faut est le 80.
+HTTP/0.9
+Les conversations dans cette version du protocole sont des plus simples :
+apr�s avoir initi� une connection avec le serveur, le client envoie une
+requ�te (commande et param�tres), re�oit en r�ponse un document. Apr�s
+r�ception (respectivement envoi) la connection est ferm�e par le client
+(respectivement serveur). Il n'existe qu'un seul type de requ�te :
+GET
+dont la forme est
+"GET"
+<sp> URI <crlf>
+. La r�ponse du serveur �tant un corps de
+document (suite d'octets) qui doit �tre lu jusqu'� fermeture de la connexion
+par le serveur. Par exemple :
+$
+telnet www.liafa.jussieu.fr www
+Trying 127.0.0.1...
+Connected to www.liafa.jussieu.fr.
+Escape character is '^]'.
+GET /~yunes/a.txt
+demande de lecture du document
+Ceci est un document...
+contenu du document r�clam�
+Connection closed by foreign host.
+Correspond exactement � la transaction r�alis�e par un navigateur d�sirant
+charger le document par l'URI
+http://www.liafa.jussieu.fr/~yunes/a.txt
+. Attention
+: l'URI de la requ�te GET ne doit pas contenir le protocole (sous-entendu par
+le port employ� lors de la connexion), ni le nom de la machine (sous-entendu
+aussi par la connexion) : ce qui reste est donc une URI locale. Sauf dans le
+cas o� la connexion est r�alis�e � travers un serveur proxy. En ce cas, il
+FAUT laisser l'URI d'origine.
+HTTP/1.0
+Cette version du protocole a introduit diff�rents types de requ�tes ainsi
+que la possibilit� de d�crire les contenus �chang�s. Le document d�crivant
+cette version est la
+RFC 1945
+.
+La grammaire (simplifi�e) est la suivante :
+Message-HTTP
+=
+Requ�te-Simple
+|
+R�ponse-Simple
+|
+Requ�te-Compl�te
+|
+R�ponse-Compl�te
+Requ�te-Simple
+= "
+GET
+" SP URI CRLF
+R�ponse-Simple
+=
+Corps-Entit�
+Requ�te-Compl�te
+=
+Ligne-Requ�te
+(
+Ent�te-G�n�ral
+|
+Ent�te-Requ�te
+|
+Ent�te-Entit�
+)
+*
+CRLF [
+Corps-Entit�
+]
+Ligne-Requ�te
+=
+M�thode
+SP URI SP
+Version-HTTP
+CRLF
+M�thode
+= "
+GET
+" | "
+HEAD
+" |
+  "
+POST
+" | M�thode-�tendue
+la m�thode
+HEAD
+permet de ne recevoir
+      que les informations sur la ressource.
+GET
+permet de recevoir les informations puis
+      les donn�es associ�es. Quant �
+POST
+elle
+      permet d'indiquer que l'utilisateur d�sire envoyer des donn�es; dans ce
+      cas la requ�te est suivie par un
+Corps-Entit�
+.
+Version-HTTP
+=
+  "
+HTTP
+" "
+/
+"
+  CHIFFRE
++
+"
+.
+"
+  CHIFFRE
++
+sp�cifie la version du protocole utilis�e pour g�n�rer la requ�te ou
+      la r�ponse. Ex:
+HTTP/1.0
+Ent�te-G�n�ral
+=
+Date
+|
+Pragma
+Date
+= "
+Date
+" "
+:
+"
+  Date-HTTP
+permet de sp�cifier la date � laquelle le message � �t� g�n�r�.
+Pragma
+= "
+Pragma
+" "
+:
+"
+Directive-Pragma
+permet de sp�cifier certaines particularit�s du dialogue.
+Directive-Pragma
+=
+  "
+no-cache
+" | Pragma-�tendu
+la valeur
+no-cache
+permet d'interdire
+      aux serveurs interm�diaires d'utiliser une copie du document en r�ponse
+      � la requ�te. Ainsi l'utilisateur obtiendra une copie fra�che de
+      l'original.
+Ent�te-Requ�te
+=
+Autorisation
+|
+Propri�taire-Agent
+|
+Si-Modifi�-Depuis
+|
+Source
+|
+Agent
+Autorisation
+=
+  "
+Authorization
+" "
+:
+"
+Identification
+Identification
+=
+Identification-Basique
+|
+  Identification-�tendue
+permet de sp�cifier le sch�ma d'identification utilis�
+Identification-Basique
+= "
+Basic
+" SP <codage en base64 d'un couple
+  identit�/mot-de-passe>
+ce sch�ma d'identification est le plus simple et tr�s certainement le
+      moins s�r. Il ne doit pas �tre utilis� pour r�aliser des protections
+      avanc�es.
+Propri�taire-Agent
+=
+  "
+From
+" "
+:
+"
+  m�l
+ce champ permet de sp�cifier l'adresse �lectronique de l'utilisateur
+      courant du navigateur.
+Si-Modifi�-Depuis
+= "
+If-Modified-Since
+" "
+:
+" Date-HTTP
+permet de r�aliser une requ�te
+GET
+conditionnelle. Si le document n'a pas �t� modifi� depuis la date
+      sp�cifi�e le serveur renverra une r�ponse de type 304.
+Source
+= "
+Referer
+" "
+:
+" URI
+permet de sp�cifier l'URI du document dans lequel on a trouv� le lien
+      menant � celui r�clam�.
+Agent
+= "
+User-Agent
+" "
+:
+"
+  Texte
+permet de sp�cifier le navigateur utilis�. Les valeurs ne sont pas
+      normalis�es. Ex:
+User-Agent: Mozilla/4.04 (X11;
+      I; SunOS 5.4 sun4m)
+Ent�te-Entit�
+=
+Permission
+|
+Codage
+|
+Longueur
+|
+Type
+|
+P�remption
+|
+Derni�re-Modification
+| Ent�te-�tendue
+Permission
+=
+  "
+Allow
+" "
+:
+"
+M�thode
++
+permet de sp�cifier les m�thodes support�es par cette ressource.
+Codage
+= "
+Content-Encoding
+" "
+:
+"
+Type-Codage
+permet de sp�cifier le codage utilis� pour transmettre le document.
+      Il s'agit g�n�ralement d'une compression.
+Type-Codage
+=
+  "
+x-gzip
+" | "
+x-compress
+" | Type-�tendu
+sp�cifie le codage utilis� lors de la transmission des donn�es.
+Longueur
+= "
+Content-Length
+" "
+:
+"
+  CHIFFRE
++
+permet de sp�cifier la longueur exprim�e en octets du
+Corps-Entit�
+Type
+= "
+Content-Type
+" "
+:
+"
+  Type-MIME
+permet de sp�cifier le type MIME associ� aux donn�es apr�s
+      application du d�codage. Ex:
+Content-Type:
+      text/html
+.
+P�remption
+= "
+Expires
+" "
+:
+"
+  Date-HTTP
+sp�cifie la date de p�remption de la ressource. Elle signifie
+      simplement que les donn�es pourront �tre consid�r�es comme obsol�tes
+      pass� cette date, mais en aucune mani�re que la ressource ne sera plus
+      accessible.
+Derni�re-Modification
+:
+  "
+Last-Modified
+" "
+:
+" Date-HTTP
+permet de sp�cifier la date de derni�re modification de la
+    ressource.
+Corps-Entit�
+=
+  OCTET
+*
+c'est la suite d'octets qui devra �tre lue soit � concurrence de la
+Longueur
+sp�cifi�e, soit de la
+      coupure de la connexion. Cette suite doit �tre d�cod�e inversement au
+      sch�ma de
+Codage
+pour �tre ensuite
+      interpr�t�e selon le
+Type
+.
+R�ponse-Compl�te
+=
+Ligne-R�ponse
+(
+Ent�te-G�n�ral
+|
+Ent�te-R�ponse
+|
+Ent�te-Entit�
+)* CRLF [
+Corps-Entit�
+]
+Ligne-R�ponse
+=
+Version-HTTP
+SP
+Code
+SP Texte
+indique quelque version du protocole est utilis�e pour r�pondre � la
+      requ�te, quelle erreur a �t� g�n�r�e et un petit texte explicatif.
+Code
+= CHIFFRE
+3
+permet d'indiquer le type de r�ponse. Il en existe 5 classes
+      principales (sp�cifi�es par le premier chiffre) :
+1xx
+r�ponses de type informationnelle (encore non employ�es)
+2xx
+succ�s. La requ�te a bien �t� re�ue et accept�e.
+3xx
+succ�s partiel. La requ�te est correcte mais n�cessite des
+            op�rations suppl�mentaires pour �tre correctement r�alis�e.
+4xx
+�chec caus� par le client. La requ�te contient des erreurs de
+            syntaxe ou est incompl�te.
+5xx
+�chec caus� par le serveur. Le serveur est incapable de
+            r�aliser l'op�ration.
+Les codes existants sont les suivants :
+200 OK
+En r�ponse �
+GET
+le serveur
+            renvoie une
+R�ponse-Compl�te
+et
+            un
+Corps-Entit�
+. En r�ponse
+            �
+HEAD
+le serveur ne renvoie que
+            les informations d'ent�te (
+R�ponse-Compl�te
+-
+Corps-Entit�
+). En r�ponse
+            �
+POST
+le serveur renvoie un
+            document r�sultat.
+201 Created
+En r�ponse �
+POST
+le serveur
+            indique que la ressource a �t� cr��e et qu'elle est d�sormais
+            disponible � travers l'URI renvoy� dans le
+Corps-Entit�
+.
+202 Accepted
+Indique simplement que la requ�te a �t� accept�e. Il s'agit des
+            requ�tes provoquant des calculs diff�r�s.
+204 No Content
+Le serveur d�sire indiquer que la requ�te est correcte mais
+            qu'il n'y a aucune information en retour. Par cons�quent le
+            navigateur ne doit pas modifier l'affichage.
+300 Multiple Choices
+Permet au serveur d'indiquer que la ressource est disponible �
+            differents endroits, en ce cas le
+Corps-Entit�
+doit contenir la liste des
+            �quivalents.
+301 Moved Permanently
+Permet au serveur d'indiquer que la ressource ne sera plus
+            jamais disponible � cette URI et qu'il faut d�sormais utiliser la
+            nouvelle
+Position
+.
+302 Moved Temporarily
+Permet au serveur d'indiquer que la ressource n'est plus
+            disponible � cette URI, qu'il faut pour l'instant utiliser
+            l'adresse sp�cifi�e par
+Position
+, mais que dans le futur la ressource
+            redeviendra disponible.
+304 Not Modified
+Permet de r�pondre aux requ�tes conditionnelles (
+Si-Modifi�-Depuis
+).
+400 Bad Request
+Le serveur est incapable d'interpr�ter la requ�te qui est
+            probablement mal form�e.
+401 Unauthorized
+La ressource n'est disponible qu'avec une Identification. Le
+            champ
+Sch�ma-Identification
+permet de sp�cifier quel type d'identification est attendu.
+403 Forbidden
+L'acc�s � cette ressource est formellement interdit, avec ou
+            sans identification. La requ�te ne doit pas �tre reproduite en
+            l'�tat.
+404 Not Found
+Le serveur n'est pas capable de localiser la ressource.
+500 Internal Server Error
+501 Not Implemented
+Cette fonctionnalit� n'est pas support�e par le serveur.
+502 Bad Gateway
+Le serveur (en tant que passerelle ou mandataire) a re�u une
+            r�ponse invalide en provenance du serveur.
+503 Service Unavailable
+Le serveur indique qu'il est pour l'instant incapable de
+            r�pondre, le client doit r�essayer plus tard.
+Ent�te-R�ponse
+=
+Position
+|
+Serveur
+|
+Sch�ma-Identification
+Position
+= "
+Location
+" "
+:
+" URI
+permet de sp�cifier l'exact localisation de la ressource.
+Serveur
+= "
+Server
+" "
+:
+" Texte
+permet de sp�cifier quel serveur a r�pondu. Ex :
+Server: Apache/1.3.9 (Unix) PHP/3.0.12
+Sch�ma-Identification
+=
+  "
+WWW-Authenticate
+" "
+:
+"
+Valeur
+permet de sp�cifier la m�thode d'indentification � employer pour
+      acc�der � la ressource. Ex:
+WWW-Authenticate:
+      Basic realm="UK"
+. Un client pourrait tenter d'acc�der � la
+      ressource en employant
+Authorization: Basic
+      QWxhZGRpbjpvcGVuIHNlc2FtZQ==
+(codage base 64 du couple
+Alladin
+/
+open
+      sesame
+a priori
+d�finit dans le domaine
+UK
+).
+Valeur
+=
+Sch�ma
+SP
++
+Domaine
+( Param�tres )
+*
+permet de sp�cifier le sch�ma d'indentification � utiliser ainsi que
+      l'espace des noms.
+Sch�ma
+= "
+Basic
+" | Texte
+Domaine
+= "
+realm
+" "
+=
+" Texte
+Un �change dans cette version pourrait prendre la forme suivante :
+$
+telnet www.liafa.jussieu.fr www
+Trying 127.0.0.1...
+Connected to www.liafa.jussieu.fr.
+Escape character is '^]'.
+GET /~yunes/a.txt HTTP/1.0
+demande de lecture du document
+HTTP/1.0 200 OK
+r�ponse au format 1.0. Tout va bien...
+Date: Thu, 07 Dec 2000 15:39:22 GMT D
+ate de la r�ponse
+Server: Apache/1.3.9 (Unix) PHP/3.0.12
+Identification du serveur
+Last-Modified: Thu, 07 Dec 2000 12:40:34 GMT
+Date de derni�re modification du document
+Content-Length: 24
+Longueur de la r�ponse
+Content-Type: text/plain
+Type du document
+Ceci est un document...
+Les voil� les 24 octets...
+Connection closed by foreign host.
+HTTP/1.1
+Le document d�crivant cette version du protocole est la
+RFC 2616
+.
+Les connexions persistantes
+Auparavant le chargement de chaque URL n�cessitait une connexion TCP
+sp�cifique (voir
+HTTP/0.9
+). Il est
+d�sormais possible d'utiliser une connexion persistante afin de communiquer
+effica�ement avec le serveur consid�r�. Cela permet de limiter les ouvertures
+et fermetures incessantes de connexions TCP, de permettre une communication
+pipelin�e entre le client et le serveur, de limiter les d�lais de latence dus
+aux ouvertures TCP et de permettre de reporter des erreurs HTTP sans
+p�naliser le client par une fermeture de la connexion.
+Les serveurs conformes � cette sp�cification doivent absolument supporter
+ce mode de fonctionnement. De plus ce doit �tre le mode op�ratoire par
+d�faut, ainsi le client doit lui aussi se comporter en cons�quence. Mais ce
+comportement peut �tre modif� par n�gociation :
+le serveur est autoris� � maintenir la connexion persistante sauf avis
+    contraire explicite du client. Mais s'il choisit de ne pas la maintenir
+    il doit imp�rativement pr�venir le client,
+le client est autoris� � maintenir la connexion persistante mais doit
+    tenir compte des d�sirs du serveur. Dans le cas o� le client ne d�sire
+    pas maintenir la connexion persistante il doit imp�rativement l'indiquer
+    au serveur,
+si le client ou le serveur envoie une demande de fermeture alors il
+    s'agit obligatoirement de la derni�re requ�te circulant sur la
+  connexion,
+les clients ou les serveurs ne sont pas autoris�s � maintenir
+    persistante par d�faut une connexion �tablie pour des �changes avec une
+    version ant�rieure du protocole,
+de plus pour qu'une connexion puisse �tre persistante alors chaque
+    message doit pr�ciser sa propre longueur.
+Les connexions persistantes permettent de pipeliner les requ�tes aux
+conditions suivantes :
+un client supportant les connexions persistantes est autoris� �
+    pipeliner ses requ�tes (les envoyer � la vol�e sans en attendre les
+    r�ponses),
+le serveur doit r�pondre aux requ�tes pipelin�es dans l'ordre exact des
+    receptions,
+un client supposant que la connexion sera persistante et qui envoie
+    pour commen�er des requ�tes pipelin�es doit �tre pr�t � subir un �chec
+    qu'il doit absolument corriger en tentant alors un nouvel essai, mais
+    dans ce cas il ne doit plus pipeliner avant d'�tre inform� de la
+    persistance de la connexion. Il doit aussi se comporter de la m�me
+    mani�re lorsque le serveur cl�t la connexion avant d'avoir r�pondu �
+    toutes les requ�tes,
+un client ne doit pas pipeliner des m�thodes ou des suites de m�thodes
+    qui ne seraient pas idempotentes : il doit pour chacune d'entre elles en
+    attendre la r�ponse.
+L'interaction avec les serveurs mandataires doit respecter certaines
+r�gles :
+la persistance est une propri�t� de chaque connexion. Autrement dit il
+    est de la responsabilit� du mandataire de maintenir s�par�ment les �tats
+    de persistance des connexions entrantes et sortantes,
+il est formellement interdit � un mandataire 1.1 d'�tablir une
+    connexion persistante avec un client 1.0.
+Le Langage HTML
+C'est un langage permettant de d�crire la structure d'un document ainsi
+que les divers �l�ments qui le compose. Il s'agit essentiellement de marquer
+un texte � l'aide de balise dont la s�mantique est pr�d�finie (d'o� son nom
+HyperText Markup Language). De nombreuses versions de ce langage ont �t�
+d�velopp�es, la derni�re �tant
+HTML 4.01
+.
+Pour en savoir plus, lisez le
+cours
+.
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/
+
+Liens de la page :
+L'hypertexte : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/#Lhypertex
+Le Web : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/#Web
+Le protocole HTTP : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/#protocole
+HTTP/0.9 : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/#HTTP09
+HTTP/1.0 : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/#HTTP10
+HTTP/1.1 : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/#HTTP11
+Le langage HTML : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/#Langage
+Le langage CSS1 : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/css1.html
+Les langages XML/XSL : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/xml/
+JavaScript : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/javascript/
+Bibliographie : https://yunes.informatique.univ-paris-diderot.fr/~yunes/biblios/internet.html
+"As we may
+think" : https://yunes.informatique.univ-paris-diderot.fr/~yunes/biblios/internet.html#Vannevar1
+The Electronic Labyrinth : https://yunes.informatique.univ-paris-diderot.fr/~yunes/biblios/internet.html#Keep
+W3C : http://www.w3.org/
+MIT/LCS : http://www.lcs.mit.edu/
+INRIA : http://www.inria.fr/
+Universit� de Keio : http://www.keio.ac.jp/
+RFC 1945 : https://yunes.informatique.univ-paris-diderot.fr/~yunes/biblios/internet.html#BernersLe1
+RFC 2616 : https://yunes.informatique.univ-paris-diderot.fr/~yunes/biblios/internet.html#Fielding2
+RFC 1945 : https://yunes.informatique.univ-paris-diderot.fr/~yunes/biblios/internet.html#BernersLe1
+Requ�te-Simple : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/#ReqSi
+R�ponse-Simple : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/#RepSi
+Requ�te-Compl�te : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/#ReqCo
+R�ponse-Compl�te : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/#RepCom
+Corps-Entit� : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/#Corps-Enti
+Ligne-Requ�te : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/#Ligne-Requ
+Ent�te-G�n�ral : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/#EntGen
+Ent�te-Requ�te : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/#EntReq
+Ent�te-Entit� : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/#EntEnt
+Corps-Entit� : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/#Corps-Enti
+M�thode : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/#Methode
+Version-HTTP : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/#VersionHT
+Corps-Entit� : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/#Corps-Enti
+Date : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/#Date
+Pragma : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/#Pragma
+Directive-Pragma : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/#Directive
+Autorisation : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/#Autorisati
+Propri�taire-Agent : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/#Propri
+Si-Modifi�-Depuis : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/#SiMod
+Source : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/#Source
+Agent : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/#Agent
+Identification : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/#Identifica1
+Identification-Basique : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/#Identifica2
+Permission : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/#Permission
+Codage : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/#Codage
+Longueur : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/#Longueur
+Type : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/#Type
+P�remption : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/#Peremp
+Derni�re-Modification : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/#DerMod
+M�thode : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/#Methode
+Type-Codage : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/#Type-Codag
+Corps-Entit� : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/#Corps-Enti
+Longueur : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/#Longueur
+Codage : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/#Codage
+Type : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/#Type
+Ligne-R�ponse : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/#LigRep
+Ent�te-G�n�ral : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/#EntGen
+Ent�te-R�ponse : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/#EntRep
+Ent�te-Entit� : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/#EntEnt
+Corps-Entit� : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/#Corps-Enti
+Version-HTTP : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/#VersionHT
+Code : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/#Code
+R�ponse-Compl�te : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/#RepCom
+Corps-Entit� : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/#Corps-Enti
+R�ponse-Compl�te : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/#RepCom
+Corps-Entit� : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/#Corps-Enti
+Corps-Entit� : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/#Corps-Enti
+Corps-Entit� : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/#Corps-Enti
+Position : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/#Position
+Position : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/#Position
+Si-Modifi�-Depuis : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/#SiMod
+Sch�ma-Identification : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/#SchIde
+Position : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/#Position
+Serveur : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/#Serveur
+Sch�ma-Identification : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/#SchIde
+Valeur : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/#Valeur
+Sch�ma : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/#Sch
+Domaine : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/#Domaine
+RFC 2616 : https://yunes.informatique.univ-paris-diderot.fr/~yunes/biblios/internet.html#Fielding2
+HTTP/0.9 : https://yunes.informatique.univ-paris-diderot.fr/~yunes/biblios/internet.html#BernersLe1
+HTML 4.01 : https://yunes.informatique.univ-paris-diderot.fr/~yunes/biblios/internet.html#HTML1
+cours : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html

@@ -1,0 +1,38 @@
+/* exo 1 */
+/* g1:    p(X)  */
+/* g2:    aucun */
+/* g3:    r(X) */
+/* g4:    aucun */
+/* exo. 2 */
+
+max(X,Y,X):-X>=Y,!.
+max(X,Y,Y).
+
+min(X,Y,X):-X=<Y,!.
+min(X,Y,Y).
+
+hauteur(f,0).
+hauteur(n(G,D), N):- hauteur(G,M), hauteur(D,L), max(M,L,K), N is 1+K.
+
+taille(f,0).
+taille(n(G,D), N):- taille(G,M), taille(D,L), N is 1+M+L.
+
+parcours(f,[]).
+parcours(n(G,_),X):- parcours(G,Y), X=[g|Y].
+parcours(n(_,D),X):- parcours(D,Y), X=[d|Y].
+
+
+diff(X,Y,Z):-max(X,Y,M), min(X,Y,Mi), Z is M-Mi.
+
+long([],0).
+long([_|X],Y):-long(X,Z), Y is Z+1.
+
+desequilibre(T):-parcours(T,X), parcours(T,Y), long(X,H1), 
+long(Y,H2), diff(H1,H2,D), D>1.
+
+equilibre(T):-not(desequilibre(T)).
+
+greffe(f,T,[],T).
+greffe(n(G,D),T,[g|P],n(R,D)):-greffe(G,T,P,R).
+greffe(n(G,D),T,[d|P],n(G,R)):-greffe(D,T,P,R).
+

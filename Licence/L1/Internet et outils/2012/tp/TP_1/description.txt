@@ -1,0 +1,1 @@
+Le fichier `tp1.pdf` est l’énoncé du TP, `tp1_resume.pdf` est une fiche de révisions, `aide-memoire-emacs.pdf` est un aide-mémoire pour l’éditeur de texte Emacs, et `fichiers.zip` est un zip des fichiers nécessaires pour ce TP.

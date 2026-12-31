@@ -1,0 +1,9 @@
+Introduction à la calculabilité
+et à la complexité
+
+Cours de M1, premier semestre 2010–2011
+Université Paris Diderot – Paris 7
+
+Cours : Sylvain Perifel, TD : Christian Choﬀrut
+
+21 pages

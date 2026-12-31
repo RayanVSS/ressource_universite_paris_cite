@@ -1,0 +1,12 @@
+Exemple d'�l�ment flottant
+The Chevaleret
+Daily News
+Mardi 12 d�cembre 2000
+Ennemi public num�ro 1
+de notre envoy� sp�cial Jean-Baptiste Yun�s
+Apr�s trois mois de poursuites infernales, la police du comt� de Sarcelles a r�ussi � localiser puis arr�ter celui que l'on qualifie d'ennemi public num�ro 1 depuis maintenant plus de trois ans.
+Notre ministre de l'int�rieur, M. R. McDonald, a donc d�cid� d'offrir aux membres du GLUP (Groupe de Lib�ration d'Urgence des Personnes) une prime de rendement d'un million d'�cus.
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/float.html
+
+Liens de la page :

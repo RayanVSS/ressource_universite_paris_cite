@@ -1,0 +1,92 @@
+UML – Webspace de JBY
+Webspace de JBY
+Rechercher :
+Accueil
+Enseignement
+Recherche
+Contact
+English
+UML
+Ce cours est partie du cursus PISE.
+But
+Cet enseignement est dédié à l’apprentissage de la notation UML et comment certains de ses diagrammes peuvent être traduits en programme en langage Java. On se focalise essentiellement sur les cas d’utilisation et le diagramme des classes.
+Logistique
+Attention pour cause de pandémie, le déroulement prévu de ce cours est fortement perturbé.
+Le cours est entremêlé avec celui de Java. Les horaires pour ces deux enseignements sont :
+Jour
+Heure
+Salle
+Lundi
+10h00 — 13h00
+HaF 331C
+Lundi
+14h30 — 16h30
+HaF 331C
+Mercredi
+14h00 — 16h00
+HaF 331C
+Supports
+Les cours
+Introduction à UML
+Les cas d’utilisation
+Les diagrammes de classes
+Les travaux pratiques
+Avant toute chose, il est nécessaire d’installer un éditeur de diagramme. Il est conseillé d’utiliser
+StarUML
+qui est disponible pour la plupart des plateformes. La version d’évaluation (celle testée est la 3.2.2) est utilisable sans limite de temps, mais vous pouvez acheter la licence qui vous convient pour toute utilisation «sérieuse». Il existe de nombreux autres logiciels dont
+ArgoUML
+qui semble reprendre un peu de couleur après avoir été longtemps abandonné par les développeurs ou encore
+Bouml
+(Beau-UML!) qui est repassé en licence libre… StarUML n’est pas le meilleur à mes yeux mais il contient l’essentiel de ce qui est utile pour ce cours.
+Attention : ne JAMAIS utiliser un éditeur graphique (Gimp ou autre) pour faire de l’UML, utilisez un outil UML, un vrai, même minimal. On ne bricole pas, merci!
+Un
+TP sur les cas d’utilisation
+Les vidéos
+Attention, comme ce cours est couplé à celui de programmation Java, il est conseillé de consulter la page du
+cours Java
+et de suivre le cours dans lequel est inséré les séquences UML.
+Subscribe to my channel
+«
+Prev
+1
+/
+1
+Next
+»
+Cours UML (1) : StarUML
+Cours UML (2) : le diagramme de classes
+Cours UML (3) : généralisation/spécialisation
+«
+Prev
+1
+/
+1
+Next
+»
+Copyright 2026 Webspace de JBY
+WordPress theme designed by
+Siteturner
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/accueil/enseignement/uml/
+
+Liens de la page :
+Webspace de JBY : https://yunes.informatique.univ-paris-diderot.fr/
+ : https://yunes.informatique.univ-paris-diderot.fr/accueil/enseignement/uml/#nav
+ : https://yunes.informatique.univ-paris-diderot.fr/accueil/enseignement/uml/#hide
+Accueil : https://yunes.informatique.univ-paris-diderot.fr/
+Enseignement : https://yunes.informatique.univ-paris-diderot.fr/accueil/enseignement/
+Recherche : https://yunes.informatique.univ-paris-diderot.fr/accueil/recherche/
+Contact : https://yunes.informatique.univ-paris-diderot.fr/accueil/contact/
+English : https://yunes.informatique.univ-paris-diderot.fr/en/jbys-webspace/
+UML : https://yunes.informatique.univ-paris-diderot.fr/accueil/enseignement/uml/
+ : https://yunes.informatique.univ-paris-diderot.fr/accueil/enseignement/uml/img_20191127_111742/
+Introduction à UML : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/UML-PISE/CoursUML-010-Intro.pdf
+Les cas d’utilisation : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/UML-PISE/CoursUML-020-CU.pdf
+Les diagrammes de classes : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/UML-PISE/CoursUML-030-DC.pdf
+StarUML : http://staruml.io
+ArgoUML : https://github.com/argouml-tigris-org/argouml
+Bouml : https://www.bouml.fr
+TP sur les cas d’utilisation : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/UML-PISE/TP-CU.pdf
+cours Java : https://yunes.informatique.univ-paris-diderot.fr/accueil/enseignement/programmation-java/
+Subscribe to my channel : https://www.youtube.com/user/DjiBeeTheLord?sub_confirmation=1
+Siteturner : http://siteturner.com

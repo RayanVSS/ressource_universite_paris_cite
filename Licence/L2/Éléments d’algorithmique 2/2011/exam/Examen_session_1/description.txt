@@ -1,0 +1,10 @@
+Examen du 30 mai 2012 - durée 2h30 
+
+- Exercice 1 (4 points) 
+Etude de complexité 
+
+- Exercice 2 (10 points)
+Algorithmes et complexité sur les arbres binaires 
+
+- Exercice 3 (6 points) 
+Mélange entre tri et ABR

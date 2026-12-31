@@ -1,0 +1,68 @@
+suite.java
+/**
+* Calcul récursif de la suite U:
+* pour tout n>0: U_n = U_n-1+12
+* U_O = 10
+*/
+public
+class
+suite
+{
+public
+static
+int
+u
+(
+int
+n
+)
+{
+if
+(
+n
+==
+0
+)
+return
+10
+;
+// u_0 = 10
+return
+u
+(
+n
+-
+1
+)+
+12
+;
+// u_n=u_n-1+12
+}
+public
+static
+void
+main
+(
+String
+[]
+a
+)
+{
+System
+.
+out
+.
+println
+(
+"u(100)="
++
+u
+(
+100
+));
+}
+}
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/CONCEPTS/2014/suite.java_.html
+
+Liens de la page :

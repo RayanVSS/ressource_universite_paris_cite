@@ -1,0 +1,234 @@
+
+%\scrollmode
+
+\documentclass[a4paper,10pt]{article}
+\usepackage{hyperref}
+\usepackage[francais]{babel}
+\usepackage[utf8x]{inputenc}
+\usepackage{url}
+\usepackage{t1enc}
+\usepackage{epsfig}
+\usepackage{a4wide}
+
+\newcounter{numeroquestion}
+\def\Exo{\addtocounter{numeroquestion}{1}
+  \vspace{.5cm}{\bf Exercice \arabic{numeroquestion}} --\ }
+
+
+\begin{document}
+\begin{center}
+{\huge Tutorial de connexion à postgreSQL sur nivose}
+\medskip
+
+{\Large Master 1 d'Informatique 2020-2021}
+\medskip
+
+
+\end{center}
+
+\medskip
+
+\hrule
+\medskip
+\begin{center}
+{\bf\Large  Requêtes simples en SQL}
+\end{center}
+\medskip
+\hrule
+
+
+
+\section{Connexion au serveur PostgreSQL}
+
+
+
+
+Les outils de gestion de bases de données que nous allons utiliser dans ce cours - PostgreSQL \url{https://www.postgresql.org/},
+``the world's most advanced open source database'' - se trouvent sur un serveur distant. % Dans la première partie de ce TP, vous allez apprendre à vous connecter au serveur (voir partie~\ref{sec:se_connecter}) et travailler dessus depuis les salles de TP, mais aussi depuis chez vous.
+
+\bigskip
+
+\hrule
+
+\medskip
+\textbf{Dans tout ce qui suit il faut toujours remplacer le mot \og{} login\fg{} par le login que  vous utilisez dans les salles de TP.}
+
+\medskip
+\hrule
+
+\bigskip
+
+Vous pouvez accéder à la base de données depuis  de chez vous en vous connectant en SSH. Sous Linux, OSX (Mac), il vous suffit de lancer un terminal :
+
+
+
+% section se_connecter (end)
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+%\tightlist
+\item
+  Connectez vous sur un poste de travail (éventuellement en tant qu'invité en salle de TP).
+\item
+  Lancez une fenêtre terminal.
+\item
+  Dans cette fenêtre, tapez
+  \begin{center}
+  \begin{verbatim}
+    ssh login@nivose.informatique.univ-paris-diderot.fr
+\end{verbatim}
+  \end{center}
+  ou bien si vous êtes sur une machine de salle TP
+    \begin{center}
+  \begin{verbatim}
+    ssh nivose
+\end{verbatim}
+  \end{center}
+  (en remplaçant {\tt login} par votre login, bien sûr) afin de vous connecter au serveur.
+\item Entrez ensuite votre mot de passe lorsque le serveur vous le demande et validez avec la touche Entrée.  Vous êtes désormais connecté au serveur. 
+\end{enumerate}
+
+
+
+Sous Windows, il faut installer un logiciel capable de se connecter en SSH au serveur : PuTTY \url{http://www.putty.org/}. Après avoir téléchargé et exécuté PuTTY, procédez aux réglages suivants :
+\begin{enumerate}
+\item 
+Dans la case ``Host Name (or IP address)'', inscrivez:
+  \begin{center}
+\begin{verbatim}
+login@nivose.informatique.univ-paris-diderot.fr
+\end{verbatim}
+  \end{center}
+(toujours en remplaçant {\tt login} par votre login).
+\item Vérifiez que le champ ``Port'' contient bien 22 et que SSH est sélectionné dans le champ ``Connection type''. 
+\item Cliquez sur le bouton ``Save'' pour ne pas avoir à retaper ces informations à chaque fois.
+\item Cliquez enfin sur ``Open''. Une fenêtre noire s'affiche et vous demande votre mot de passe. Entrez votre mot de passe. Vous êtes désormais connecté au serveur.
+\end{enumerate}
+
+
+
+
+\section{Travailler sur le serveur} % (fold)
+\label{sec:session_texttt}
+
+
+Sur la machine \texttt{nivose.informatique.univ-paris-diderot.fr} vous
+disposez du \emph{client} \texttt{psql} pour interagir avec le \emph{serveur} de la base de données. \footnote{Sur votre machine personnelle, vous pouvez également installer le client \href{https://www.pgcli.com/}{{\tt pgcli}}, qui ajoute par-dessus {\tt psql} des fonctions un peu plus sympathiques : complétion automatique, coloration de la syntaxe etc. Cependant, {\tt psql} étant le client officiel, il vous sera plus facile de trouver de l'aide sur internet concernant ce client.} Si votre configuration n'est pas à jour, il est possible qu'il vous faille ajouter {\tt /usr/local/pgsql/bin} \`a votre \texttt{PATH} :
+\begin{itemize}
+	\item Dans le cas où vous n'utilisez pas \verb+bash+ par défaut, vous pouvez le lancer avec \verb+bash+. 
+	
+	\item Modifiez votre profil :
+\begin{verbatim} 
+cat >> .bash_profile
+export PATH=/usr/local/pgsql/bin:$PATH
+\end{verbatim}
+suivi de \texttt{Ctrl-D} pour sortir de \texttt{cat}.
+	
+	\item Saisissez \verb!source ./.bash_profile! pour que la modification prenne effet.
+\end{itemize}
+Ici le serveur est \emph{local}, il écoute sur port \emph{officiel}, il suffit de préciser le catalogue sur lequel vous souhaitez travailler (\texttt{base\_m1}), en exécutant la commande :
+  \begin{center}
+\begin{verbatim}
+psql -d base_cours login
+\end{verbatim}
+  \end{center}
+  (\og{}\verb+base_cours+\fg{} est le nom de la base de données qui est déjà installée et qui est
+  commune pour vous tous). 
+  
+  Remplacez évidemment \verb|login| par votre login (le même que celui avec lequel vous avez accédé à nivose).
+  Vous devez ensuite saisir le mot de passe par défaut : \verb|urquinaona|. Vous êtes désormais connecté à la base de données. 
+  Vous avez chacun un nom d’utilisateur (votre login) et un schéma pour travailler (\verb|tp_login|) (encore une fois, remplacer le mot \texttt{login} par votre login).
+
+  
+
+  Lors de la première connexion vous devez changer votre mot de passe.
+  Tapez, en remplaçant {\tt login} par
+votre login et {\tt mdp} par votre nouveau mot de passe:\\
+  \begin{center}
+{\tt ALTER USER login WITH PASSWORD 'mdp';}
+  \end{center}
+%Attention~: N'utilisez pas le même mot de passe que pour votre login.
+%Si vous oubliez ce mot de passe, --> nous demander ?.
+
+  Il est nécessaire  de changer le schéma par défaut au début de chaque connexion à la base. En effet à la connexion vous êtes sur le schéma "public" de la base, accessible à tous. Mais vous avez chacun  un schéma à vous, qui porte le nom
+  \verb|tp_login| (vous devez déjà savoir ce qu'il faut mettre à la place de \texttt{login}).
+
+  
+Pour passer dans votre  schéma :
+\verb|SET search_path TO tp_login;|
+
+Pour connaître le schéma courant :
+\verb|SHOW search_path;|
+
+Apres la commande \verb|SET search_path TO tp_login;| toute nouvelle table sera créé dans ce schéma.
+
+\medskip
+
+{\tt PostgreSQL}
+n'est (à priori) pas sensible à la casse des lettres (le fait que ce soit une
+majuscule ou une minuscule) dans les commandes.
+Vous pouvez utiliser la tabulation pour obtenir
+une complétion automatique. Voici quelques commandes \verb+psql+ utiles :
+\begin{description}
+	\item {\tt \textbackslash help} pour obtenir de l'aide 
+	\item   {\tt \textbackslash ?} donne toutes les commandes 
+	\item  	{\tt \textbackslash h} ou 	{\tt  \textbackslash h mot\_cle} donne une aide sur les commandes SQL
+	\item {\tt \textbackslash i commandes.sql} permet d'importer un fichier de commandes SQL. Ce script doit bien sûr se trouver dans le même r\'epertoire que celui dans lequel vous étiez lorsque vous avez lanc\'e PostgreSQL. Nous vous encourageons à écrire toutes vos requêtes dans un fichier pour garder une trace de votre travail.
+
+	\item  {\tt \textbackslash q} pour quitter {\tt PostgreSQL}
+	
+	\item {\tt \textbackslash d} pour obtenir de l'information sur vos	tables (leur définition)
+	\item {\tt \textbackslash d matable} pour obtenir de l'information sur une table particulière
+	\item {\tt \textbackslash echo message} permet d'afficher un message, par exemple le numéro de la question à laquelle va répondre la requête;
+	\item {\tt \textbackslash e} édite la dernière commande (mode vi ou emacs)
+	\item {\tt \textbackslash ! ls} effectuer la commande \texttt{ls} (marche pour toute commande Unix) 
+	\item {\tt \textbackslash cd} change de r\'epertoire 
+	\item {\tt fleche haut} revenir \`a la commande pr\'ec\'edente ;
+	\item {\tt CTRL-a} aller au d\'ebut de la ligne ;
+	\item {\tt CTRL-e} aller \`a la fin de la ligne ;
+	\item {\tt CTRL-d} effacer le caractère suivant ;
+	\item {\tt CTRL-k} effacer tout jusqu'\`a la fin de la ligne.
+\end{description}
+
+
+\section*{Mise en place}
+
+Pour chaque TP, cr\'eez
+un r\'epertoire BD/TP$i$. 
+Placez-vous dans ce r\'epertoire puis lancez \verb!psql!.
+Toujours dans ce r\'epertoire, cr\'eez et \'editez 
+un script TP$i$sol.sql qui contient les commandes  demand\'ees, 
+plut\^ot que de taper les commandes directement sous psql. 
+Pour chaque requête, mettre par exemple
+{\verb+\! echo Requête <<i>>: +} suivi de la requ\^ete SQL. Soignez
+bien l'indentation des requ\^etes pour qu'elles soient lisibles.
+En travaillant ainsi, vous gagnerez du temps, et aurez une solution de votre TP 
+qui pourra vous \^etre utile au moment des r\'evisions.
+
+%Pour lancer un script contenu dans un fichier appel\'e {\tt TP1.sql},
+%tapez \verb!\i TP1.sql! sous mysql.
+
+\section{Alternatives}
+
+Il peut être pratique d'installer PostgreSQL sur vos machines
+personnelles.  Il existe plusieurs tutorials sur Internet ; en voici
+un en français plutôt clair, pour GNU/Linux :
+\url{https://www.digitalocean.com/community/tutorials/how-to-install-and-use-postgresql-on-ubuntu-20-04-fr}
+
+Pour celles et ceux qui seraient sous Windows, il y a plusieurs
+solutions, soit natives, soit en passant par Linux via le WSL sur
+Windows~10 ou via une machine virtuelle. Vous pouvez consulter cette
+page, mais attention les guides sont un peu obsolètes :
+\url{https://www.postgresql.fr/guidedemarragerapide}.
+
+Finalement, pour celles et ceux qui n'ont pas de machine personnelle,
+ou n'arrivent pas à faire fonctionner correctement PostgreSQL, il
+existe des solutions en ligne, comme \url{https://sqliteonline.com/}
+qui gère la syntaxe PostgreSQL (mais avec des limitations). Il en
+existe d'autres mais peu qui supportent PostgreSQL, comme
+\url{https://repl.it/} qui utilise une syntaxe SQLite.
+
+\end{document}
+
+
+
+

@@ -1,0 +1,137 @@
+xcode, objc, cocoa, actions – Webspace de JBY
+Webspace de JBY
+Rechercher :
+Accueil
+Enseignement
+Recherche
+Contact
+English
+yunes
+mac
+,
+tp
+1 janvier 2012
+Comments Disabled
+xcode, objc, cocoa, actions
+Première partie : une prise en main
+Lancer
+xcode
+(qui se trouve normalement dans le répertoire
+/Applications
+) et créer une application de type
+Cocoa Application
+. Compiler et tester le modèle par défaut afin de vérifier que l’environnement de développement est correctement installé et configuré.
+Explorer le projet afin d’en anaylser la structure (fichiers sources, ressources, frameworks, etc).
+Revenir à la sélection du premier élément représentant le projet et observer les différentes options de configuration du projet et de la cible (métadonnées, options de compilation, etc). Attention à ne rien changer que vous ne sauriez remettre en l’état…
+Sélectionner le fichier
+MainMenu.xib
+et éditer l’interface de sorte que lui soit rajoutée un objet permettant de visualiser une image (piste :
+NSImageView
+).
+Configurer ce visualiseur d’image de sorte qu’une image de votre choix y soit présente au lancement de l’application. Attention, cela nécessitera sans doute d’ajouter cette image dans le projet lui-même… Tester.
+Modifier les caractéristiques de cet objet visualiseur d’image de sorte qu’il soit autorisé de déposer une image quelconque depuis l’extérieur de l’application. Tester.
+Seconde partie : un peu de code…
+Créer un nouveau projet vierge de type
+Cocoa Application
+. Le configurer.
+Y ajouter une nouvelle classe à l’aide du menu
+File > New > File...
+. Observer l’instanciation d’un modèle de source de classe Objective-C.
+Ajouter, dans l’interface de l’objet une action de nom
+click:
+. Pour se faire, la signature devra en être
+- (IBAction)click:(id)sender;
+.
+Ajouter, dans l’implémentation de la classe, le code de la méthode
+click:
+de sorte qu’un message soit affiché (
+via
+NSLog
+). Pour avoir des informations plus précises sur
+NSLog
+, ouvrir la documentation
+via
+Window > Organizer
+, onglet
+Documentation
+puis
+NSLog
+dans le champ de recherche (prendre patience).
+Éditer
+MainMenu.xib
+afin d’ajouter à l’interface un simple bouton.
+Dans la partie
+Objects
+de l’interface, rajouter une instance d’objet (
+NSObject
+). Modifier la classe de cet objet en choisissant la classe précédemment créée.
+En tenant le bouton droit de la souris, tirer un trait du bouton vers l’objet instancié. Dans le menu contextuel qui apparaît choisir l’action adéquate… Observer le lien créé
+via
+l’inspecteur du bouton et/ou de l’objet : onglet
+Connections inspector
+en partie droite de la fenêtre principale.
+Compiler et tester votre première application
+Mac
+.
+Troisième partie : le monde est vaste… (internationalisation)
+Reprendre l’application précédente et y ajouter un fichier de ressources de type
+Strings File
+de nom
+Localizable
+.
+Modifier le projet de sorte que la localisation dans une autre langue que l’anglais soit disponible. Revenir sur le fichier de localisation créé précédemment et le rendre localisable (
+via
+l’inspecteur) en choisissant une langue parmi celles offertes.
+Une entrée d’un tel fichier est toujour au format
+"clé" = "valeur";
+. Modifier les fichiers de localisation de sorte qu’à la clé
+"clic"
+soit associé un texte particulier pour chaque langue.
+Modifier le source de la classe de sorte que
+NSLog
+affiche un message localisée selon l’environnement. Pour cela, on peut utiliser la méthode
+NSLocalizedString
+(consulter la documentation pour en connaître les détails).
+Compiler et tester que le message s’affiche correctement.
+Modifier la langue de l’environnement (
+via
+les Préférences Systèmes…) et relancer l’application pour constater que la localisation fonctionne.
+Par glisser-déposer, faites apparaître l’application sur votre
+Bureau
+en sélectionnant le
+Product
+adéquat à l’aide de la souris et de la touche
+alt
+.
+Observer le contenu du Bundle.
+Quatrième partie : une bonne livraison…
+Explorer les options du projet et des fichiers de méta-données de sorte que l’application possède une icône, etc. Bref, qu’elle ressemble à une
+vraie
+application Mac…
+mac
+tp
+Next Post
+xcode, quartz, kvc
+Copyright 2026 Webspace de JBY
+WordPress theme designed by
+Siteturner
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/xcode-objc-cocoa-actions
+
+Liens de la page :
+Webspace de JBY : https://yunes.informatique.univ-paris-diderot.fr/
+ : https://yunes.informatique.univ-paris-diderot.fr/xcode-objc-cocoa-actions#nav
+ : https://yunes.informatique.univ-paris-diderot.fr/xcode-objc-cocoa-actions#hide
+Accueil : https://yunes.informatique.univ-paris-diderot.fr/
+Enseignement : https://yunes.informatique.univ-paris-diderot.fr/accueil/enseignement/
+Recherche : https://yunes.informatique.univ-paris-diderot.fr/accueil/recherche/
+Contact : https://yunes.informatique.univ-paris-diderot.fr/accueil/contact/
+English : https://yunes.informatique.univ-paris-diderot.fr/en/jbys-webspace/
+yunes : https://yunes.informatique.univ-paris-diderot.fr/author/yunes/
+mac : https://yunes.informatique.univ-paris-diderot.fr/category/mac/
+tp : https://yunes.informatique.univ-paris-diderot.fr/category/mac/tp/
+1 janvier 2012 : https://yunes.informatique.univ-paris-diderot.fr/xcode-objc-cocoa-actions/
+mac : https://yunes.informatique.univ-paris-diderot.fr/tag/mac/
+tp : https://yunes.informatique.univ-paris-diderot.fr/tag/tp/
+Next Postxcode, quartz, kvc : https://yunes.informatique.univ-paris-diderot.fr/xcode-quartz-kvc/
+Siteturner : http://siteturner.com

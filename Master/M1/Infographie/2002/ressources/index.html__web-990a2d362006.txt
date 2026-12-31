@@ -1,0 +1,32 @@
+trace
+Informatique Graphique
+Tracé de droites
+Tracer (� l'aide d'une r�gle) le segment de droite compris entre
+	les points
+et
+.
+	Colorier les pixels travers�s par la droite trac�e.
+Tracer (� l'aide d'une r�gle) le segment de droite compris entre
+	les points
+et
+. Colorier les
+	pixels travers�s par la droite trac�e.
+Tracer le segment de droite (colorier les pixels)
+	entre les points
+et
+en utilisant la m�thode de Bresenham, puis
+	celle de l'analyse incr�mentale.
+Tracer le segment de droite (colorier les pixels)
+	entre les points
+et
+en utilisant la m�thode de Bresenham, puis
+	celle de l'analyse incr�mentale.
+Comparer les diff�rentes m�thodes.
+Comment peut-t'on transformer Bresenham pour qu'il n'utilise que des
+	variables enti�res ?
+Jean-Baptiste Yunes
+2002-01-21
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/raw/infographie.old/trace/index.html
+
+Liens de la page :

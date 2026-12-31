@@ -1,0 +1,5 @@
+- "Mathématique pour l'informatique" de A. Arnold et I. Guessarian
+- "Analyse combinatoire, tome premier", L. Comtet.
+- "Mathématiques concrètes" de R. Graham, D. E. Knuth, O. Patashnik
+- "Langages formels, calculabilité et complexité" de O. Carton.
+- "Transductions and Context-free Languages" de J. Berstel. Ce sont les chapitres 1 et 2 qui vous concernent, dont une [version éléctronique](http://www-igm.univ-mlv.fr/~berstel/LivreTransductions/LivreTransductions.html) est disponible.

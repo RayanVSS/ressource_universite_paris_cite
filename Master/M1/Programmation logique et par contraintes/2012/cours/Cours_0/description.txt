@@ -1,0 +1,12 @@
+Module "Prolog et programmation logique par contraintes" 2012/2013 
+Master 1ère année (Paris 7 - Paris Diderot)
+
+Les responsables du cours sont [Peter Habermehl](http://www.liafa.univ-paris-diderot.fr/~haberm/) et [Antonio Bucciarelli](http://www.pps.univ-paris-diderot.fr/~buccia/).
+
+
+
+La note finale est calculée comme comme 1/2 partiel + 1/2 examen (Les deux sont obligatoires)
+
+[page du cours de Peter Habermehl](http://www.liafa.univ-paris-diderot.fr/~haberm/cours/clp/index.html) (Programmation logique par contrainte)
+
+[page du cours d'Antonio Bucciarelli](http://www.pps.univ-paris-diderot.fr/~buccia/COURS/Prolog/prolog/) (Prolog)

@@ -1,0 +1,1 @@
+Agent réactif (avec ou sans états)

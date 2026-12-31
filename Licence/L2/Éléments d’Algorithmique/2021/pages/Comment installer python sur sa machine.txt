@@ -1,0 +1,15 @@
+IFA4E015_*Eléments d'Algorithmique: Comment installer python sur sa machine | MoodleUP
+https://moodle2025.u-pariscite.fr/mod/page/view.php?id=243402
+
+Conditions d’achèvement
+MacOS :  contient Python 2.7, mais  Python3 nécessite une installation manuelle. Cela peut se faire
+soit en téléchargeant un fichier .pkg depuis python.org et en suivant les instructions,
+soit à l'aide de votre gestionnaire de paquets usuel, par exemple avec Homebrew par la commande `brew install python3`
+ensuite Python3 s'exécute par la commande `python3` (et non `python` tout court).
+
+Ubuntu, Debian : par défaut Python 3 est installé sur les versions les plus récentes
+Windows : contrairement à la plupart des systèmes Unix, Windows n'inclut pas d'installation de Python par défaut, il faut télécharger Python3 depuis python.org.
+Si les solutions proposées ci-dessus ne fonctionnent pas sur votre machine, vous avez la possibilité de télécharger un environnement de développement Python comme https://www.spyder-ide.org/
+
+
+Modifié le: vendredi 29 janvier 2021, 19:56

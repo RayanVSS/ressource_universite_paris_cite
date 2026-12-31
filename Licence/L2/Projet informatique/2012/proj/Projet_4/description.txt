@@ -1,0 +1,2 @@
+Animation basée sur Interpolation
+proposé par Michael Emm

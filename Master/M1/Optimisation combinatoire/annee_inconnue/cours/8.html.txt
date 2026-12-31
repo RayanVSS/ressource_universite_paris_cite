@@ -1,0 +1,91 @@
+Cours 8: MIP, Modélisation avancée
+Cours 8: MIP, Modélisation avancée
+Toutes les vidéos font 5min maximum. Certaines sont plus courtes.
+Video 1
+: Job Assignment: Exclusion et dépendence entre 2 jobs sur une machine
+Video 2
+: Exclusion, globale
+Video 3
+: Dépendance, globale
+Video 4
+: Modélisation du
+OU
+logique
+Video 5
+: Parenthèse sur la "Big-M technique"
+Video 6
+: Modélisation du
+ET
+logique
+Video 7
+: Modélisation du NON booléen, de l'implication et de l'équivalence
+Video 8
+: Mots Croisés (modèle MIP pour la génération): présentation
+Video 9
+: Mots Croisés, Représentation C++ du pré-traitement
+Video 10
+: Mots Croisés -- Variables
+Video 11
+: Mots Croisés -- Variables (Fin) et Contraintes "simples"
+Video 12
+: Mots Croisés -- Contraintes Mots ↔ Lettres
+Video 13
+: Fibre (Optimisation du réseau physique): Présentation des données
+Video 14
+: Fibre: Présentation (fin) et Pré-traitement
+Video 15
+: Fibre: Pré-traitement (fin) et Variables du MIP
+Video 16
+: Fibre: Contraintes du MIP
+Video 17
+: Modélisation MIP Avancée: Conclusions
+Video 18
+: Décomposition: Exemple issu de "Fibre"
+Video 19
+: Décomposition: Job Assignment, décomposition naïve
+Video 20
+: Décomposition: Job Assignment, décomposition séquentielle par job
+Video 21
+: Décomposition: Job Assignment, décomposition séquentielle par machine + Conclusions.
+TD 8
+Pour référence, voici des vidéos "live" du cours au tableau,
+divisé en 4 parties. Mais je vous conseille de plutôt regarder 
+les vidéos ci-dessus.
+Live 1
+: Variation sur Job Assignment: exclusivité, dépendance.  Modélisation de X=OR(a0, .., ak), de X=AND(a0,..,ak)
+Live 2
+: Exemple: Mots croisés avec grille prédéfinie
+Live 3
+: Exemple: Mots croisés sans grille prédéfinie
+Live 4
+: Exemples de décompositions possibles de "Job Assignment"
+
+Source : http://fabien.viger.free.fr/oc/cours/8.html
+
+Liens de la page :
+Video 1 : https://youtu.be/nAsvo97FAiQ
+Video 2 : https://youtu.be/HLfYTnw381E
+Video 3 : https://youtu.be/HqzC341XQFk
+Video 4 : https://youtu.be/mOCA4_usadc
+Video 5 : https://youtu.be/EM26i4bJ5Vc
+Video 6 : https://youtu.be/m8AaUXFs4Ks
+Video 7 : https://youtu.be/ptTu4i_wD2Q
+Video 8 : https://youtu.be/MvPMVrQqNGw
+Video 9 : https://youtu.be/5mdhHtIL1kw
+Video 10 : https://youtu.be/oI4El6MYWgE
+Video 11 : https://youtu.be/Tnzx7i6TFwY
+Video 12 : https://youtu.be/Z_bzuhe20HA
+Video 13 : https://youtu.be/4m8JO9TGroE
+Video 14 : https://youtu.be/U6K7waa1sdI
+Video 15 : https://youtu.be/Np8ROL5xEe8
+Video 16 : https://youtu.be/AlILTGKyGjg
+Video 17 : https://youtu.be/TJI7gvcmbvA
+Video 18 : https://youtu.be/7EcnZ6HqMDQ
+Video 19 : https://youtu.be/-nNxOocKeCs
+Video 20 : https://youtu.be/Bzoe3UNEb60
+Video 21 : https://youtu.be/zWxm8Nq62zA
+TD 8 : http://fabien.viger.free.fr/oc/td8
+Live 1 : https://youtu.be/24uvNYtl79w
+Live 2 : https://youtu.be/QngTd2Y7ebQ
+Live 3 : https://youtu.be/imak0Z-XxcM
+Live 4 : https://youtu.be/6ghz9A4e9Ks

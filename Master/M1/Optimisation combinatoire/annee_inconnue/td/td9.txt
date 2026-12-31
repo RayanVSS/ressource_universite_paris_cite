@@ -1,0 +1,101 @@
+Optimisation Combinatoire: TD 9
+English version
+TD 9: Max Flow / Min-Cost Flow
+Rappels
+Procédure de rendu
+Deadline de rendu :
+ce soir
+à
+23:59:59
+Pour exécuter les tests : téléchargez
+test.tar.gz
+et décompressez-le dans votre répertoire de travail
+Installation de or-tools
+Voir la procédure d'installation dans l'enoncé du
+TD 6
+.
+Pas besoin de réinstaller
+si l'installation est encore là.
+Cette fois, on va créer un sous-repertoire "td9" dans
+or-tools-stable
+(ou
+or-tools-Ubuntu...
+, selon votre installation)
+ et
+on travaillera dans ce sous-repertoire
+:
+mkdir td9  # En etant dans le repertoire or-tools-BlaBlaBla
+cd td9
+wget --no-cache
+http://fabien.viger.free.fr/oc/td9/test.tar.gz
+tar xf test.tar.gz
+Exercice 1: Course Assignment
+Implémentez
+dans un fichier
+cours.cc
+(squelette dispo
+ici
+)
+    la fonction
+CourseAssignment()
+décrite dans
+cours.h
+.
+#ifndef __COURS_H
+#define __COURS_H
+
+#include <vector>
+
+using std::vector;
+
+// On vous donne une liste de cours ayant chacun une capacité d'étudiants
+// donnée (`course_capacities`), et une liste d'étudiants avec leurs souhaits:
+// - les cours potentiels auquels ils aimeraient assister (`potential_courses`)
+// - le nombre total de cours auquels ils aimeraient assister (`num_courses`).
+// Note: on peut avoir num_courses < potential_courses.size(): un étudiant peut
+//       dire "je veux suivre 5 cours, n'importe lesquels"
+//
+// Il faut determiner, pour chaque étudiant, quels cours il suivra: ils
+// doivent faire partie de ses voeux, et ne pas depasser le nombre voulu.
+// De plus, pour chaque cours, le nombre total d'étudiants assignés devra
+// rester inférieur ou égal à la capacité du cours.
+// 
+// L'objectif est de maximiser la somme totale du nombre d'étudiants dans
+// chaque cours.
+// 
+// Cette fonction doit renvoyer une liste de taille students.size() dont
+// l'élément #s est la liste des cours suivi par l'étudiant s dans la solution
+// optimale.
+struct StudentWish {
+  int num_courses;
+  vector<int> potential_courses;
+};
+vector<vector<int>> CourseAssignment(const vector<StudentWish>& students,
+                                     const vector<int>& course_capacities);
+
+#endif  // __COURS_H
+Test
+:
+make cours
+RENDU
+:
+cours.cc
+(ne changez pas le .h!)
+N'oubliez pas de
+soumettre votre travail
+,
+après l'avoir testé
+.
+
+Source : http://fabien.viger.free.fr/oc/td9/
+
+Liens de la page :
+ : http://fabien.viger.free.fr/oc/td9/index.en.html
+English version : http://fabien.viger.free.fr/oc/td9/index.en.html
+Procédure de rendu : http://fabien.viger.free.fr/oc/rendu.html
+test.tar.gz : http://fabien.viger.free.fr/oc/td9/test.tar.gz
+TD 6 : http://fabien.viger.free.fr/oc/td6
+http://fabien.viger.free.fr/oc/td9/test.tar.gz : http://fabien.viger.free.fr/oc/td9/test.tar.gz
+ici : http://fabien.viger.free.fr/oc/td9/cours.cc
+cours.h : http://fabien.viger.free.fr/oc/td9/cours.h
+soumettre votre travail : http://fabien.viger.free.fr/oc/rendu.html

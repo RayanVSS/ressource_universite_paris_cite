@@ -1,0 +1,11 @@
+remplissage
+Informatique Graphique
+Remplissage de formes
+Remplir la forme suivante en appliquant l'algorithme de Smith. Noter
+	au fur et à mesure quels sont les points empilés successivement.
+Jean-Baptiste Yunes
+2002-01-21
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/raw/infographie.old/remplissage/index.html
+
+Liens de la page :

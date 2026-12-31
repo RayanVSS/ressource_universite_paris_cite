@@ -1,0 +1,3 @@
+Sujet 
+data.csv           contient les données pour le projet 
+README.txt   contient les explications pour les données

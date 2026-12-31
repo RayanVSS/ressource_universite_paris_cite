@@ -1,0 +1,367 @@
+
+%\scrollmode
+
+\documentclass[a4paper,10pt]{article}
+\usepackage{hyperref}
+\usepackage[francais]{babel}
+\usepackage[utf8x]{inputenc}
+\usepackage{url}
+\usepackage{t1enc}
+\usepackage{epsfig}
+\usepackage{a4wide}
+
+\renewcommand{\arraystretch}{1.5}
+\newcommand{\sel}[2]{\sigma_{\tt #1}\left(\tt #2\right)}
+\newcommand{\pro}[2]{\pi_{\tt #1}\left(\tt{\tt #2}\right)}
+\newcommand{\join}[3]{\tt{#2}\bowtie_{\tt #1}\tt{#3}}
+
+\newcounter{numeroquestion}
+\def\Exo{\addtocounter{numeroquestion}{1}
+  \vspace{.5cm}{\bf Exercice \arabic{numeroquestion}} --\ }
+
+
+\begin{document}
+\begin{center}
+{\huge Bases de Données - TP bonus de révisions}
+\medskip
+
+{\Large Licence 3 d'Informatique 2020-2021}
+\medskip
+
+
+\end{center}
+
+\medskip
+
+\hrule
+\medskip
+\begin{center}
+{\bf\Large  Requêtes en SQL et en algèbre relationnelle}
+\end{center}
+\medskip
+\hrule
+
+
+\section{Schémas}
+ \label{sub:schemas}
+ Les schémas sont une abstraction spécifique à PostgreSQL et permettent de faire cohabiter sur une même base de données plusieurs informations de nature différentes. On peut indiquer à {\tt psql} quels schémas on veut utiliser par défaut. Dans ce TP, nous allons nous concentrer sur le schéma {\tt world} qui contient des informations concernant les villes et les pays du monde entier. 
+ 
+ 
+ \includegraphics[scale=0.5]{world-schema.png}
+ 
+Pour lister les schémas de votre environnement de travail:
+
+\begin{verbatim}
+base_cours> SHOW search_path ;  	
+\end{verbatim}
+
+
+Pour les modifier:
+\begin{verbatim}
+base_cours> SET search_path TO world, projet_login, public ; 	
+base_cours> SHOW search_path ; 
+\end{verbatim}
+
+% subsection subsection_name (end)
+% section session_texttt (end)
+\paragraph{Lister les schémas} % (fold)
+\label{sub:lister_les_sch_mas}
+
+% subsection lister_les_sch_mas (end)
+Pour lister les tables des schemas inscrits sur votre
+\texttt{search\_path}.
+
+\begin{verbatim}
+base_cours> \d
++----------+---------------------+--------+----------+
+| Schema   | Name                | Type   | Owner    |
+|----------+---------------------+--------+----------|
+| world    | city                | table  | gheerbra |
+| world    | code_continent      | table  | gheerbra |
+| world    | country             | table  | gheerbra |
+| world    | countrylanguage     | table  | gheerbra |
+| world    | gestion_2018.foobar | table  | gheerbra |
++----------+---------------------+--------+----------+
+\end{verbatim}
+
+\subsection*{Tables}
+\label{sub:d_finition_d_une_table}
+
+% subsection d_finition_d_une_table (end)
+Pour voir la définition (c'est-à-dire les différentes colonnes) d'une table:
+
+\begin{verbatim}
+base_cours> \d world.country
+
++--------------------+---------------+-------------+
+| Column             | Type          | Modifiers   |
+|--------------------+---------------+-------------|
+| countrycode        | character(3)  |  not null   |
+| name_country       | text          |  not null   |
+| continent          | text          |  not null   |
+| region             | text          |  not null   |
+| surfacearea        | real          |  not null   |
+| indepyear          | smallint      |             |
+| population_country | integer       |  not null   |
+| lifeexpectancy     | real          |             |
+| gnp                | numeric(10,2) |             |
+| gnpold             | numeric(10,2) |             |
+| localname          | text          |  not null   |
+| governmentform     | text          |  not null   |
+| headofstate        | text          |             |
+| capital            | integer       |             |
+| code2              | character(2)  |  not null   |
++--------------------+---------------+-------------+
+
+\end{verbatim}
+
+
+
+
+
+
+
+\section{Requêtes monotables}
+
+Ecrivez des requêtes en algèbre relationnelle et en SQL pour extraire les informations suivantes du schéma {\tt world}:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Quelles sont les régions ? (25 lignes)
+%\begin{solution}
+%$\Pi_{\text{region}} (\text{world.country})$
+%\begin{verbatim}
+%SELECT DISTINCT region FROM country ;
+%\end{verbatim}\end{solution}
+
+\item
+  Quelles sont les régions situées en Europe ? (6 lignes)
+%$\Pi_{\text{region}} \big( \sigma_{\text{continent = 'Europe'}}(\text{world.country})\big)$
+%\begin{verbatim}
+%SELECT DISTINCT region FROM country 
+%WHERE continent = 'Europe' ; 
+%\end{verbatim}\end{solution}
+
+\item
+  Quels sont les pays situés en europe du sud ? (15 lignes)
+%\begin{solution}\begin{verbatim}
+%SELECT name_country FROM country 
+%WHERE region = 'Southern Europe' ;  
+%\end{verbatim}\end{solution}
+
+\item
+  Quelles sont les capitales des pays situés en Europe de l'Ouest ? (9 lignes)
+  (quel est le type de la colonne \texttt{capital} ?)
+%\begin{solution}\begin{verbatim} 
+%SELECT capital FROM country WHERE region = 'Western Europe' ;
+%\end{verbatim}
+%La colonne \texttt{capital} contient des entiers.
+%\end{solution} 
+
+\item
+  A partir de la table \texttt{countrylanguage}, quels sont les langues
+  qui sont officielles dans au moins un pays ? (102 lignes)
+%\begin{solution}\begin{verbatim} 
+%SELECT DISTINCT language FROM countrylanguage WHERE isofficial ;
+%\end{verbatim}\end{solution} 
+
+\item
+  Quels sont les codes des pays où le français est langue officielle ? (18 lignes)
+  (même question pour les langues de votre choix)
+ % \begin{solution}\begin{verbatim}
+  %SELECT countrycode FROM countrylanguage 
+  %WHERE language = 'French' AND isofficial ;
+  %\end{verbatim}\end{solution}
+  
+\item
+  Quelle est la date d'indépendance de la France ? (1 ligne)
+ % \begin{solution}\begin{verbatim}
+  %SELECT indepyear FROM country WHERE name_country = 'France' ;
+  %\end{verbatim}\end{solution}
+  
+\item
+  Quelles sont les dates d'indépendance des pays d'Europe ? (46 lignes)
+%    \begin{solution}\begin{verbatim}
+   % SELECT indepyear FROM country WHERE continent = 'Europe' ;
+  %\end{verbatim}\end{solution}
+  
+\item
+  Quelles sont les villes françaises de plus de 200 000 habitants ? (10 lignes)
+%    \begin{solution}\begin{verbatim}
+   % SELECT name_city , population_city FROM city 
+   % WHERE countrycode = 'FRA' AND population_city > 200000 ;
+  %\end{verbatim}\end{solution}
+  
+  \item
+  Pour chaque pays européen, calculer la densité, le gnp par habitant,
+  et l'espérance de vie, ordonner par densité décroissante. (46 lignes)
+%\begin{solution}\begin{verbatim}
+%SELECT name_country , population_country / surfacearea as density , 
+%gnp / population_country as gnp_per_hab , lifeexpectancy 
+%FROM country WHERE continent = 'Europe' 
+%ORDER BY density DESC ;
+%\end{verbatim}\end{solution}
+
+\item
+  Quels sont les pays où l'espérance de vie n'est pas inférieure à 77
+  ans et le pnb par habitant n'est pas supérieur à \(0.010\) ? (10 lignes)
+
+  
+\item
+  Quels sont les pays tels que la condition (espérance de vie supérieure
+  ou égale à 77 ans ou PNB par habitant inférieur à \(0.01\)) n'est pas
+  vérifée ? (16 lignes)
+%    \begin{solution}\begin{verbatim}
+   % SELECT name_country FROM country 
+    %WHERE NOT (lifeexpectancy >= 77 
+    %	OR (gnp / population_country) < 0.01) ; 
+  %\end{verbatim}\end{solution}
+  
+\item
+  Quels sont les pays où une langue est officielle sans être parlée par
+  au moins la moitié de la population ? (92 lignes)
+%    \begin{solution}\begin{verbatim}
+   % SELECT DISTINCT countrycode FROM countrylanguage 
+    %WHERE isofficial AND percentage < 50 ;
+  %\end{verbatim}\end{solution}
+  
+\item
+  Quels sont les pays qui ont au moins une langue officielle ? (190 lignes)
+ %   \begin{solution}\begin{verbatim}
+    %SELECT DISTINCT countrycode FROM countrylanguage 
+   % WHERE isofficial ; 
+  %\end{verbatim}\end{solution}
+
+\item
+  Quels sont les noms des pays qui comptent plus de 100 000 000
+  d'habitants ? (10 lignes)
+  %  \begin{solution}\begin{verbatim}
+    %SELECT name_country FROM country 
+    %WHERE population_country > 100000000 ;
+  %\end{verbatim}\end{solution}
+  
+\end{enumerate}
+
+
+\section{Requêtes multi-tables}
+
+
+Ecrivez des requêtes en algèbre relationnelle et en SQL pour extraire les informations suivantes du schéma {\tt world}:
+
+\begin{enumerate}
+%\def\labelenumi{\arabic{enumi}.}
+
+\item Quels sont les noms des capitales Sud-Américaines ? (14 lignes)
+
+
+\item Quels sont les noms des pays où le français est langue
+officielle ? (18 lignes)
+
+
+\item
+  Quelles sont les pays où l'espagnol est langue officielle et la forme
+  de gouvernement est \texttt{Federal\ Republic} ? (3 lignes)
+
+  
+\item  Quels sont les pays qui ont plus de deux langues officielles ? (38 lignes)
+
+
+
+%Deuxième solution avec agrégat (sans nom du pays): 
+
+%\begin{verbatim}
+%select countrycode 
+%from countrylanguage 
+%where isofficial 
+%group by  countrycode having count(*)>1
+%\end{verbatim}
+
+%Troisième solution avec agrégat (avec nom du pays): 
+
+%\begin{verbatim}
+%select distinct c.name_country                                                                  
+%from countrylanguage as clang, country as c 
+%where clang.isofficial and clang.countrycode = c.countrycode 
+%group by  c.name_country having count(*)>1; 
+%\end{verbatim}
+
+
+
+\item
+  Quels sont les pays qui n'ont pas de langue officielle ? (49 lignes)
+
+
+\item
+  Quels sont les pays qui comportent au moins deux villes de plus de
+  1 000 000 habitants ? (32 lignes)
+
+
+\item
+  Quelles sont les régions qui ne comportent qu'une seule forme de
+  gouvernement ? (3 lignes)
+
+
+\item
+  Quelles sont les régions où on ne trouve pas de monarchie ? (9 lignes)
+
+
+\item Quels sont les noms des capitales Sud-Américaines ? (14 lignes)
+
+
+
+\item  Quelles sont les régions où on ne trouve pas de monarchie ? (9 lignes)
+
+
+
+\item  Quels sont les pays qui n'ont pas de langue officielle ? (49 lignes)
+
+
+\item  Quels sont les pays dont la seule langue officielle est le français ? (9 lignes)
+
+
+
+\item  Les noms des pays où  le français n'est pas la seule langue officielle. (9 lignes)
+
+
+
+\item  Quelles sont les régions qui ne comportent qu'une seule forme de gouvernement ? (3 lignes)
+
+
+\item  Quelles sont les langues officielles des pays dont la capitale compte plus de 5 000 000 d'habitants ?
+(12 lignes)
+
+
+\item  Quels sont les pays où au moins trois langues sont parlées par plus de $10\%$  de la population ?
+(35 lignes)
+
+
+\item  Quelles sont les régions où il existe deux pays dont les espérances de vie diffèrent par au moins $10$ ans ?
+(16 lignes)
+
+
+\item  Quels sont les pays où  l'anglais et le français sont des \emph{langues officielles} ? (3 lignes)
+
+
+
+  \item Quels sont les pays dont le gouvernement est monarchique (constitutionnelle ou pas) ? (43 lignes)
+
+
+  \item Quelles sont les monarchies d'Europe dont la capitale compte moins d'un million d'habitants ?
+  (8 lignes)
+
+  \item Quelles sont les langues qui ne sont langues officielles d'aucun pays ? (355 lignes)
+
+
+
+
+\end{enumerate}
+
+
+
+
+\end{document}
+
+
+
+

@@ -1,0 +1,251 @@
+%\documentclass[11pt,answers]{exam}
+\documentclass[11pt]{exam}
+\input{tdmacros}
+
+\newcommand{\field}[1]{\mathbb{#1}}
+\newcommand{\R}{\field{R}}
+\newcommand{\C}{\field{C}}
+%\newcommand{\N}{\field{N}}
+%\newcommand{\Z}{\field{Z}}
+\newcommand{\Q}{\field{Q}}
+\newcommand{\EE}{\field{E}}
+\newcommand{\FF}{\field{F}}
+\newcommand{\GG}{\field{G}}
+\renewcommand{\L}{\field{L}}
+
+\newcommand{\G}{{\mathcal G}}
+\newcommand{\e}{{\mathcal E}}
+\newcommand{\F}{{\mathcal F}}
+\newcommand{\Loi}{{\mathcal L}}
+\newcommand{\n}{{\mathcal N}}
+\newcommand{\A}{{\mathcal A}}
+\newcommand{\B}{{\mathcal B}}
+\newcommand{\V}{{\mathcal V}}
+\newcommand{\W}{{\mathcal V}}
+\newcommand{\M}{{\mathcal M}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\CC}{\mathcal{C}}
+\newcommand{\X}{\mathcal{X}}
+
+\newcommand{\set}[1]{\left\{#1\right\}}
+
+\usepackage{fancyvrb}
+
+%\newcommand{\vrai}{\ifcorr \item[$\boxtimes$] \else \item[$\square$] \fi}
+\newcommand{\faux}{\item[$\square$]}
+\newcommand{\vrai}{\item[$\square$]}
+
+\rhead{\textsf{BD6 \\ 2020-2021}} 
+\lhead{{\sf  Examen du 18 juin 2021 \\ 2h \quad \textbf{Documents autorisés : trois feuilles A4 recto-verso et personnelles. Les ordinateurs et les téléphones mobiles sont interdits.}
+%\notd
+}}
+
+\newif\ifcorr
+\corrtrue % commenter pour enlever correction
+
+\renewcommand{\arraystretch}{1.5}
+\newcommand{\sel}[2]{\sigma_{\tt #1}\left(\tt #2\right)}
+\newcommand{\pro}[2]{\pi_{\tt #1}\left(\tt{\tt #2}\right)}
+\newcommand{\join}[3]{\tt{#2}\bowtie_{\tt #1}\tt{#3}}
+
+\begin{document}
+
+
+
+
+%{\bf
+%	Nom~: \hspace{4cm} Prénom~:%\textbf{SUJET A}
+%}
+
+\vspace{2cm}
+
+\noindent Le sujet comprend 3 parties.\\
+
+
+
+\section{Vidéos à la demande (donner les réponses sur le sujet que vous joindrez à votre copie)}
+
+Dans tous les exercices suivants, on fixe une base de données utilisée par un service de streaming
+de séries télévisées. Le service permet aux utilisateurs de regarder les différents épisodes qui
+constituent les séries et éventuellement de noter les épisodes qu'ils ont vus.
+
+
+\medskip
+
+La base de données respecte le schéma ci-dessous, où les clefs primaires sont soulignées et les
+clefs étrangères listées à la suite.
+
+\medskip
+
+\fbox{
+	\begin{minipage}{0.9\textwidth}
+	{\tt
+		serie(\underline{\smash{idS}}, nom, genre, agemin)\\
+		episode(\underline{\smash{idE}}, titre, idS, numero, duree)\\
+		utilisateur(\underline{\smash{pseudo}}, mdp, email, age)\\
+		regarde(\underline{\smash{pseudo, idE}}, note)\\
+	}
+
+	\smallskip
+	FK : {\tt idS} dans {\tt episode} fait référence à {\tt idS} dans {\tt serie} ;
+
+	FK : {\tt pseudo} dans {\tt regarde} fait référence à {\tt pseudo} dans {\tt utilisateur};
+
+	FK : {\tt idE} dans {\tt regarde} fait référence à {\tt idE} dans {\tt episode}.
+	\end{minipage}
+}
+
+\medskip
+
+La table {\tt utilisateur} contient les utilisateurs inscrits sur le service, avec leur
+pseudonyme, mot de passe, adresse e-mail et âge. La table {\tt serie} regroupe les informations sur
+les séries disponibles sur la plateforme : nom, genre et âge minimum recommandé. La table 
+{\tt episode} contient les épisodes de chaque série. Chaque épisode a un titre et un numéro au sein
+de la série dont il fait partie, et on connaît de plus sa durée en minutes. 
+
+Par exemple, la série \emph{The Good Place} est une \emph{comédie} recommandée pour les spectateurs
+de 13 ans et plus. Son épisode numéro 1 est intitulé \emph{Everything Is Fine} et dure 24 minutes.
+
+Finalement, la table {\tt regarde} indique quand l'utilisateur {\tt pseudo} a vu l'épisode {\tt idE}
+et la note qu'il lui a donnée.
+
+\medskip
+
+{\bf Les exercices sont très largement indépendants.}
+
+\subsection*{Exercice 1 : Lecture du schéma relationnel}    
+
+Pour chacune des questions suivantes, écrivez \verb|autorisé| si le schéma permet les situations décrites et \verb|interdit| sinon.
+
+\medskip
+
+\begin{enumerate}[\bf 1)]
+
+\item Deux utilisateurs ont la même adresse email.
+\begin{solutionorbox}[1cm]  1  \end{solutionorbox}
+\item Une série ne contient aucun épisode.
+\begin{solutionorbox}[1cm]  1  \end{solutionorbox}
+\item Un épisode n'a pas de titre.
+\begin{solutionorbox}[1cm]  1  \end{solutionorbox}
+\item Une série a un épisode numéro 2 mais pas d'épisode numéro 1.
+\begin{solutionorbox}[1cm]  1  \end{solutionorbox}
+\item Un utilisateur regarde un épisode d'une série alors qu'il n'a pas l'âge requis.
+\begin{solutionorbox}[1cm]  1  \end{solutionorbox}
+\item Un utilisateur n'a pas de pseudonyme.
+\begin{solutionorbox}[1cm]  1  \end{solutionorbox}
+\end{enumerate}
+
+
+\subsection*{Exercice 2 : création des tables}
+
+
+Pour chacune des questions suivantes, dites quels choix faire (contraintes, types de données, etc.) 
+à la création des tables pour obtenir les comportements voulus.
+
+La syntaxe SQL précise n'est pas obligatoire : indiquez seulement la nature du choix, et les tables
+et attributs concernés.
+
+\medskip
+
+\begin{enumerate}[\bf 1)]
+
+\item Un utilisateur ne peut pas avoir de mot de passe identique à son pseudonyme.
+\begin{solutionorbox}[1cm]  1  \end{solutionorbox}
+\item Les pseudonymes des utilisateurs sont d'une longueur maximum de 25 caractères.
+\begin{solutionorbox}[1cm]  1  \end{solutionorbox}
+\item Le titre et la durée de chaque épisode sont forcément renseignés.
+\begin{solutionorbox}[1cm]  1  \end{solutionorbox}
+\item Une même série ne peut avoir deux épisodes portant le même numéro.
+\begin{solutionorbox}[1cm]  1  \end{solutionorbox}
+\item Lorsqu'une série est retirée du système, tous les épisodes de la série sont automatiquement supprimés.
+\begin{solutionorbox}[1cm]  1  \end{solutionorbox}
+\end{enumerate}
+
+
+
+\medskip
+
+\subsection*{Exercice 3 : requêtes SQL}
+
+Proposez des requêtes SQL permettant d'extraire les informations demandées.
+
+\medskip
+
+
+
+\begin{enumerate}[\bf 1)]
+
+
+\item La liste  des genres de série, sans doublons.
+\begin{solutionorbox}[3cm]  1  \end{solutionorbox}
+\item La liste des utilisateurs qui n'ont pas renseigné d'adresse email.
+\begin{solutionorbox}[3cm]  1  \end{solutionorbox}
+\item Les utilisateurs qui ont regardé un épisode d'une série alors qu'ils n'avaient pas l'âge.
+\begin{solutionorbox}[3cm]  1  \end{solutionorbox}
+\item la liste des séries, avec pour chacune son nom et son nombre total d'épisodes, triée par nombre total d'épisodes croissant.
+\begin{solutionorbox}[3cm]  1  \end{solutionorbox}
+\item Les séries de science fiction qui contiennent au moins 30 épisodes.
+\begin{solutionorbox}[3cm]  1  \end{solutionorbox}
+\item Les utilisateurs qui ont regardé un épisode d'une série alors qu'ils n'ont pas vu l'épisode précédent.
+\begin{solutionorbox}[5cm]  1  \end{solutionorbox}
+\newpage
+\item La liste des séries, avec pour chacune son nom et le titre de son épisode le mieux noté en moyenne.
+\begin{solutionorbox}[5cm]  1  \end{solutionorbox}
+\end{enumerate}
+
+
+\subsection*{Exercice 3 : requêtes SQL}
+
+Proposez des requêtes d'algèbre relationnelle permettant d'extraire les informations demandées.
+
+\medskip
+
+
+
+\begin{enumerate}[\bf 1)]
+
+
+\item Le titre du premier épisode de la série ``Rome''.
+\begin{solutionorbox}[3cm]  1  \end{solutionorbox}
+\item Les utilisateurs qui n'ont jamais attribué la note 0 à un épisode.
+\begin{solutionorbox}[3cm]  1  \end{solutionorbox}
+\item Les utilisateurs (\verb|pseudo|) qui ont vu tous les épisodes de toutes les séries. \\
+(\underline{Indice} : si vous avez compris l'opération algébrique de division, c'est le moment de l'utiliser. Il est également possible d'écrire la requête sans cet opérateur.)
+\begin{solutionorbox}[4cm]  1  \end{solutionorbox}
+\end{enumerate}
+
+\newpage
+
+\section{Modélisation}
+
+Un service de jeux de société en ligne utilise une base de données pour stocker les informations
+sur les jeux, gérer les profils des joueurs et leur permettre d'organiser leurs parties.
+
+Les joueurs peuvent s'inscrire en fournissant un pseudonyme unique, une adresse e-mail et un mot de
+passe, et le système retient la date de leur inscription. Une fois inscrits, les joueurs peuvent
+consulter la liste des jeux disponibles sur le service, où sont renseignées les informations 
+suivantes : titre du jeu, nombre de joueurs minimal et maximal par partie, et texte des règles. Le
+service indique également lorsqu'un jeu est une variante d'un autre jeu, et un même jeu peut avoir
+plusieurs variantes. Les joueurs peuvent indiquer les jeux qu'ils connaissent, et dans ce cas,
+laisser leur avis sous la forme d'un commentaire textuel et d'une note.
+
+Les joueurs peuvent utiliser le service pour organiser leurs parties. Pour chaque partie, on connait
+le jeu utilisé, le joueur qui l'organise, la date à laquelle elle aura lieu, et son statut : 
+`ouverte', `en cours' ou `terminée'. Les joueurs peuvent participer aux parties créées et 
+les organisateurs sont libres de participer ou non à leurs propres parties. Finalement, à la fin de 
+chaque partie, le résultat de chaque participant est enregistré sous la forme d'un classement et
+d'un score.
+
+
+\begin{enumerate}
+\item Proposer une modélisation E/R pour décrire l'activité de ce service de jeux de société en ligne. On précisera les entités, les clefs primaires, les associations, on indiquera pour chaque association les cardinalités.
+\item Proposer une traduction dans le modèle relationnel. On précisera les clefs primaires et
+les contraintes référentielles (clefs étrangères).
+\end{enumerate}
+
+
+
+	
+
+\end{document}
+

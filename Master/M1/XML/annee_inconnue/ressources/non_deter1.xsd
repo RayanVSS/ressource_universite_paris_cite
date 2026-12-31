@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+	<!-- exemple de non-déterminisme -->
+	<xsd:element name="nondeter">
+		<xsd:complexType>
+			<xsd:choice>
+				<xsd:sequence>
+					<xsd:element name="truc"/>
+					<xsd:element name="bidule"/>
+					<xsd:element name="machin" maxOccurs="2"/>
+				</xsd:sequence>
+				<xsd:sequence>
+					<xsd:element name="truc"/>
+				</xsd:sequence>
+			</xsd:choice>
+		</xsd:complexType>
+	</xsd:element>
+</xsd:schema>

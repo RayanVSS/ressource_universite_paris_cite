@@ -1,0 +1,29 @@
+Jean-Baptiste Yunès — Interfaces Graphiques - tp n°3 (Interface dynamique)
+Jean-Baptiste Yunès
+Maître de conférences
+Habilité à diriger des recherches
+20-12
+2019
+Interfaces Graphiques - tp n°3 (Interface dynamique)
+Dynamique et placement…
+Reprenez les applications écrite au
+tp précédent
+et rajoutez les layouts de sorte que le comportement dynamique des interfaces soit le plus proche de l’original (retaillez les fenêtres…).
+Auteur : Jean-Baptiste Yunès
+© 2011—2019 JBY
+Site généré à l'aide
+      de
+webgen
+. Style adapté de
+      « Variant Stream » fourni par
+Andreas Viklund
+.
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/IG/Swing/2015/tp3.html
+
+Liens de la page :
+ : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/IG/Swing/2015/tp3.html
+Jean-Baptiste Yunès : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/IG/index.html
+tp précédent : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/IG/Swing/2015/tp2.html
+webgen : http://webgen.rubyforge.org
+Andreas Viklund : http://andreasviklund.com/

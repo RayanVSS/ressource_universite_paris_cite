@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<!DOCTYPE forum SYSTEM "forum.dtd">
+<forum name="futurum">
+    <message key="B95C4052">
+        <author>Fry</author>
+        <subject>Pff</subject>
+        <date format="dd MMMM yyyy HH:mm:ss z">16 janvier 3025 04:58:09 CET</date>
+        <body>Pfff cours de XML...</body>
+        <replies>
+            <message key="DCC8E395">
+                <author>Leela</author>
+                <date format="dd-MM-yyyy HH:mm:ss">16-01-3025 05:12:17</date>
+                <body>J'y jeterai un oeil</body>
+            </message>
+        </replies>
+    </message>
+    <message key="E6F49EBC">
+        <author>Leela</author>
+        <subject>Once again</subject>
+        <date format="dd-MM-yyyy HH:mm:ss">30-01-3025 07:22:41</date>
+        <body>Ca va devenir sérieux avec les schémas</body>
+        <replies>
+            <message key="41FE5D0D">
+                <author>Bender</author>
+                <date format="dd MMMM yyyy HH:mm:ss z">30 janvier 3025 07:25:12 CET</date>
+                <body>Avec ou sans déterminisme!?</body>
+            </message>
+            <message key="DD3D97D6">
+                <author>Leela</author>
+                <date format="dd-MM-yyyy HH:mm:ss">30-01-3025 07:29:03</date>
+                <body>Déterminisme! mais avec éléments typés...</body>
+                <!--    <replies>
+                        </replies> -->
+            </message>
+        </replies>
+    </message>
+</forum>

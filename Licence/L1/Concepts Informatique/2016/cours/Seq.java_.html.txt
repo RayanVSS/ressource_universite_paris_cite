@@ -1,0 +1,37 @@
+Seq.java
+public
+class
+Seq
+{
+public
+static
+void
+main
+(
+String
+[]
+a
+)
+{
+System
+.
+out
+.
+println
+(
+"Bonjour"
+);
+System
+.
+out
+.
+println
+(
+"Au revoir"
+);
+}
+}
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/CONCEPTS/2016/Seq.java_.html
+
+Liens de la page :

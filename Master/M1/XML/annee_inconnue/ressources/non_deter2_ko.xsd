@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+	<!-- exemple de non-déterminisme (mal détecté par xmllint!?) -->
+	<xsd:element name="nondeter">
+		<xsd:complexType>
+			<xsd:choice>
+				<xsd:element name="bidule">
+					<xsd:complexType>
+						<xsd:sequence>
+							<xsd:element name="machin"/>
+							<xsd:element name="chose"/>
+						</xsd:sequence>
+					</xsd:complexType>
+				</xsd:element>
+				<xsd:element name="bidule"/>
+			</xsd:choice>
+		</xsd:complexType>
+	</xsd:element>
+</xsd:schema>

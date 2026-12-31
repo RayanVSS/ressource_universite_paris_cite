@@ -1,0 +1,64 @@
+/*exercice 1 */
+
+1:b
+
+2:c
+
+3:b
+
+4:d :A=3,B=7,L=[C],X=1.
+
+5:b
+
+
+
+
+
+/*exercice 2 */
+
+
+insert(X,[],[X]).
+insert(X,[Y|R],[X,Y|R]):-X=<Y,!.
+insert(X,[Y|R],[Y|N]):-insert(X,R,N).
+
+tri([],[]).
+tri([X|L],R):-tri(L,R1),insert(X,R1,R).
+
+/* deux solutions possibles pour trie/2 */
+trie(L):-tri(L,L).
+
+trie([]).
+trie([_]).
+trie([X,Y|L]):-X=<Y,trie([Y|L]).
+
+
+intervals([],[]).
+intervals([_],[]).
+intervals([A,B|R],[X|L]):-X is B - A, intervals([B|R],L).
+
+parfaite([]):-!.
+parfaite(L):-trie(L), intervals(L,G), parfaite(G).
+
+
+/* exercice 3 */
+
+1. le reponses a test_cut(X) sont dans l'ordre 
+X=15, 18, 20, 24, 30,36, 40, 48.
+
+2.
+
+a:  
+test_cut(R):-a(X),b(Y),!,c(Z),R is X*Y*Z.  donne 15,18 
+
+b:
+ test_cut(R):-a(X),!,b(Y),c(Z),R is X*Y*Z.   donne 18,20,24 
+
+c:
+ 15,18,30,36 est infaisable
+
+d:
+ test_cut(R):-a(X),b(Y),c(Z),!,R is X*Y*Z.  donne 15,
+comme aussi    test_cut(R):-a(X),b(Y),c(Z),R is X*Y*Z, !. 
+
+
+

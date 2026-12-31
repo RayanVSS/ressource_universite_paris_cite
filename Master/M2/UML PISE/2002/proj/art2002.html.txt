@@ -1,0 +1,28 @@
+Projet DESS ART - JAVA
+Projet Java (DESS ART - Promotion 2002-2003)
+But
+On se propose de r�aliser une application client/serveur �crite en Java
+permettant de synchroniser des r�pertoires � travers le r�seau. Il est donc demand�
+d'�crire l'application cliente et l'application serveur.
+Description
+L'utilisation d'ordinateurs portables comme postes de travail mobiles et
+autonomes pose le probl�me de la coh�rence des donn�es personnelles
+avec celles d'un serveur de donn�es centralis�es.
+L'utilisateur doit alors disposer d'outils permettant � volont� de maintenir la coh�rence de ses diff�rents fichiers et r�pertoires. Une application serveur s'ex�cutant sur le poste central et une application cliente sur le poste d�port� permettent de l'obtenir.
+Un protocole de communication permet entre les deux applications de comparer deux sous-arborescences de fichiers. L'application cliente proposant en retour du dialogue de modifier en cons�quence l'arborescence locale et/ou l'arborescence distante. Par exemple: un fichier manquant sur le serveur sera candidat au transfert du client vers le serveur (et vice-versa). Autre exemple: un fichier modifi� sur le client existant sur le serveur devra �tre propos� au transfert.
+La comparaison des fichiers sera r�duite au minimum: comparaison des dates de derni�re modification.
+Travail
+On se devra de r�aliser par groupe de deux, un serveur et un client en langage Java et utilisant une interface graphique pour le client (pr�sentation des r�pertoires et fichiers, menu de commande, etc). De plus
+un rapport devra �tre fourni, indiquant les choix effectu�s (protocole,
+repr�sentation des donn�es, etc.) Le sujet do�t �tre consid�r� comme un
+"guide" (ne devant pas �tre pris au pied de la lettre); toutefois on se devra
+d'en respecter l'esprit.
+La date de soutenance est d�j� fix�e, pour plus d'informations consultez le secr�tariat.
+L'auteur de cette page est :
+Jean-Baptiste Yunes
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/PROGJAVA/art2002.html
+
+Liens de la page :
+ : http://validator.w3.org/check/referer
+ : http://jigsaw.w3.org/css-validator/

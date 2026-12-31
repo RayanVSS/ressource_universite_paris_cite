@@ -1,0 +1,46 @@
+<?xml version='1.0' encoding="iso-8859-1"?>
+<?xml-stylesheet type="text/css" href="testns6.css"?>
+<document xmlns:html="http://www.w3.org/1999/xhtml">
+<html:script>
+var active = true;
+function changeStyle() {
+  document.styleSheets[0].disabled = active;
+  active = !active;
+}
+function chStyle() {
+  setTimeout(changeStyle,0);
+}
+</html:script>
+<entete>
+  <bascule>
+    <html:form>
+      <html:input type="button" value="Change de style"
+                  onclick="chStyle(); return false;" />
+    </html:form>
+  </bascule>
+  <auteur>Jean-Baptiste Yunès</auteur>
+  <titre>Cours HTML</titre>
+  <description>Vous trouverez ici un cours HTML</description>
+  <motcle>cours</motcle>
+  <motcle>HTML</motcle>
+  <motcle>cours HTML</motcle>
+</entete>
+<corps>
+  <chapitre titre="Les normes">
+    <section titre="HTML 4.01">
+      Il s'agit du document de base.
+    </section>
+    <section titre="XHTML 1.0">
+      Reformulation de HTML 4.01 en XML.
+    </section>
+  </chapitre>
+  <chapitre titre="Le langage">
+    <section titre="L'entête">
+      C'est la balise HEAD
+    </section>
+    <section titre="Le corps">
+      C'est la balise BODY
+    </section>
+  </chapitre>
+</corps>
+</document>

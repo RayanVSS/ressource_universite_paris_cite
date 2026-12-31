@@ -1,0 +1,4 @@
+Rapide historique informatique et ordinateur. 
+Organisation d'un ordinateur. 
+Langages de programmation : langage machine, assembleur, langage évolué. 
+Compilation, interprétation. Styles de programmation

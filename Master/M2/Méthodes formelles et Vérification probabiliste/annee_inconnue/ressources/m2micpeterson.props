@@ -1,0 +1,6 @@
+A [ G (!"CS1"|!"CS2") ]
+
+A [ G (D1=> (F "CS1" ) ) ]
+
+A [ G (D1 =>  (((G F eq1) & (G F !eq1) & (G F eq2) & (G F !eq2)) => (F "CS1")) ) ]
+

@@ -1,0 +1,288 @@
+public class Correction {
+
+    public static void test_arbre1(){
+        Arbre a=new Arbre();
+        a.affiche();
+        System.out.println();
+        a.transforme();
+        a.affiche();
+        System.out.println();
+    }
+    public static void test_arbre2(){
+        Arbre a=new Arbre();
+        a.affiche();
+        System.out.println();
+        a.redresse();
+        a.renomme_suffixe();
+        a.affiche();
+        System.out.println();
+    }
+    
+    public static void test_message(){
+        Message m= Message.build(" salut alors ok ca va bien heuu" + " salut alors ok ca va bien heuu"+ " salut alors ok ca va bien heuu");
+        m.affiche();
+        
+        m.clean(" heuu", " ok", " alors");
+        m.affiche();
+    }
+    
+    public static void f_1a(int [] t) {
+        // il pourrait ne pas y  avoir de valeur impaire dans t
+        // on cherche le premier
+        int imp;
+        int i=0;
+        while (i< t.length && t[i]%2==0 ) i++; // remarquez que l'ordre du test est important : d'abord la longueur !
+        if (i==t.length) System.out.println("pas de solution");
+        else {
+            imp =i;
+            i++;
+            for (; i<t.length; i++) if ((t[i]%2==1) && (t[i]>t[imp])) imp=i;
+            System.out.println("Le plus grand impair de t est : "+t[imp]);
+        }
+    }
+    
+    public static boolean contient (int[] t, int x){
+        for (int i=0;i<t.length;i++) if (t[i]==x) return true;
+        return false;
+    }
+    public static int f_1b(int [] t1, int [] t2) {
+        int rep=0;
+        for (int i=0;i<t1.length;i++) {
+            if (contient(t2,t1[i])) rep++;
+        }
+        return rep;
+    }
+    
+    public static char[] f_1c(char[] ta, char[] tb) {
+        char [] rep =new char [ta.length+tb.length];
+        int i;
+        for (i=0;i< ta.length && i< tb.length; i++) {
+            rep [2*i]=ta[i];
+            rep [2*i+1]=tb[i];
+        }
+        if (i==ta.length) 
+            for (int j=i;j<tb.length;j++) rep[i+j] = tb [j];
+        else for (int j=i;j<ta.length;j++) rep[i+j] = ta [j];
+        return rep;
+    }
+    
+    public static void main(String[] args) {
+        int [] t = {8,2,6,4};
+        f_1a(t);
+        int [] t1 = {3,2,6,6,0};
+        int [] t2 = {8,2,2,6,4};
+        System.out.println( f_1b(t1,t2) );
+        char [] tb={'a','b','c','d'};
+        char [] ta={'x','y'};
+        char [] t_ab= f_1c(ta,tb);
+        for (int i=0;i<t_ab.length;i++) System.out.print(t_ab[i]);
+        System.out.println();
+        
+        int rep=0;
+        for (int i=0;i<4;i++)
+            for (int j=i; j<2*i; j++) rep++;
+        System.out.println(rep);
+        
+        // test_message();
+        // test_arbre1();
+        // test_arbre2();
+
+    }
+
+}
+
+
+
+/********** Exercice 2 */
+
+public class Message {
+    private Cellule tete;
+    private Message(Cellule x) {tete=x;}
+    
+    // build est statique, et tel qu'elle est défini est une méthode qui vient en concurrence avec un constructeur, savoir si c'est maladroit peut-être discuté
+    public static Message build(String m){
+       return new Message(Cellule.build(m));
+    }
+    public void affiche() {
+        if (tete == null) System.out.println("message vide");
+        else tete.affiche();
+    }
+    
+    public boolean deleteOne(Message m) {
+        if (tete==null) return false;
+        if (tete.a_pour_prefixe(m.tete)) 
+        {
+            tete=tete.get_end_cut(m.tete);
+            return true;
+        }
+        return tete.deleteOne(m.tete);
+    }
+    
+    public boolean deleteOne(String m) {
+        return deleteOne(build(m));
+    }
+    
+    public void clean(String ... args) {
+        for (String m:args) cleanAll(m);
+    }
+    private void cleanAll(String m) {
+        while (deleteOne(m)) {}
+    }
+}
+
+
+public class Cellule {
+
+    static Cellule build(String m) {
+        if (m==null || m.equals("")) return null;
+        return new Cellule (m.charAt(0),build(m.substring(1)));
+    }
+    private char x;
+    private Cellule next;
+    
+    public Cellule (char c, Cellule n) {
+        x=c;
+        next=n;
+    }
+    public Cellule (char c) {this(c,null);}
+    
+    void affiche() {
+        System.out.print(x);
+        if (next!=null) next.affiche();
+        else System.out.println();
+    }
+
+    boolean a_pour_prefixe(Cellule aux) {
+        if (aux==null) return true;
+        if (x!=aux.x) return false;
+        if (this.next==null) return (aux.next==null); 
+        return next.a_pour_prefixe(aux.next);
+    }
+
+    // prérequis : la cellule courante ne porte pas m
+    // on répond null si on ne trouve pas
+    Cellule get_begin_cut(Cellule m) {
+        if (next==null) return null; // pas trouvé
+        if (next.a_pour_prefixe(m)) return this;
+        return next.get_begin_cut(m);
+    }
+
+    // cette méthode est appellé sur une cellule qui contient m comme préfixe
+    Cellule get_end_cut(Cellule m) {
+        if (m==null) return this;
+        if (next==null) return null; // y penser ...
+        return next.get_end_cut(m.next); 
+    }
+    // this n'a pas pour préfixe m
+    boolean deleteOne(Cellule m) {
+        Cellule prev=get_begin_cut(m);
+        if (prev != null) {
+            Cellule suite=prev.next.get_end_cut(m);
+            prev.next=suite; return true;
+        }
+        return false;
+    }
+
+ 
+}
+
+/********** Exercice 3 et 4 */
+
+
+public class Data {
+    private int val;
+    private Noeud extremite;
+    public Data(Noeud e) {
+        val=0; extremite=e;
+    }
+    public Data inc_val(){val++;return this;};
+
+    public int getVal() {
+        return val;
+    }
+
+    public Noeud getExtremite() {
+        return extremite;
+    }
+}
+ 
+public class Arbre {
+    private Noeud racine;
+    public void transforme() {
+        if (racine!=null) racine.transforme();
+    }
+    public Arbre(){
+        racine=Noeud.exemple1();
+    }
+    
+    void affiche(){
+        racine.affiche();
+    }
+    void redresse(){
+        if (racine!=null) racine.redresse();
+    }
+    void renomme_suffixe() {
+       if (racine!=null) racine.renomme_suffixe(1); 
+    }
+}
+
+public class Noeud {
+    private int val;
+    private Noeud fils_g, fils_d;
+    
+    private Noeud(int x) {val=x;}
+    private Noeud (int x, Noeud g, Noeud d) {
+        val=x; fils_g=g; fils_d=d;
+    }
+    public void setVal(int x){val=x;}
+    public static Noeud exemple1(){
+        Noeud a_12=new Noeud(12);
+        Noeud a_11=new Noeud(11);
+        Noeud a_10=new Noeud(10, null, a_12);
+        Noeud a_9=new Noeud(9);
+        Noeud a_8=new Noeud(8);
+        Noeud a_7=new Noeud(7,a_10,a_11);
+        Noeud a_6=new Noeud(6,a_8,a_9);
+        Noeud a_5=new Noeud(5,null,a_7);
+        Noeud a_4=new Noeud(4,null,a_6);
+        Noeud a_3=new Noeud(3,null,a_5);
+        Noeud a_2=new Noeud(2,a_4,null);
+        Noeud a_1=new Noeud(1,a_2,a_3);
+        return a_1;           
+    }
+    
+    public Data computeData(){
+        if (fils_g!=null && fils_d!=null) return new Data(this);
+        if (fils_g==null && fils_d==null) return new Data(this);
+        if (fils_g!=null) return fils_g.computeData().inc_val();
+        else return fils_d.computeData().inc_val();
+    }
+
+    void transforme() {
+        Data info = this.computeData();
+        val=info.getVal();
+        Noeud extremite=info.getExtremite();
+        fils_g=extremite.fils_g;
+        fils_d=extremite.fils_d;
+        if (fils_g!=null) {fils_g.transforme(); fils_d.transforme();}
+    }
+    
+    void affiche() {
+        System.out.print(val+" ");
+        if (fils_g!=null) fils_g.affiche();
+        if (fils_d!=null) fils_d.affiche();
+    }
+    void redresse(){
+        if (fils_g ==null) {fils_g=fils_d; fils_d=null;} // ne pas oublier de mettre null à droite ...
+        if (fils_g!=null) fils_g.redresse();
+        if (fils_d!=null) fils_d.redresse();
+    }
+
+    int renomme_suffixe(int x) {
+        if (fils_g!=null) x=fils_g.renomme_suffixe(x);
+        if (fils_d!=null) x=fils_d.renomme_suffixe(x);
+        val=x;
+        return x+1;
+    }
+    
+}

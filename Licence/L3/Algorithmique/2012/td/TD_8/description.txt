@@ -1,0 +1,1 @@
+Tri topo, composantes fortement connexes.

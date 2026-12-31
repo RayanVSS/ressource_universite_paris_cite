@@ -1,0 +1,49 @@
+Exercice 1:
+
+ static void gagne(int a, int b, int c, int d, int e, int f){
+	int p=7*a+5*b+3*d;
+	int q=7*d+5*e+3*f;
+	if (p>q) System.out.println("L'equipe A gagne");
+	    else if (q>p) System.out.println("L'equipe B gagne");
+	    else  System.out.println("match nul");
+    }
+
+
+
+
+Exercice 2:
+
+public static boolean tripletPhytagoricien(int a, int b, int c){
+return (a*a+b*b==c*c||a*a+c*c==b*b||b*b+c*c==a*a);
+
+}
+
+import java.util.Scanner;
+class Triplet{
+    public static int trouveTriplet(int a, int b){
+	int i;
+	for (i=a+1;i<a+b;i++)
+	    if (a*a+b*b==i*i) return i;
+	return 0;
+    }
+public static void main(String[] args){
+    int m,n,p;
+	Scanner sc = new Scanner (System.in);
+	System.out.println("Entrer le premier entier positif: ");
+        n=sc.nextInt();
+        System.out.println("Entrer le deuxième  entier positif: ");
+        m=sc.nextInt();
+        p=trouveTriplet(n,m);
+	if (p==0) 
+	    System.out.println("Aucun triplet Phytagoricien commence par " + n + "," +m); else
+	    System.out.println(n +","+m+","+p+" est un triplet Phytagoricien");
+}
+}
+
+
+Exercice 3)
+
+a b
+a  b
+a   b
+a    b

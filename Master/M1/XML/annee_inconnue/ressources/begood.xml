@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!DOCTYPE gedcom SYSTEM "gedcom.dtd">
+<gedcom>
+  <head>Généalogie de la famille Begood</head>
+  <indi id="I1">
+    <first-name>John</first-name>
+    <last-name>Begood</last-name>
+    <sex>M</sex>
+    <birt>
+      <date>1994-11-15</date>
+      <plac>Paris, France</plac>
+    </birt>
+    <fams idref="F1"/>
+  </indi>
+  <indi id="I2">
+    <first-name>Ada</first-name>
+    <last-name>Begood</last-name>
+    <fams idref="F1"/>
+  </indi>
+  <indi id="I3">
+    <famc idref="F1"/>
+  </indi>
+  <indi id="I4">
+    <last-name>Begood</last-name>
+    <first-name>Lea</first-name>
+    <sex>F</sex>
+    <famc idref="F1"/>
+  </indi>
+  <fam id="F1">
+    <husb idref="I1"/>
+    <wife idref="I2"/>
+    <chil idref="I3"/>
+    <chil idref="I4"/>
+  </fam>
+  <trlr>Mise à jour le 23/01/2117</trlr>
+</gedcom>

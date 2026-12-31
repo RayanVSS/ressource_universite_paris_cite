@@ -1,0 +1,30 @@
+Cours 5: Heuristiques, Monte-Carlo
+Cours 5: Heuristiques, Monte-Carlo
+Video 1
+: Vertex Cover 1/3
+Video 2
+: Vertex Cover 2/3
+Video 3
+: Vertex Cover 3/3
+Video 4
+: Diamètre d'un Graphe
+Video 5
+: Minimum Feedback Arc Set
+Video 6
+: Miller-Rabin (cf
+Wikipedia
+)
+TD 5
+Deadline de rendu: ce soir 23h59
+
+Source : http://fabien.viger.free.fr/oc/cours/5.html
+
+Liens de la page :
+Video 1 : https://youtu.be/UshGLOkKgWw
+Video 2 : https://youtu.be/QSWF35o2IvI
+Video 3 : https://youtu.be/paED31ZH9xc
+Video 4 : https://youtu.be/9E6rooXqbBs
+Video 5 : https://youtu.be/fxSKNaMGdxA
+Video 6 : https://youtu.be/RQi-4W3jk9I
+Wikipedia : https://fr.wikipedia.org/wiki/Test_de_primalit%C3%A9_de_Miller-Rabin
+TD 5 : http://fabien.viger.free.fr/oc/td5

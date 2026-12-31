@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+
+	<xsd:complexType name="Base">
+		<xsd:sequence>
+				<xsd:element name="integer" type="xsd:integer"/>
+		</xsd:sequence>
+	</xsd:complexType>
+		
+	<xsd:complexType name="Restriction">
+		<xsd:complexContent>
+			<xsd:restriction base="Base">
+				<xsd:sequence>
+					<xsd:element name="integer" type="xsd:nonNegativeInteger"/>
+				</xsd:sequence>
+			</xsd:restriction>
+		</xsd:complexContent>
+	</xsd:complexType>
+
+	<!--(..)-->
+
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	<xsd:complexType name="Number">
+		<xsd:choice>
+			<xsd:element name="integer" type="xsd:integer"/>
+			<xsd:element name="float"   type="xsd:float"/>
+			<xsd:element name="double"  type="xsd:double"/>
+		</xsd:choice>
+	</xsd:complexType>
+	
+	<xsd:complexType name="Float">
+		<xsd:complexContent>
+			<xsd:restriction base="Number">
+				<xsd:choice>
+					<!-- suppression de l'élément integer -->
+					<xsd:element name="float"   type="xsd:float"/>
+					<xsd:element name="double"  type="xsd:double"/>
+				</xsd:choice>
+			</xsd:restriction>
+		</xsd:complexContent>
+	</xsd:complexType>
+
+	<xsd:element name="numbers">
+		<xsd:complexType>
+			<xsd:sequence maxOccurs="unbounded">
+				<xsd:element name="number" type="Number"/>
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+	
+</xsd:schema>

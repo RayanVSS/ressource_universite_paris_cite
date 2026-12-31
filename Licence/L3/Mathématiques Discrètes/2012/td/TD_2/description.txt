@@ -1,0 +1,4 @@
+Série formelle
+Résolution de récurrences
+Forme close 
+Série génératrice

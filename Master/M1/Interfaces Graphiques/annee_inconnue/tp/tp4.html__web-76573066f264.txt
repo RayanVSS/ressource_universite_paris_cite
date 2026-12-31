@@ -1,0 +1,48 @@
+Travaux Pratiques n°4 Interfaces Graphiques Master 1
+Interfaces Graphiques - Master 1
+Travaux pratiques n°4
+Auteurs: Vincent Padovani, Jean-Baptiste Yunès
+But du TP
+Dans ce TP nous réalisons une implémentation des fonctions annuler/rétablir (undo/redo) sur un composant texte.
+Ce sujet est prévu pour durer deux séances.
+Un mini-éditeur de texte
+1) Créer une fenêtre contenant un champ de saisie de texte (
+JTextArea
+) en utilisant les conteneurs appropriés.
+2) Munir la fenêtre d'une barre d'outils, permettant à l'utilisateur de réaliser les actions suivantes sur le texte :
+copier
+vers le presse-papier, une portion de texte sélectionnée à l'aide de la souris.
+couper
+, qui réalise la même action en supprimant la portion de texte sélectionnée.
+coller
+, permettant
+d'insérer à l'endroit où se trouve le curseur le contenu du
+presse-papier, lorsque celui-ci contient une chaîne de caractères.
+Ces trois opérations, comme les suivantes, seront implémentées en utilisant des
+Action
+.
+3) Implémenter les actions suivantes portant sur la zone de saisie de texte (
+voir ici
+)
+annuler
+(undo)
+rétablir
+(redo)
+On pourra utiliser un gestionnaire de type
+UndoManager
+et implémenter les méthodes vues en cours.
+4) Ajoutez les fonctionnalités suivantes
+Création d'un nouveau fichier texte
+Sauvegarde sous un nouveau nom
+Chargement d'un fichier
+Pour certaines de ces fonctionnalités on pourra utiliser des boites de dialogue intermédiaires.
+On pourra associer des icônes et des raccourcis clavier aux
+actions, on pourra aussi construire des menus, et des menus contextuels...
+Exemples d'icônes :
+.
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/TP4/tp4.html
+
+Liens de la page :
+Action : http://java.sun.com/docs/books/tutorial/uiswing/misc/action.html
+voir ici : http://java.sun.com/docs/books/tutorial/uiswing/components/generaltext.html

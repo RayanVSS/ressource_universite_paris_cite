@@ -1,0 +1,33 @@
+Organisation LO6 pour l'année universitaire 2012-2013
+
+
+Cours : Le responsable du cours est Peter Habermehl (adresse e-mail Peter.Habermehl(at)liafa.univ-paris-diderot.fr, Bureau 417, Bâtiment Sophie Germain). L'enseignement a lieu au deuxième semestre. Début 30 janvier. L'horaire du cours est le suivant : 
+
+
+Jour	              Heure	          Salle
+
+Mercredi	      8h30	          Amphi 4C
+
+TD/TP : Les TDs commencent la semaine du 28 janvier 2013. 
+
+
+Evaluation : Il y aura 4 devoirs à la maison obligatoires distribués et à rendre pendant le cours.
+
+DM1: distribué le 13/02 et à rendre le 20/02
+DM 2: distribué le 06/03 et à rendre le 13/03
+DM 3: distribué le 27/03 et à rendre le 03/04
+DM 4: distribué le 17/04 et à rendre le 24/04
+
+
+La note de la première session est calculée comme:
+
+Si DM >=10, alors Note = 1/2 note partiel + 1/2 examen final, sinon Note = 1/4 DM + 3/8 note partiel + 3/8 note examen.
+
+Le partiel et l'exament sont obligatoires. La note de la deuxième session est calculé comme max(examen de rattrapage, 1/2 partiel + 1/2 examen de rattrapage).
+
+Pendant le partiel et les examens, les étudiants auront droit uniquement à la consultation de deux feuilles A4 recto-verso manuscrites et strictement personnelles. Tous les autres documents ne seront pas autorisés.
+
+
+Partiel mi-mars 
+
+[Source](http://www.liafa.univ-paris-diderot.fr/~haberm/cours/logique/index.html)

@@ -1,0 +1,1784 @@
+Cours Internet - Cours FTP
+Le service FTP
+Le protocole
+Le mod�le client-serveur
+Les commandes
+Les r�ponses
+Le service de transfert anonyme
+Le d�mon ftpd standard
+Le fichier ftpusers
+Le d�mon ftpd de l'Universit� Washington
+Le fichier ftpservers
+Le fichier ftphosts
+Le fichier ftpconversions
+Le fichier ftpaccess
+Le fichier ftpgroups
+Les
+cookies
+Les invit�s (guest)
+Les utilitaires
+Le d�mon ProFTPD
+Bibliographie
+L'auteur de cette page est :
+Jean-Baptiste Yun�s
+Le protocole
+Le protocole de transfert de fichier est d�crit par la
+RFC 959
+. Deux extensions sont propos�es
+:
+la
+s�curit�
+l'
+internationalisation
+Le mod�le
+client-serveur
+Le mod�le classique de communication entre un client FTP et un serveur FTP
+(d'autres mod�les sont possibles) utilise deux concepts :
+PI
+l'interpr�te du protocole (Protocol Interpreter)
+DTP
+le processus de transfert (Data Transfer Process)
+lesquels communiquent selon le sch�ma suivant :
+La liaison de commande v�hicule les commandes d�finies par le protocole (plus
+celles propres aux extensions propos�es par l'impl�mentation courante du
+serveur). Y circulent aussi les r�ponses � ces m�mes commandes.
+La liaison de donn�es transporte les donn�es proprement dites, c'est-�-dire
+le contenu des objets � �changer.
+Les commandes du protocole
+Les commandes standard de la liaison de commande sont regroup�es en
+diff�rentes cat�gories :
+Les commandes de contr�le d'acc�s :
+USER
+identification de l'utilisateur
+PASS
+mot de passe de l'utilisateur
+ACCT
+identification suppl�mentaire
+CWD
+permet � l'utilisateur de se positionner dans la hi�rarchie du
+            serveur
+CDUP
+commande g�n�rique permettant de
+remonter
+dans
+            l'arborescence
+SMNT
+demande le montage d'une nouvelle structure de donn�es
+REIN
+r�initialise la communication � l'�tat primitif de
+          connection
+QUIT
+termine la session
+Les commandes de param�trage des transferts :
+PORT
+d�clare le point de connection client de la liaison de
+          donn�es
+PASV
+permet de
+renverser
+le comportement du serveur sur la
+            liaison de donn�es (serveur passif)
+TYPE
+permet de contr�ler le format de repr�sentation utilis� pour les
+            �changes
+STRU
+permet de contr�ler la structure des fichiers �chang�s
+MODE
+permet de contr�ler le mode d'�change des donn�es
+Les commandes de service :
+RETR
+active le tranfert du contenu d'un fichier � travers la liaison
+            de donn�es du serveur vers le client
+STOR
+active le transfert du contenu d'un fichier � travers la liaison
+            de donn�es du client vers le serveur
+STOU
+comme
+STOR
+mais l'�criture est
+            r�alis�e dans un fichier de nom unique  attribu� par le
+          serveur
+APPE
+comme
+STOR
+mais les �critures sont
+            r�alis�es en fin du fichier s'il existe d�j�
+ALLO
+permet de demander au serveur s'il est possible de r�server de
+            la place avant d'envoyer des donn�es
+REST
+permet de reprendre un transfert sur un point de reprise
+RNFR
+permet de renommer un fichier en pr�cisant l'ancien nom (cette
+            commande fonctionne avec
+RNTO
+)
+RNTO
+permet de renommer un fichier en pr�cisant le nouveau nom (cette
+            commande fonctionne avec
+RNFR
+)
+ABOR
+permet de demander l'arr�t imm�diat d'un service en cours
+DELE
+permet la suppression d'un fichier sur le serveur
+RMD
+permet la suppression d'un r�pertoire sur le serveur
+MKD
+permet la cr�ation d'un r�pertoire sur le serveur
+PWD
+interroge le serveur pour conna�tre son r�pertoire courant
+LIST
+permet de consulter la liste des fichiers d'un r�pertoire du
+            serveur. Le format des donn�es renvoy�es n'est pas normalis�, car
+            cette commande est libre d'impl�mentation. Son usage est donc
+            r�serv� aux humains
+NLST
+permet de consulter la liste des fichiers d'un r�pertoire du
+            serveur. Le format des donn�es est normalis�, ce qui permet � un
+            programme client de r�aliser des traitements automatiques de la
+            r�ponse
+SITE
+cette commande permet de r�aliser des op�rations sp�cifiques au
+            serveur et dont l'usage n'est pas consid�r� comme suffisament
+universel
+puor appara�tre dans la sp�cification du
+            protocole
+SYST
+permet d'obtenir des informations sur le syst�me h�te
+STAT
+permet d'obtenir des informations sur un transfert en cours
+            (s'il y en a un), sur l'�tat du serveur ou sur un fichier
+            particulier
+HELP
+permet d'obtenir de l'aide sur les commandes implant�es sur le
+            serveur.
+NOOP
+cette commande ne fait que demander au serveur de r�pondre
+            positivement
+Un serveur minimal do�t impl�menter les commandes suivantes :
+TYPE
+,
+MODE
+,
+USER
+,
+QUIT
+,
+PORT
+,
+STRU
+,
+RETR
+,
+STOR
+et
+NOOP
+.
+Les r�ponses
+Chaque commande du protocole re�oit en retour une r�ponse. Celle-ci est
+constitu�e d'un code de trois chiffres (code de retour
+xyz
+), suivit d'un caract�re d'espacement puis d'une
+ligne de texte � caract�re informationnel. Il est possible que le texte soit
+constitu� de plusieurs lignes; dans ce cas le caract�re d'espacement doit �tre
+remplac� par un tiret, et la lecture est termin�e par une ligne pr�sentant le
+m�me code de retour suivi d'un caract�re d'espacement puis de la derni�re
+ligne. Par exemple :
+100-Ceci est la premi�re ligne.
+Vous avez l� la seconde.
+  333 la troisi�me (attention le serveur y a ajout� des caract�res pour �viter trop de confusion...)
+100 et la quatri�me et derni�re.
+Le code de retour a une s�mantique particuli�re, le premier chiffre
+x
+peut prendre cinq valeurs diff�rentes :
+1yz
+: r�ponse positive et
+  pr�liminaire
+l'op�ration demand�e est initi�e, mais il faut attendre une r�ponse
+      d�finitive  pour proc�der � une autre commande
+2yz
+: r�ponse positive et d�finitive
+l'op�ration en question s'est normallement termin�e
+3yz
+: r�ponse positive et
+  interm�diaire
+l'op�ration a �t� accept�e, mais ne peut-�tre r�alis�e par manque
+      d'information. L'utilisateur doit alors y r�pondre en envoyant une autre
+      commande. Ce type de r�ponse est utilis� avec les commandes group�es (ex
+      :
+RNFR
+et
+RNTO
+4yz
+: r�ponse n�gative et temporaire
+l'op�ration a �chou�e mais les causes sont temporaires et
+      l'utilisateur est encourag� � recommencer
+5yz
+: r�ponse n�gative et d�finitive
+l'op�ration a �chou�e et les causes de cet �chec sont permanentes.
+      L'utilisateur ne doit pas tenter de recommencer la s�quence ayant
+      conduit � cet �chec � l'identique
+Le second chiffre
+y
+a la signification
+suivante :
+x0z
+: syntaxe
+r�ponses relatives aux erreurs de syntaxe, ou � des commandes
+      syntaxiquement correctes mais n'�tant pas repr�sent�es dans les autres
+      cat�gories fonctionnelles
+x1z
+: information
+r�ponses relatives � des requ�tes informationnelles
+x2z
+: connexion
+r�ponses relatives  � des commandes de contr�le des liaisons
+x3z
+: contr�le d'acc�s
+r�ponses relatives aux processus d'identification
+x4z
+: non sp�cifi�
+x5z
+: syst�me de fichier
+r�ponses relatives aux op�rations r�alis�es sur le syst�me de
+    fichier
+Le troisi�me chiffre
+z
+est un simple
+raffinement s�mantique du second.
+Le service de transfert
+anonyme
+Voici un exemple de session ftp anonyme :
+$
+ftp
+machine.domaine
+Connected to
+machine.domaine
+220-
+220-        Bienvenue sur le serveur FTP de notre organisation
+220-
+220-
+220
+machine.domaine
+FTP server ready.
+Name (
+votre machine
+:
+votre login
+):
+ftp
+331 Guest login ok, send your complete e-mail address as password.
+Password:
+tapez votre adresse �lectronique
+Ce qui suit est la banni�re
+230-
+230-        Bienvenue ftp ([unknown]) !
+230-
+230-        Vous �tes connect� sur
+machine.domaine
+depuis
+votremachine.domaine
+.
+230-        Il y a actuellement 1 utilisateur(s) de ce service.
+230-
+230-        Note : Aucun abus ne sera tol�r�.
+230-        
+230-En cas de probl�me, contactez ftp-admin@
+machine.domaine
+230-
+Ce qui suit est probablement un message
+230-
+230-        Il n'y a pas encore grand-chose ici...
+230-
+230-
+230 User ftp logged in.  Access restrictions apply.
+On tente de lire le r�pertoire principal
+ftp>
+dir
+200 PORT command successful.
+150 Opening ASCII mode data connection for /bin/ls.
+total 16
+-rw-r--r--   1 cheval        42 Sep 13  1999 .message
+d--x--x--x   2 cheval       512 Sep 13  1999 bin
+d--x--x--x   2 cheval       512 Sep 13  1999 dev
+d--x--x--x   3 cheval       512 Sep 13  1999 etc
+lrwxrwxrwx   1 cheval         7 Sep 13  1999 lib -> usr/lib
+dr-xr-xr-x   3 ftp          512 Oct 19 09:47 pub
+drwxr-x---   2 chile        512 Oct 12 18:23 pub2
+d--x--x--x   4 cheval       512 Oct 12 15:23 usr
+226 Transfer complete.
+427 bytes received in 0,0073 seconds (57,34 Kbytes/s)
+On tente de se d�placer dans le r�pertoire /etc
+ftp>
+cd etc
+250 CWD command successful.
+On tente de r�cup�rer le contenu du fichier des mots de passe
+ftp>
+get passwd
+200 PORT command successful.
+550 /etc/passwd is marked unretrievable
+On tente de se d�placer dans le r�pertoire /pub2
+ftp>
+cd pub2
+550 pub2: Permission denied.
+On tente de se d�placer dans le r�pertoire /pub
+ftp>
+cd /pub
+Ce qui suit est un message
+250-
+250-        Pour l'instant, pas grand chose...
+250-
+250-
+Le serveur nous informe de l'existence d'un fichier � lire
+250-Please read the file README
+250-  it was last modified on Thu Oct 19 09:47:46 2000 - 0 days ago
+250 CWD command successful.
+COnsultons la liste des fichiers et r�pertoires
+ftp>
+dir
+200 PORT command successful.
+150 Opening ASCII mode data connection for /bin/ls.
+total 8
+-rw-r--r--   1 cheval        38 Sep 13  1999 .message
+-rw-r--r--   1 ftp           33 Oct 19 09:47 README
+-rw-r--r--   1 cheval        13 Oct 12 17:31 essai
+drwxrwxrwx   2 ftp          512 Oct 19 12:45 up-load
+226 Transfer complete.
+223 bytes received in 0,007 seconds (30,91 Kbytes/s)
+Essayons de lire le fichier en question en mode compress�
+ftp>
+get README.gz
+200 PORT command successful.
+550 This is a BINARY file, using ASCII mode to transfer will corrupt it.
+Le serveur nous encourage � utiliser le mode de transfert binaire
+ftp>
+bi
+200 Type set to I.
+ftp>
+get README.gz
+200 PORT command successful.
+150 Opening BINARY mode data connection for /bin/gzip.
+226 Transfer complete.
+local: README.gz remote: README.gz
+60 bytes received in 0,069 seconds (0,85 Kbytes/s)
+Essayons de d�poser un fichier
+ftp>
+put README.gz
+200 PORT command successful.
+553 README.gz: Permission denied on server. (Upload)
+Essayons de le faire dans le r�pertoire de d�pot
+ftp>
+cd up-load
+250 CWD command successful.
+ftp>
+dir
+200 PORT command successful.
+150 Opening ASCII mode data connection for /bin/ls.
+total 10
+-rw-r--r--   1 cheval         0 Oct 19 12:45 .notar
+----------   1 ftp           52 Oct 19 11:15 bibop
+----------   1 ftp           52 Oct 19 10:56 essai
+----------   1 ftp           52 Oct 19 11:06 momo
+----------   1 ftp           52 Oct 19 11:01 toto
+----------   1 ftp           52 Oct 19 11:03 tutu
+226 Transfer complete.
+320 bytes received in 0,0049 seconds (63,28 Kbytes/s)
+Essayons de le d�poser avec un nom bizarre
+ftp>
+put README.gz .bidule
+200 PORT command successful.
+550-Votre syntaxe est plut�t douteuse...
+550 .bidule: Permission denied on server. (Filename (deny))
+Essayons d'�craser un fichier existant
+ftp>
+put README.gz essai
+200 PORT command successful.
+553 essai: Permission denied on server. (Overwrite)
+Essayons de le d�poser (attention il n'y a pas de d�compression)
+ftp>
+put README.gz readme
+200 PORT command successful.
+150 Opening BINARY mode data connection for readme.
+226 Transfer complete.
+local: README.gz remote: readme
+60 bytes sent in 0,022 seconds (2,65 Kbytes/s)
+Voyons voir
+ftp>
+dir
+200 PORT command successful.
+150 Opening ASCII mode data connection for /bin/ls.
+total 12
+-rw-r--r--   1 cheval         0 Oct 19 12:45 .notar
+----------   1 ftp           52 Oct 19 11:15 bibop
+----------   1 ftp           52 Oct 19 10:56 essai
+----------   1 ftp           52 Oct 19 11:06 momo
+----------   1 ftp           60 Oct 19 13:26 readme
+----------   1 ftp           52 Oct 19 11:01 toto
+----------   1 ftp           52 Oct 19 11:03 tutu
+226 Transfer complete.
+373 bytes received in 0,0062 seconds (58,95 Kbytes/s)
+Essayons maintenant d'acquerir des droits �tendus
+ftp>
+quote site group test
+200 Request for access to group test accepted.
+ftp>
+quote site gpass
+mot-de-passe
+200 Group access enabled.
+Voyons voir /pub2 encore une fois
+ftp>
+cd /pub2
+250 CWD command successful.
+ftp>
+quit
+221-You have transferred 120 bytes in 2 files.
+221-Total traffic for this session was
+xxxx
+bytes in
+x
+transfers.
+221-Thank you for using the FTP service on
+machine.domaine
+.
+221 Goodbye.
+Le d�mon ftpd standard
+Les syst�mes Unix sont g�n�ralement livr�s avec un d�mon de service FTP par
+d�faut. Celui-ci est habituellement nomm�
+ftpd
+ou
+in.ftpd
+. Il est activ� en ajoutant la ligne suivante
+dans le fichier
+inetd.conf
+contenant la configuration du super-d�mon
+inetd
+:
+ftp    stream  tcp     nowait  root    /usr/sbin/in.ftpd       in.ftpd
+Cette ligne est parfois pr�sente mais comment�e par la pr�sence du
+caract�re # en premi�re colonne, auquel cas il suffit de le retirer et forcer
+le super-d�mon
+inetd
+� lire sa nouvelle configuration
+en lui d�livrant le signal
+SIGHUP
+.
+Ce d�mon peut �tre utilis� pour fournir un acc�s anonyme au service :
+c'est-�-dire un acc�s ouvert � des utilisateurs distants ne disposant pas
+obligatoirement d'un compte r�gulier sur le syst�me.
+Pour cela il suffit d'effectuer quelques param�trages :
+tout d'abord cr�er un utilisateur d'identit�
+ftp
+dans la base de donn�es des utilisateurs du
+    syst�me (
+/etc/passwd
+). Cet utilisateur permet alors de
+    s'identifier soit comme
+ftp
+, soit comme
+anonymous
+(le mot de passe peut a-priori
+    �tre n'importe quelle chaine de caract�res mais il est recommand� de
+    donner son adresse �lectronique). Il ne faut pas cr�er de compte
+anonymous
+, le compte
+ftp
+active la fonctionnalit� anonyme du d�mon
+    permettant de s'y connecter par les deux identifications
+ftp
+ou
+anonymous
+.
+Un exemple :
+ftp:x:
+uid
+:
+gid
+:FTP Daemon:/bebopalula/ftp:/bin/false
+Pr�voir par ailleurs un
+groupe
+sp�cial pour cet
+    utilisateur. Le r�pertoire principal
+/bebopalula/ftp
+sera la racine prot�g�e (par un appel
+    �
+chroot()
+) de l'arborescence anonyme. D'autre
+    part il est recommand� de lui attribuer un mot de passe
+impossible
+ainsi qu'un
+shell stupide
+(ici
+/bin/false
+), de fa�on � rendre ce compte
+  inutilisable.
+cr�er un alias de courrier permettant � tout un chacun de correspondre
+    avec la personne physique charg�e de la maintenance de l'arborescence
+    anonyme. Il suffit pour cela de rajouter la ligne qui suit dans le fichier
+    syst�me
+aliases
+:
+ftp-admin:
+utilisateur
+@
+machine
+puis d'ex�cuter la commande
+newaliases
+cr�er le r�pertoire racine de l'arborescence anonyme (ici
+/bebopalula/ftp
+), en rendre propri�taire le
+    superutilisateur, puis prot�ger l'acc�s � ce r�pertoire en
+positionnant
+les droits
+r-xr-xr-x
+cr�er un certain nombre de sous-r�pertoires n�cessaires au bon
+    fonctionnement du d�mon qui sera confin� dans cette partie du syst�me de
+    fichiers :
+.../ftp/bin
+en rendre propri�taire le superutilisateur, positionner les droits
+--x--x--x
+et y d�poser un copie de
+          l'ex�cutable
+/bin/ls
+rendu propri�t� du
+          superutilisateur et prot�g� par les droits
+--x--x--x
+.../ftp/usr/lib
+en rendre propri�taire le supertutilisateur, positionner les
+          droits
+--x--x--x
+et y d�poser une
+          copie des biblioth�ques partag�es n�cessaires au bon fonctionnement
+          des diverses commandes du r�pertoire bin ainsi que du d�mon ftpd
+          lui-m�me. Pour Solaris il est recommand� d'y placer les copies de
+          biblioth�ques
+ld.so.1
+,
+libc.so.1
+,
+libdl.so.1
+,
+libmp.so.1
+,
+libnsl.so.1
+,
+libsocket.so.1
+,
+nss_compat.so.1
+,
+nss_dns.so.1
+,
+nss_files.so.1
+,
+nss_nis.so.1
+,
+nss_nisplus.so.1
+,
+nss_xfn.so.1
+,
+straddr.so
+et
+straddr.so.2
+.
+.../ftp/etc
+en rendre propri�taire le superutilisateur, positionner les droits
+--x--x--x
+et y d�poser une copie des
+          fichiers
+/etc/passwd
+et
+/etc/group
+(le syst�me Solaris recommande
+          aussi une copie du fichier
+/etc/netconfig
+). Ces fichiers doivent �tre
+          propri�t� du superutilisateur et prot�g�s par
+r--r--r--
+.
+Une pr�caution suppl�mentaire s'impose : modifier
+          chaque ligne des fichiers
+.../ftp/etc/passwd
+et
+.../ftp/etc/group
+de fa�on a
+maquiller
+les v�ritables utilisateurs du syst�me. Purger aussi ces fichiers
+          des identit�s superflues
+.../ftp/pub
+ce r�pertoire est la
+v�ritable
+racine de l'arborescence
+          des donn�es publiques. � partir d'ici c'est � vous de choisir les
+          propri�t�s et acc�s des diff�rents fichiers et r�pertoires. Sachant
+          que le d�mon utilisera comme propri�taire effectif du processus
+          l'incarnant l'identification de l'utilisateur
+ftp
+.../ftp/dev
+ce r�pertoire n'est pas obligatoire mais sur certains syst�mes il
+          est n�cessaire d'y faire figurer qulques p�riph�riques. Solaris
+          recommande d'y placer une
+copie
+(obtenue en utilisant
+mknod
+) des
+          p�riph�riques suivants :
+/dev/zero
+,
+/dev/tcp
+,
+/dev/udp
+et
+/dev/ticotsord
+Bien entendu � partir de l� quelques possibilit�s sont offertes. Il est
+possible d'autoriser ou d'interdire de d�poser (upload) des fichiers, de
+consulter librement certains r�pertoires, voire m�me de cr�er des utilisateurs
+fictifs.
+Il est possible d'interdire la connexion ftp pour certains utilisateurs
+critiques
+, pour cela il suffit de cr�er le fichier
+/etc/ftpusers
+et d'y faire
+appara�tre les
+logins
+interdits (ex :
+root
+).
+Le fichier
+ftpusers
+Le fichier
+/etc/ftpusers
+est utilis� afin
+d'interdire tout acc�s au service ftp aux utilisateurs sensibles. Il suffit
+donc d'y faire figurer entre autres les comptes d'administration syst�me. Par
+exemple :
+root
+daemon
+bin
+sys
+adm
+lp
+smtp
+uucp
+nuucp
+listen
+nobody
+noaccess
+nobody4
+majordom
+www
+postgres
+pop
+Le d�mon ftpd de l'Universit� Washington de
+Saint-Louis
+� l'origine d�velopp� � l'Universit�
+Washington de Saint-Louis
+ce produit n'y est
+plus support�, c'est maintenant un
+groupe de
+d�veloppeurs
+ind�pendants qui s'en chargent. C'est un produit de
+rempla�ement du d�mon standard dont les fonctionnalit�s ne permettent pas une
+v�ritable gestion de service anonyme
+grand public
+. La version
+courante (au moment de la r�daction de ce document est la 2.6.2.
+Le d�mon
+wu-ftpd
+permet
+de r�aliser des contr�les d'acc�s plus fins en
+classant
+les
+utilisateurs anonymes selon divers crit�res et en autorisant ou interdisant
+certaines fonctionnalit�s � partir de ces classes. D'autre part des traces de
+session plus �volu�es sont possibles, ainsi que des compressions ou
+d�compressions
+� la vol�e
+.
+La configuration de base est strictement identique � celle du d�mon
+standard. Nous ne nous attacherons donc � ne d�crire que les points
+divergents.
+Le fichier
+ftpservers
+Le fichier de configuration
+ftpservers
+permet de cr�er des serveurs virtuels tr�s
+similaires � ce que l'on peut obtenir avec un serveur Web Apache.
+Le fichier
+ftphosts
+Outre le contr�le d'acc�s r�alis� par l'interm�diaire du fichier
+/etc/ftpusers
+, il est possible
+d'autoriser ou interdire explicitement le service ftp en contr�lant l'acc�s �
+partir de la machine cliente :
+/etc/ftphosts
+.
+Deux directives sont utilisables :
+allow
+la syntaxe � respecter est
+allow <
+utilisateur>
+<
+adresse
+> [<
+adresse
+>...]
+. Cela autorise explicitement
+      l'utilisateur indiqu� � se connecter depuis les adresses pr�cis�es.
+Les adresses peuvent �tre pr�c�d�es du caract�re
+!
+pour indiquer une n�gation. D'autre part le
+      caract�re
+*
+est utilisable en tant que
+      joker. Par exemple :
+allow toto !*.com
+autorise l'utilisateur
+toto
+� se
+      connecter depuis n'importe quelle machine ne se trouvant pas dans le
+      domaine commercial
+deny
+la syntaxe � respecter est
+deny <
+utilisateur>
+<
+adresse
+> [<
+adresse
+>...]
+. Cela interdit explicitement �
+      l'utilisateur indiqu� de se connecter depuis les adresses pr�cis�es.
+Par exemple :
+deny bidule *
+deny * *.com
+interdit tout acc�s au service �
+bidule
+et  ce d'o�  qu'il  vienne  ainsi qu'�  n'importe  quel utilisateur en
+      provenance du domaine commercial.
+Divers raffinement sont possibles : filtrer � l'aide du masque de
+sous-r�seau ou d'adresses IP. L'ordre apparition des directives est
+significatif et naturel, on applique les r�gles dans l'ordre d'apparition.
+Donc :
+allow toto *
+deny toto ga.bu.zo.meu
+autorise
+toto
+� se connecter depuis n'importe
+quelle machine sauf
+ga.bu.zo.meu
+. Alors que
+:
+deny toto ga.bu.zo.meu
+allow toto *
+autorise toto � se connecter depuis n'importe quel endroit.
+Le fichier
+ftpconversions
+Cette fonctionnalit� assez m�connue permet aux utilisateurs de r�aliser des
+compressions ou d�compressions � la vol�e des donn�es � t�l�charger.
+Plut�t que d'offrir les m�mes donn�es compress�es sous divers formats afin
+que les utilisateurs �conomisent du temps lors des transferts, il est possible
+d'�conomiser de la place sur le serveur en n'offrant qu'un exemplaire de base
+tout en permettant aux clients de choisir son format pr�f�r� de
+compression.
+C'est le r�le du fichier
+/etc/ftpconversions
+, qui contient des lignes au format
+suivant :
+pa
+:
+sa
+:
+pc
+:
+sc
+:
+cmd
+:
+type
+:
+options
+:
+description
+o� :
+pa
+d�signe un pr�fixe � rechercher dans le nom du fichier du serveur
+sa
+d�signe un suffixe � rechercher dans le nom du fichier du serveur
+pc
+d�signe un pr�fixe � rechercher dans le nom du fichier indiqu� par le
+      client
+sc
+d�signe un suffixe � rechercher dans le nom du fichier indiqu� par le
+      client
+cmd
+d�signe l'action � r�aliser par le serveur (lire plus bas)
+type
+d�signe le type des objets sur lesquels l'action est r�alisable, Les
+      valeurs possibles sont une combinaison de
+T_REG
+,
+T_DIR
+et
+T_ASCII
+options
+d�signe de fa�on g�n�rique l'action effectivement r�alis�e. Les
+      valeurs possibles sont une combinaison de
+O_COMPRESS
+,
+O_TAR
+,
+O_UNCOMPRESS
+et
+O_UNTAR
+description
+message informationnel � des fins de tracage
+Voici un exemple :
+:.gz: :  :/bin/gzip -cd %s:T_REG|T_ASCII:O_UNCOMPRESS:GUNZIP
+ :   : :.gz:/bin/gzip -9 -c %s:T_REG:O_COMPRESS:GZIP
+ :   : :.tar:/bin/tar -c -f - %s:T_REG|T_DIR:O_TAR:TAR
+ :   : :.tar.gz:/bin/tar -c -z -f - %s:T_REG|T_DIR:O_COMPRESS|O_TAR:TAR+GZIP
+La premi�re ligne indique que si l'utilisateur � demand� le transfert du
+fichier
+fic
+alors que n'existe sur l'archive que le
+fichier
+fic.gz
+, le serveur d�compressera ce dernier
+� la vol�e
+.
+On d�vine ais�ment ce que permet la deuxi�me ligne : une compression
+automatique pour un fichier non compress� de l'archive.
+La troisi�me ligne s'applique sur des fichiers ou des r�pertoires et permet
+donc de t�l�charger des donn�es au format
+tar
+.
+La quatri�me ligne s'applique sur des fichiers ou des r�pertoires et permet
+donc de t�l�charger des donn�es au format
+tar
+compress�.
+Attention : pour que cela fonctionne il ne faut pas oublier de
+placer dans le r�pertoire
+/bin
+de l'arborescence
+anonyme les commandes utilis�es, ainsi que les biblioth�ques dynamiques
+�ventuellement n�cessaires � leur bon fonctionnement.
+Le fichier
+ftpaccess
+Le fichier
+ftpaccess
+permet de configurer le d�mon. Il contient
+de tr�s nombreuses directives (que nous ne verrons pas toutes) class�es dans
+les cat�gories suivantes :
+contr�les d'acc�s
+,
+informations
+,
+traces
+,
+ratios
+,
+divers
+et
+permissions
+.
+Trois types d'utilisateurs y sont distinguables :
+real
+Ce sont des utilisateurs poss�dant un compte sur la machine
+    serveur
+guest
+Ce sont des utilisateurs poss�dant un compte sur la machine mais dont
+      on prot�gera la session � la mani�re d'un utilisateur anonyme.
+anonymous
+Ce sont les v�ritables utilisateurs anonymes du service
+Les
+contr�les d'acc�s
+class
+dont la syntaxe est :
+class
+classe
+liste-de-type
+adresse
+[adresse ...]
+permet de d�finir une classe d'utilisateurs en combinant des types
+      (
+real
+,
+guest
+ou
+anonymous
+) et des localisations. Par
+      exemple :
+class utilisateurs real *
+class locaux guest,anonymous *.jussieu.fr
+class exterieurs guest,anonymous *
+d�finit la classe
+utilisateurs
+de tous
+      ceux qui poss�dent un compte sur la machine, la classe
+locaux
+de tous ceux qui sont invit�s ou anonymes
+      mais qui se connectent depuis le domaine
+jussieu.fr
+et la classe
+exterieurs
+de tous ceux qui sont invit�s ou
+      anonymes et qui se connectent depuis le reste du monde. En effet l'ordre
+      d'apparition de ces directives stipule qu'une connexion est class�e par
+      la premi�re directive rencontr�e et qui correspond.
+deny
+dont la syntaxe est :
+deny
+adresse
+fichier de message
+permet d'interdire l'acc�s au service depuis certaines machines tout
+      en permettant d'afficher le message contenu dans le fichier indiqu�. Par
+      exemple :
+deny *.com /etc/msgs/deny.com
+pr�vient toute tentative de connection depuis le domaine commercial
+      en affichant le contenu du fichier
+/etc/msgs/deny.com
+lequel contient par exemple :
+D�sol�, ce service est r�serv� aux utilisateurs du cyber-monde libre !
+
+Vous vous �tes connect�s depuis %R.
+
+Pour toute r�clamation contactez %E.
+dans ce cas les indicateurs
+%R
+et
+%E
+seront rempla��s dynamiquement par le nom de
+      la machine cliente et l'adresse �lectronique de l'administrateur du
+      service (voir la directive
+email
+).
+guestgroup
+dont la syntaxe est :
+guestgroup
+groupe
+[
+groupe
+...]
+permet de cr�er un groupe d'utilisateurs invit�s (voir
+utilisateurs invit�s
+).
+guestuser
+dont la syntaxe est :
+guestuser
+utilisateur
+[
+utilisateur
+...]
+permet de cr�er un utilisateur invit� (voir
+utilisateurs invit�s
+).
+limit
+dont la syntaxe est :
+limit
+classe
+nombre
+horaires
+fichier de messsage
+permet de limiter les acc�s pour une classe d'utilisateurs. Par
+      exemple :
+limit utilisateurs 5  Any               /etc/msgs/msg.toomany
+limit locaux       10 Any               /etc/msgs/msg.toomany
+limit exterieurs   20 SaSu|Any1800-0600 /etc/msgs/msg.toomany
+limit exterieurs   10 Any               /etc/msgs/msg.toomany
+interdit plus de 5 sessions simultan�es aux usagers de la classe
+utilisateurs
+, plus de 10 sessions
+      simultan�es aux usagers de la classe
+locaux
+, plus de 20 sessions simultan�es aux
+      usagers de la classe
+exterieurs
+les
+      samedis, dimanche et autres jours de la semaine entre 18h00 et 6h00 et
+      plus de 10 sessions simultan�es le reste du temps. Tout acc�s
+      suppl�mentaire sera vou� � l'�chec et le message contenu dans le fichier
+      indiqu� sera affich�. Par exemple :
+Bonjour %U,
+
+Il nous semble qu'en ce moment vous �tes de trop. En effet
+les r�gles en vigueur n'autorisent pas plus de %M utilisateurs
+simultan�ment � ce moment pr�cis de la journ�e %T.
+
+Veuillez r�essayer plus tard.
+
+Pour toute r�clamation contactez %E.
+loginfails
+dont la syntaxe est :
+loginfails
+nombre
+permet de limiter le nombre de tentatives d'identification rat�es
+      pour une session donn�e.
+noretrieve
+dont la syntaxe est :
+noretrieve
+[absolute|relative]
+[
+class=
+classe]
+...
+permet de rendre impossible toute tentative d'acc�s � certains
+      fichiers ou r�pertoires de l'archive. Par exemple :
+noretrieve /etc /usr /dev /bin /lib core
+interdit l'acc�s � tout fichier situ� sous les r�pertoires
+/etc
+,
+/usr
+,
+/dev
+,
+/bin
+et
+/lib
+ainsi qu'aux fichiers de nom
+core
+o� qu'ils se trouvent.
+private
+dont la syntaxe est :
+private yes|no
+permet d'autoriser ou d'interdire l'utilisation d'identifications
+      �tendues � travers les commandes �tendues
+SITE
+      GROUP
+et
+SITE GPASS
+.
+Cette fonctionnalit� permet d'obtenir des
+droits
+diff�rents
+      de ceux de l'utilisateur
+ftp
+apr�s s'�tre
+      identifi� en tant qu'anonyme. C'est tr�s utile dans le cas o� il n'est
+      pas possible de rep�rer de telles connexions par le type ou la
+      provenance.
+Pour cela il faut utiliser le fichier
+/etc/ftpgroups
+Les autres directives
+autogroup
+,
+realgroup
+,
+realuser
+,
+nice
+,
+defumask
+,
+tcpwindow
+,
+keepalive
+,
+timeout
+      accept
+,
+timeout connect
+,
+timeout data
+,
+timeout
+      idle
+,
+timeout maxidle
+,
+timeout RFC931
+,
+file-limit
+,
+data-limit
+,
+guestserver
+,
+allow-retrieve
+La d�livrance d'
+informations
+banner
+dont la syntaxe est :
+banner
+fichier
+permet d'afficher le contenu du fichier en question avant la
+      proc�dure d'identification. Par exemple :
+banner /etc/msgs/msg.banner
+Le fichier
+/etc/msgs/msg.banner
+ayant par
+      exemple pour contenu :
+Bienvenue sur le serveur FTP de notre organisation
+Attention certains clients FTP ne supportent pas la
+      pr�sence de messages de plus d'une ligne.
+email
+dont la syntaxe est :
+email
+m�l
+permet de d�finir l'adresse �lectronique de l'administrateur du
+      service (que chaque utilisateur est en droit de contacter en cas de
+      probl�mes) et qui appara�tra en remplacement de la cha�ne
+%E
+dans les diff�rents messsages.
+greeting
+dont la syntaxe peut prendre l'une des deux formes suivantes :
+greeting full|brief|terse
+greeting text
+message
+permet de contr�ler le message envoy� lors de la connexion. L'option
+full
+employ�e par d�faut mais non
+      recommand�e fait appara�tre le nom de la machine ainsi que la version du
+      serveur. L'option
+brief
+ne fait appara�tre
+      que le nom de la machine. Quant � la troisi�me forme elle ne fait
+      appara�tre qu'un message minimal. La quatri�me forme permet de pr�ciser
+      le message lui-m�me.
+message
+dont la syntaxe est :
+message
+chemin
+[LOGIN|CWD=
+r�pertoire
+[
+classe ...
+]]
+permet de d�finir des messages � afficher lorsque certains �v�nements
+      se produisent : identification r�ussie (
+LOGIN
+) ou changement de r�pertoire courant
+      (
+CWD=
+). Pour rendre agr�able l'interaction
+      avec l'utilisateur ces messages ne seront affich�es qu'une seule fois
+      par session. Par exemple :
+message /etc/msgs/msg.bienvenue login
+message .message                cwd=*
+affichera le contenu du fichier
+/etc/msgs/msg.bienvenue
+d�s qu'un utilisateur se
+      sera identifi�, et le contenu du fichier
+.message
+s'il existe pour chaque r�pertoire dans
+      lequel l'utilisateur se placera pour la premi�re fois. Le fichier
+/etc/msgs/msg.bienvenue
+contiendra par exemple :
+Bienvenue %U (%u) !
+
+        Vous �tes connect� sur %L depuis %R.
+        Il y a actuellement %N utilisateur(s) de ce service.
+
+        Note : Aucun abus ne sera tol�r�.
+
+En cas de probl�me, contactez %E
+pour conna�tre l'effet des diff�rentes directives
+%
+x
+, reportez-vous
+plus loin
+dans ce document.
+readme
+dont la syntaxe est :
+readme
+chemin
+[LOGIN|CWD=
+r�pertoire
+[
+classe ...
+]]
+permet de pr�venir l'utilisateur qu'un fichier particulier existe et
+      a �t� modifi� � telle ou telle date afin de l'inviter � le t�l�charger
+      puis le consulter. Ceci lors d'�v�nements particuliers : identification
+      r�ussie (
+LOGIN
+) ou changement de
+      r�pertoire courant (
+CWD=
+). Pour rendre
+      agr�able l'interaction avec l'utilisateur ces messages ne seront
+      affich�es qu'une seule fois par session. Par exemple :
+readme  README*    login
+readme  README*    cwd=*
+pr�viendra l'utilisateur de l'existence de fichiers
+README*
+d�s qu'un utilisateur se sera identifi�, et
+      de fichiers
+README*
+pour chaque r�pertoire
+      dans lequel l'utilisateur se placera pour la premi�re fois.
+Les autres directives
+hostname
+Les
+traces
+log commands
+dont la syntaxe est :
+log commands
+liste de types
+permet d'activer le tra�age des commandes du protocole effectu�es par
+      les clients dont le type appara�t dans la liste.
+log transfers
+dont la syntaxe est :
+log transfers
+liste de types
+directions
+permet d'activer le tra�age des transferts effectu�s par les clients
+      dont le type appara�t dans la liste. Les directions possibles sont
+inbound
+pour les transferts du client vers le
+      serveur ou
+outbound
+du serveur vers le
+      client.
+log security
+dont la syntaxe est :
+log security
+liste de types
+permet de tracer les violations de s�curit� effectu�es par les
+      clients dont le type appara�t dans la liste.
+log syslog
+redirige les traces de transfert vers
+syslogd
+, par d�faut celles-ci ne sont �crites
+      que dans le fichier
+xferlog
+.
+log syslog+xferlog
+redirige les traces de transfert � la fois vers
+syslogd
+et
+xferlog
+.
+Les
+ratios
+de transfert
+Il existe trois directives
+ul-dl-rate
+,
+dl-free
+et
+dl-free-dir
+.
+Les commandes
+diverses et
+utilitaires
+alias
+dont la syntaxe est :
+alias
+pseudo-r�pertoire
+r�pertoire
+permet de d�finir des raccourcis d�nommant des r�pertoires
+      particuliers. Par exemple :
+alias gnu /pub/software/mirror/gnu
+autorise l'utilisateur � utiliser la commande
+cd gnu:
+afin de se placer dans le r�pertoire
+      correspondant.
+Il est pr�f�rable d'indiquer l'existence de tels
+      raccourcis dans l'un des messages affich�s en d�but de session
+compress
+dont la syntaxe est :
+compress yes|no
+classe
+[
+classe
+...]
+permet d'autoriser ou interdire la fonctionnalit� de compression ou
+      d�compression � certaines classes d'utiliseteurs.
+shutdown
+dont la syntaxe est :
+shutdown
+fichier
+permet de r�aliser des extinctions
+propres
+du service.
+      Lorsque le fichier d�sign� est pr�sent, les clients sont pr�venus d'une
+      prochaine interruption du service et les nouveaux arrivant interdits
+      d'acc�s. Par exemple :
+shutdown /etc/msgs/shutmsg
+Le fichier en question doit �tre structur� de fa�on particuli�re. Son
+      contenu est une ligne du type :
+ann�e
+mois
+jour
+heure
+minutes
+interdiction
+d�connection
+texte
+o� l'on d�signe la date et l'heure pr�cise d'interruption du service
+      (les mois, heures et minutes sont respectivement not�es de 00 � 11, 23
+      et 59). L'heure d'
+interdiction
+de connexion est
+      indiqu�e en utilisant le format
+HHMM
+,
+      cette mesure est relative � l'heure de fin de service, idem pour les
+d�connection
+s. Par exemple :
+2001 00 20 10 00 0030 0015
+Interruption de service � %s.
+d�clare une interruption de service pour le 20 janvier 2001 � 10
+      heures du matin. De plus les acc�s seront bloqu�s 30 minutes auparavant
+      et les connexiions automatiquement coup�es 15 minutes auparavant.
+Ce fichier peut �tre automatiquement g�n�r� � l'aide de la commande
+ftpshut
+.
+tar
+dont la syntaxe est :
+tar yes|no
+classe
+[
+classe
+...]
+permet d'autoriser ou interdire la fonctionnalit� d'archivage ou
+      d�sarchivage � certaines classes d'utiliseteurs.
+Les autres directives
+cdpath
+,
+daemonaddress
+,
+virtual
+,
+defaultserver
+,
+passive
+      address
+,
+passive ports
+,
+passv-allow
+,
+port-allow
+,
+lslong
+,
+lsshort
+,
+lsplain
+,
+mailserver
+,
+incmail
+,
+mailfrom
+Les
+permissions
+chmod
+dont la syntaxe est :
+chmod yes|no
+liste de types
+permet d'autoriser ou interdire aux clients dont le type appara�t
+      dans la liste de modifier les droits d'acc�s des fichiers.
+delete
+dont la syntaxe est :
+delete yes|no
+liste de types
+permet d'autoriser ou interdire aux clients dont le type appara�t
+      dans la liste de supprimer des fichiers.
+deny-email
+dont la syntaxe est :
+deny-email
+m�l
+permet d'invalider certains mot de passe utilis�s lors d'une
+      connexion anonyme m�me s'ils sont conformes au contr�le r�alis� (voir
+passwd-check
+). Par exemple :
+deny-email mozilla@
+deny-email ie30user@
+deny-email ie40user@
+deny-email ie50user@
+refuse les mots de passe indiqu�s. Ceux-ci sont automatiquement
+      g�n�r�s par des navigateurs mal configur�s.
+overwrite
+dont la syntaxe est :
+overwrite yes|no
+liste de types
+permet d'autoriser ou interdire aux clients dont le type appara�t
+      dans la liste de modifier des fichiers.
+passwd-check
+dont la syntaxe est :
+passwd-check none|trivial|rfc822 enforce|warn
+d�finit le niveau de contr�le r�alis� sur les mots de passe fournis
+      par les clients anonymes.
+none
+permet
+      d'utiliser n'importe quel cha�ne de caract�res.
+trivial
+ne contr�le que la pr�sence du caract�re
+@
+.
+rfc822
+assure que le mot de passe est une adresse �lectronique conforme � la
+RFC 822
+.
+Le test de conformit� r�alis�e n'est que syntaxique.
+Si le niveau de contr�le est
+warn
+et
+      que le mot de passe n'est pas conforme � ce qui est pr�cis�,
+      l'identification est accept�e mais un message sera affich�. Si le niveau
+      de contr�le est
+enforce
+alors un message
+      d'erreur sera renvoy� et l'identification rejet�e.
+path-filter
+dont la syntaxe est :
+path-filter
+liste de types
+fichier
+autoris�s
+[
+interdits
+...]
+permet de contr�ler quels sont les noms de fichiers autoris�s lors
+      d'un d�pot. La r�gle s'applique aux utilisateurs appartenant � l'un des
+      types indiqu�s. En cas de non conformit� le message est affich�.
+autoris�s
+d�crit les noms autoris�s et
+interdits
+permet d'en retirer de la liste. Par
+      exemple :
+path-filter anonymous,guest /etc/msgs/pathmsg ^[-A-Za-z0-9_\.]*$ ^\. ^-
+permet aux utilisateurs
+anonymous
+et
+guest
+de cr�er des fichiers dont le nom
+      contient n'importe quel suite de caract�res alphab�tiques majuscules ou
+      minuscules, chiffres, point, soulignement (
+_
+) et tiret, sauf s'il commence par un point ou
+      un tiret.
+Le fichier
+/etc/msgs/pathmsg
+contient un
+      message indiquant l'erreur :
+Le nom de fichier utilis� est plut�t douteux...
+rename
+dont la syntaxe est :
+rename yes|no
+liste de types
+permet d'autoriser ou interdire aux clients dont le type appara�t
+      dans la liste de renommer des fichiers.
+umask
+dont la syntaxe est :
+umask yes|no
+liste de types
+permet d'autoriser ou interdire aux clients dont le type appara�t
+      dans la liste de modifier son masque  de droits d'acc�s.
+upload
+dont la syntaxe est :
+upload [absolute|relative] [class=
+classe
+]
+racine
+r�pertoire
+\
+      yes|no [
+propri�taire
+groupe
+mode
+[dirs|nodirs] [
+mode r�pertoire
+]]
+Cette directive est assez compliqu�e, il est donc
+      recommand� de lire la documentation accompagnant le serveur.
+Elle permet de contr�ler les d�pots. Par exemple :
+upload  /home/ftp *              no
+upload  /home/ftp /pub/up-load   yes ftp ftp 0000 nodirs
+La premi�re ligne interdit aux utilisateurs dont la
+racine
+est
+/home/ftp
+de
+      r�aliser un quelconque d�p�t.
+La seconde autorise n'importe quel utilisateur dont le r�pertoire
+racine
+est
+/home/ftp
+� d�poser des fichiers dans le r�pertoire
+/pub/up-load
+. Dans ce cas le fichier d�pos� est
+      propri�t� de l'utilisateur
+ftp
+du groupe
+ftp
+et ses droits d'acc�s seront nuls. De
+      plus la cr�ation de sous-r�pertoires y sera interdite.
+L'autorisation de d�poser do�t �tre configur�e avec
+      beaucoup d'attention afin d'�viter que l'archive anonyme soit utilis�e
+      comme d�p�t clandestin d'informations � caract�re douteux ou
+      ill�gal.
+Les autres directives
+throughput
+,
+anonymous-root
+,
+guest-root
+,
+deny-uid
+,
+deny-gid
+,
+allow-uid
+,
+allow-gid
+,
+restricted-uid
+,
+restricted-gid
+,
+unrestricted-uid
+,
+unrestricted-gid
+,
+site-exec-max-lines
+,
+dns
+      refuse_mismatch
+,
+dns
+      refuse_no_reverse
+,
+dns
+      resolveroptions
+Le fichier
+ftpgroups
+Ce fichier contient une liste de pseudo-groupes associ�s � de v�ritables
+groupes identifi�s dans le syst�me et prot�g�s par un mot de passe permettant
+au serveur ftp d'utiliser les droits d'acc�s de ce dernier pour acc�der aux
+fichiers et r�pertoires. Chaque ligne de ce fichier est au format suivant
+:
+pseudo-groupe
+:
+mot de passe
+:
+groupe
+O� :
+pseudo-groupe
+est l'identification � utiliser avec la commande
+SITE GROUP
+pseudo-groupe
+mot de passe
+est le mot de passe
+crypt�
+� utiliser avec la
+      commande
+SITE GPASS
+mot de
+      passe
+groupe
+est l'identit� syst�me du groupe utilis� par le d�mon pour obtenir des
+      droits diff�rents (par appel �
+setegid()
+)
+Par exemple :
+test:
+mot de passe crypt�
+:hendrix
+La modification de ce fichier peut-�tre r�alis�e avec la commande
+privatepw
+.
+Les
+cookies
+Les fichiers contenant des messages sont param�trables de fa�on � y faire
+appara�tre certaines informations sur le ou les syst�mes intervenant voire la
+configuration du serveur lui-m�me. Ces param�tres sont les suivants :
+Les cookies standards
+Cookie
+S�mantique
+%T
+date et heure locale
+%F
+espace libre (exprim� en octets) sur la partition courante
+%C
+r�pertoire courant
+%E
+m�l de l'administrateur du service
+%R
+adresse Internet de la machine cliente
+%L
+adresse Internet du serveur
+%u
+identification de l'utilisateur (
+identd
+,
+RFC 931
+)
+%U
+identification fournie lors de la connexion
+%M
+nombre maximal d'utilisateur dans la classe courante
+%N
+nombre d'utilisateurs actuellement connect�s dans la classe
+      courante
+%B
+limite absolue de blocs disque allou�s
+%b
+limite courante de blocs disque allou�s
+%Q
+nombre de blocs disque courant
+%I
+limite absolue d'inoeuds allou�s
+%i
+limite courante d'inoeuds allou�s
+%q
+nombre d'inoeuds courant
+%H
+d�lai maximal pour utilisation excessive du disque
+%h
+d�lai maximal pour d�passement de quotas disque
+Les cookies relatifs aux ratios
+Cookie
+S�mantique
+%xu
+nombre d'octets d�pos�s
+%xd
+nombre d'octets t�l�charg�s
+%xR
+ratio de t�l�chargement
+%xc
+cr�dit d'octets
+%xT
+d�lai limite
+%xE
+temps �coul� depuis le d�but de session (en minutes)
+%xL
+cr�dit temps
+%xU
+limite de d�p�t
+%xD
+limite de t�l�chargement
+Les utilisateurs invit�s (guest)
+Pour cr�er un invit� il suffit de cr�er un utilisateur sur la machine en
+respectant les r�gles donn�es pour l'utilisateur
+ftp
+mais en utilisant un r�pertoire pouvant contenir
+par d�faut contenant
+/./
+. Par exemple :
+jimi:x:1031:200:Jimi Hendrix:/home/ftp/./pub2:/bin/false
+Il faut par ailleurs activer
+guestuser
+dans
+le fichier
+ftpaccess
+. Par
+exemple :
+guestuser jimi
+Dans ce cas d'une connexion ftp avec le couple identifiant (
+jimi
+,
+mot-de-passe
+), le
+serveur ftp ex�cute un
+chroot()
+dans le r�pertoire
+/home/ftp
+puis positionne par d�faut le r�pertoire
+de travail �
+/pub2
+.
+Les utilitaires
+Le serveur wu-ftpd est fournit avec quelques utilitaires :
+ftpwho
+,
+ftpcount
+,
+ftpshut
+et
+ftprestart
+.
+Le d�mon ProFTPD
+Il existe d'autre d�mon de service ftp:
+ProFTPD
+,
+Pure-FTPd
+,
+vsftpd
+.
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/ftp/
+
+Liens de la page :
+Le protocole : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/ftp/#protocole
+Le mod�le client-serveur : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/ftp/#clientserveur
+Les commandes : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/ftp/#commandes
+Les r�ponses : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/ftp/#reponses
+Le service de transfert anonyme : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/ftp/#ftpanonyme
+Le d�mon ftpd standard : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/ftp/#standardFTPD
+Le fichier ftpusers : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/ftp/#ftpusers
+Le d�mon ftpd de l'Universit� Washington : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/ftp/#wuftpd
+Le fichier ftpservers : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/ftp/#ftpservers
+Le fichier ftphosts : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/ftp/#ftphosts
+Le fichier ftpconversions : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/ftp/#ftpconversions
+Le fichier ftpaccess : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/ftp/#ftpaccess
+Le fichier ftpgroups : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/ftp/#ftpgroups
+Les cookies : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/ftp/#percent
+Les invit�s (guest) : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/ftp/#invites
+Les utilitaires : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/ftp/#utilitaires
+Le d�mon ProFTPD : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/ftp/#proftpd
+Bibliographie : https://yunes.informatique.univ-paris-diderot.fr/~yunes/biblios/internet.html
+RFC 959 : https://yunes.informatique.univ-paris-diderot.fr/~yunes/biblios/internet.html#postel1
+s�curit� : https://yunes.informatique.univ-paris-diderot.fr/~yunes/biblios/internet.html#Horowitz1
+internationalisation : https://yunes.informatique.univ-paris-diderot.fr/~yunes/biblios/internet.html#Curtin1
+ftpd : https://yunes.informatique.univ-paris-diderot.fr/man/1m/in.ftpd
+in.ftpd : https://yunes.informatique.univ-paris-diderot.fr/man/1m/in.ftpd
+inetd.conf : https://yunes.informatique.univ-paris-diderot.fr/man/4/inetd.conf
+inetd : https://yunes.informatique.univ-paris-diderot.fr/man/1m/inetd
+/etc/passwd : https://yunes.informatique.univ-paris-diderot.fr/man/4/passwd
+groupe : https://yunes.informatique.univ-paris-diderot.fr/man/4/group
+chroot() : https://yunes.informatique.univ-paris-diderot.fr/man/2/chroot
+aliases : https://yunes.informatique.univ-paris-diderot.fr/man/4/aliases
+newaliases : https://yunes.informatique.univ-paris-diderot.fr/man/1/newaliases
+positionnant : https://yunes.informatique.univ-paris-diderot.fr/man/1/chmod
+/etc/passwd : https://yunes.informatique.univ-paris-diderot.fr/man/4/passwd
+/etc/group : https://yunes.informatique.univ-paris-diderot.fr/man/4/group
+/etc/netconfig : https://yunes.informatique.univ-paris-diderot.fr/man/4/netconfig
+mknod : https://yunes.informatique.univ-paris-diderot.fr/man/1m/mknod
+/dev/zero : https://yunes.informatique.univ-paris-diderot.fr/man/7D/zero
+/dev/tcp : https://yunes.informatique.univ-paris-diderot.fr/man/7P/tcp
+/dev/udp : https://yunes.informatique.univ-paris-diderot.fr/man/7P/udp
+/dev/ticotsord : https://yunes.informatique.univ-paris-diderot.fr/man/7D/ticotsord
+/etc/ftpusers : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/ftp/#ftpusers
+Washington de Saint-Louis : http://www.wustl.edu/
+groupe de
+d�veloppeurs : http://www.wu-ftpd.org/
+wu-ftpd : https://yunes.informatique.univ-paris-diderot.fr/man/8/ftpd
+ftpservers : https://yunes.informatique.univ-paris-diderot.fr/man/5/ftpservers
+/etc/ftpusers : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/ftp/#ftpusers
+/etc/ftphosts : https://yunes.informatique.univ-paris-diderot.fr/man/5/ftphosts
+/etc/ftpconversions : https://yunes.informatique.univ-paris-diderot.fr/man/5/ftpconversions
+tar : https://yunes.informatique.univ-paris-diderot.fr/man/1/tar
+tar : https://yunes.informatique.univ-paris-diderot.fr/man/1/tar
+ftpaccess : https://yunes.informatique.univ-paris-diderot.fr/man/5/ftpaccess
+contr�les d'acc�s : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/ftp/#acces
+informations : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/ftp/#informations
+traces : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/ftp/#traces
+ratios : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/ftp/#ratios
+divers : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/ftp/#divers
+permissions : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/ftp/#permissions
+utilisateurs invit�s : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/ftp/#invites
+utilisateurs invit�s : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/ftp/#invites
+/etc/ftpgroups : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/ftp/#ftpgroups
+plus loin : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/ftp/#percent
+syslogd : https://yunes.informatique.univ-paris-diderot.fr/man/1m/syslogd
+xferlog : https://yunes.informatique.univ-paris-diderot.fr/man/5/xferlog
+syslogd : https://yunes.informatique.univ-paris-diderot.fr/man/1m/syslogd
+xferlog : https://yunes.informatique.univ-paris-diderot.fr/man/5/xferlog
+ftpshut : https://yunes.informatique.univ-paris-diderot.fr/man/8/ftpshut
+RFC 822 : https://yunes.informatique.univ-paris-diderot.fr/~yunes/biblios/internet.html#David
+setegid() : https://yunes.informatique.univ-paris-diderot.fr/man/2/setegid
+privatepw : https://yunes.informatique.univ-paris-diderot.fr/man/8/privatepw
+identd : https://yunes.informatique.univ-paris-diderot.fr/man/8/identd
+RFC 931 : https://yunes.informatique.univ-paris-diderot.fr/~yunes/biblios/internet.html#stjohns
+ftpaccess : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/ftp/#ftpaccess
+chroot() : https://yunes.informatique.univ-paris-diderot.fr/man/2/chroot
+ftpwho : https://yunes.informatique.univ-paris-diderot.fr/man/1/ftpwho
+ftpcount : https://yunes.informatique.univ-paris-diderot.fr/man/1/ftpcount
+ftpshut : https://yunes.informatique.univ-paris-diderot.fr/man/8/ftpshut
+ftprestart : https://yunes.informatique.univ-paris-diderot.fr/man/8/ftprestart
+ProFTPD : http://www.proftpd.org/
+Pure-FTPd : http://www.pureftpd.org
+vsftpd : http://vsftpd.beasts.org

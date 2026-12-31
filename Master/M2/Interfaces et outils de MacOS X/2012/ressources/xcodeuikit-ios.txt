@@ -1,0 +1,94 @@
+xcode+uikit = ios – Webspace de JBY
+Webspace de JBY
+Rechercher :
+Accueil
+Enseignement
+Recherche
+Contact
+English
+yunes
+mac
+,
+tp
+4 janvier 2012
+Comments Disabled
+xcode+uikit = ios
+But : Un diaporama pour iOS
+Technologies : découverte de l’environnement de programmation pour iPhone/iOS
+Première partie : AppDelegate, UIKit
+créer un projet iOS de type
+Single View Application
+. Le disséquer.
+analyser le cycle de vie d’une application iOS et l’usage du protocole
+UIApplicationDelegate
+. Modifier les différentes méthodes de l’objet
+AppDelegate
+de sorte que des données soient rechargées/sauvegardées entre différentes incarnations de l’application en utilisant une instance de
+NSUserDefaults
+.
+Compiler, tester.
+En profiter pour observer les possibilités offertes par le simulateur d’iPhone/iPad.
+Seconde partie : UIView
+consulter la documentation de l’objet
+UIViewController
+et en particulier la gestion de la vue (
+Managing the view
+) et de ses événements (
+Responding to view events
+).
+ajouter dans la vue principale un objet de type
+UIImageView
+contenant une image.
+Compiler, tester.
+Modifier le code de sorte que l’image chargée soit tirée au hasard au démarrage de l’application (faut-il une Outlet, capturer un événement particulier, etc).
+Troisième partie : Asynchronisme
+consulter la documentation de la classe
+NSTimer
+.
+utiliser un timer pour obtenir la modification de l’image à intervalles réguliers (les images seront embarquées dans l’application).
+compiler, tester.
+ajouter un
+UISlider
+permettant de modifier le temps d’exposition de chaque image.
+compiler, tester.
+Quatrième partie : Defaults
+faire en sorte que le temps d’exposition soit sauvegardé, ainsi que l’image courante entre différentes incarnations de l’application.
+compiler, tester.
+Cinquième partie : Guetta’s death…
+consulter la documentation de la classe
+AVAudioPlayer
+.
+rajouter un bouton play/pause, permettant de déclencher le jeu d’un fichier de musique (avec répétition en boucle).
+compiler/tester
+faire en sorte que l’état (play/pause, position courante dans la musique) soit sauvegardée entre les incarnations de l’application.
+compiler, tester.
+mac
+tp
+Previous Post
+xcode, quartz (bis)
+Next Post
+Storyboard et Segue…
+Copyright 2026 Webspace de JBY
+WordPress theme designed by
+Siteturner
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/xcodeuikit-ios
+
+Liens de la page :
+Webspace de JBY : https://yunes.informatique.univ-paris-diderot.fr/
+ : https://yunes.informatique.univ-paris-diderot.fr/xcodeuikit-ios#nav
+ : https://yunes.informatique.univ-paris-diderot.fr/xcodeuikit-ios#hide
+Accueil : https://yunes.informatique.univ-paris-diderot.fr/
+Enseignement : https://yunes.informatique.univ-paris-diderot.fr/accueil/enseignement/
+Recherche : https://yunes.informatique.univ-paris-diderot.fr/accueil/recherche/
+Contact : https://yunes.informatique.univ-paris-diderot.fr/accueil/contact/
+English : https://yunes.informatique.univ-paris-diderot.fr/en/jbys-webspace/
+yunes : https://yunes.informatique.univ-paris-diderot.fr/author/yunes/
+mac : https://yunes.informatique.univ-paris-diderot.fr/category/mac/
+tp : https://yunes.informatique.univ-paris-diderot.fr/category/mac/tp/
+4 janvier 2012 : https://yunes.informatique.univ-paris-diderot.fr/xcodeuikit-ios/
+mac : https://yunes.informatique.univ-paris-diderot.fr/tag/mac/
+tp : https://yunes.informatique.univ-paris-diderot.fr/tag/tp/
+Previous Postxcode, quartz (bis) : https://yunes.informatique.univ-paris-diderot.fr/xcode-quartz-bis/
+Next PostStoryboard et Segue… : https://yunes.informatique.univ-paris-diderot.fr/storyboard-et-segue/
+Siteturner : http://siteturner.com

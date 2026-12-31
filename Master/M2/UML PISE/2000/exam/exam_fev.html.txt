@@ -1,0 +1,50 @@
+Examen Programmation Objet en Java - IUP3 - 2000-2001
+Examen de Programmation Orient�e Objet
+IUP 2& 3
+Janvier 2001
+Un camarade (non informaticien) d�sire employer vos talents afin de r�aliser
+un jeu. Il vous fournit le document suivant :
+Seul contre tous.
+
+Il s'agit d'un  simple jeu dans lequel interviennent  des cailloux, des ogres,
+des gateaux et le  joueur. Ce jeu se d�roule sur une  grille, par une s�rie de
+tours. � chaque tour le joueur  doit se d�placer puis ensuite se d�placent les
+ogres. Le  joueur peut se d�placer de  plusieurs fa�ons : d'une  case dans les
+huit directions  (N, NE,  E, SE, S,  SO, O,  NO) ou en  se t�l�portant  (il ne
+contr�le pas son  lieu de t�l�portation) si cela lui  est permis. Les cailloux
+sont des  obstacles fixes  infranchissables par le  joueur mais  provoquant la
+disparition des ogres  les heurtant. Les gateaux sont  des obstacles fixes qui
+permettent au joueur d'acqu�rir une manoeuvre de t�l�portation suppl�mentaire.
+Pour  les   ogres,  les  g�teaux   ne  font  qu'apaiser   temporairement  leur
+gloutonnerie : un ogre qui dig�re un g�teau doit attendre un tour pour pouvoir
+se mouvoir  � nouveau.   Les ogres se  d�placent �  chaque tour dans  les huit
+directions  possibles et  d'une case  � la  fois, en  tentant de  minimiser la
+distance qui les s�parent du  joueur.  Lorsque des ogres entrent en collision,
+c'est �  dire lorsqu'ils se d�placent  sur une m�me case,  (ils sont tellement
+goinfres qu'ils  ne se pr�occupent que  du joueur) ils se  d�vorent entre eux.
+Lorsqu'un ogre  mange le  joueur, celui-ci perd  une vie (apr�s  �puisement de
+toutes ses vies le joueur a  termin� sa partie). Lorsqu'un ogre dispara�t cela
+permet au  joueur d'obtenir  des points  dont la somme  constitue le  score du
+joueur.   S'il ne  reste plus  d'ogres,  alors une  nouvelle configuration  de
+d�part est cr��  contenant plus d'ogres, plus de g�teaux et  un tout petit peu
+plus de cailloux.  Le joueur obtient des vies suppl�mentaires lorsque certains
+scores sont obtenus. Il do�t �tre  possible de sauver puis restaurer la partie
+courante, de retenir les 10 meilleurs scores associ�s aux joueurs gagnants. On
+do�t pouvoir abandonner, commencer une nouvelle partie.
+Figure 1:
+Un exemple de configuration et de d�placement du joueur.
+Bien  sur vous avez  d�cid� d'utiliser  une m�thode  objet! R�pondez  donc aux
+questions suivantes :
+identifiez  les objets et  classes pertinents du probl�me  en justifiant
+vos choix.
+identifiez les attributs pour chacun des objets et classes.
+identifiez les m�thodes pour chacun des objets et classes.
+si c'est possible et int�ressant r�alisez des abstractions.
+identifiez les  relations entre les diff�rentes objets  et classes. Pour
+cela aidez vous d'un sch�ma
+� la
+UML.
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/PROGJAVA/exam_fev.html
+
+Liens de la page :

@@ -1,0 +1,8 @@
+Generated Documentation (Untitled)
+JavaScript is disabled on your browser.
+fr/yunes/package-summary.html
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/index.html
+
+Liens de la page :
+fr/yunes/package-summary.html : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/fr/yunes/package-summary.html

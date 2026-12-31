@@ -1,0 +1,10 @@
+All Classes
+All Classes
+AccessEntry
+UserAgent
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/allclasses.html
+
+Liens de la page :
+AccessEntry : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/fr/yunes/AccessEntry.html
+UserAgent : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/fr/yunes/UserAgent.html

@@ -1,0 +1,28 @@
+
+
+parse1(L):-parse1(L,0).
+
+parse1([],0).
+
+parse1([a|L],N):-M is N+1, parse1(L,M).
+parse1([b|L],N):-M is N-1, parse1(L,M).
+
+parse2(L):-parse2(L,0,0).
+
+parse2([],0,_).
+
+parse2([a|L],N,0):-M is N+1, parse2(L,M,0).
+parse2([b|L],N,0):-N>0, M is N-1, parse2(L,M,1).
+parse2([b|L],N,1):-N>0, M is N-1, parse2(L,M,1).
+
+
+
+parse3(L):-parse3(L,0,0,_).
+parse3([],0,0,_).
+
+parse3([a|L],N,0,0):-M is N+1, parse3(L,M,0,0).
+parse3([b|L],N,0,0):-N>0,M is N-1, parse3(L,M,1,1).
+parse3([b|L],N,M,1):-N>0,P is N-1,Q is M+1,parse3(L,P,Q,1).
+parse3([c|L],0,N,1):-N>0,M is N-1,parse3(L,0,M,2).
+parse3([c|L],0,N,2):-N>0,M is N-1,parse3(L,0,M,2).
+

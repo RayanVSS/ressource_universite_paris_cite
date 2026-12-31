@@ -1,0 +1,89 @@
+IF4CE245_*Programmation comparée: Sujets conceptuels | MoodleUP
+https://moodle2025.u-pariscite.fr/mod/page/view.php?id=1711828
+
+Conditions d’achèvement
+POO : nominal (Java) vs. structurel (OCaml) vs. prototype (JavaScript)
+   Qu'est-ce qui distingue la programmation orientée objet avec classes de celle
+   avec prototypes ? Dans un langage à classe comme Java, qu'est-ce que le
+   typage nominal ?  Même question pour le typage structurel des objets en OCaml. 
+   Quels sont les avantages et inconvénients de ces trois disciplines ? Quels exemples
+   d'utilisation de l'un ou l'autre dans un logiciel réel ? A-t-on vu des
+   évolutions récentes en la matière ?
+Tests unitaires (JUnit) vs. à base de propriétés (QuickCheck, AFL) vs. par comparaison (Monolith),
+   Qu'est-ce qui distingue ces techniques de test ? Ont-elles des domaines
+   d'application qui les favorise préféremment ? Quels exemples illustrent mieux
+   leurs forces et leurs faiblesses respectives ?
+Envoi de message : Go vs. Erlang vs. Akka
+   Pourquoi trouve-t-on des primitives d'envoi de message dans beaucoup de
+   langages ou bibliothèques dédiées à la programmation d'applications réparties
+   ? À quel point ces primitives sont-elles similaires ? Qu'est-ce qui les
+   différencie, le cas échéant ? Comment sont-elles implémentées dans les trois
+   technologies en question ?
+Effets dans les langages fonctionnels : OCaml vs. Haskell vs. Koka
+   Qu'est-ce qu'un effet de bord ? Qu'est-ce qui distingue le traitement des
+   effets de bord dans les trois langages cités ? Pourquoi cherche-t-on à
+   contrôler les effets de bords dans certains de ces langages, et comment ?
+   Comment illustrer simplement la différence entre les solutions retenues ?
+Programmation modulaire : modules (ML/OCaml) vs. traits (Scala)
+   Que désigne-t-on par le terme /programming in the large/ ? Comment le système
+   de modules d'OCaml ou le système de traits de Scala peuvent aider en la
+   matière ? Peut-on facilement illustrer les forces et faiblesses de chacun ?
+   Quels programmes réels les utilisent, et comment ?
+Gestion mémoire : manuelle (p. ex. C), GC traçant (Java, OCaml...), basée sur RAII/borrowing (Rust)
+   Quels sont les inconvénients des différentes solutions en termes de sûreté et
+   productivité des développeurs ? De performance ? Peut-on estimer la
+   complexité des implémentations de ces différentes solutions ?
+Compilation ahead of time vs JIT 
+   Qu'appele-t-on un compilateur "en avance" (/ahead of time/)  ? 
+   Pourquoi un mot spécifique ? Et un compilateur "juste à temps" ? Quels
+   avantages et inconvénients en termes de performance et génie logiciel ?
+   Quelles fonctionnalités des langages peuvent influer sur le choix de l'une ou l'autre technologie ?
+Extensibilité linguistique : CPP vs. décorateurs Python vs. OCaml PPX
+   Quand a-t-on besoin des systèmes cités ? Quels exemples d'utilisation dans
+   des programmes réels ? Comment ces solutions se distinguent-elles en termes
+   de flexibilité ? De coût à l'exécution ? À la compilation ?
+Utilisation du compilateur LLVM : GHC vs. Clang
+   Qu'est-ce qu'un "dorsal" (/backend/) de compilateur ? Comment le projet LLVM
+   fournit-il un tel composant ? Comment est-il utilisé dans les compilateurs
+   GHC (Haskell) et Clang (C, C++, Objective-C) ? Existe-t-il des alternatives ?
+Focus : le parallélisme à mémoire partagée en OCaml 5
+   Intérêt ? Difficultés dans un langage comme OCaml ?
+Focus : les implémentations formellement vérifiées de TLS
+   Intérêt ? Inconvénients pour les développeurs de ces outils ? Comment ça
+   marche d'un point de vue génie logiciel ?
+Programmer du code numérique, C++ vs. Fortran
+   Qu'appelle-t-on "code numérique" ? Fortran, premier langage de programmation
+   "de haut niveau" de l'histoire, a-t-il encore un intérêt dans ce domaine ? Si
+   oui, pourquoi ? À quoi ressemble un code numérique réel simple ?
+Langages cibles pour le web : générer du Wasm ou du JavaScript ?
+   Plusieurs langages choisissent de générer directement du JavaScript, comme
+   TypeScript et OCaml (via js_of_ocaml). Une alternative est de générer du
+   webassembly. Pourquoi choisir l'un ou l'autre ?
+Focus : récursion terminale sur la JVM et en JavaScript
+   Pourquoi la compilation des langages fonctionnels repose-t-elle sur
+   l'implémentation correcte des appels terminaux ? Et qu'est-ce qu'une
+   implémentation correcte, d'ailleurs ? Qu'est-ce qui pose problème avec la JVM
+   ou JavaScript ? Quelles sont les solutions disponibles ? Sont-elles
+   satisfaisantes ?
+Distributions Linux déclaratives : NixOS vs. GUIX
+   Pourquoi ces distributions sont-elles dites ``déclaratives'' ? Qu'est-ce qui
+   différencie NixOS et GUIX ?
+Bases de données SQL vs NoSQL : cas d’usage et limitations.
+L’inférence de types.
+   Quel liens avec la surcharge et les classes de types, les objets ?
+   Auto en C++, TypeScript, Haskell, OCaml.
+Bootstrap du compilateur OCaml vs. GHC vs Rust + lien vers le bootstrap
+    aspect sécurité
+    (Camlboot: debootstraping the OCaml compiler)
+Ajouter du typage à un language dynamique: Typescript vs mypy vs sorbet ...
+GC: traçant vs à base de comptage de référence.
+Effect Capabilities (scala) vs (monades)
+Focus: le rechargement dynamique de code (Erlang, Elixir)
+Focus les compilateurs certifiés: CompCert, CakeML
+Les nouveaux langages systèmes: Rust, Zig, Odin
+Les langages de programmation pour la musique
+Focus: un langage de programmation pour le droit: Catala.
+Focus: Erlang OTP
+Focus: Solver-aided programming
+Synthèse: qu'est-ce qu'il faut savoir sur l'architecture des ordinateurs pour bien programmer ? hierarchie mémoire, latence des instructions, ...
+Modifié le: vendredi 9 janvier 2026, 10:11

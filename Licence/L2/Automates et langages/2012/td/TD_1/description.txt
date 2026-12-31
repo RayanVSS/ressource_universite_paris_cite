@@ -1,0 +1,11 @@
+Feuille de TD n°1 : Mots, Langages
+
+Exercice 1 : Généralités
+
+Exercice 2 : Opérations sur les langages
+
+Exercice 3 : Commutation
+
+Exercice 4 : Conjugaison
+
+Exercice 5 : Résiduels

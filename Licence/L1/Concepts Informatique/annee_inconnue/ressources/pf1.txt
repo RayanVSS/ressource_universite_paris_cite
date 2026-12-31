@@ -1,0 +1,137 @@
+PF1 – Principes de fonctionnement des machines binaires – Webspace de JBY
+Webspace de JBY
+Rechercher :
+Accueil
+Enseignement
+Recherche
+Contact
+English
+PF1 – Principes de fonctionnement des machines binaires
+Informations
+Je n’assure plus ce cours depuis un petit moment, pour en avoir des nouvelles fraîches reportez-vous à la plateforme Moodle ou le site de l’UFR. Toutefois les documents que vous trouverez ici sont certainement encore d’actualité
+Pré-requis
+Ce cours ne nécessite comme pré-requis que des mathématiques du secondaire et un certain goût pour la science.
+Contenu
+Ce cours propose de parcourir un certain nombre des concepts qui sous-tendent le fonctionnement des ordinateurs binaires :
+les systèmes de numération et l’arithmétique associée
+la représentation des nombres en machine
+la numérisation des données, le codage (texte, image)
+la compression de données et la cryptographie
+le calcul propositionnel et les opérateurs binaires
+les circuits combinatoires
+Ce panorama devra permettre de comprendre comment des informations sont traduites à différents niveaux pour finalement obtenir des calculs.
+Documents et supports
+Cours
+L’écriture des nombres
+L’écriture des nombres – II
+La représentation des nombres en machine
+La représentation des nombres en machine – II
+, le
+code du cours
+Le codage du texte et des images
+La compression, la cryptographie et le contrôle d’erreur
+, le
+code source du décodeur RLE
+Le calcul des propositions et l’algèbre de Boole
+Les circuits combinatoires
+, le
+codeur/décodeur
+en
+Logisim
+.
+Les circuits combinatoires – II
+, un
+multiplexeur 4/2
+et une partie d’un
+afficheur 7 segments
+en
+Logisim
+.
+Les circuits combinatoires – III et L’assembleur
+, une
+ALU
+en
+Logisim
+.
+l’
+aide mémoire
+sur la représentation machine des nombres…
+Tutoriels vidéos
+Vous pouvez regarder les productions « maison » via YouTube en ce qui concerne Logisim :
+Annales
+Partiel corrigé du 22 Octobre 2014
+Sujet d’examen du 17 Décembre 2014
+Sujet d’examen de seconde session du 23 Juin 2015
+Partiel du 21 octobre 2015
+et sa
+correction
+Examen du 16 décembre 2015
+Examen de seconde session du 21 juin 2016
+Partiel du 26 Octobre 2016
+Examen du 15 décembre 2016
+Examen de seconde session du 20 juin 2017
+Examen du 12 décembre 2017
+Compléments
+numération :
+les brenoms ou nombres infinis vers la gauche
+, un article de J.P. Delahaye
+quelques
+éléments de réponse
+sur la fameuse égalité 0,9999…=1
+l’excellente réflexion d’un philosophe sur l’informatique et en particulier
+les langages de programmation
+Le dure vie des Shadoks qui se mettent à compter…
+Si vous pensez que représenter des dates est chose facile, laissez-le raconter son expérience du sujet!
+Sur le poids des images
+La circuiterie…
+Copyright 2026 Webspace de JBY
+WordPress theme designed by
+Siteturner
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/accueil/enseignement/pf1
+
+Liens de la page :
+Webspace de JBY : https://yunes.informatique.univ-paris-diderot.fr/
+ : https://yunes.informatique.univ-paris-diderot.fr/accueil/enseignement/pf1#nav
+ : https://yunes.informatique.univ-paris-diderot.fr/accueil/enseignement/pf1#hide
+Accueil : https://yunes.informatique.univ-paris-diderot.fr/
+Enseignement : https://yunes.informatique.univ-paris-diderot.fr/accueil/enseignement/
+Recherche : https://yunes.informatique.univ-paris-diderot.fr/accueil/recherche/
+Contact : https://yunes.informatique.univ-paris-diderot.fr/accueil/contact/
+English : https://yunes.informatique.univ-paris-diderot.fr/en/jbys-webspace/
+PF1 – Principes de fonctionnement des machines binaires : https://yunes.informatique.univ-paris-diderot.fr/accueil/enseignement/pf1/
+L’écriture des nombres : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/PF1/PF1-1.pdf
+L’écriture des nombres – II : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/PF1/PF1-2.pdf
+La représentation des nombres en machine : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/PF1/PF1-3.pdf
+La représentation des nombres en machine – II : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/PF1/PF1-4.pdf
+code du cours : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/PF1/PF11.java_.html
+Le codage du texte et des images : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/PF1/PF1-5.pdf
+La compression, la cryptographie et le contrôle d’erreur : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/PF1/PF1-6.pdf
+code source du décodeur RLE : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/PF1/DecRle.java_.html
+Le calcul des propositions et l’algèbre de Boole : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/PF1/PF1-7.pdf
+Les circuits combinatoires : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/PF1/PF1-8.pdf
+codeur/décodeur : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/PF1/Codeur-Decodeur.circ
+Logisim : http://www.cburch.com/logisim/
+Les circuits combinatoires – II : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/PF1/PF1-9.pdf
+multiplexeur 4/2 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/PF1/multiplex.circ
+afficheur 7 segments : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/PF1/affiche7.circ
+Logisim : http://www.cburch.com/logisim/
+Les circuits combinatoires – III et L’assembleur : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/PF1/PF1-10.pdf
+ALU : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/PF1/ALU.circ
+Logisim : http://www.cburch.com/logisim/
+aide mémoire : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/PF1/aidemem.pdf
+Partiel corrigé du 22 Octobre 2014 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/PF1/2014-2015/partielCorrige.pdf
+Sujet d’examen du 17 Décembre 2014 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/PF1/2014-2015/examen.pdf
+Sujet d’examen de seconde session du 23 Juin 2015 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/PF1/2014-2015/examen2.pdf
+Partiel du 21 octobre 2015 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/PF1/2015-2016/partiel.pdf
+correction : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/PF1/2015-2016/partielcorrige.pdf
+Examen du 16 décembre 2015 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/PF1/2015-2016/examen.pdf
+Examen de seconde session du 21 juin 2016 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/PF1/2015-2016/examen2.pdf
+Partiel du 26 Octobre 2016 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/PF1/2016-2017/partiel.pdf
+Examen du 15 décembre 2016 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/PF1/2016-2017/examen.pdf
+Examen de seconde session du 20 juin 2017 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/PF1/2016-2017/examen2.pdf
+Examen du 12 décembre 2017 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/PF1/2017-2018/examen.pdf
+les brenoms ou nombres infinis vers la gauche : http://www.lifl.fr/~delahaye/pls/081.pdf
+éléments de réponse : http://fr.wikipedia.org/wiki/D%C3%A9veloppement_d%C3%A9cimal_de_l%27unit%C3%A9
+les langages de programmation : http://baptiste.meles.free.fr/?Les-langages-de-programmation
+Siteturner : http://siteturner.com

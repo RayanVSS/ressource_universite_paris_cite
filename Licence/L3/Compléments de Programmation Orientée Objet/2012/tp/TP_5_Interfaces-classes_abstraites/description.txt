@@ -1,0 +1,3 @@
+Interfaces et classes abstraites
+
+En plus du sujet il y a les classes de desins dans PO5_tp5-2.zip

@@ -1,0 +1,31 @@
+Cours 7: LP (fin) et MIP
+Cours 7: LP (fin) et MIP
+Video 1
+: LP: Modélisation d'une contrainte "soft", et d'un Max(x1, x2, ..., xk)
+Video 2
+: LP: Modélisation de Abs(x), de fonctions linéaires par morceaux
+Pour les MIP, lisez cette
+excellente introduction de Gurobi
+,
+qui va en profondeur (en anglais).
+Video 3
+: MIP: Exemple de Modélisation: Sudoku
+Video 4
+: MIP: Comment fonctionne le solver. Branch-and-Bound.
+Video 5
+: MIP: Preprocessing, Coupes, Heuristiques.. Techniques importantes pour accélérer la recherche
+Video 6
+: MIP: Exemple de Modélisation: Assignment Job - Machines
+TD 7
+
+Source : http://fabien.viger.free.fr/oc/cours/7.html
+
+Liens de la page :
+Video 1 : https://youtu.be/a01QEGj3vw8
+Video 2 : https://youtu.be/ftNmIa_dM_c
+excellente introduction de Gurobi : https://www.gurobi.com/resources/mixed-integer-programming-mip-a-primer-on-the-basics/
+Video 3 : https://youtu.be/NuRKL4OON8c
+Video 4 : https://youtu.be/d4PM7L8lsjs
+Video 5 : https://youtu.be/bnaqdzq5f2w
+Video 6 : https://youtu.be/5rTv4t4ccEE
+TD 7 : http://fabien.viger.free.fr/oc/td7

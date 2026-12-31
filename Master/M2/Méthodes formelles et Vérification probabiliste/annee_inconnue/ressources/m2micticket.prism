@@ -1,0 +1,108 @@
+mdp 
+
+label "BZ1" = b=1;
+label "VZ1" = lz1=true;
+label "BZ2"= b=2;
+label "VZ2" = lz2=true; 
+label "BAR" = b=3;
+label "VAR" = lar=true;
+label "BTR"= b=4;
+label "VTR" = ltr=true;
+label "BAn" = b=5;
+label "Bpayer" = b=6;
+// bouton z1: (b=1),  Z2: (b=2),  AR: (b=3),  TR: (b=4),  Cancel: (b=5), Payer: (b=6)
+module Boutons
+		b : [0..7]  init 0;
+		lz1 : bool init false ;
+		lz2 : bool init false ;
+		lar : bool init false ;
+		ltr : bool init false ;
+	[Z1] (q<2) -> (b'=1) & (lz1'=true) & (lz2'=false);
+	[Z2] (q<2) -> (b'=2) & (lz2'=true) & (lz1'=false);
+	[AR] (q<2 & lar=false) -> (b'=3) & (lar'=true);
+	[AR] (q<2 & lar=true) -> (b'=3) & (lar'=false);
+	[TR] (q<2 & ltr=false) -> (b'=4) & (ltr'=true);
+	[TR] (q<2 & ltr=true) -> (b'=4) & (ltr'=false);
+	[Z1] (q=2) -> (b'=1);
+	[Z2] (q=2) -> (b'=2);
+	[AR] (q=2) -> (b'=3);
+	[TR] (q=2) -> (b'=4);
+	[Cancel] true -> (b'=5) & (lz1'=false) & (lz2'=false) & (lar'=false) & (ltr'=false); 
+	[Payer] true  -> (b'=6);
+	[Carte] true -> (b'=0) & (lz1'=false) & (lz2'=false) & (lar'=false) & (ltr'=false); 
+endmodule
+
+label "accueil" = q=0;
+label "Pinit" = q=0;
+label "Pactif"= q=1;
+label "Pfin"=q=2;
+module Main 
+		q : [0..2] init 0;
+	[Z1] q <2 -> (q'=1);
+	[Z2] q <2 -> (q'=1);
+	[AR] q <2 -> (q'=1);
+	[TR] q <2 -> (q'=1);
+	[Z1] q >1 -> true ;
+	[Z2] q >1 -> true;
+	[AR] q >1 -> true;
+	[TR] q >1 -> true;
+	[Payer] (q=1 & (lz1=true | lz2=true)) -> (q'=2);
+	[Payer] (q!=1 | (lz1=false & lz2=false)) -> true;
+	[Carte] q=2 -> (q'=0);
+	[Cancel] true -> (q'=0);
+endmodule
+
+label "Vp50" = v50=true;
+module VP50c 
+		v50 : bool init false;
+	[Payer] (!lz1 & !lz2) -> true;
+	[Payer] (lz1 & ltr & !lar) -> (v50'=true);
+	[Payer] (lz2 | (lz1 & (lar | ! ltr))) -> (v50'=false);
+	[Cancel] true -> (v50'=false);
+	[Carte] true -> (v50'=false);
+endmodule
+
+label "Vp1"=v1=true;
+module VP1e 
+		v1 : bool init false;
+	[Payer] (lz1=false & lz2=false) -> true;
+	[Payer] (lz1 & ( (!lar & !ltr) | (ltr & lar))) -> (v1'=true);
+	[Payer] (lz2 & (!lar) & ltr) -> (v1'=true);
+	[Payer] (lz1 & ((lar & !ltr) | (ltr & !lar))) -> (v1'=false);
+	[Payer] (lz2 & (lar | !ltr)) -> (v1'=false); 
+	[Cancel] true -> (v1'=false);
+	[Carte] true -> (v1'=false);
+endmodule
+
+label "Vp2"=v2=true;
+module VP2e 
+		v2 : bool init false;
+	[Payer] (lz1=false & lz2=false) -> true;
+	[Payer] (lz1 & lar & (!ltr)) | (lz2 & ((!lar & !ltr) | lar&ltr)) -> (v2'=true);
+	[Payer] ((lz1 & (ltr | !lar)) | (lz2 & ((lar & !ltr) | (ltr & !lar)))) -> (v2'=false);
+	[Cancel] true -> (v2'=false);
+	[Carte] true -> (v2'=false);
+endmodule
+
+label "Vp4"=v4=true;
+module VP4e 
+		v4 : bool init false;
+	[Payer] (lz1=false & lz2=false) -> true;
+	[Payer] (lz2 & lar & (!ltr)) -> (v4'=true);
+	[Payer] (lz1 | (lz2 & (ltr | !lar))) -> (v4'=false);
+	[Cancel] true -> (v4'=false);
+	[Carte] true -> (v4'=false);
+endmodule
+
+module Usager 
+		u : bool init true;
+	[Z1] true -> true;
+	[Z2] true -> true;
+	[AR] true -> true;
+	[TR] true -> true;
+	[Payer] true -> true;
+	[Cancel] true -> true;
+endmodule
+
+
+

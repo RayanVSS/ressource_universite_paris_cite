@@ -1,0 +1,28 @@
+geometrie3d
+Informatique Graphique
+Géométrie
+Le problème est de ramener (sans déformation) le triangle formé
+	des point
+,
+et
+de façon à ce que:
+coïncide avec le point origine
+,
+se trouve sur la demi-droite
+,
+dans le demi-plan
+(
+), et si possible
+		le quart-plan des
+.
+Exprimer cette transformation sous forme matricielle.
+	Exemple numérique :
+,
+et
+.
+Jean-Baptiste Yunes
+2002-01-21
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/raw/infographie.old/geometrie3d/index.html
+
+Liens de la page :

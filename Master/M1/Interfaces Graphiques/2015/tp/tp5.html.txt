@@ -1,0 +1,38 @@
+Jean-Baptiste Yunès — Interfaces Graphiques - tp n°5 (Concurrence)
+Jean-Baptiste Yunès
+Maître de conférences
+Habilité à diriger des recherches
+20-12
+2019
+Interfaces Graphiques - tp n°5 (Concurrence)
+Téléchargement
+Créez une classe permettant de simuler le téléchargement réseau de données de type texte. Pour cela elle se contentera de lire les données depuis un fichier, mais en introduisant un retard aléatoire à chaque lecture de données. La lecture devra se faire via une méthode
+readData(String)
+. Il sera possible de déterminer la longueur totale du téléchargement via la méthode
+getLenght()
+.
+Créez une application permettant de visualiser l’avancée du téléchargement d’un fichier via une
+ProgressBar
+. Le téléchargement sera déclenché à partir du clic sur un bouton adéquat de l’interface.
+Faire en sorte qu’un nouveau téléchargement démarre immédiatement après le clic sur le bouton. On peut donc avoir plusieurs téléchargements en parallèle. À chaque téléchargement sera associé une
+ProgressBar
+. On prendra soin aussi qu’à la fin de chaque téléchargement la
+ProgressBar
+correspondante disparaîtra de l’interface.
+Auteur : Jean-Baptiste Yunès
+© 2011—2019 JBY
+Site généré à l'aide
+      de
+webgen
+. Style adapté de
+      « Variant Stream » fourni par
+Andreas Viklund
+.
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/IG/Swing/2015/tp5.html
+
+Liens de la page :
+ : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/IG/Swing/2015/tp5.html
+Jean-Baptiste Yunès : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/IG/index.html
+webgen : http://webgen.rubyforge.org
+Andreas Viklund : http://andreasviklund.com/

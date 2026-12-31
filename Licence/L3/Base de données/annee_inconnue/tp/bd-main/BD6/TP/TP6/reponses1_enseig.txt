@@ -1,0 +1,294 @@
+(a)
+     nom     | annaiss 
+-------------+---------
+ MARTINEZ    |    1972
+ NAVRATILOVA |    1957
+ GRAF        |    1969
+ HALARD      |    1970
+ LECONTE     |    1963
+ FORGET      |    1965
+ FLEURIAN    |    1965
+ SAMPRAS     |    1972
+(8 rows)
+
+     nom     | annaiss 
+-------------+---------
+ MARTINEZ    |    1972
+ NAVRATILOVA |    1957
+ GRAF        |    1969
+ HALARD      |    1970
+ LECONTE     |    1963
+ FORGET      |    1965
+ FLEURIAN    |    1965
+ SAMPRAS     |    1972
+(8 rows)
+
+(b)
+     nom     | nationalite 
+-------------+-------------
+ NAVRATILOVA | Etats-Unis
+ GRAF        | Allemagne
+ EDBERG      | Suede
+ FORGET      | France
+ McENROE     | Etats-Unis
+ SAMPRAS     | Etats-Unis
+(6 rows)
+
+     nom     | nationalite 
+-------------+-------------
+ NAVRATILOVA | Etats-Unis
+ GRAF        | Allemagne
+ EDBERG      | Suede
+ FORGET      | France
+ McENROE     | Etats-Unis
+ SAMPRAS     | Etats-Unis
+(6 rows)
+
+(c)
+   nom   | nationalite 
+---------+-------------
+ LECONTE | France
+ SAMPRAS | Etats-Unis
+(2 rows)
+
+(d)
+ nuperdant 
+-----------
+        13
+(1 row)
+
+(d) avec les opérations ensemblistes
+ nuperdant 
+-----------
+        13
+(1 row)
+
+(e) une solution plutôt fausse due à des données manquantes dans la table "rencontre" 
+     nom     |   lieutournoi   | annee 
+-------------+-----------------+-------
+ McENROE     | Roland Garros   |  1992
+ SAMPRAS     | Wimbledon       |  1993
+ EDBERG      | Wimbledon       |  1992
+ CONNORS     | Flushing Meadow |  1989
+ NAVRATILOVA | Roland Garros   |  1990
+ WILANDER    | Wimbledon       |  1989
+ NAVRATILOVA | Roland Garros   |  1992
+ NAVRATILOVA | Roland Garros   |  1994
+ MARTINEZ    | Wimbledon       |  1993
+ GRAF        | Wimbledon       |  1992
+ McENROE     | Roland Garros   |  1990
+ GRAF        | Wimbledon       |  1989
+ CONNORS     | Flushing Meadow |  1991
+ NAVRATILOVA | Flushing Meadow |  1989
+ SAMPRAS     | Roland Garros   |  1994
+(15 rows)
+
+     nom     |   lieutournoi   | annee 
+-------------+-----------------+-------
+ SAMPRAS     | Wimbledon       |  1993
+ CONNORS     | Flushing Meadow |  1989
+ NAVRATILOVA | Roland Garros   |  1990
+ NAVRATILOVA | Roland Garros   |  1992
+ MARTINEZ    | Wimbledon       |  1993
+ GRAF        | Wimbledon       |  1992
+ McENROE     | Roland Garros   |  1990
+ SAMPRAS     | Roland Garros   |  1994
+ McENROE     | Roland Garros   |  1992
+ EDBERG      | Wimbledon       |  1992
+ WILANDER    | Wimbledon       |  1989
+ NAVRATILOVA | Roland Garros   |  1994
+ GRAF        | Wimbledon       |  1989
+ CONNORS     | Flushing Meadow |  1991
+ NAVRATILOVA | Flushing Meadow |  1989
+(15 rows)
+
+(e) plutôt gain maximal par tournoi avec un tri
+   lieutournoi   | annee |   nom    
+-----------------+-------+----------
+ Flushing Meadow |  1989 | CONNORS
+ Wimbledon       |  1989 | WILANDER
+ Roland Garros   |  1990 | McENROE
+ Flushing Meadow |  1991 | CONNORS
+ Roland Garros   |  1992 | McENROE
+ Wimbledon       |  1992 | EDBERG
+ Wimbledon       |  1993 | SAMPRAS
+ Roland Garros   |  1994 | SAMPRAS
+(8 rows)
+
+   lieutournoi   | annee |   nom    
+-----------------+-------+----------
+ Wimbledon       |  1992 | EDBERG
+ Wimbledon       |  1989 | WILANDER
+ Flushing Meadow |  1989 | CONNORS
+ Flushing Meadow |  1991 | CONNORS
+ Roland Garros   |  1990 | McENROE
+ Roland Garros   |  1992 | McENROE
+ Roland Garros   |  1994 | SAMPRAS
+ Wimbledon       |  1993 | SAMPRAS
+(8 rows)
+
+(f)
+     nom     
+-------------
+ NAVRATILOVA
+ GRAF
+ EDBERG
+ FORGET
+ McENROE
+ SAMPRAS
+(6 rows)
+
+"(f)" une autre solution
+     nom     
+-------------
+ EDBERG
+ FORGET
+ GRAF
+ McENROE
+ NAVRATILOVA
+ SAMPRAS
+(6 rows)
+
+"(f)" encore
+     nom     
+-------------
+ NAVRATILOVA
+ GRAF
+ EDBERG
+ FORGET
+ McENROE
+ SAMPRAS
+(6 rows)
+
+(g)
+ count 
+-------
+    37
+(1 row)
+
+(h) encore une fois participer == avoir un gain
+   lieutournoi   | annee | count 
+-----------------+-------+-------
+ Wimbledon       |  1993 |     8
+ Flushing Meadow |  1991 |     2
+ Roland Garros   |  1992 |    10
+ Wimbledon       |  1992 |     8
+ Flushing Meadow |  1989 |     4
+ Roland Garros   |  1994 |     8
+ Wimbledon       |  1989 |     6
+ Roland Garros   |  1990 |     6
+(8 rows)
+
+(i)
+ nujoueur 
+----------
+        2
+        3
+        5
+        7
+        8
+        9
+       11
+       12
+       13
+       14
+(10 rows)
+
+ nujoueur 
+----------
+       11
+        9
+        3
+        5
+       14
+       13
+        2
+        7
+       12
+        8
+(10 rows)
+
+(j)
+ nujoueur 
+----------
+        2
+        3
+        5
+        7
+       11
+       12
+       13
+       14
+(8 rows)
+
+ nujoueur 
+----------
+       11
+        3
+        5
+       14
+       13
+        2
+        7
+       12
+(8 rows)
+
+(k)
+ annee | moyprimes 
+-------+-----------
+  1991 |   1400000
+  1989 |    765000
+  1994 |    850000
+  1990 |    650000
+  1993 |    675000
+  1992 |    572222
+(6 rows)
+
+(l)
+   nom   |  prime  
+---------+---------
+ McENROE | 1500000
+(1 row)
+
+   nom   |  prime  
+---------+---------
+ McENROE | 1500000
+(1 row)
+
+(m)
+     nom     | somme_primes 
+-------------+--------------
+ EDBERG      |      2100000
+ McENROE     |      1900000
+ GRAF        |      1400000
+ NAVRATILOVA |      1400000
+ SAMPRAS     |       900000
+ FORGET      |       600000
+ WILANDER    |       500000
+ LECONTE     |       500000
+ PIERCE      |       300000
+ HALARD      |       300000
+ LARSSON     |       200000
+ CONNORS     |       200000
+(12 rows)
+
+(n)
+ nationalite 
+-------------
+ Etats-Unis
+(1 row)
+
+ nationalite 
+-------------
+ Etats-Unis
+(1 row)
+
+ nationalite 
+-------------
+ Etats-Unis
+(1 row)
+
+ nationalite 
+-------------
+ Etats-Unis
+(1 row)

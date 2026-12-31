@@ -1,0 +1,58 @@
+﻿
+
+move([X|T],[P|T]) :- X>0,P is X-1.
+move([H|X],[H|Y]) :- move(X,Y).
+move([X|T],[Y|T]) :- P is X-1, P>0,move([P|T],[Y|T]).
+
+gagne([0,0,0,0]).
+gagne(L):-move(L,G), not(gagne(G)).
+
+/* choix du prochain coup par le programme */
+   
+    prochain(L,N):- move(L,N),not(gagne(N)),!. 
+    prochain(L,N):-move(L,N),!.
+
+/* l interface minimale */
+
+montre_ligne(0):-nl.
+montre_ligne(N):-N>0,write('|'),M is N-1,montre_ligne(M).
+
+montreblanc(3):-write('   ').
+montreblanc(2):-write('  ').
+montreblanc(1):-write(' ').
+
+montre_pos([X,Y,Z,T]):-
+write('\n'),
+montreblanc(3),
+montre_ligne(X),
+montreblanc(2),montre_ligne(Y),
+montreblanc(1),montre_ligne(Z),montre_ligne(T),
+write('\n').
+
+bouge(X,Y):-write('de quelle rangÃ©e?'),nl,read(X),
+            write('combien?'),nl,read(Y).
+
+/* change(Current,Rangee,Combien,Result)*/
+
+change([],[]).
+change([X|L],1,N,[Y|L]):-Y is X-N.
+change([X|L],M,N,[X|G]):- M>1, P is M-1, change(L,P,N,G).
+
+verifie(L,X,Y,Z):-change(L,X,Y,Z),move(L,Z).
+
+somma([],0).
+somma([M|L],N):-somma(L,K),N is K+M.
+
+finale(L):-somma(L,N), N=<1.
+
+
+jeu(L):-
+montre_pos(L), 
+(finale(L)->(nl,write('je gagne'),nl,break);bouge(X,Y)),
+verifie(L,X,Y,Z),
+montre_pos(Z), 
+(finale(Z)->(nl,write('tu gagnes\n'),nl,break); prochain(Z,Next)),
+write('\na moi\n'),
+jeu(Next).
+
+

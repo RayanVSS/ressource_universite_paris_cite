@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<elements>
+  <a id="1">
+    <b id="2">
+      <a id="3"/>
+      <b id="4"/>
+      <c id="5"/>
+    </b>
+    <c id="6">
+      <b id="7"/>
+      <a id="8" flag="0">
+	<a id="9"/>
+	<c id="10"/>
+	<c id="11"/>
+      </a>
+    </c>
+    <a id="12">
+      <b id="13"/>
+      <a id="14" flag="0"/>
+      <a id="15"/>
+    </a>
+  </a>
+  <b id="16">
+    <c id="17">
+      <c id="18" flag="2"/>
+      <a id ="19"/>
+    </c>
+    <b id="20" flag="1"/>
+  </b>
+</elements>
+  

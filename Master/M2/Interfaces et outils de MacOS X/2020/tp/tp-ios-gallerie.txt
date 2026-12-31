@@ -1,0 +1,77 @@
+TP iOS «gallerie» – Webspace de JBY
+Webspace de JBY
+Rechercher :
+Accueil
+Enseignement
+Recherche
+Contact
+English
+yunes
+mac
+,
+tp
+11 mars 2020
+Comments Disabled
+TP iOS «gallerie»
+En partant du template pour iOS Master/Detail, écrire une application permettant d’exploiter les données du fichier XML :
+images.xml
+.
+Le fichier XML devra être chargé dynamiquement par l’application (il ne devra pas être contenu dans le déploiement).
+La vue principale devra faire apparaître le nom des rubriques (niveau
+<category>
+) et dans chaque catégorie les items via leur titre (
+<title>
+) et leur icône (
+<thumbnail>
+) s’il elle existe.
+En sélectionnant un item l’application ouvrira une vue de détail faisant apparaître :
+le titre (
+<title>
+),
+l’image grand format (dont l’url est donnée dans
+<image>
+) et,
+un éventuel lien qui permettra d’accéder à la page web indiquée (si le lien existe sous le nom
+<weblink>
+).
+Indications : le parsing du XML s’effectuera à l’aide de
+NSXMLParser
+, qui est un parser SAX.
+commencer par créer un type de données pour représenter les items,
+créer «en dur dans le code» quelques items avec les bonnes valeurs,
+faire en sorte que le Master-Detail fonctionne avec ces données (on peut oublier la gestion de l’icône),
+ensuite rajouter la fonctionnalité, dans la vue de détail, permettant en cliquant d’aller sur le la page web indiquée,
+ensuite rajouter le parsing du XML,
+ensuite rajouter la présentation de l’icône dans la vue maître.
+Voilà à quoi cela pourrait ressembler :
+mac
+tp
+Previous Post
+TP MacOS «StarWars»
+Next Post
+Installation d’un environnement de travail avec Docker
+Copyright 2026 Webspace de JBY
+WordPress theme designed by
+Siteturner
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/tp-ios-gallerie/
+
+Liens de la page :
+Webspace de JBY : https://yunes.informatique.univ-paris-diderot.fr/
+ : https://yunes.informatique.univ-paris-diderot.fr/tp-ios-gallerie/#nav
+ : https://yunes.informatique.univ-paris-diderot.fr/tp-ios-gallerie/#hide
+Accueil : https://yunes.informatique.univ-paris-diderot.fr/
+Enseignement : https://yunes.informatique.univ-paris-diderot.fr/accueil/enseignement/
+Recherche : https://yunes.informatique.univ-paris-diderot.fr/accueil/recherche/
+Contact : https://yunes.informatique.univ-paris-diderot.fr/accueil/contact/
+English : https://yunes.informatique.univ-paris-diderot.fr/en/jbys-webspace/
+yunes : https://yunes.informatique.univ-paris-diderot.fr/author/yunes/
+mac : https://yunes.informatique.univ-paris-diderot.fr/category/mac/
+tp : https://yunes.informatique.univ-paris-diderot.fr/category/mac/tp/
+11 mars 2020 : https://yunes.informatique.univ-paris-diderot.fr/tp-ios-gallerie/
+images.xml : https://yunes.informatique.univ-paris-diderot.fr/raw/ios/datas/images.xml
+mac : https://yunes.informatique.univ-paris-diderot.fr/tag/mac/
+tp : https://yunes.informatique.univ-paris-diderot.fr/tag/tp/
+Previous PostTP MacOS «StarWars» : https://yunes.informatique.univ-paris-diderot.fr/tp-macos-starwars/
+Next PostInstallation d’un environnement de travail avec Docker : https://yunes.informatique.univ-paris-diderot.fr/installation-dun-environnement-de-travail-avec-docker/
+Siteturner : http://siteturner.com

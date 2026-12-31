@@ -1,0 +1,52 @@
+Interfaces Graphiques | TP5
+Interfaces Graphiques | Clic, clic, clic...
+Accueil
+Supports
+TP1
+TP2
+TP3
+TP4
+TP5
+Projet 2010—2011
+Projet 2011—2012
+Compléments
+Supports Vidéos
+Buts
+Glisser-Déposer (DnD, Drag'n'Drop)
+Accueil
+>
+Supports
+>
+TP5
+>
+Travail pratique n°5
+Exercice n°1
+Reprendre l’exercice n°4 du
+TP n°3
+(sauver l’image dessinée dans un fichier). Créer une interface avec deux composants permettant de dessiner. Faire en sorte que l’on puisse déposer sur ces composants une couleur choisie avec un JColorChooser. La couleur déposée servira comme couleur du trait pour les futurs dessins.
+Exercice n°2
+Ajouter la possibilité de Glisser-Déposer l’image d’un de ces composants sur l’autre.
+Exercice n°3
+Ajouter la possibilité de déposer un fichier représentant une image, fichier récupéré depuis n’importe quelle application (Bureau, etc) autorisant le glisser-déposer.
+©2012 Jean-Baptiste Yunès
+Contactez-moi
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/supports/tps/tp5.html
+
+Liens de la page :
+Accueil : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/
+Supports : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/supports/supports.html
+TP1 : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/supports/tps/tp1.html
+TP2 : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/supports/tps/tp2.html
+TP3 : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/supports/tps/tp3.html
+TP4 : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/supports/tps/tp4.html
+TP5 : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/supports/tps/tp5.html
+Projet 2010—2011 : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/supports/tps/projet.html
+Projet 2011—2012 : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/supports/tps/projet1112.html
+Compléments : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/supports/complements.html
+Supports Vidéos : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/videos/page9.html
+Accueil : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/
+Supports : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/supports/supports.html
+TP5 : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/supports/tps/tp5.html
+TP n°3 : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/supports/tps/tp3.html
+Contactez-moi : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/supports/tps/tp5.html#

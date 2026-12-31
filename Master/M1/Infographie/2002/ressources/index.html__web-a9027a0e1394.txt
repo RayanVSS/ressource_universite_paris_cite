@@ -1,0 +1,30 @@
+lumiere
+Informatique Graphique
+Rendu
+Soit l'
+il situé en
+et qui regarde
+	vers
+.
+Soit une lumière situé en
+.
+Soit un cube formé des points
+,
+,
+,
+,
+,
+,
+,
+.
+Calculer l'intensité
+	lumineuse aux points
+et
+, d'abord par la méthode de Gouraud,
+	puis par la méthode de Phong.
+Jean-Baptiste Yunes
+2002-01-21
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/raw/infographie.old/lumiere/index.html
+
+Liens de la page :

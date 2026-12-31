@@ -1,0 +1,1137 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>langages a objets avancés</title><meta name="data-notion-page-icon" content="🦡"/><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ctext%20y%3D%22.9em%22%20font-size%3D%2290%22%3E%F0%9F%A6%A1%3C%2Ftext%3E%3C%2Fsvg%3E"/><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="22a1f2ca-efd6-80a7-ad72-df6a100152d2" class="page sans" data-notion-page-icon="🦡"><header><img class="page-cover-image" src="https://app.notion.com/images/page-cover/met_jean_beraud.jpg" style="object-position:center 40%"/><div class="page-header-icon page-header-icon-with-cover"><span class="icon" data-emoji="🦡"></span></div><h1 class="page-title" dir="auto">langages a objets avancés</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><p id="2801f2ca-efd6-8071-9585-db15c36a04cc" class="" dir="auto"><a href="https://moodle.u-pariscite.fr/enrol/index.php?id=10710">https://moodle.u-pariscite.fr/enrol/index.php?id=10710</a></p><h1 id="22a1f2ca-efd6-80f4-ba89-efd7944b3344" class="" dir="auto"><strong>Toutes les ressources de 2024-2025</strong></h1><figure id="22a1f2ca-efd6-8087-bb71-e3484d0816c3" dir="ltr"><div class="block-color-red source" data-notion-highlight="red"><a href="langages%20a%20objets%20avanc%C3%A9s/langages_a_objets_avancs.rar" data-notion-file="langages%20a%20objets%20avanc%C3%A9s/langages_a_objets_avancs.rar" data-notion-file-alias="langages-a-objets-avancés.rar">langages-a-objets-avancés.rar</a></div></figure><h1 id="22a1f2ca-efd6-80e7-8df2-d262102032b7" class="" dir="auto"><strong>Résumer du cours trier par CM</strong></h1><figure id="22a1f2ca-efd6-800e-997e-c5a92349d663" class="link-to-page"><a href="https://app.notion.com/p/Cours-langages-a-objets-avanc-s-22a1f2caefd6800e997ec5a92349d663?pvs=21" data-notion-page-id="22a1f2ca-efd6-800e-997e-c5a92349d663" data-notion-space-id="58089537-9912-4d3a-a9c0-1cf9751b9b81"><span class="icon" data-emoji="🦡"></span>Cours langages a objets avancés</a></figure><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0"><h1 id="22a1f2ca-efd6-803f-a704-cec77fe97061" style="display:inline-block">TP</h1></summary><div class="indented"><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.5em;line-height:1.3;margin:0"><h2 id="22a1f2ca-efd6-80a6-836a-d250499058e2" style="display:inline-block">TP1</h2></summary><div class="indented"><figure id="22a1f2ca-efd6-80e3-9d48-e85e064c8e67" dir="ltr"><div class="block-color-red source" data-notion-highlight="red"><a href="langages%20a%20objets%20avanc%C3%A9s/TP1.pdf" data-notion-file="langages%20a%20objets%20avanc%C3%A9s/TP1.pdf" data-notion-file-alias="TP1.pdf">TP1.pdf</a></div></figure><figure id="23b1f2ca-efd6-8046-a4b6-fed9f97cbd56" dir="ltr"><div class="block-color-red source" data-notion-highlight="red"><a href="langages%20a%20objets%20avanc%C3%A9s/TP1.zip" data-notion-file="langages%20a%20objets%20avanc%C3%A9s/TP1.zip" data-notion-file-alias="TP1 correction.zip">TP1 correction.zip</a></div></figure><details open="" class="block-color-red" data-notion-highlight="red" dir="auto"><summary style="font-weight:600;font-size:1.5em;line-height:1.3;margin:0"><h2 id="22a1f2ca-efd6-8061-9453-e185b13a7d0a" style="display:inline-block">Exercice1</h2></summary><div class="indented"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-c.min.js" integrity="sha512-8VrjxGFLIkS0mgEmO3p46A5OkqATHhrNVwyv2V7yUeZrk1jmSDuI3SOEpC9XHEHUWEOsfzzcJeBlUkee9lKGrw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-cpp.min.js" integrity="sha512-namzGTZvHaug0jeipHRN2pMepMiJj+EbrloktVFlMYGnA0EwZhbdLeENjBYLCgoghVbZGinIz/FFYHmB0o3wLw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="2351f2ca-efd6-80db-a16f-f0c1d2dd2822" class="code code-wrap" data-notion-code-syntax="cpp"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;cstdlib&gt;
+#include &lt;ctime&gt;
+#include &lt;iostream&gt;
+
+int main() {
+    using namespace std;
+    srand(time(nullptr));
+    int a = rand() % 100;
+    int b = rand() % 100;
+    int expected = a + b;
+    int rep, mauvaise = 0;
+
+    cout &lt;&lt; &quot;Calculez la somme de &quot; &lt;&lt; a &lt;&lt; &quot; et &quot; &lt;&lt; b &lt;&lt; &quot; : &quot;; // message
+    cin &gt;&gt; rep; // input 
+    
+    while (rep != expected) {
+        ++mauvaise;
+        cout &lt;&lt; &quot;Incorrect essaye encore : &quot;;
+        cin &gt;&gt; rep;
+    }
+
+    cout &lt;&lt; &quot;Correct! Nombre d&#x27;echecs : &quot; &lt;&lt; mauvaise &lt;&lt; endl;
+    return 0;
+}</code></pre></div></details><details open="" class="block-color-red" data-notion-highlight="red" dir="auto"><summary style="font-weight:600;font-size:1.5em;line-height:1.3;margin:0"><h2 id="2351f2ca-efd6-8005-a421-c0fad36aaa31" style="display:inline-block">Exercice2</h2></summary><div class="indented"><pre id="2351f2ca-efd6-8074-b473-fab6f0c27df1" class="code code-wrap" data-notion-code-syntax="makefile"><code class="language-makefile" style="white-space:pre-wrap;word-break:break-all">CPP=g++ --std=c++11 -Wall
+
+all : calculette
+
+calculette : calculette.o
+	$(CPP) -o calculette calculette.o
+calculette.o : calculette.cpp
+	$(CPP) -c calculette.cpp
+clean :
+	rm *.o</code></pre></div></details><details open="" class="block-color-red" data-notion-highlight="red" dir="auto"><summary style="font-weight:600;font-size:1.5em;line-height:1.3;margin:0"><h2 id="2351f2ca-efd6-80fe-9446-c386dff0a4f8" style="display:inline-block">Exercice3</h2></summary><div class="indented"><p id="23a1f2ca-efd6-80aa-a639-f8397a091d33" class="" dir="auto"><em><strong>trigo.cpp</strong></em></p><pre id="2351f2ca-efd6-800f-bc98-fdbd65bba1de" class="code code-wrap" data-notion-code-syntax="cpp"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;cstdlib&gt;
+#include &lt;ctime&gt;
+#include &lt;iostream&gt;
+#include &lt;cmath&gt;
+#include &quot;triangle.cpp&quot;
+
+
+using namespace std;
+
+double sinus(const double x, const char c = &#x27;r&#x27;){ 
+    // pour la question 2 on ajoute CONST
+    // pour la question 3 on ajoute un parametre par defaut &#x27;r&#x27;
+    double angle = x; 
+    if (c == &#x27;d&#x27;) {
+        angle = angle * M_PI / 180.0;
+    }
+    else if (c == &#x27;r&#x27;) {
+        angle = angle;
+    }
+    else if (c == &#x27;g&#x27;) {
+        angle = angle * M_PI / 200.0;
+    } else {
+        cout &lt;&lt; &quot; a mon gars choisi entre d,r et g&quot; &lt;&lt; endl;
+        return 0.0; 
+    }
+    return sin(angle);
+}
+
+
+double autreCote(const double angle, const double AC, const char unit = &#x27;r&#x27;) {
+    return sinus(angle, unit) * AC;
+}
+
+
+int main() {
+    srand(time(nullptr));
+    double x = rand() % 360;
+    char c = &#x27;d&#x27;;
+    double result = sinus(x, c);
+    
+    cout &lt;&lt; &quot;Le sinus de &quot; &lt;&lt; x &lt;&lt; &quot; &quot; &lt;&lt; (c == &#x27;d&#x27; ? &quot;degres&quot; : (c == &#x27;r&#x27; ? &quot;radians&quot; : &quot;gradians&quot;)) &lt;&lt; &quot; est : &quot; &lt;&lt; result &lt;&lt; endl;
+
+    // Test question 3
+    double x2 = 30.0; 
+    double result2 = sinus(x2);
+    cout &lt;&lt; &quot;Le sinus de &quot; &lt;&lt; x2 &lt;&lt; &quot; &quot; &lt;&lt; &quot;radiant avec ma fonction est : &quot; &lt;&lt; result2 &lt;&lt; &quot; est avec la fonction sin() &quot;  &lt;&lt;  sin(x2) &lt;&lt; endl;
+
+
+
+    // Test question 5
+    double angle = 30.0; 
+    double AC = 5.0;
+    double result3 = autreCote(angle, AC, &#x27;d&#x27;);
+    cout &lt;&lt; &quot;Avec l&#x27;angle de &quot; &lt;&lt; angle &lt;&lt; &quot; degrés et la longueur AC: &quot; &lt;&lt; AC &lt;&lt; &quot;, la longueur BC est : &quot; &lt;&lt; result3 &lt;&lt; endl;
+
+    return EXIT_SUCCESS;
+}</code></pre><p id="2351f2ca-efd6-809d-bff3-ce61d5c99e2e" class="" dir="auto"><em><strong>trigo.hpp</strong></em></p><pre id="23a1f2ca-efd6-800f-b33d-e3089f3c4e1a" class="code code-wrap" data-notion-code-syntax="cpp"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#ifndef _TRIGO
+#define _TRIGO
+
+double sinus(const double x, const char c = &#x27;r&#x27;);
+
+#endif</code></pre><p id="2701f2ca-efd6-80af-a330-ddb7dd6eb336" class="" dir="auto"><em><strong>triangle.cpp</strong></em></p><pre id="2701f2ca-efd6-8026-9be2-e06ca42a302b" class="code code-wrap" data-notion-code-syntax="cpp"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &quot;trigo.hpp&quot;
+
+double autreCote(const double angle, const double AC, const char unit = &#x27;r&#x27;) {    return sinus(angle, unit) * AC;}</code></pre></div></details><details open="" class="block-color-red" data-notion-highlight="red" dir="auto"><summary style="font-weight:600;font-size:1.5em;line-height:1.3;margin:0"><h2 id="23a1f2ca-efd6-8043-ad04-ff5536dce6a9" style="display:inline-block">Exercice5</h2></summary><div class="indented"><p id="23b1f2ca-efd6-8081-8582-ef67bad1f9d0" class="" dir="auto"><em><strong>TimeStamp.hpp</strong></em></p><pre id="23b1f2ca-efd6-801c-b9e2-ee4f33f9b062" class="code code-wrap" data-notion-code-syntax="cpp"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#ifndef TIMESTAMP_HPP
+#define TIMESTAMP_HPP
+
+#include &lt;iostream&gt;
+
+class TimeStamp {
+private:
+    const int heures;
+    const int minutes;
+    const int secondes;
+
+public:
+    TimeStamp(int h, int m, int s);
+    
+    int getHeures() const;
+    int getMinutes() const;
+    int getSecondes() const;
+    
+    void afficher() const;
+    int secondesDepuisMinuit() const;
+};
+
+#endif </code></pre><p id="23b1f2ca-efd6-8083-b170-f8b341a8fe5d" class="" dir="auto"><em><strong>TimeStamp.cpp</strong></em></p><pre id="23b1f2ca-efd6-808d-827f-ddb008ad5b62" class="code code-wrap" data-notion-code-syntax="cpp"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &quot;TimeStamp.hpp&quot;
+#include &lt;iostream&gt;
+
+using namespace std;
+
+TimeStamp::TimeStamp(int h, int m, int s) : heures(h % 24 &lt; 0 ? (h % 24) + 24 : h % 24),
+                                         minutes(m % 60 &lt; 0 ? (m % 60) + 60 : m % 60),
+                                         secondes(s % 60 &lt; 0 ? (s % 60) + 60 : s % 60) {
+}
+
+int TimeStamp::getHeures() const {
+    return heures;
+}
+
+int TimeStamp::getMinutes() const {
+    return minutes;
+}
+
+int TimeStamp::getSecondes() const {
+    return secondes;
+}
+
+void TimeStamp::afficher() const {
+    cout &lt;&lt; heures &lt;&lt; &quot;h &quot; &lt;&lt; minutes &lt;&lt; &quot;m &quot; &lt;&lt; secondes &lt;&lt; &quot;s&quot;;
+}
+
+int TimeStamp::secondesDepuisMinuit() const {
+    return heures * 3600 + minutes * 60 + secondes;
+}</code></pre><p id="23b1f2ca-efd6-8079-91dd-f2729d7e0966" class="" dir="auto"><em><strong>Test.cpp</strong></em></p><pre id="23b1f2ca-efd6-8087-9560-f7e1d6e9ab48" class="code code-wrap" data-notion-code-syntax="cpp"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+#include &quot;TimeStamp.hpp&quot;    
+using namespace std;
+
+
+
+int main() {
+    TimeStamp ts1(2, 30, 45);
+    TimeStamp ts2(1, 15, 20);
+    TimeStamp ts3(0, 0, 0);
+    TimeStamp ts4(-1, -30, -45); 
+    TimeStamp ts5(25, 61, 61); 
+    TimeStamp ts6(23, 59, 59); 
+    TimeStamp ts7(24, 0, 0); 
+    TimeStamp ts8(0, 0, 61); 
+
+    const TimeStamp&amp; refTs1 = ts1;
+    cout &lt;&lt; &quot;pour ts1(2, 30, 45): &quot;;
+    refTs1.afficher();
+    cout &lt;&lt; endl;
+    const TimeStamp&amp; refTs2 = ts2;
+    cout &lt;&lt; &quot;pour ts2(1, 15, 20): &quot;;
+    refTs2.afficher();
+    cout &lt;&lt; endl;
+    const TimeStamp&amp; refTs3 = ts3;
+    cout &lt;&lt; &quot;pour ts3(0, 0, 0): &quot;;
+    refTs3.afficher();
+    cout &lt;&lt; endl;
+    const TimeStamp&amp; refTs4 = ts4;
+    cout &lt;&lt; &quot;pour ts4(-1, -30, -45): &quot;;
+    refTs4.afficher();
+    cout &lt;&lt; endl;
+    const TimeStamp&amp; refTs5 = ts5;
+    cout &lt;&lt; &quot;pour ts5(25, 61, 61): &quot;;
+    refTs5.afficher();
+    cout &lt;&lt; endl;
+    const TimeStamp&amp; refTs6 = ts6;
+    cout &lt;&lt; &quot;pour ts6(23, 59, 59): &quot;;
+    refTs6.afficher();
+    cout &lt;&lt; endl;
+    const TimeStamp&amp; refTs7 = ts7;
+    cout &lt;&lt; &quot;pour ts7(24, 0, 0): &quot;;
+    refTs7.afficher();
+    cout &lt;&lt; endl;
+    const TimeStamp&amp; refTs8 = ts8;
+    cout &lt;&lt; &quot;pour ts8(0, 0, 61): &quot;;
+    refTs8.afficher();
+    cout &lt;&lt; endl;
+
+    // Test de la méthode secondesDepuisMinuit
+    cout &lt;&lt; &quot;\nTest de secondesDepuisMinuit():&quot; &lt;&lt; endl;
+    cout &lt;&lt; &quot;ts1 (2h 30m 45s) = &quot; &lt;&lt; ts1.secondesDepuisMinuit() &lt;&lt; &quot; secondes depuis minuit&quot; &lt;&lt; endl;
+    cout &lt;&lt; &quot;ts6 (23h 59m 59s) = &quot; &lt;&lt; ts6.secondesDepuisMinuit() &lt;&lt; &quot; secondes depuis minuit&quot; &lt;&lt; endl;
+
+    return 0;
+}</code></pre><p id="23b1f2ca-efd6-8007-8916-e3cd16a79415" class="" dir="auto"><em><strong>Makefile</strong></em></p><pre id="23b1f2ca-efd6-806f-9786-cf5835d3da9d" class="code code-wrap" data-notion-code-syntax="cpp"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">CXX = g++
+CXXFLAGS = -Wall -Wextra -std=c++11
+TARGET = test
+SOURCES = Test.cpp TimeStamp.cpp
+OBJECTS = $(SOURCES:.cpp=.o)
+
+$(TARGET): $(OBJECTS)
+	$(CXX) $(CXXFLAGS) -o $(TARGET) $(OBJECTS)
+
+%.o: %.cpp
+	$(CXX) $(CXXFLAGS) -c $&lt; -o $@
+
+clean:
+	rm -f $(OBJECTS) $(TARGET)
+
+.PHONY: clean</code></pre><p id="23a1f2ca-efd6-80fd-b06b-cff970152b41" class="" dir="auto">
+</p><p id="2351f2ca-efd6-80b4-a5e0-ee59d4e7f4f2" class="" dir="auto">
+</p><p id="22a1f2ca-efd6-80b5-b4f3-e61d436fc62b" class="" dir="auto">
+</p></div></details><details open="" class="block-color-red" data-notion-highlight="red" dir="auto"><summary style="font-weight:600;font-size:1.5em;line-height:1.3;margin:0"><h2 id="23b1f2ca-efd6-8037-926d-d64d389ab4ff" style="display:inline-block">Exercice6</h2></summary><div class="indented"><pre id="23b1f2ca-efd6-801a-a434-e27b4cd62315" class="code code-wrap" data-notion-code-syntax="cpp"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+
+
+
+int plus(int a, int b) {
+    return a + b;
+}
+
+double plus(double a, double b) {
+    return a + b;
+}
+
+
+int somme(const std::vector&lt;int&gt;&amp; v) {
+    int total = 0;
+    for (int x : v)
+        total += x;
+    return total;
+}
+
+double somme(const std::vector&lt;double&gt;&amp; v) {
+    double total = 0.0;
+    for (double x : v)
+        total += x;
+    return total;
+}
+
+int somme(const int arr[]) {
+    int length = sizeof(arr) / sizeof(arr[0]);
+    int total = 0;
+    for (int i = 0; i &lt; length; ++i)
+        total += arr[i];
+    return total;
+}
+
+double somme(const double arr[]) {
+    int length = sizeof(arr) / sizeof(arr[0]);
+    double total = 0.0;
+    for (int i = 0; i &lt; length; ++i)
+        total += arr[i];
+    return total;
+}
+
+
+int main() {
+
+    // Questions 1
+    short s = 4;
+
+    int a = plus(3, 4); 
+    int b = plus(3, s); 
+    float c = plus(3.0f, 4.0f); 
+    double d = plus(3.0, 4.0); 
+    // auto e = plus(3, 4.0); // ambigue 
+
+    std::cout &lt;&lt; &quot;a: &quot; &lt;&lt; a &lt;&lt; std::endl;
+    std::cout &lt;&lt; &quot;b: &quot; &lt;&lt; b &lt;&lt; std::endl;
+    std::cout &lt;&lt; &quot;c: &quot; &lt;&lt; c &lt;&lt; std::endl;
+    std::cout &lt;&lt; &quot;d: &quot; &lt;&lt; d &lt;&lt; std::endl;
+    //std::cout &lt;&lt; &quot;e: &quot; &lt;&lt; e &lt;&lt; &quot;\n&quot;;
+
+    // Questions 2
+    std::vector&lt;int&gt; vecInt{1, 2, 3, 4};
+    std::vector&lt;short&gt; vecShort{1, 2, 3, 4};
+    std::vector&lt;double&gt; vecDouble{1.0, 2.0, 3.0, 4.0};
+
+    std::cout &lt;&lt; &quot;somme (int): &quot; &lt;&lt; somme(vecInt) &lt;&lt; std::endl;
+    // std::cout &lt;&lt; &quot;somme (short): &quot; &lt;&lt; somme(vecShort) &lt;&lt; &quot;\n&quot;;  // erreur 
+    std::cout &lt;&lt; &quot;somme (double): &quot; &lt;&lt; somme(vecDouble) &lt;&lt; &quot;\n&quot;;
+
+    // Questions 3
+    int arrInt[] = {1, 2, 3, 4};
+    double arrDouble[] = {1.0, 2.0, 3.0, 4.0};
+    short arrShort[] = {1, 2, 3, 4}; 
+    std::cout &lt;&lt; &quot;somme (int array): &quot; &lt;&lt; somme(arrInt) &lt;&lt; std::endl;
+    std::cout &lt;&lt; &quot;somme (double array): &quot; &lt;&lt; somme(arrDouble) &lt;&lt;std::endl;
+    // std::cout &lt;&lt; &quot;somme (short array): &quot; &lt;&lt; somme(arrShort) &lt;&lt; std::endl; // erreur
+
+
+    return EXIT_SUCCESS;
+}</code></pre></div></details></div></details><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.5em;line-height:1.3;margin:0"><h2 id="22a1f2ca-efd6-80f0-bfa9-f9ab57ae1c8d" style="display:inline-block">TP2</h2></summary><div class="indented"><figure id="22a1f2ca-efd6-806b-92c3-c2b015f4ee9c" dir="ltr"><div class="source"><a href="langages%20a%20objets%20avanc%C3%A9s/TP2.pdf" data-notion-file="langages%20a%20objets%20avanc%C3%A9s/TP2.pdf" data-notion-file-alias="TP2.pdf">TP2.pdf</a></div></figure><p id="22a1f2ca-efd6-8092-b306-e520e7a9c561" class="" dir="auto">
+</p><p id="22a1f2ca-efd6-8075-a317-f1b0d99ffd79" class="" dir="auto">
+</p></div></details><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.5em;line-height:1.3;margin:0"><h2 id="22a1f2ca-efd6-80be-b7f4-cfd545d2ad63" style="display:inline-block">TP3</h2></summary><div class="indented"><figure id="22a1f2ca-efd6-80f5-8b9e-cab95bd49126" dir="ltr"><div class="source"><a href="langages%20a%20objets%20avanc%C3%A9s/TP3.pdf" data-notion-file="langages%20a%20objets%20avanc%C3%A9s/TP3.pdf" data-notion-file-alias="TP3.pdf">TP3.pdf</a></div></figure><p id="22a1f2ca-efd6-805c-9c44-fabc56233331" class="" dir="auto">
+</p><p id="22a1f2ca-efd6-8019-9d2c-ef1de3424d5b" class="" dir="auto">
+</p></div></details><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.5em;line-height:1.3;margin:0"><h2 id="22a1f2ca-efd6-80b5-ab94-fd3b5171dce7" style="display:inline-block">TP4</h2></summary><div class="indented"><figure id="22a1f2ca-efd6-808d-b623-e2aad8588cec" dir="ltr"><div class="source"><a href="langages%20a%20objets%20avanc%C3%A9s/TP4.pdf" data-notion-file="langages%20a%20objets%20avanc%C3%A9s/TP4.pdf" data-notion-file-alias="TP4.pdf">TP4.pdf</a></div></figure><p id="22a1f2ca-efd6-802d-ab44-e1ec0cebfa72" class="" dir="auto">
+</p><p id="22a1f2ca-efd6-803d-bf7a-c41cc60949ed" class="" dir="auto">
+</p></div></details><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.5em;line-height:1.3;margin:0"><h2 id="22a1f2ca-efd6-80e6-bb8a-d01309fe4785" style="display:inline-block">TP5</h2></summary><div class="indented"><figure id="22a1f2ca-efd6-805d-80f0-e62432427723" dir="ltr"><div class="source"><a href="langages%20a%20objets%20avanc%C3%A9s/TP5.pdf" data-notion-file="langages%20a%20objets%20avanc%C3%A9s/TP5.pdf" data-notion-file-alias="TP5.pdf">TP5.pdf</a></div></figure><p id="22a1f2ca-efd6-8044-813d-c3770423f68c" class="" dir="auto">
+</p><p id="22a1f2ca-efd6-80cd-aaa8-e10c19bcd09f" class="" dir="auto">
+</p></div></details><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.5em;line-height:1.3;margin:0"><h2 id="22a1f2ca-efd6-807c-954f-e9579fea84c1" style="display:inline-block">TP6</h2></summary><div class="indented"><figure id="22a1f2ca-efd6-8007-aaf3-e1ff88cada5e" dir="ltr"><div class="source"><a href="langages%20a%20objets%20avanc%C3%A9s/TP6.pdf" data-notion-file="langages%20a%20objets%20avanc%C3%A9s/TP6.pdf" data-notion-file-alias="TP6.pdf">TP6.pdf</a></div></figure><p id="22a1f2ca-efd6-8087-bfeb-e7e4ddea382b" class="" dir="auto">
+</p><p id="22a1f2ca-efd6-8044-9d28-f5a714041f77" class="" dir="auto">
+</p></div></details><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.5em;line-height:1.3;margin:0"><h2 id="22a1f2ca-efd6-80ec-b90d-c451006c73eb" style="display:inline-block">TP7</h2></summary><div class="indented"><figure id="22a1f2ca-efd6-801f-a0ac-cf7cdae7b817" dir="ltr"><div class="source"><a href="langages%20a%20objets%20avanc%C3%A9s/TP7.pdf" data-notion-file="langages%20a%20objets%20avanc%C3%A9s/TP7.pdf" data-notion-file-alias="TP7.pdf">TP7.pdf</a></div></figure><p id="22a1f2ca-efd6-80c3-b1a3-c4f7cf7a00b1" class="" dir="auto">
+</p><p id="22a1f2ca-efd6-80dc-bd0b-e4bfed7dd926" class="" dir="auto">
+</p></div></details><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.5em;line-height:1.3;margin:0"><h2 id="22a1f2ca-efd6-80c6-a8dd-ddf963e22f0c" style="display:inline-block">TP8</h2></summary><div class="indented"><figure id="22a1f2ca-efd6-808c-8e57-f6418cce3b30" dir="ltr"><div class="source"><a href="langages%20a%20objets%20avanc%C3%A9s/TP8.pdf" data-notion-file="langages%20a%20objets%20avanc%C3%A9s/TP8.pdf" data-notion-file-alias="TP8.pdf">TP8.pdf</a></div></figure><p id="22a1f2ca-efd6-80e9-8402-ff19e9655515" class="" dir="auto">
+</p><p id="22a1f2ca-efd6-80c4-9c30-d802b12d0134" class="" dir="auto">
+</p></div></details><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.5em;line-height:1.3;margin:0"><h2 id="22a1f2ca-efd6-80d4-a3fd-ce35f5f4aea8" style="display:inline-block">TP9</h2></summary><div class="indented"><figure id="22a1f2ca-efd6-80dc-a5e0-f2a46de6013d" dir="ltr"><div class="source"><a href="langages%20a%20objets%20avanc%C3%A9s/TP9.pdf" data-notion-file="langages%20a%20objets%20avanc%C3%A9s/TP9.pdf" data-notion-file-alias="TP9.pdf">TP9.pdf</a></div></figure><p id="22a1f2ca-efd6-8082-a50c-dfb1481d6326" class="" dir="auto">
+</p><p id="22a1f2ca-efd6-8049-9e61-e8b163de036e" class="" dir="auto">
+</p></div></details><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.5em;line-height:1.3;margin:0"><h2 id="22a1f2ca-efd6-8085-b5b2-ce9e83c8f39d" style="display:inline-block">TP10</h2></summary><div class="indented"><figure id="22a1f2ca-efd6-80fe-b299-c29dec8ee474" dir="ltr"><div class="source"><a href="langages%20a%20objets%20avanc%C3%A9s/TP10.pdf" data-notion-file="langages%20a%20objets%20avanc%C3%A9s/TP10.pdf" data-notion-file-alias="TP10.pdf">TP10.pdf</a></div></figure><p id="22a1f2ca-efd6-80b0-a520-f5741204abca" class="" dir="auto">
+</p><p id="22a1f2ca-efd6-80ea-a43a-d69e144f7715" class="" dir="auto">
+</p></div></details><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.5em;line-height:1.3;margin:0"><h2 id="22a1f2ca-efd6-80bd-987e-cf209fe5bedd" style="display:inline-block">TP11</h2></summary><div class="indented"><figure id="22a1f2ca-efd6-8088-8c3a-cfa4d2d55125" dir="ltr"><div class="source"><a href="langages%20a%20objets%20avanc%C3%A9s/TP11.pdf" data-notion-file="langages%20a%20objets%20avanc%C3%A9s/TP11.pdf" data-notion-file-alias="TP11.pdf">TP11.pdf</a></div></figure><p id="22a1f2ca-efd6-80a6-a089-fce50b532e75" class="" dir="auto">
+</p><p id="22a1f2ca-efd6-8098-8fdb-ffa6b18c1660" class="" dir="auto">
+</p></div></details></div></details><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0"><h1 id="22a1f2ca-efd6-80ca-817b-d3f893a33e58" style="display:inline-block">annales</h1></summary><div class="indented"><figure id="22a1f2ca-efd6-8090-98b3-dacb31e24bd7" dir="ltr"><div class="source"><a href="langages%20a%20objets%20avanc%C3%A9s/session1_2023-2024.pdf" data-notion-file="langages%20a%20objets%20avanc%C3%A9s/session1_2023-2024.pdf" data-notion-file-alias="session1_2023-2024.pdf">session1_2023-2024.pdf</a></div></figure><figure id="22a1f2ca-efd6-80fe-b63e-ccd63b9994a1" dir="ltr"><div class="source"><a href="langages%20a%20objets%20avanc%C3%A9s/session2_2022-2023.pdf" data-notion-file="langages%20a%20objets%20avanc%C3%A9s/session2_2022-2023.pdf" data-notion-file-alias="session2_2022-2023.pdf">session2_2022-2023.pdf</a></div></figure><figure id="22a1f2ca-efd6-80ac-be33-e943a09784e7" dir="ltr"><div class="source"><a href="langages%20a%20objets%20avanc%C3%A9s/session1_2022-2023.pdf" data-notion-file="langages%20a%20objets%20avanc%C3%A9s/session1_2022-2023.pdf" data-notion-file-alias="session1_2022-2023.pdf">session1_2022-2023.pdf</a></div></figure><p id="22a1f2ca-efd6-8074-a3f9-ff189a3d0a46" class="" dir="auto">
+</p></div></details><p id="22a1f2ca-efd6-804e-9c2b-f84f0adffced" class="" dir="auto">
+</p><p id="22a1f2ca-efd6-80a7-8390-c67922b4febf" class="" dir="auto">
+</p><p id="22a1f2ca-efd6-8028-a500-ccef1a6e26d8" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

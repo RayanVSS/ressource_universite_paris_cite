@@ -1,0 +1,22 @@
+decoupage
+Informatique Graphique
+Découpage
+Le problème est de découper les segments
+de façon à ne retenir que la partie visible (intérieure) au
+	rectangle formé des points
+,
+,
+et
+. Appliquer l'algorithme
+	de Cohen-Sutherland puis celui de Cyrus-Beck pour les segments
+	suivants :
+1
+2
+3
+4
+Jean-Baptiste Yunes
+2002-01-21
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/raw/infographie.old/decoupage/index.html
+
+Liens de la page :

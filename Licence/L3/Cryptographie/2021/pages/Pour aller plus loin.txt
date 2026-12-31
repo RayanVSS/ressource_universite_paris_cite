@@ -1,0 +1,42 @@
+IFA6E055_*Cryptographie: Pour aller plus loin | MoodleUP
+https://moodle2025.u-pariscite.fr/mod/page/view.php?id=346318
+
+Conditions d’achèvement
+
+Il parait qu'il y a une vie après l'examen.  Voici une petite
+sélection de références pour aller plus loin
+(choix personnel et liens à jour le 23/05/2021 !).
+
+A graduate course in applied cryptography
+Dan Boneh and Victor Shoup
+Livre en préparation disponible à l'adresse
+https://toc.cryptobook.us/
+
+Dan Boneh propose aussi un MOOC Cryptography I
+https://crypto.stanford.edu/~dabo/courses/OnlineCrypto/
+et une suite Cryptography II devrait apparaître un jour.
+
+Sur les protocoles cryptographiques, je trouve
+Lecture Notes Cryptographic Protocols,
+de Berry Schoenmakers
+https://www.win.tue.nl/~berry/
+bien fait (il y a aussi les diapos et les solutions
+aux exercices).
+
+Si on veut élargir son horizon et s'intéresser
+aux questions de sécurité informatique plus en général
+on peut lire le livre de Ross Anderson
+Security Engineering
+https://www.cl.cam.ac.uk/~rja14/book.html
+Par rapport aux références précédentes, c'est une sorte
+de reader's digest.
+
+Pour un MOOC sur la sécurité des systèmes informatiques, on peut regarder
+https://ocw.mit.edu/courses/electrical-engineering-and-computer-science/6-858-computer-systems-security-fall-2014/
+de Nickolai Zeldovich
+On trouve une version plus récente sur sa page
+http://people.csail.mit.edu/nickolai/
+
+
+
+Modifié le: mardi 25 mai 2021, 07:52

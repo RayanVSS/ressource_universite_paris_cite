@@ -1,0 +1,3096 @@
+Cours Internet - Cours HTML 4.01
+Le langage HTML 4.01 - Cours HTML
+<HTML>
+L'ent�te <HEAD>
+Le corps du document <BODY>
+Les groupements
+Les ent�tes
+Les adresses
+Le texte
+Les listes
+Les tableaux
+Les liens
+Les images et hypercartes
+Les objets
+Les formulaires
+Les scripts
+Les attributs
+Les �v�nements
+Bibliographie
+L'auteur de cette page est :
+Jean-Baptiste Yunes
+Ce document constitue le support d'un cours de normalisation HTML.
+Un document conforme � la
+sp�cification
+4.01
+est compos� de trois parties :
+une ligne permettant d'identifier la version,
+une section d�clarative d�limit�e par la balise
+<HEAD>
+,
+le corps du document d�limit� par la balise
+<BODY>
+ou
+<FRAMESET>
+.
+Voici un exemple de document dont vous pouvez voir le
+r�sultat
+:
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<HTML>
+   <HEAD>
+      <TITLE>Super document</TITLE>
+   </HEAD>
+<BODY>
+   <P>Mon premier document
+</BODY>
+</HTML>
+La premi�re ligne permet d'identifier la version du langage utilis�e (ici
+HTML 4.01) ainsi que le type du document. Il en existe trois :
+HTML 4.01 Strict (comme dans l'exemple ci-dessus) qui d�finit l'ensemble
+    des balises encore en vigueur et qui ne concerne pas les frames.
+HTML 4.01 Transitional qui d�finit les m�mes �l�ments que pr�c�demment
+    plus quelques balises et attributs visuels maintenant abandonn�s.
+HTML 4.01 Frameset qui comprends en plus les balises de gestion des
+    frames.
+Ensuite on trouve un certain nombre de balises permettant de structurer le
+texte ou d'identifier certaines propri�t�s de celui-ci.
+<HTML>
+Cette balise optionnelle permet d'indiquer ce qui constitue le document
+lui-m�me. Elle existe sous la forme ouvrante
+<HTML>
+et fermante
+</HTML>
+. Elle poss�de aussi deux attributs optionnels
+:
+lang
+et
+dir
+.
+L'ent�te de document
+L'ent�te est normalement d�limit�e par la paire de balises
+<HEAD>
+ent�te
+</HEAD>
+qui sont optionnelles. Elle poss�de les attributs
+profile
+,
+lang
+et
+dir
+.
+� l'int�rieur de cette balise on peut trouver les suivantes :
+<TITLE>
+permet de sp�cifier le titre du document. Cette balise encadre le
+      titre lui-m�me, elle est disponible sous forme ouvrante et fermante est
+      est obligatoire. Il est recommand� d'�tre explicite, donc de pr�f�rer
+Introduction � la d�mocratie
+plut�t que
+Introduction
+. Par exemple :
+<TITLE>Introduction � la reproduction nocturne des manchots en terre Ad�lie</TITLE>
+Elle poss�de les attributs
+lang
+et
+dir
+.
+<META>
+permet de sp�cifier des informations sur le document lui-m�me. Cette
+      balise n'existe pas sous forme fermante. Elle poss�de les attributs
+lang
+,
+dir
+,
+http-equiv
+,
+name
+,
+content
+et
+scheme
+. L'attribut
+content
+est obligatoire ainsi qu'un parmi
+http-equiv
+ou
+name
+. Par exemple :
+<META lang="fr" name="Author" content="Jean-Baptiste Yun�s">
+<META http-equiv="Expires" content="Tue, 14 Nov 2000 16:00:00 GMT">
+<META lang="fr" name="keywords" content="manchots, bandits, reproduction, terre ad�lie">
+<META http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<META http-equiv="Content-Script-Type" content="text/javascript">
+Dans la premi�re ligne on pr�cise le nom de l'auteur du document.
+      Dans la seconde on sp�cifie une date d'expiration qui devrait �tre
+      renvoy�e dans l'ent�te
+Expires:
+de la
+      r�ponse HTTP. La troisi�me sp�cifie une liste de mots-cl�s qui pourront
+      �tre utilis�s par des moteurs de recherche afin d'indexer le document.
+      L'avant derni�re permet de renvoyer dans l'ent�te de la r�ponse HTTP le
+      champ
+Content-Type:
+indiquant qu'il s'agit
+      d'un document HTML utilisant le jeu de caract�res Latin-1. La derni�re
+      indique au navigateur que le langage de script utilis� par d�faut sera
+      du Javascript.
+<LINK>
+permet d'exprimer des relations entre le documents et d'autres. Cette
+      balise n'existe pas sous forme fermante. Elle poss�de les attributs
+      suivants
+lang
+,
+dir
+,
+id
+,
+class
+,
+style
+,
+title
+,
+charset
+,
+href
+,
+hreflang
+,
+type
+,
+rel
+,
+rev
+,
+media
+ainsi
+      que les tous les
+�v�nements
+. Par exemple :
+<LINK rel="Index" href="../index.html">
+<LINK rel="Prev" href="a.html">
+<LINK rel="Next" href="b.html">
+<LINK title="in English" type="text/html" rel="alternate" hreflang="en" href="repro.en.html">
+<LINK title="� imprimer" type="application/postscript" rel="alternate" media="print" href="repro.ps">
+<LINK title="� voir" type="video/mpeg" rel="alternate" media="tv" href="repro.mpg">
+Dans le premi�re ligne on d�clare un lien vers l'index logique
+      contenant ce document, la seconde permet d'indiquer un document
+      logiquement situ� avant celui-ci dans une navigation lin�aire et la
+      troisi�me le document situ� apr�s. Les trois lignes suivantes d�clarent
+      des documents alternatifs permettant de choisir ou bien un autre langage
+      (la ligne 4 fournit une version anglaise du document) ou bien une
+      version destin�e � un autre support (la ligne 5 fournit une version �
+      imprimer et la ligne 6 un film � visionner).
+<BASE>
+permet de sp�cifier la racine des URI relatifs. Cette balise n'a pas
+      d'�quivalent fermant. Elle ne poss�de qu'un seul attribut :
+href
+qui permet de sp�cifier la nouvelle racine.
+      Par exemple :
+<BASE href="http://manchots-sex.org/reproduction/hard/">
+ainsi une URI relative comme
+../soft/images/male.jpg
+sera r�solue en
+http://manchots-sex.org/reproduction/soft/images/male.jpg
+.
+Le corps du document
+Le corps est normalement d�limit� par les balises optionnelles
+<BODY>
+corps
+</BODY>
+.
+Cette balise poss�de les attributs
+lang
+,
+dir
+,
+id
+,
+class
+,
+style
+,
+title
+,
+onload
+,
+onunload
+et les
+�v�nements
+.
+� l'int�rieur de cette balise on habituellement trouve du texte balis� ou
+non. Certaines balises d�finissent des blocs de texte (block-level elements)
+et d'autres un simple marquage( inline elements).
+Les groupements
+Il existe deux balises g�n�riques de groupement :
+<DIV>
+qui permet de r�aliser un bloc. Cette balise poss�de une forme
+      fermante obligatoire. Elle poss�de aussi les attributs
+lang
+,
+dir
+,
+id
+,
+class
+,
+style
+,
+title
+, et
+      les
+�v�nements
+. Par exemple (voir le
+r�sultat
+) :
+<DIV class="poeme" id="19532">
+<DIV class="bis" id="19533">Voici le mois de mai,<BR>
+O� les fleurs volent au vent,</DIV>
+O� les fleurs volent au vent, si jolie mignonne,<BR>
+O� les fleurs volent au vent si mignonnement.</DIV>
+En g�n�ral un bloc de texte ainsi d�limit� est repr�sent� en
+      commen�ant une nouvelle ligne.
+<SPAN>
+qui ne permet qu'un simple marquage dans le flot lin�aire du texte.
+      Cette balise poss�de une forme fermante obligatoire. Elle poss�de aussi
+      les attributs
+lang
+,
+dir
+,
+id
+,
+class
+,
+style
+,
+title
+, et les
+�v�nements
+. Par exemple (voir le
+r�sultat
+) :
+Les manchots sont des animaux. De plus, ils se <SPAN class="exergue">reproduisent</SPAN> et
+sur la <SPAN class="nouveauterme">banquise</SPAN> m�me.
+Les ent�tes
+Ils permettent de d�finir des sections du texte. Ces balises structures le
+texte puisqu'avec leur utilisation on peut segmenter le document en parties,
+sous-parties, sous-sous-parties (jusqu'au niveau de profondeur 6 tr�s
+largement suffisant). Non seulement elles permettent de structurer mais en
+plus un titre est fournit pour chaque segment. Ces balises sont
+<H1>
+titre
+</H1>
+,
+<H2>
+sous-titre
+</H2>
+,
+<H3>
+sous-sous-titre
+</H3>
+,
+<H4>
+sous
+3
+-titre
+</H4>
+,
+<H5>
+sous
+4
+-titre
+</H5>
+et
+<H6>
+sous
+5
+-titre
+</H6>
+. Les attributs de
+ces diff�rentes balises sont :
+lang
+,
+dir
+,
+id
+,
+class
+,
+style
+,
+title
+, et les
+�v�nements
+. Par
+exemple (voir le
+r�sultat
+) :
+<H1>Premi�re division</H1>
+Nous trouvons dans cette division les plus grands clubs sportifs pratiquant le
+lancer de cacahu�tes � mains nues
+<H2>Trifouilly-les-oies</H2>
+C�l�bre contr�e de notre joli pays...
+<H2>P�taouchnok</H2>
+Lieu de la mythique bataille des glorieuses troupes grosl�onniennes et
+cr�tinoises.
+<H1>Deuxi�me division</H1>
+<H2>Toutenstok</H2>
+Lieu-dit situ� � l'extr�mit� orientale de la sib�rie...
+qui produit le r�sultat :
+Premi�re division
+Nous trouvons dans cette division les plus grands clubs sportifs pratiquant
+le lancer de cachu�tes � mains nues
+Trifouilly-les-oies
+C�l�bre contr�e de notre joli pays...
+P�taouchnok
+Lieu de la mythique bataille des glorieuses troupes grosl�onniennes et
+cr�tinoises.
+Deuxi�me division
+Toutenstok
+Lieu-dit situ� � l'extr�mit� orientale de la sib�rie...
+Les adresses
+La balise
+<ADDRESS>
+texte
+</ADDRESS>
+doit �tre utilis�e pour fournir au lecteur
+toute information permettant d'indentifier ou contacter l'auteur du document
+(ou d'une partie importante du document comme un formulaire). Les attributs
+possibles sont :
+lang
+,
+dir
+,
+id
+,
+class
+,
+style
+,
+title
+, et les
+�v�nements
+. Par
+exemple :
+<ADDRESS>Jean-Baptiste Yun�s, LIAFA, Universit� Paris 7 - Denis Diderot</ADDRESS>
+qui produit le r�sultat :
+Jean-Baptiste Yun�s, LIAFA, Universit� Paris 7 - Denis Diderot
+Le texte
+Le texte est constitu� de mots s�par�s par une suite de caract�res
+d'espacement, comme tout texte habituellement constitu�. Mais pour HTML les
+caract�res d'espacement sont ASCII(0x20), ASCII(0x09), ASCII(0x0C) et
+Unicode(0x200B). De plus la longueur de la suite peut ne pas compter.
+L'interpr�tation minimale d'une telle suite est simplement de d�limiter les
+mots sauf pour la balise
+<PRE>
+.
+Il existe plusieurs balises permettant de distinguer les �l�ments d'une
+phrase. Celles-ci d�finissent un marquage lin�aire ne brisant pas le flot du
+texte :
+<EM>
+de la forme
+<EM>
+texte
+</EM>
+(balise fermante obligatoire). Elle sert
+      � sp�cifier une mise en �vidence. Par exemple :
+C'est <EM>a priori</EM> d�finit.
+produit le r�sultat :
+C'est
+a priori
+d�finit.
+Elle poss�de les attributs
+lang
+,
+dir
+,
+id
+,
+class
+,
+style
+,
+title
+et les
+�v�nements
+.
+<STRONG>
+de la forme
+<STRONG>
+texte
+</STRONG>
+(balise fermante obligatoire). Elle
+      sert � sp�cifier une mise en �vidence renfor��e. Par exemple :
+Que dire de plus! La conversation est <STRONG>close</STRONG>.
+produit le r�sultat :
+Que dire de plus! La conversation est
+close
+.
+Elle poss�de les attributs
+lang
+,
+dir
+,
+id
+,
+class
+,
+style
+,
+title
+et les
+�v�nements
+.
+<CITE>
+de la forme
+<CITE>
+texte
+</CITE>
+(balise fermante obligatoire). Elle
+      sert � citer un auteur ou une source. Par exemple :
+Comme a pu le dire <CITE>Jean-S�bastien Bach</CITE> : il ne faut pas fuguer.
+produit le r�sultat :
+Comme a pu le dire
+Jean-S�bastien Bach
+: il ne faut pas
+      fuguer.
+Elle poss�de les attributs
+lang
+,
+dir
+,
+id
+,
+class
+,
+style
+,
+title
+et les
+�v�nements
+.
+<DFN>
+de la forme
+<DFN>
+texte
+</DFN>
+(balise fermante obligatoire). Elle
+      permet d'inclure des d�finitions. Par exemple :
+Les manchots <DFN>(animaux modernes)</DFN> ne sont pas � confondre
+avec les machos <DFN>(hommes pr�historiques)</DFN>.
+produit le r�sultat :
+Les manchots
+(animaux modernes)
+ne sont pas � confondre avec
+      les machos
+(hommes pr�historiques)
+.
+Elle poss�de les attributs
+lang
+,
+dir
+,
+id
+,
+class
+,
+style
+,
+title
+et les
+�v�nements
+.
+<CODE>
+de la forme
+<CODE>
+texte
+</CODE>
+(balise fermante obligatoire). Elle
+      permet d'exhiber des fragments de code source. Par exemple :
+Voici comment d�clarer un entier et l'initialiser : <CODE>int i=0;</CODE>
+produit le r�sultat :
+Voici comment d�clarer un entier et l'initialliser :
+int
+      i=0;
+Elle poss�de les attributs
+lang
+,
+dir
+,
+id
+,
+class
+,
+style
+,
+title
+et les
+�v�nements
+.
+<SAMP>
+de la forme
+<SAMP>
+texte
+</SAMP>
+(balise fermante obligatoire). Elle
+      permet d'exhiber des graments de r�sultats produit par des applications.
+      Par exemple :
+Voici le r�sultat de <CODE>printf("Bonjour\n");</CODE> : <SAMP>Bonjour</SAMP>
+produit le r�sultat :
+Voici le r�sultat de
+printf("Bonjour\n");
+:
+Bonjour
+Elle poss�de les attributs
+lang
+,
+dir
+,
+id
+,
+class
+,
+style
+,
+title
+et les
+�v�nements
+.
+<KDB>
+de la forme
+<KBD>
+texte
+</KBD>
+(balise fermante obligatoire). Elle
+      permet d'indiquer ce que l'utilisateur doit donner en entr�e d'un
+      programme. Par exemple :
+Pour lancer la commande "ls", attendez l'invite <SAMP>$ </SAMP>,
+puis tapez <KBD>ls</KBD>
+qui produit le r�sultat :
+Pour lancer la commande "ls", attendez l'invite
+$
+, puis
+      tapez
+ls
+Elle poss�de les attributs
+lang
+,
+dir
+,
+id
+,
+class
+,
+style
+,
+title
+et les
+�v�nements
+.
+<VAR>
+de la forme
+<VAR>
+texte
+</VAR>
+(balise fermante obligatoire). Elle
+      permet de sp�cifier une variable ou un argument. Par exemple :
+Pour d�clarer une variable <VAR>i</VAR> de type entier,
+c'est <CODE>int i;</CODE>
+qui produit le r�sultat :
+Pour d�clarer une variable
+i
+de type entier, c'est
+int
+      i;
+Elle poss�de les attributs
+lang
+,
+dir
+,
+id
+,
+class
+,
+style
+,
+title
+et les
+�v�nements
+.
+<ABBR>
+de la forme
+<ABBR>
+texte
+</ABBR>
+(balise fermante obligatoire). Elle
+      permet de sp�cifier une forme abr�g�e. Par exemple :
+L'abr�viation de Massachusett est <ABBR>Mass.</ABBR>
+produit le r�sultat :
+L'abr�viation de Massachusett est
+Mass.
+Elle poss�de les attributs
+lang
+,
+dir
+,
+id
+,
+class
+,
+style
+,
+title
+et les
+�v�nements
+.
+<ACRONYM>
+de la forme
+<ACRONYM>
+texte
+</ACRONYM>
+(balise fermante obligatoire). Elle
+      permet de sp�cifier un acronyme. Par exemple :
+Tout le monde sait que <ACRONYM>radar</ACRONYM> c'est l'acronyme
+de <DFN>radio detection and ranging</DFN>.
+produit le r�sultat :
+Tout le monde sait que
+radar
+c'est l'acronyme de
+radio detection and ranging
+.
+Elle poss�de les attributs
+lang
+,
+dir
+,
+id
+,
+class
+,
+style
+,
+title
+et les
+�v�nements
+.
+Il est possible de d�finir des �l�ments permettant de citer un texte :
+<BLOCKQUOTE>
+dont la forme est
+<BLOCKQUOTE>
+texte
+</BLOCKQUOTE>
+(balise fermante
+      obligatoire). Elle permet de citer un texte en d�finissant un nouveau
+      bloc. Par exemple :
+Comme l'a dit <CITE>Jean-Sebastien Bach</CITE>
+<BLOCKQUOTE>Il ne sert a rien de fuguer<BR>
+surtout si l'on est mal temp�r�</BLOCKQUOTE>
+qui produit le r�sultat :
+Comme l'a dit
+Jean-Sebastien Bach
+Il ne sert a rien de fuguer
+surtout si l'on est mal temp�r�
+Les attributs sont
+lang
+,
+dir
+,
+class
+,
+id
+,
+style
+,
+title
+,
+cite
+et les
+�v�nements
+.
+<Q>
+dont la forme est
+<Q>
+texte
+</Q>
+(balise fermante obligatoire). Elle permet
+      de citer un texte court en ne romptant pas la lin�arit� du texte. Par
+      exemple :
+Comme l'a dit <CITE>Jean-Sebastien Bach</CITE>
+<Q>il ne sert a rien de fuguer</Q>.
+qui produit le r�sultat :
+Comme l'a dit
+Jean-Sebastien Bach
+il ne sert a rien de
+      fuguer
+.
+Les attributs sont
+lang
+,
+dir
+,
+class
+,
+id
+,
+style
+,
+title
+,
+cite
+et les
+�v�nements
+.
+Il existe aussi deux balises permettant de placer du texte en exposant
+  (superscript) ou en indice (subscript) :
+<SUB>
+dont la forme est
+<SUB>
+texte
+</SUB>
+(balise fermante obligatoire). Elle
+      permet de placer le texte en indice. Par exemple :
+Savez-vous ce que repr�sente H<SUB>2</SUB>O ?
+qui produit le r�sultat :
+Savez-vous ce que repr�sente H
+2
+O ?
+Les attributs sont
+lang
+,
+dir
+,
+id
+,
+class
+,
+style
+,
+title
+et les
+�v�nements
+.
+<SUP>
+dont la forme est
+<SUP>
+texte
+</SUP>
+(balise fermante obligatoire). Elle
+      permet de placer le texte en exposant. Par exemple :
+M<SUP>elle</SUP> Fran�oise Dupont
+produit le r�sultat :
+M
+elle
+Fran�oise Dupont
+Les attributs sont
+lang
+,
+dir
+,
+id
+,
+class
+,
+style
+,
+title
+et les
+�v�nements
+.
+La notion de paragraphe est repr�sent�e par la balise
+<P>
+dont la forme fermante
+</P>
+est optionelle. Un paragraphe ne contient pas
+d'�l�ment de type bloc, dont toute tentative de d�finition d'un bloc en son
+sein termine implicitement le paragraphe. Par exemple :
+<P>Ceci est un paragraphe de texte.
+
+Ici nous sommes dans le m�me paragraphe. Les sauts de ligne ne repr�sentent rien d'autre
+qu'un espacement habituel.</P>
+<P>Voici un autre paragraphe</p>
+produit le r�sultat suivant :
+Ceci est un paragraphe de texte. Ici nous sommes dans le m�me paragraphe.
+Les sauts de ligne ne repr�sentent rien d'autre qu'un espacement habituel.
+Voici un autre paragraphe.
+Les attributs de la balise
+<P>
+sont :
+lang
+,
+dir
+,
+title
+,
+id
+,
+class
+,
+style
+et les
+�v�nements
+.
+Il est possible de forcer la fin de ligne � la mani�re d'un retour chariot
+des textes ASCII purs. Pour cela la balise
+<BR>
+(dont la forme fermante n'existe pas) est d�finie. Par exemple :
+<P>Voici un paragraphe contenant du texte. Maintenant je vais poser un saut de ligne :<BR>
+Mais nous sommes encore dans le m�me paragraphe.</P>
+<P>Voici un autre paragraphe</P>
+produit le r�sultat suivant :
+Voici un paragraphe contenant du texte. Maintenant je vais poser un saut de
+ligne :
+Mais nous sommes encore dans le m�me paragraphe.
+Voici un autre paragraphe.
+Les attributs de la balise
+<BR>
+sont :
+title
+,
+id
+,
+class
+,
+style
+et les
+�v�nements
+.
+Sachant que l'application charg�e du rendu du document est libre de choisir
+la position de la coupure d'une ligne dans le texte courant (son choix peut se
+porter sur n'importe quel espacement), il est parfois n�cessaire de l'emp�cher
+de couper � certains endroits pr�cis. Pour cela HTML 4.01 d�finit le caract�re
+d'espacement ins�cable
+&nbsp
+ou
+&#160;
+ou encore
+&#xA0;
+. Par exemple :
+Il n'est pas permis de couper entre HTML et 4.01 : HTML&nbsp;4.01
+De plus il est aussi n�cessaire de permettre la c�sure de certains mots.
+C'est le r�le du caract�re
+&shy;
+ou
+&#173;
+ou encore
+&#xAD;
+.
+La balise de texte pr�format�
+<PRE>
+dont la
+balise fermante
+</PRE>
+est obligatoire, permet
+de faire appra�tre du texte comme il est sp�cifi� : c'est-�-dire de conserver
+ses propri�t�s de formatage. Par exemple :
+Du texte.
+
+Encore du   texte.
+<PRE>Du texte.
+
+Encore    du    texte.</PRE>
+produit le r�sultat suivant :
+Du texte. Encore du texte.
+Du texte.
+
+Encore    du    texte.
+Les attributs de la balise
+<PRE>
+sont :
+lang
+,
+dir
+,
+title
+,
+id
+,
+class
+,
+style
+et les
+�v�nements
+.
+Il existe deux balises permettant de faire appara�tre des parties qui
+auraient pu appara�tre ou dispara�tre lors d'une modification du texte. C'est
+tr�s utile pour rendre visible des chagements notables. Les balises sont :
+<INS>
+dont la forme est
+<INS>
+texte
+</INS>
+(balise fermante obligatoire). Qui
+      permet de mettre en exergue une nouvelle partie du texte.
+Les attributs de la balise
+<INS>
+sont
+      :
+lang
+,
+dir
+,
+title
+,
+id
+,
+class
+,
+style
+,
+cite
+,
+datetime
+et les
+�v�nements
+.
+<DEL>
+dont la forme est
+<DEL>
+texte
+</DEL>
+(balise fermante obligatoire). Qui
+      permet de mettre en exergue une anciennt partie du texte.
+Les attributs de la balise
+<DEL>
+sont
+      :
+lang
+,
+dir
+,
+title
+,
+id
+,
+class
+,
+style
+,
+cite
+,
+datetime
+et les
+�v�nements
+.
+Par exemple :
+Nous <DEL>(Joe, Jack, William, Averell)</DEL> <INS>(Ma et ses fils)</INS> avons d�cid�
+d'attaquer la banque � <DEL>trois</DEL> <INS>deux</INS> heures.
+produit le r�sultat suivant :
+Nous
+(Joe, Jack, William, Averell)
+(Ma et ses fils)
+avons d�cid� d'attaquer la banque �
+trois
+deux
+heures.
+Les listes
+Il existe trois types de listes : non ordonn�es, ordonn�es et de
+d�finitions. Chaque liste pouvant contenir d'autres listes.
+Les listes ordonn�es ou non
+Elles sont d�finies en utilisant les balises suivantes :
+<UL>
+dont la forme est
+<UL>
+liste
+</UL>
+(balise fermante obligatoire). Elle
+      permet de d�finir une liste d'�l�ments non ordonn�s. Les attributs sont
+      :
+lang
+,
+dir
+,
+id
+,
+class
+,
+title
+,
+style
+et les
+�v�nements
+.
+<OL>
+dont la forme est
+<OL>
+liste
+</OL>
+(balise fermante obligatoire). Elle
+      permet de d�finir une liste d'�l�ments ordonn�s. Les attributs sont :
+lang
+,
+dir
+,
+id
+,
+class
+,
+title
+,
+style
+et les
+�v�nements
+.
+Les �l�ments de ces deux types de liste sont d�finis par la balise
+<LI>
+dont la forme fermante
+</LI>
+est optionnelle. Les attributs sont :
+lang
+,
+dir
+,
+id
+,
+class
+,
+title
+,
+style
+et les
+�v�nements
+. Par exemple :
+<H1>Le coq au vin blanc</H1>
+<H2>Ingr�dients</H2>
+Pour huit personnes :
+<UL>
+  <LI>1 coq d'environ 2,5 kg d�coup�
+  <LI>250 g. de parures et os de volaille
+  <LI>8 tomates
+  <LI>250 g. de champignons de Paris
+  <LI>3 �chalottes
+  <LI>&frac12; botte de persil
+  <LI>&frac12; botte de cerfeuil
+  <LI>&frac12; botte d'estragon
+  <LI>150 g. de beurre
+  <LI>20 cl. d'huile
+  <LI>35 cl. de vin blanc sec
+  <LI>2 cuill�re � soupe de Cognac
+  <LI>1 cuill�re � soupe de farine
+  <LI>sel
+  <LI>poivre
+</UL>
+<H2>Temps</H2>
+Pr�paration : 35 mn.<BR>
+Cuisson : 2 heures.
+<H2>Proc�dure</H2>
+<OL>
+  <LI>Faites chauffer 10 cl. d'huile et 60 g. de beurre dans une cocotte,
+  <LI>D�s que le beurre chante, faites-y revenir le cou, les ailerons et les os de volaille.
+  <LI>Laisser dorer 10 mn. en retournant les morceaux plusieurs fois
+  <LI>Saupoudrez de farine, m�langez et laissez roussir l�g�rement la farine
+  <LI>Recouvrez d'eau, couvrez et laisser mijoter 45 mn. � feu doux
+  <LI>Passez le bouillon dans une fine passoire afin de le r�cup�rer
+  <LI>Apr�s incision, plongez quelques secondes les tomates dans de l'eau bouillante
+     et retirez-en la peau puis les graines
+  <LI>Hachez la pulpe
+  <LI>Lavez le persil, le cerfeuil et l'estragon, puis hachez les finement
+  <LI>Pelez et hachez les �chalottes
+  <LI>Assaisonnez de sel et poivre les cuisses et filets du coq
+  <LI>Faites chauffer 10cl. d'huile et 60 g. de beurre dans une sauteuse
+  <LI>Faites-y dorer les cuisses environ 20 mn. en les retournant r�guli�rement
+  <LI>Ajoutez les filets et faites-les dorer de tous c�t�s
+  <LI>Laissez cuire 25 mn. en surveillant bien la cuisson
+  <LI>Lavez puis �mincez les champignons
+  <LI>Ajoutez-les dans la cocotte avec les �chalottes
+  <LI>M�langez en versant 30 cl. de vin ainsi que le Cognac
+  <LI>Laissez r�duire le jus de moiti� avant de rajouter le bouillon filtr�
+  <LI>D�posez les morceaux de coq dans un plat de service
+  <LI>Ajoutez le restant de beurre au jus, ainsi qu'un trait de vin
+  <LI>Fouettez puis ajoutez les fines herbes
+  <LI>Nappez le coq de sauce bien chaude et servez...
+</OL>
+qui produit le r�sultat suivant :
+Le coq au vin blanc
+Ingr�dients
+Pour huit personnes :
+1 coq d'environ 2,5 kg d�coup�
+250 g. de parures et os de volaille
+8 tomates
+250 g. de champignons de Paris
+3 �chalottes
+� botte de persil
+� botte de cerfeuil
+� botte d'estragon
+150 g. de beurre
+20 cl. d'huile
+35 cl. de vin blanc sec
+2 cuill�re � soupe de Cognac
+1 cuill�re � soupe de farine
+sel
+poivre
+Temps
+Pr�paration : 35 mn.
+Cuisson : 2 heures.
+Proc�dure
+Faites chauffer 10 cl. d'huile et 60 g. de beurre dans une cocotte,
+D�s que le beurre chante, faites-y revenir le cou, les ailerons et les
+    os de volaille.
+Laisser dorer 10 mn. en retournant les morceaux plusieurs fois
+Saupoudrez de farine, m�langez et laissez roussir l�g�rement la
+  farine
+Recouvrez d'eau, couvrez et laisser mijoter 45 mn. � feu doux
+Passez le bouillon dans une fine passoire afin de le r�cup�rer
+Apr�s incision, plongez quelques secondes les tomates dans de l'eau
+    bouillante et retirez-en la peau puis les graines
+Hachez la pulpe
+Lavez le persil, le cerfeuil et l'estragon, puis hachez les
+  finement
+Pelez et hachez les �chalottes
+Assaisonnez de sel et poivre les cuisses et filets du coq
+Faites chauffer 10cl. d'huile et 60 g. de beurre dans une sauteuse
+Faites-y dorer les cuisses environ 20 mn. en les retournant
+    r�guli�rement
+Ajoutez les filets et faites-les dorer de tous c�t�s
+Laissez cuire 25 mn. en surveillant bien la cuisson
+Lavez puis �mincez les champignons
+Ajoutez-les dans la cocotte avec les �chalottes
+M�langez en versant 30 cl. de vin ainsi que le Cognac
+Laissez r�duire le jus de moiti� avant de rajouter le bouillon
+  filtr�
+D�posez les morceaux de coq dans un plat de service
+Ajoutez le restant de beurre au jus, ainsi qu'un trait de vin
+Fouettez puis ajoutez les fines herbes
+Nappez le coq de sauce bien chaude et servez...
+Les listes de d�finitions
+La paire de balise
+<DL>
+liste
+</DL>
+permet de d�finir une liste de termes chacun
+associ� � sa d�finition. Il faut pour cela utiliser
+<DT>
+(balise fermante optionelle) pour le terme puis
+<DD>
+(balise fermante optionnelle) pour sa
+d�finition. Toutes ces balises poss�dent les attributs :
+lang
+,
+dir
+,
+id
+,
+class
+,
+title
+,
+style
+et les
+�v�nements
+. Par exemple :
+<DL>
+  <DT>Janvier
+  <DL>est le premier mois de l'ann�e
+  <DT>F�vrier
+  <DL>est le deuxi�me mois de l'ann�e
+</DL>
+produit le r�sultat suivant :
+Janvier
+est le premier mois de l'ann�e
+F�vrier
+est le deuxi�me mois de l'ann�e
+Les tableaux
+Il est parfois utile de pr�senter des fragments de texte HTML sous forme de
+tableau. Pour cela il existe la balise
+<TABLE>
+tableau
+</TABLE>
+qui poss�de les attributs
+suivants :
+lang
+,
+dir
+,
+id
+,
+class
+,
+style
+,
+title
+,
+summary
+,
+width
+,
+border
+,
+frame
+,
+rules
+,
+cellspacing
+,
+cellpadding
+et les
+�v�nements
+. La description d'un tableau fait
+intervenir de nombreuses balises :
+<CAPTION>
+dont la forme est
+<CAPTION> l�gende
+      </CAPTION>
+(balise fermante obligatoire) permet de d�finir
+      une l�gende associ�e. Ses attributs sont :
+lang
+,
+dir
+,
+id
+,
+class
+,
+title
+,
+style
+et
+      les
+�v�nements
+. Cet �l�ment ne devrait
+      appara�tre qu'une fois et en t�te de la description.
+<THEAD>
+dont la balise fermante
+</THEAD>
+est
+      optionnelle permet de d�finir un ent�te au corps du tableau. Les
+      attributs sont :
+lang
+,
+dir
+,
+id
+,
+class
+,
+title
+,
+style
+,
+align
+,
+char
+,
+charoff
+,
+valign
+et
+      les
+�v�nements
+.
+<TFOOT>
+dont la balise fermante
+</TFOOT>
+est
+      optionnelle permet de d�finir un bas de tableau. Les attributs sont :
+lang
+,
+dir
+,
+id
+,
+class
+,
+title
+,
+style
+,
+align
+,
+char
+,
+charoff
+,
+valign
+et
+      les
+�v�nements
+. Cette balise doit appara�tre
+      avant la d�finition du corps.
+<TBODY>
+dont la forme est
+<TBODY>
+corps
+</TBODY>
+(les deux balises �tant optionnelles)
+      permet de d�finir un corps de tableau. Les attributs sont :
+lang
+,
+dir
+,
+id
+,
+class
+,
+title
+,
+style
+,
+align
+,
+char
+,
+charoff
+,
+valign
+et les
+�v�nements
+.
+<COLGROUP>
+dont la forme est
+<COLGROUP>
+colonnes
+</COLGROUP>
+(balise fermante optionnelle)
+      permet de regrouper logiquement un ensemble de colonnes. Ses attributs
+      sont :
+lang
+,
+dir
+,
+id
+,
+class
+,
+title
+,
+style
+,
+align
+,
+char
+,
+charoff
+,
+valign
+,
+span
+,
+width
+et les
+�v�nements
+.
+<COL>
+pour laquelle il n'existe pas de balise fermante permet de grouper des
+      sp�cifications d'attributs pour un ensemble de colonnes. Les attributs
+      sont :
+lang
+,
+dir
+,
+id
+,
+class
+,
+title
+,
+style
+,
+align
+,
+char
+,
+charoff
+,
+valign
+,
+span
+,
+width
+et les
+�v�nements
+.
+<TR>
+dont la forme est
+<TR>
+ligne
+</TR>
+(balise fermante optionnelle) permet de
+      d�finir une nouvelle ligne. Ses attributs sont :
+lang
+,
+dir
+,
+id
+,
+class
+,
+title
+,
+style
+,
+align
+,
+char
+,
+charoff
+,
+valign
+et les
+�v�nements
+.
+<TH>
+dont la forme est
+<TH>
+cellule d'ent�te
+</TH>
+(balise fermante optionnelle)
+      permet de d�finir une cellule d'ent�te. Ses attributs sont :
+lang
+,
+dir
+,
+id
+,
+class
+,
+title
+,
+style
+,
+align
+,
+char
+,
+charoff
+,
+valign
+,
+abbr
+,
+axis
+,
+headers
+,
+scope
+,
+rowspan
+,
+colspan
+et les
+�v�nements
+.
+<TD>
+dont la forme est
+<TD>
+cellule
+</TD>
+(balise fermante optionnelle) permet de
+      d�finir une cellule de donn�es. Ses attributs sont :
+lang
+,
+dir
+,
+id
+,
+class
+,
+title
+,
+style
+,
+align
+,
+char
+,
+charoff
+,
+valign
+,
+abbr
+,
+axis
+,
+headers
+,
+scope
+,
+rowspan
+,
+colspan
+et les
+�v�nements
+.
+Par exemple :
+<TABLE border="1" frame="box" rules="groups">
+  <CAPTION>R�sultats du sondage</CAPTION>
+  <COLGROUP align="center" span="2">
+  <COLGROUP align="center" span="3">
+  <THEAD valign="top">
+    <TR><TH>Nom<TH>Pr�nom<TH>Attaque<BR>banque<TH>Attaque<BR>diligence<TH>Attaque<BR>�picerie
+  <TBODY>
+    <TR><TD>Dalton<TD>Joe<TD>o<TD>o<TD>n
+    <TR><TD>Dalton<TD>Jack<TD>o<TD>o<TD>n
+    <TR><TD>Dalton<TD>William<TD>o<TD>o<TD>n
+    <TR><TD>Dalton<TD>Averell<TD>o<TD>o<TD>o
+</TABLE>
+qui produit le r�sultat suivant :
+R�sultat du sondage
+Nom
+Pr�nom
+Attaque
+banque
+Attaque
+diligence
+Attaque
+�picerie
+Dalton
+Joe
+oui
+oui
+non
+Dalton
+Jack
+oui
+oui
+non
+Dalton
+William
+oui
+oui
+non
+Dalton
+Averell
+oui
+oui
+oui
+Les liens
+Les relations hypertexte utilisent la balise d'ancrage
+<A>
+texte
+</A>
+(balise
+fermante obligatoire). Le graphe de l'hypertexte utilise donc des liens
+dirig�s : arc sortant (lien vers un document ou un point dans un document) et
+point d'ancrage � l'int�rieur d'un document. Les attributs sont :
+lang
+,
+dir
+,
+id
+,
+class
+,
+style
+,
+title
+,
+charset
+,
+type
+,
+name
+,
+href
+,
+hreflang
+,
+rel
+,
+rev
+,
+accesskey
+,
+shape
+,
+coords
+,
+tabindex
+,
+onfocus
+,
+onblur
+et les
+�v�nements
+. Par
+exemple :
+<P>Si vous voulez passer directement � la suite, cliquez sur ce <A rel="Next" href="#suite">lien</A>.
+Pour voir la page du W3C suivez <A rel="Bookmark" href="http://www.w3.org/">celui-ci</A>.
+<P><A name="suite">V</A>oici la suite du texte.
+qui produit le r�sultat suivant :
+Si vous voulez passer directement � la
+suite
+, cliquez sur ce lien. Pour voir la page du W3C suivez
+celui-ci
+.
+Voici la suite du texte.
+Les images et hypercartes
+Jusqu'� pr�sent les documents ne contenaient que du texte structur�. Le
+premier part vers des documents multim�dia peut �tre fait en permettant
+d'inclure dans le fl�t du texte des images. C'est le r�le de la balise
+<IMG>
+qui ne poss�de pas de version fermante. Elle
+poss�de les attributs :
+lang
+,
+dir
+,
+id
+,
+class
+,
+style
+,
+title
+,
+src
+,
+alt
+,
+longdesc
+,
+name
+,
+height
+,
+width
+,
+usemap
+,
+ismap
+et les
+�v�nements
+. Les
+images font partie du fl�t du texte, elles ne d�finissent pas � elles seules
+un bloc. Par exemple :
+Vous devez reconna�tre la marque du d�mon :
+<IMG alt="La signature de ZORGLUB" src="http://www.liafa.univ-paris-diderot.fr/~yunes/images/zorglub.xbm">
+qui produit le r�sultat suivant :
+Vous devez reconna�tre la marque du d�mon :
+Il est recommand� d'include syst�matiquement un texte de remplacement dans
+l'attribut
+alt
+.
+Il est parfois utile de d�finir des zones sensibles � l'int�rieur de
+l'image afin de lier chacun d'elle � un autre fragment de document. C'est le
+r�le des balises suivantes :
+<MAP>
+dont la forme est
+<MAP>
+zones
+</MAP>
+(balise fermante obligatoire) permet de
+      d�finir un ensemble de zones sensibles. Ses attributs sont :
+lang
+,
+dir
+,
+id
+,
+class
+,
+style
+,
+title
+,
+name
+et les
+�v�nements
+.
+<AREA>
+sans balise fermante associ�e permet de d�finir une zone sensible. Ses
+      attributs sont :
+lang
+,
+dir
+,
+id
+,
+class
+,
+style
+,
+title
+,
+shape
+,
+coords
+,
+href
+,
+nohref
+,
+alt
+,
+tabindex
+,
+accesskey
+,
+onfocus
+,
+onblur
+,
+      et les
+�v�nements
+.
+Par exemple :
+Essayez de cliquer sur les diff�rentes zones de l'image :
+<IMG alt="Image magique" src="image.png" usemap="carte">
+<MAP name="carte">
+<AREA shape="rect" coords="0,0,49,49" href="rouge.html" alt="zone rouge">
+<AREA shape="rect" coords="0,50,49,99" href="bleu.html" alt="zone bleue">
+<AREA shape="rect" coords="50,0,99,99" href="vert.html" alt="zone verte">
+</MAP>
+qui produit le r�sultat suivant :
+Essayez de cliquer sur les diff�rentes zones de l'image :
+Les objets
+HTML 4.01 d�finit maintenant une balise d'inclusion g�n�rique d'objets
+permettant d'int�grer dans le document a-priori n'importe quel type d'objet.
+C'est le r�le de la balise
+<OBJET>
+(balise
+fermante obligatoire) poss�dant les attributs :
+lang
+,
+dir
+,
+id
+,
+class
+,
+style
+,
+title
+,
+declare
+,
+classid
+,
+codebase
+,
+data
+,
+type
+,
+codetype
+,
+archive
+,
+standby
+,
+height
+,
+width
+,
+usemap
+,
+name
+,
+tabindex
+et les
+�v�nements
+.
+Par exemple l'inclusion d'une image peut �tre r�alis�e ainsi :
+Voici une image : <OBJECT data="image.jpg" type="image/jpeg"
+standby="Attendez je charge l'image">Dommage, c'est une image pleine de couleurs...</OBJECT>
+qui produit le r�sultat suivant :
+Voici une image :
+Dommage, c'est une image pleine de couleurs...
+Cette balise permet aussi de d�finir des alternatives lorsque le client
+n'est pas capable d'interpr�ter le type sp�cifi�. Par exemple :
+<OBJECT type="image/jpg" data="image.jpg" standby="Chargement d'une image JPEG">
+  <OBJECT type="image/png" data="image.png" standby="Chargement de la version PNG">
+  Votre navigateur ne supporte ni PNG, ni JPEG, � moins qu'il ne sache pas
+  correctement interpr�ter les balises OBJECT.  
+  </OBJECT>
+</OBJECT>
+produit le r�sultat suivant (selon votre navigateur vous aurez en priorit�
+la version JPEG, PNG ou le texte) :
+Votre navigateur ne supporte ni PNG, ni JPEG, � moins qu'il ne sache pas
+correctement interpr�ter les balises OBJECT.
+Les objets pouvant recevoir des param�tres, il existe une balise permettant
+de les sp�cifier
+<PARAM>
+(sans forme fermante)
+poss�dant les attributs suivants :
+id
+,
+name
+,
+value
+,
+valuetype
+,
+type
+. Par
+exemple :
+<OBJECT codebase="/~yunes/cours/annexes/java/codebase/"
+classid="Essai.class" type="application/java"
+width="100" height="100">
+<PARAM name="nom" value="par Object">
+  <APPLET codebase="/~yunes/cours/annexes/java/codebase/"
+  code="Essai.class" width="100" height="100">
+  <PARAM name="nom" value="par Applet">
+  Java ne semble pas fonctionner.
+  </OBJECT>
+</OBJECT>
+qui produit le r�sultat suivant :
+Java ne semble pas fonctionner.
+Les formulaires
+Un formulaire est un fragment de document contenant en plus du texte
+structur� ou des objets habituels certains �l�ments particuliers permettant �
+l'utilisateur de sp�cifier certaines donn�es qu'il peut ensuite envoyer vers
+un serveur a des fins de traitement. Ces �l�ments particuliers sont appell�s
+�l�ments de contr�le.
+La cr�ation d'un formulaire passe par l'utilisation de la balise
+<FORM>
+formulaire
+</FORM>
+(balise de fin obligatoire). Ses attributs
+sont :
+lang
+,
+dir
+,
+id
+,
+class
+,
+style
+,
+title
+,
+action
+,
+accept-charset
+,
+method
+,
+enctype
+,
+accept
+,
+name
+,
+onsubmit
+,
+onreset
+,
+et les
+�v�nements
+.
+Les contr�les INPUT
+Ils sont nombreux mais tous cr��s avec la balise
+<INPUT>
+(sans balise fermante). Elle poss�de les
+attributs :
+lang
+,
+dir
+,
+id
+,
+class
+,
+style
+,
+title
+,
+type
+,
+name
+,
+value
+,
+checked
+,
+disabled
+,
+readonly
+,
+size
+,
+maxlength
+,
+src
+,
+alt
+,
+usemap
+,
+ismap
+,
+tabindex
+,
+accesskey
+,
+onfocus
+,
+onblur
+,
+onselect
+,
+onchange
+,
+accept
+et les
+�v�nements
+. Par exemple :
+<FORM method="get">
+  Identit� : <INPUT type="text" name="identite" size="8" maxlength="8"><BR>
+  Mot de passe : <INPUT type="passwd" name="motdepasse" size="8" maxlength="8"><BR>
+  <INPUT type="reset" value="Annuler"> <INPUT type="submit" value="Valider">
+</FORM>
+produit le r�sultat suivant :
+Identit� :
+Mot de passe :
+ou encore
+<FORM method="get">
+  Votre nom : <INPUT type="text" name="nom" size="20" maxlength="30"><BR>
+  Votre sexe : <LABEL for="jby01">Masculin :</LABEL>
+               <INPUT id="jby01" type="radio" name="sexe" value="Masculin">
+               <LABEL for="jby02">F�minin :</LABEL>
+               <INPUT id="jby02" type="radio" name="sexe" value="F�minin" checked><BR>
+  Utilisez-vous un rasoir �lectrique ? <INPUT type="checkbox" name="rasoir">
+</FORM>
+Votre nom :
+Votre sexe :
+Masculin :
+F�minin
+  :
+Utilisez-vous un rasoir �lectrique ?
+Les boutons
+Il faut utiliser la balise
+<BUTTON>
+contenu
+</BUTTON>
+(balise fermante obligatoire) et
+poss�de les attributs :
+lang
+,
+dir
+,
+id
+,
+class
+,
+style
+,
+title
+,
+name
+,
+value
+,
+type
+,
+disabled
+,
+tabindex
+,
+accesskey
+,
+onfocus
+,
+onblur
+et les
+�v�nements
+. On peut remarquer que cette balise permet
+de r�aliser des boutons plus g�n�raux que ceux d�finis par
+<INPUT>
+. Par exemple :
+<FORM method="get">
+  <BUTTON type="button" name="monbouton">Mon bouton <IMG src="image.jpg" height="20" width="100"></BUTTON>
+</FORM>
+produit le r�sultat suivant :
+Mon Bouton
+Les menus de s�lection
+Il existe trois balises permettant de cr�er des s�lections par menu :
+<SELECT>
+dont la forme est
+<SELECT>
+liste
+</SELECT>
+(balise fermante obligatoire) poss�de
+      les attributs :
+lang
+,
+dir
+,
+id
+,
+class
+,
+style
+,
+title
+,
+name
+,
+size
+,
+multiple
+,
+disabled
+,
+tabindex
+,
+onfocus
+,
+onblur
+,
+onchange
+et les
+�v�nements
+.
+<OPTGROUP>
+dont la forme est
+<OPTGROUP>
+groupe
+<OPTGROUP>
+(balise fermante obligatoire)
+      permet de regrouper logiquement des options. Elle poss�de les attributs
+      :
+lang
+,
+dir
+,
+id
+,
+class
+,
+style
+,
+disabled
+,
+label
+et
+      les
+�v�nements
+.
+<OPTION>
+dont la forme est
+<OPTION>
+choix
+</OPTION>
+(balise fermante optionnelle) permet
+      de d�finir un choix dans la s�lection. Elle poss�de les attributs :
+lang
+,
+dir
+,
+id
+,
+class
+,
+style
+,
+title
+,
+selected
+,
+disabled
+,
+label
+,
+value
+et
+      les
+�v�nements
+.
+Par exemple :
+<FORM method="get">
+  <SELECT name="qui">
+    <OPTGROUP label="Fr�res">
+      <OPTION selected="selected" label="Joe" value="JoeD">Joe Dalton</OPTION>
+      <OPTION label="Jack" value="JackD">Jack Dalton</OPTION>
+      <OPTION label="William" value="WilliamD">William Dalton</OPTION>
+      <OPTION label="Averell" value=AverellD">Averell Dalton</OPTION>
+    </OPTGROUP>
+    <OPTGROUP label="Famille">
+      <OPTION label="Ma" value="MaD">Ma Dalton</OPTION>
+    </OPTGROUP>
+  </SELECT>
+</FORM>
+qui produit le r�sultat suivant :
+Joe Dalton
+Jack Dalton
+William Dalton
+Averell Dalton
+Ma Dalton
+Le texte libre
+La balise
+<TEXTAREA>
+texte
+</TEXTAREA>
+permet de d�finir une zone de saisie de
+texte large. Ses attributs sont :
+lang
+,
+dir
+,
+id
+,
+class
+,
+style
+,
+title
+,
+name
+,
+rows
+,
+cols
+,
+disabled
+,
+readonly
+,
+tabindex
+,
+accesskey
+,
+onfocus
+,
+onblur
+,
+onselect
+,
+onchange
+et les
+�v�nements
+. Par exemple :
+<FORM method="get">
+  <TEXTAREA name="letexte" rows="3" cols="10">
+  Bonjour
+  Ca va ?
+  </TEXTAREA>
+</FORM>
+produit le r�sultat suivant :
+Bonjour Ca va ?
+Les �tiquettes
+On peut ajouter une �tiquette aux objets de contr�le qui n'en poss�de pas.
+La forme de la balise est
+<LABEL>
+texte
+</LABEL>
+et ses attributs sont :
+lang
+,
+dir
+,
+id
+,
+class
+,
+style
+,
+title
+,
+for
+,
+accesskey
+,
+onfocus
+,
+onblur
+et les
+�v�nements
+.
+Les formulaires structur�s
+On peut ajouter un minimum de structure aux formulaires :
+<FIELDSET>
+dont la forme est
+<FIELDSET>
+texte
+</FIELDSET>
+(balise fermante obligatoire)
+      permet de grouper logiquement une partie du formulaire. Ses attributs
+      sont :
+lang
+,
+dir
+,
+id
+,
+class
+,
+style
+,
+title
+et les
+�v�nements
+.
+<LEGEND>
+dont la forme est
+<LEGEND>
+texte
+</LEGEND>
+(balise fermante obligatoire) permet
+      de sp�cifier une l�gende pour un groupe d'�l�ments d'un formulaire. Ses
+      attributs sont :
+lang
+,
+dir
+,
+id
+,
+class
+,
+style
+,
+title
+,
+accesskey
+et les
+�v�nements
+.
+Par exemple :
+<FORM method="get">
+  <FIELDSET>
+    <LEGEND>Identification</LEGEND>
+    Votre nom : <INPUT name="nom" type="text"><BR>
+    Votre pr�nom : <INPUT name="prenom" type="text">
+  </FIELDSET>
+  <FIELDSET>
+    <LEGEND>Vos commentaires</LEGEND>
+    Qu'avez-vous � dire : <TEXTAREA name="commentaire" rows="5" cols="40"></TEXTAREA>
+  </FIELDSET>
+</FORM>
+produit le r�sultat suivant :
+Identification
+Votre nom :
+Votre pr�nom :
+Vos commentaires
+Qu'avez vous � dire :
+Les polices
+<TT>
+,
+<I>
+,
+<B>
+,
+<BIG>
+et
+<SMALL>
+dont les balises fermantes sont
+obligatoires permettent de sp�cifier un type de rendu d�sir� pour du texte en
+ligne soit respectivement : police � chasse fixe, italique, gras, gros et
+petit. Les attributs sont :
+lang
+,
+dir
+,
+id
+,
+class
+,
+style
+,
+title
+et les
+�v�nements
+. Par
+exemple :
+Voici une police <TT>� chasse fixe</TT>, du texte <I>en italique</I>, un peu de <B>gras</B>.
+Si vous lisez avec un peu de difficult�s ceci devrait vous ravir : <BIG>Bonjour!</BIG>
+Si vous poss�dez une loupe : <SMALL>n'h�sitez pas!</SMALL>
+produit le r�sultat suivant :
+Voici une police
+� chasse fixe
+, du texte
+en italique
+, un
+peu de
+gras
+. Si vous lisez avec un peu de difficult�s ceci devrait vous
+ravir :
+Bonjour!
+Si vous poss�dez une loupe :
+n'h�sitez
+pas!
+La r�gle
+<HR>
+qui ne poss�de pas de balise fermante
+associ�e, permet de tirer un trait horizontal dans le document. Les attributs
+sont :
+lang
+,
+dir
+,
+id
+,
+class
+,
+style
+,
+title
+et les
+�v�nements
+.
+Les scripts
+La balise
+<SCRIPT>
+(balise fermante
+</SCRIPT>
+obligatoire) permet de placer un script �
+l'int�rieur d'un document. Ces attributs sont :
+charset
+,
+type
+,
+src
+et
+defer
+.
+La balise
+<NOSCRIPT>
+texte
+</NOSCRIPT>
+permet de faire appara�tre du texte dans
+le cas o� l'agent utilisateur se r�v�le incapable d'ex�cuter des scripts. Ces
+attributs sont :
+lang
+,
+dir
+,
+id
+,
+class
+,
+style
+,
+title
+et les
+�v�nements
+.
+Les attributs
+lang
+permet de pr�ciser la langue de r�f�rence du contenu balis�. Ses
+      valeurs possible sont sp�cifi�es par la
+RFC 1766
+. Par exemple
+<HTML lang="fr">
+pour la langue fran�aise
+      ou
+<HTML lang="en-US">
+pour la
+      langue anglaise en usage aux �tats-Unis.
+dir
+permet d'indiquer le sens de lecture ou d'�criture du texte. Les deux
+      valeurs possibles sont
+LTR
+(de gauche �
+      droite) et
+RTL
+(de droite � gauche). Par
+      exemple :
+<HTML lang="he" dir="RTL">
+pour de l'h�breu.
+profile
+permet de sp�cifier une liste d'URL d�signant des documents contenant
+      des profils de meta-informations.
+http-equiv
+permet de sp�cifier le champ d'ent�te HTTP que l'on d�sire
+      transmettre. Les valeurs possibles sont d�finies par le
+protocole
+.
+name
+permet de sp�cifier le nom d'une propri�t� pour la balise
+<LINK>
+. Il n'existe pas de normalisation des
+      valeurs de cet attribut. Certains robots utilisent :
+keywords
+,
+description
+,
+author
+,
+copyright
+ou
+date
+. Pour les images
+<IMG>
+cet attribut permet de nommer
+      l'objet, mais c'est uniquement pour des raisons de compatibilit�. Pour
+      les hypercartes cela permet aussi de les nommer. Dans le cas des
+      �l�ments de formulaire cela permet de les d�signer et retrouver leur
+      valeur associ�e.
+content
+permet de sp�cifier la valeur d'une propri�t� d�finie par
+name
+ou
+http-equiv
+. Par exemple :
+<META name="keywords" content="chiens,
+      canid�s">
+ou
+<META
+      http-equiv="Expires" content="Mon, 20 Nov 2000 12:30:00
+    GMT">
+.
+scheme
+permet de sp�cifier un sch�ma d'interpr�tation pour les valeurs des
+      propri�t�s. Les valeurs de cet attribut ne sont pas sp�cifi�es. On peut
+      imaginer par exemple :
+<META name="date"
+      content="10 09 2000" scheme="DD MM YYYY">
+.
+id
+permet d'identifier de fa�on unique (dans le document) le fragment de
+      texte correspondant. L'identifiant ne devrait comporter que des
+      caract�res alphanum�riques, tiret
+-
+, soulign�
+_
+, deux points
+:
+ou
+      point
+.
+. Cet attribut est en g�n�ral cr�� par
+      le logiciel de composition. Il permet : aux feuilles de style de
+      d�signer l'�l�ment en particulier, d'�tre utilis� comme cible d'ancrage
+      dans les hyperliens, de d�signer l'�l�ment dans un script ou d'�tre
+      utilis� par des parsers d�sireux de transcrire le document en un autre
+      format.
+class
+permet de sp�cifier une liste de classes auxquelles l'�l�ment
+      appartient afin d'�tre utilis� par des feuilles de style ou pour des
+      indexations automatiques. Par exemple :
+<SPAN
+      class="warning">Attention : tenez compte de ce qui suit
+      !</SPAN>
+.
+style
+permet de sp�cifier des propri�t�s de style directement attach�s �
+      l'�l�ment. Par exemple :
+<SPAN
+      style="font-size:8pt;">Tout petit texte.</SPAN>
+produit :
+Tout petit texte.
+.
+title
+permet de sp�cifier un minimum d'information li�e � l'�l�ment. Les
+      agents utilisateurs utilisent parfois cet attribut pour g�n�rer
+      des"postits".
+charset
+permet de sp�cifier le codage du jeu de caract�res employ�. S'il n'est
+      pas sp�cifi� sa valeur par d�faut est
+ISO-8859-1
+(jeu de caract�res Latin-1 qui
+      contient les caract�res employ�s en fran�ais). Les valeurs possibles
+      sont d�finies dans
+Character
+      Sets
+.
+href
+permet de sp�cifier la localisation d'une resource. La valeur est une
+      URI
+(Universal Resource Identifier)
+d�finie par la
+RFC 1630
+. Les URL
+(Uniform
+      Resource Locator)
+sont des URI particuli�res :
+RFC 1738
+et
+RFC 1808
+. Par exemple :
+<A�href="http://www.liafa.univ-paris-diderot.fr/">Laboratoire d'Informatique et Algorithmique: Fondements et Applications</A>
+produit
+Laboratoire d'Informatique et Algorithmique: Fondements et Applications
+.
+hreflang
+permet de sp�cifier la langue d'un document sp�cifi� par l'attribut
+href
+. Les valeurs possibles sont s�pcif�es
+      par la
+RFC 1766
+.
+type
+permet de sp�cifier le type du contenu d�sign�. Ses valeurs possibles
+      sont des types MIME d�finis par
+MIME�Types
+et les
+RFC�2045
+et
+RFC�2046
+. Par exemple :
+<A type="text/html" hreflang="en"
+      href="http://www.gnu.org>Les gnous</A>
+. Pour les
+      �l�ments
+<INPUT>
+des formulaire cet
+      attribut d�finit le type d'�l�ment, les valeurs possibles sont alors :
+text
+qui permet de saisir une simple ligne de texte libre.
+password
+qui permet de saisir un mot de passe (texte libre
+          invisible).
+checkbox
+qui permet d'activer ou non une option.
+radio
+qui permet d'activer une option dans une liste d'option et ce de
+            mani�re exclusive.
+submit
+qui permet de cr�er un bouton activant la transmission des
+            donn�es du formulaire.
+image
+qui permet de cr�er un bouton graphique activant la transmission
+            des donn�es du formulaire.
+reset
+qui permet de cr�er un bouton que l'on peut utiliser afin de
+            repositionner l'ensemble des �l�ments du formulaire � leur valeur
+            par d�faut.
+button
+qui permet de cr�er un simple bouton.
+hidden
+qui permet de cr�er des �l�ments cach�s.
+file
+qui permet de s�lectionner des fichiers.
+Pour les �l�ments
+<BUTTON>
+des
+      formulaires cet attribut d�finit le genre de bouton d�sir�, les valeurs
+      possibles sont :
+submit
+,
+button
+et
+reset
+.
+rel
+permet de sp�cifier le type de la relation entre le document courant
+      et le document sp�cifi� par
+href
+. Les
+      valeurs possibles sont
+:
+Alternate
+qui permet de d�signer une version de remplacement du document.
+            Lorsque l'attribut
+lang
+est aussi
+            sp�cifi� c'est une traduction et lorsque l'attribut
+media
+est sp�cifi� il s'agit d'une version
+            pour un support diff�rent.
+Stylesheet
+indique que le document point� est une feuille de style.
+Start
+indique que le document point� est le premier de la collection
+            dont fait partie le document courant.
+Next
+indique que le document point� est le suivant dans la
+            collection.
+Prev
+indique que le document point� est le pr�c�dent dans la
+            collection.
+Contents
+(synonyme
+ToC
+)
+indique que le document point� est une table des mati�res.
+Index
+indique que le document point� est une liste d'index.
+Glossary
+indique que le document point� est un glossaire des termes
+            employ�s dans le document courant.
+Copyright
+indique que le document point� contient des informations de
+            droits de reproduction.
+Chapter
+indique que le document point� est un chapitre de la
+          collection.
+Section
+indique que le document point� est une section (sous partie d'un
+            chapitre).
+Subsection
+indique que le document point� est une sous-section (sous partie
+            d'une section).
+Appendix
+indique que le document point� est une annexe.
+Help
+indique que le document point� contient de l'aide ou de
+            l'information additionnelle.
+Bookmark
+indique que le document point� est un simple lien. Plusieurs
+            liens de ce type peuvent appara�tre dans un document.
+rev
+permet de sp�cifier un lien arri�re, c'est la fonctionnalit�
+      sym�trique �
+rel
+.
+media
+permet de sp�cifier le type du medium attendu pour interpr�ter le
+      lien. Les valeurs possibles sont :
+screen
+pour les terminaux graphiques
+tty
+pour les terminaux dits ASCII
+tv
+pour les �crans de t�l�vision
+projection
+pour les projecteurs sur �cran
+handheld
+pour des �quipements � faible capacit� (petite taille,
+            monochrome, faible d�bit)
+print
+pour sp�cifier un �quipement d'impression
+braille
+pour les �quipements tactiles
+aural
+pour les synth�tiseurs de voix
+all
+pour n'importe quel p�riph�rique.
+cite
+permet de sp�cifier l'URI du document d'o� la citation est extraite
+      (voir
+<BLOCKQUOTE>
+ou
+<Q>
+ou encore
+<INS>
+ou
+<DEL>
+).
+datetime
+permet de sp�cifier la date et l'heure de la modification (voir
+<INS>
+ou
+<DEL>
+).
+align
+permet de sp�cifier l'alignement et la justification � employer. Les
+      valeurs possibles sont :
+left
+pour caler le texte vers la gauche
+center
+pour centrer le texte
+right
+pour caler le texte vers la droite
+justify
+pour justifier le texte
+char
+pour caler le texte sur un caract�re donn�
+char
+permet de sp�cifier le caract�re qui devra �tre employ� pour
+      l'alignement.
+charoff
+permet de sp�cifier la position d'alignement lors d'un alignement sur
+      caract�re.
+valign
+permet de sp�cifier l'alignement vertical. Les valeurs possibles sont
+      :
+top
+le texte est cal� vers le haut
+middle
+le texte est centr� verticalement
+bottom
+le texte est cal� vers le bas
+baseline
+le texte est cal� horizontalement sur une m�me ligne
+          imaginaire.
+span
+permet de sp�cifier un nombre colonne dans un groupe (voir
+<COLGROUP>
+ou
+<COL>
+).
+width
+permet de sp�cifier la taille par d�faut � utiliser pour chaque
+      colonne d'un groupe (voir
+<COLGROUP>
+ou
+<COL>
+).
+abbr
+permet de sp�cifier une alternative abbr�g�e du contenu de la cellule
+      pour un tableau (void
+<TH
+> ou
+<TD>
+).
+axis
+permet de placer la cellule comme �tant plac� sur un axe particulier
+      d'un espace � plusieurs dimensions. On peut imaginer interroger le
+      tableau � l'aide d'un langage de requ�te afin d'en extraire les
+      informations voulues (void <
+TH>
+ou
+      <
+TD>
+).
+headers
+permet de sp�cifier les ent�tes
+<TH>
+relatifs � la cellule concern�e.
+scope
+permet de sp�cifier la port�e des ent�tes. Les valeurs possibles sont
+      :
+row
+pour indiquer que la celulle est un ent�te pour le reste de la
+            ligne
+col
+pour indiquer que la cellule est un ent�te pour le reste de la
+            colonne
+r
+owgroup
+pour indiquer qu'il s'agit d'un ent�te pour le reste du groupe
+            de lignes
+rowcol
+pour indiquer qu'il s'agit d'un ent�te pour le reste du groupe
+            de colonnes.
+rowspan
+permet de sp�cifier la couverture de la cellule courante (exprim�e en
+      nombre de lignes).
+colspan
+permet de sp�cifier la couverture de la cellule courante (exprim�e en
+      nombre de colonnes).
+accesskey
+permet de sp�cifier un raccourci clavier.
+shape
+permet de sp�cifier la forme d'une r�gion pour les hypercartes. Les
+      valeurs possibles sont :
+default
+toute l'image
+rect
+un rectangle
+circle
+un cercle
+poly
+un polygone
+coords
+permet de sp�cifier les dimensions et positions ou coordonn�es d'une
+      r�gion. Les valeurs sont pour un rectangle :
+xmin,ymin,xmax,ymax
+, pour un cercle
+x,y,rayon
+et pour un polygone la suite des
+x,y
+.
+tabindex
+permet de sp�cifier la position de l'�l�ment dans la s�quence de
+      parcours par le clavier.
+alt
+permet de sp�cifier une alternative textuelle pour une image.
+src
+permet de sp�cifier l'URI d'une image.
+longdesc
+permet de sp�cifier une description longue pour une image.
+height
+permet de sp�cifier la hauteur de rendu d�sir�e pour l'image.
+width
+permet de sp�cifier la largeur de rendu d�sir�e pour l'image.
+usemap
+permet de sp�cifier l'URI de la description de l'hypercarte.
+ismap
+permet d'indiquer que l'image est associ�e � une hypercarte c�t�
+      serveur.
+classid
+permet d'identifier un objet (peut �tre utilis� avec ou en
+      rempla�ement de data).
+codebase
+permet de sp�cifier un URI pour r�soudre les URI relatifs.
+codetype
+permet de sp�cifier la nature des donn�es attendues. C'est un type
+MIME
+.
+data
+permet de sp�cifier la localisation des donn�es de l'objet (par
+      exemple pour les images).
+archive
+permet de sp�cifier des archives de ressources li�es � la
+    ressource.
+declare
+permet de d�clarer l'objet sans l'intancier.
+standby
+permet de sp�cifier un message � afficher durant le chargement.
+valuetype
+permet de sp�cifier le type de la valeur d'un param�tre. Les valeurs
+      possibles sont :
+data
+les donn�es seront pass�es en tant que string.
+ref
+c'est une URI
+object
+fait r�f�rence � un objet du document.
+object
+permet de sp�cifier une version s�rialis�e d'une applet.
+action
+permet de sp�cifier l'agent de traitement des donn�es d'un formulaire.
+      Sa valeur est une URI.
+method
+permet de sp�cifier la m�thode de transmission des donn�es d'un
+      formulaire. Les valeurs possibles sont :
+get
+la transmission s'effectue par ajout des donn�es � l'URI
+            sp�cifi�e par
+action
+.
+post
+la transmission des donn�es s'effectue par envoi d'un corps de
+            message.
+enctype
+sp�cifie le type d'encodage utilis� pour transmettre les donn�es par
+      la m�thode post. La valeur par d�faut est
+application/x-www-form-urlencoded
+. Lorsque des
+      fichiers sont transmis la valeur doit �tre
+multipart/form-data
+.
+accept-charset
+permet de sp�cifier les jeu de caract�res support�s par l'agent de
+      traitement des donn�es.
+accept
+sp�cifie les types de donn�es support�s par l'agent de
+    traitement.
+checked
+cet attribut n'est utile que pour les
+<INPUT>
+de type
+radio
+ou
+checkbox
+et sp�cifie l'�tat de s�lection par
+      d�faut. Cet attribut n'a pas de valeur associ�e.
+value
+permet de sp�cifier la valeur d'un �l�ment de formulaire.
+disabled
+indique que l'�l�ment est d�sactiv� afin d'emp�cher l'utilisateur
+      d'agir dessus. Cet attribut n'a pas de valeur associ�e.
+readonly
+indique que l'utilisateur est emp�ch� d'agir sur cet �l�ment dont le
+      r�le n'est qu'informationnel. Cet attribut n'a pas de valeur
+    associ�e.
+size
+sp�cifie la dimension d'un �l�ment de contr�le. La valeur est exprim�e
+      en pixels sauf pour les �l�ments de
+type
+text
+ou
+password
+.
+      Lorsque l'�l�ment est une s�lection
+<SELECT>
+cela permet de sp�cifier le nombre de
+      lignes d'affichage si la s�lection est repr�sent�e ainsi.
+maxlength
+qui permet de contr�ler la longueur maximale de saisie autoris�e pour
+      un �l�ment de contr�le de
+type
+text
+ou
+password
+.
+multiple
+permet d'indiquer que la s�lection multiple est activ�e. Cet attribut
+      ne poss�de pas de valeur associ�e.
+label
+permet de sp�cifier le nom d'un groupe d'options ou le texte �
+      afficher pour une option.
+rows
+permet de sp�cifier le nombre de lignes visibles d�sir� pour une zone
+      de saisie
+cols
+permet de sp�cifier le nombre de colonnes visibles d�sir� pour une
+      zone de saisie.
+for
+permet d'associer une �tiquette � un �l�ment de contr�le.
+defer
+permet d'indiquer que le script ne g�n�re pas de contenu (pas de
+document.write()
+en JavaScript par exemple).
+      L'interpr�tation peut alors �tre diff�r�e.
+Les �v�nements
+Ces attributs particuliers permettent d'associer � un �l�ment du document
+une expression d'un langage de script en r�ponse � un �v�nement. Pour en
+savoir plus consultez le cours sur
+JavaScript
+.
+Les �v�nements sont les suivants :
+onload
+cet �v�nement se produit lorsque le navigateur a termin� le chargement
+      de la fen�tre (balise
+<BODY>
+uniquement).
+onunload
+cet �v�nement se produit lorsque le navigateur supprime le document de
+      l'affichage (balise
+<BODY>
+uniquement).
+onclick
+se produit lorsque l'on clique sur l'�l�ment
+ondblclick
+se produit lorsque l'on "double" clique sur l'�l�ment
+onmousedown
+se produit lorsque l'on appuie sur un bouton de la souris positionn�e
+      sur l'�l�ment
+onmouseup
+se produit lorsque l'on rel�che un bouton de la souris
+onmouseover
+se produit lorsque la souris se positionne sur l'�l�ment
+onmousemove
+se produit lorsque la souris se d�place sur l'�l�ment
+onmouseout
+se produit lorsque la souris sort de l'�l�ment
+onfocus
+se produit lorsque l'�l�ment est pr�t � recevoir les entr�es clavier
+      (�l�ments
+<A>
+,
+<AREA>
+,
+<LABEL>
+,
+<INPUT>
+,
+<SELECT>
+,
+<TEXTAREA>
+et
+<BUTTON>
+).
+onblur
+se produit lorsque l'�l�ment n'est plus pr�t � recevoir les entr�es
+      clavier.
+onkeypress
+se produit lorsqu'une touche du clavier est press�e puis rel�ch�e sur
+      un �l�ment.
+onkeydown
+se produit lorsqu'une touche du clavier est press�e sur un
+    �l�ment.
+onkeyup
+se produit lorsqu'une touche du clavier est rel�ch�e sur un
+    �l�ment.
+onsubmit
+se produit lorsqu'un formulaire est envoy� (balise
+<FORM>
+)
+onreset
+se produit lorsqu'un formulaire est r�initialis� (balise
+<FORM>
+)
+onselect
+se produit lorsqu'une s�lection est r�alis�e (balises
+<INPUT>
+et
+<TEXTAREA>
+)
+onchange
+se produit lorsqu'un �l�ment n'est plus pr�t � recevoir le clavier et
+      que son contenu a �t� modifi� (�l�ments
+<INPUT>
+,
+<SELECT>
+et
+<TEXTAREA>
+)
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html
+
+Liens de la page :
+<HTML> : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#HTML1
+L'ent�te <HEAD> : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#lentete
+Le corps du document <BODY> : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#corps
+Les groupements : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#groupement
+Les ent�tes : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#entetes
+Les adresses : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#adresses
+Le texte : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#texte
+Les listes : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#listes
+Les tableaux : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#tableaux
+Les liens : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#liens
+Les images et hypercartes : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#images
+Les objets : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#objets
+Les formulaires : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#formulaire
+Les scripts : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#scripts
+Les attributs : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#attributs
+Les �v�nements : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#evenement
+Bibliographie : https://yunes.informatique.univ-paris-diderot.fr/~yunes/biblios/internet.html
+sp�cification
+4.01 : https://yunes.informatique.univ-paris-diderot.fr/~yunes/biblios/internet.html#HTML1
+r�sultat : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/ex1.html
+�v�nements : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#evenement
+�v�nements : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#evenement
+�v�nements : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#evenement
+r�sultat : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/ex4.html
+�v�nements : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#evenement
+r�sultat : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/ex3.html
+�v�nements : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#evenement
+r�sultat : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/ex2.html
+�v�nements : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#evenement
+�v�nements : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#evenement
+�v�nements : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#evenement
+�v�nements : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#evenement
+�v�nements : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#evenement
+�v�nements : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#evenement
+�v�nements : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#evenement
+�v�nements : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#evenement
+�v�nements : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#evenement
+�v�nements : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#evenement
+�v�nements : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#evenement
+�v�nements : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#evenement
+�v�nements : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#evenement
+�v�nements : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#evenement
+�v�nements : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#evenement
+�v�nements : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#evenement
+�v�nements : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#evenement
+�v�nements : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#evenement
+�v�nements : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#evenement
+�v�nements : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#evenement
+�v�nements : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#evenement
+�v�nements : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#evenement
+�v�nements : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#evenement
+�v�nements : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#evenement
+�v�nements : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#evenement
+�v�nements : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#evenement
+�v�nements : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#evenement
+�v�nements : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#evenement
+�v�nements : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#evenement
+�v�nements : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#evenement
+�v�nements : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#evenement
+�v�nements : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#evenement
+�v�nements : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#evenement
+�v�nements : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#evenement
+�v�nements : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#evenement
+suite : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#Voici
+celui-ci : http://www.w3.org/
+�v�nements : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#evenement
+�v�nements : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#evenement
+�v�nements : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#evenement
+�v�nements : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#evenement
+�v�nements : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#evenement
+�v�nements : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#evenement
+�v�nements : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#evenement
+�v�nements : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#evenement
+�v�nements : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#evenement
+�v�nements : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#evenement
+�v�nements : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#evenement
+�v�nements : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#evenement
+�v�nements : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#evenement
+�v�nements : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#evenement
+�v�nements : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#evenement
+�v�nements : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#evenement
+�v�nements : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#evenement
+RFC 1766 : https://yunes.informatique.univ-paris-diderot.fr/~yunes/biblios/internet.html#bibop1
+protocole : https://yunes.informatique.univ-paris-diderot.fr/~yunes/biblios/internet.html#Fielding2
+Character
+      Sets : https://yunes.informatique.univ-paris-diderot.fr/~yunes/biblios/internet.html#Character1
+RFC 1630 : https://yunes.informatique.univ-paris-diderot.fr/~yunes/biblios/internet.html#Berners-Le2
+RFC 1738 : https://yunes.informatique.univ-paris-diderot.fr/~yunes/biblios/internet.html#Berners-Le11
+RFC 1808 : https://yunes.informatique.univ-paris-diderot.fr/~yunes/biblios/internet.html#Fielding11
+Laboratoire d'Informatique et Algorithmique: Fondements et Applications : http://www.liafa.univ-paris-diderot.fr/
+RFC 1766 : https://yunes.informatique.univ-paris-diderot.fr/~yunes/biblios/internet.html#bibop1
+MIME�Types : https://yunes.informatique.univ-paris-diderot.fr/~yunes/biblios/internet.html#MIME1
+RFC�2045 : https://yunes.informatique.univ-paris-diderot.fr/~yunes/biblios/internet.html#Freed12
+RFC�2046 : https://yunes.informatique.univ-paris-diderot.fr/~yunes/biblios/internet.html#Freed11
+<BLOCKQUOTE> : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#BLOCKQUOTE
+<Q> : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#Q
+<INS> : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#INS
+<DEL> : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#DEL
+<INS> : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#INS
+<DEL> : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#DEL
+<COLGROUP> : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#COLGROUP
+<COL> : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#COL
+<COLGROUP> : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#COLGROUP
+<COL> : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#COL
+<TH : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#TH
+<TD> : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#TD
+TH> : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#TH
+TD> : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#TD
+<TH> : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/html.html#TH
+MIME : https://yunes.informatique.univ-paris-diderot.fr/~yunes/biblios/internet.html#MIME1
+JavaScript : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/javascript/

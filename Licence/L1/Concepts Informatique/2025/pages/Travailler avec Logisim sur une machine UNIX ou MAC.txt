@@ -1,0 +1,18 @@
+IFA1E025_*CI1: Travailler avec Logisim sur une machine UNIX ou MAC | MoodleUP
+https://moodle2025.u-pariscite.fr/mod/page/view.php?id=1541536
+
+Conditions d’achèvement
+
+Vous devez avoir installé Java sur votre machine, et avoir la commande `java` de disponible.
+
+Il faut ensuite télécharger le logiciel via le lien suivant (sous l'extension `.jar`).
+
+https://logisim.altervista.org/
+
+Le fichier téléchargé apparaîtra par défaut dans le répertoire `Téléchargements` ou `Downloads`. 
+Le logiciel peut alors être lancé avec la commande suivante:
+```
+$ java -jar ~/Téléchargements/Logisim-ITA.jar
+```
+
+Modifié le: lundi 22 septembre 2025, 11:04

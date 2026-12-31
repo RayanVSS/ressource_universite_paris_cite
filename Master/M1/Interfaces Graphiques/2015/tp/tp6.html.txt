@@ -1,0 +1,37 @@
+Jean-Baptiste Yunès — Interfaces Graphiques - tp n°6 (Fractale)
+Jean-Baptiste Yunès
+Maître de conférences
+Habilité à diriger des recherches
+20-12
+2019
+Interfaces Graphiques - tp n°6 (Fractale)
+Vas-y Benoît, c’est bon, Vas-y Benoît, c’est bon bon bon…
+Créez une application permettant d’afficher l’
+ensemble de Mandelbrot
+. Pour cela,
+Sous-classez un
+JComponent
+de sorte qu’il calcule une partie de l’ensemble de Mandelbrot et en affiche le résultat, et ce de façon asynchrone (le calcul est lent).
+Ajoutez un
+JColorChooser
+permettant de sélectionner la couleur du fond de la fractale.
+(hard) prennez en compte la retaille de la fenêtre en évitant de recalculer des points déjà calculés
+(real hard) implantez une fonction de zoom sur l’ensemble
+Auteur : Jean-Baptiste Yunès
+© 2011—2019 JBY
+Site généré à l'aide
+      de
+webgen
+. Style adapté de
+      « Variant Stream » fourni par
+Andreas Viklund
+.
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/IG/Swing/2015/tp6.html
+
+Liens de la page :
+ : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/IG/Swing/2015/tp6.html
+Jean-Baptiste Yunès : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/IG/index.html
+ensemble de Mandelbrot : http://fr.wikipedia.org/wiki/Ensemble_de_Mandelbrot
+webgen : http://webgen.rubyforge.org
+Andreas Viklund : http://andreasviklund.com/

@@ -1,0 +1,45 @@
+Interfaces Graphiques | Supports Vidéos
+Interfaces Graphiques | Clic, clic, clic...
+Accueil
+Supports
+Compléments
+Supports Vidéos
+Accueil
+>
+Supports Vidéos
+>
+On trouvera dans cette des liens vers divers supports vidéos illustrant certaines parties du cours d’interfaces graphiques du Master Informatique de l’Université Paris Diderot.
+Ces supports sont disponibles via la
+médiathèque de Paris Diderot
+, la playlist
+Interfaces Graphiques - GUI du canal YouTube
+ou la playlist
+Interfaces Graphiques de DailyMotion
+.
+Les liens suivants, mènent individuellement à la médiathèque Paris Diderot :
+La création d’un composant personnalisé
+: sous-classe de JPanel, setPreferredSize...
+La personnalisation du dessin
+: la méthode paint(Graphics)
+Le forçage du dessin depuis l’application
+: la méthode repaint()
+le reste arrive…
+©2012 Jean-Baptiste Yunès
+Contactez-moi
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/videos/page9.html
+
+Liens de la page :
+Accueil : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/
+Supports : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/supports/supports.html
+Compléments : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/supports/complements.html
+Supports Vidéos : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/videos/page9.html
+Accueil : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/
+Supports Vidéos : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/videos/page9.html
+médiathèque de Paris Diderot : http://mc.univ-paris-diderot.fr/
+Interfaces Graphiques - GUI du canal YouTube : http://www.youtube.com/user/DjiBeeTheLord
+Interfaces Graphiques de DailyMotion : http://www.dailymotion.com/DjiBeeWhy
+La création d’un composant personnalisé : http://mc.univ-paris-diderot.fr/videos/?video=MEDIA120301122352569
+La personnalisation du dessin : http://mc.univ-paris-diderot.fr/videos/?video=MEDIA120301161645638
+Le forçage du dessin depuis l’application : http://mc.univ-paris-diderot.fr/videos/?video=MEDIA120301171903911
+Contactez-moi : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/videos/page9.html#

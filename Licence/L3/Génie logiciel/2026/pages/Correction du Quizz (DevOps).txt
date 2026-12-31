@@ -1,0 +1,48 @@
+IFA6E065_*Introduction au GL: Correction du Quizz (DevOps) | MoodleUP
+https://moodle2025.u-pariscite.fr/mod/page/view.php?id=1389890
+
+Conditions d’achèvement
+Correction du Quizz
+Q2. Lisibilité du code
+Un code bien structuré et lisible réduit les erreurs, facilite la collaboration et accélère le développement en rendant le code plus compréhensible.
+Un code lisible n'a pas d'impact direct sur la performance, l'espace mémoire ou les fuites mémoires (ex : un code illisible peut être très performant).
+
+
+Q3. Dette technique
+La dette technique survient lorsqu'on privilégie des solutions rapides et sous-optimales dans le code du projet, ce qui entraîne des coûts élevés en terme de temps à long terme. La dette technique est rarement nulle dans un projet mais il faut la minimiser au maximum.
+
+
+Q4. Commande git
+`git add` est utilisé pour préparer les fichiers à un commit, elle les ajoute à l'index.
+`git pop` est utilisé pour restaurer les modifications mises de côté avec `git stash`.
+`git stash` met de côté des modifications : ils sont stockés dans une pile et n'apparaissent plus dans le workspace.
+`git rebase` remet le workspace dans l'état du répertoire distant.
+
+
+Q5. Branches
+Dans Git, la branche `main` est la version de production principale, contenant une version stable du code.
+Pour chaque nouvelle fonctionnalité, une nouvelle branche est créée. Elles sont ensuite regroupée dans la branche `dev`.
+
+
+Q6 & Q7. pom.xml
+Le fichier `pom.xml` gère la configuration du projet Maven, y compris les dépendances et les étapes de compilation. Il stocke également les informations de version du projet et la configuration des tests unitaires.
+Les dépendances du projet y sont déclarées sous la balise `<dependencies>`.
+
+
+Q8. CI/CD
+L'intégration continue (CI) assure des tests automatisés sur chaque modification de code, tandis que le déploiement continu (CD) automatise la mise en production. Les deux sont misees en pratiques par des outils concrets. Tous les types de logiciels peuvent être concernés.
+
+
+Q9. DevOps
+Le DevOps permet une meilleure collaboration entre les développeurs et les opérationnels, accélère le déploiement des applications et favorise l'automatisation et la fiabilité des mises à jour.
+
+
+Q10. Magic Numbers
+Les Magic Numbers compliquent la lecture et la maintenance du code en rendant certaines valeurs difficiles à interpréter. Ils n'ont pas de lien direct avec la complexité cyclomatique (qui dépend du nombre de chemins possibles, donc du nombre de if imbriqués par exemple) ni avec les fuites mémoires, mais l'agencement des 3 (et d'autres problèmes non cités) augmentent la dette technique et la perte de contrôle du projet.
+
+
+
+
+
+
+Modifié le: lundi 23 mars 2026, 16:25

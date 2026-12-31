@@ -1,0 +1,366 @@
+
+%\scrollmode
+
+\documentclass[a4paper,10pt]{article}
+\usepackage{hyperref}
+\usepackage[francais]{babel}
+\usepackage[utf8x]{inputenc}
+\usepackage{url}
+\usepackage{t1enc}
+\usepackage{epsfig}
+\usepackage{a4wide}
+
+\newcounter{numeroquestion}
+\def\Exo{\addtocounter{numeroquestion}{1}
+  \vspace{.5cm}{\bf Exercice \arabic{numeroquestion}} --\ }
+
+
+\begin{document}
+\begin{center}
+{\huge Bases de Données - TP 1}
+\medskip
+
+{\Large Licence 3 d'Informatique 2024-2025}
+\medskip
+
+
+\end{center}
+
+\medskip
+
+\hrule
+\medskip
+\begin{center}
+{\bf\Large  Requêtes simples en SQL}
+\end{center}
+\medskip
+\hrule
+
+
+\section{S'inscrire au cours sur Moodle}
+
+Si vous n'êtes pas déjà inscrit au cours sur Moodle, 
+inscrivez-vous au cours intitulé <<\textbf{IF16Y020 Bases de Données}>> sur 
+\url{https://moodle.u-paris.fr/}.
+
+\section{Connexion au serveur PostgreSQL}
+
+
+
+
+Les outils de gestion de bases de données que nous allons utiliser dans ce cours - PostgreSQL \url{http://https://www.postgresql.org/},
+``the world's most advanced open source database'' - se trouvent sur un serveur distant. % Dans la première partie de ce TP, vous allez apprendre à vous connecter au serveur (voir partie~\ref{sec:se_connecter}) et travailler dessus depuis les salles de TP, mais aussi depuis chez vous.
+Vous pouvez accéder à la base de données depuis les salles de TP ou bien de chez vous en vous connectant en SSH. Sous Linux, OSX (Mac) et en salles de TP, il vous suffit de lancer un terminal :
+
+% section se_connecter (end)
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+%\tightlist
+\item
+  Connectez vous sur un poste de travail (éventuellement en tant qu'invité en salle de TP).
+\item
+  Lancez une fenêtre terminal.
+\item
+  Dans cette fenêtre, tapez
+  \begin{center}
+  \begin{verbatim}
+    ssh login@nivose.informatique.univ-paris-diderot.fr
+\end{verbatim}
+  \end{center}
+  ou bien si vous êtes sur une machine de salle TP
+    \begin{center}
+  \begin{verbatim}
+    ssh nivose
+\end{verbatim}
+  \end{center}
+  en remplaçant {\tt login} par votre login afin de vous connecter au serveur.
+\item Entrez ensuite votre mot de passe lorsque le serveur vous le demande et validez avec la touche Entrée.  Vous êtes désormais connecté au serveur. 
+\end{enumerate}
+
+
+
+Sous Windows, il faut installer un logiciel capable de se connecter en SSH au serveur : PuTTY \url{http://www.putty.org/}. Après avoir téléchargé et exécuté PuTTY, procédez aux réglages suivants :
+\begin{enumerate}
+\item 
+Dans la case ``Host Name (or IP address)'', inscrivez:
+  \begin{center}
+\begin{verbatim}
+login@nivose.informatique.univ-paris-diderot.fr
+\end{verbatim}
+  \end{center}
+en remplaçant {\tt login} par votre login.
+\item Vérifiez que le champ ``Port'' contient bien 22 et que SSH est sélectionné dans le champ ``Connection type''. 
+\item Cliquez sur le bouton ``Save'' pour ne pas avoir à retaper ces informations à chaque fois.
+\item Cliquez enfin sur ``Open''. Une fenêtre noire s'affiche et vous demande votre mot de passe. Entrez votre mot de passe. Vous êtes désormais connecté au serveur.
+\end{enumerate}
+
+
+
+
+\section{Travailler sur le serveur} % (fold)
+\label{sec:session_texttt}
+
+
+Sur la machine \texttt{nivose.informatique.univ-paris-diderot.fr} vous
+disposez du \emph{client} \texttt{psql} pour interagir avec le \emph{serveur} de la base de données. \footnote{Sur votre machine personnelle, vous pouvez également installer le client \href{https://www.pgcli.com/}{{\tt pgcli}}, qui ajoute par-dessus {\tt psql} des fonctions un peu plus sympathiques : complétion automatique, coloration de la syntaxe etc. Cependant, {\tt psql} étant le client officiel, il vous sera plus facile de trouver de l'aide sur internet concernant ce client.} Si votre configuration n'est pas à jour, il est possible qu'il vous faille ajouter {\tt /usr/local/pgsql/bin} \`a votre \texttt{PATH} :
+\begin{itemize}
+	\item Dans le cas où vous n'utilisez pas \verb+bash+ par défaut, vous pouvez le lancer avec \verb+bash+. 
+	
+	\item Modifiez votre profil :
+\begin{verbatim} 
+cat >> .bash_profile
+export PATH=/usr/local/pgsql/bin:$PATH
+\end{verbatim}
+suivi de \texttt{Ctrl-D} pour sortir de \texttt{cat}.
+	
+	\item Saisissez \verb!source ./.bash_profile! pour que la modification prenne effet.
+\end{itemize}
+Ici le serveur est \emph{local}, il écoute sur port \emph{officiel}, il suffit de préciser le catalogue sur lequel vous souhaitez travailler (\texttt{base\_cours}), en exécutant la commande :
+  \begin{center}
+\begin{verbatim}
+psql -d base_cours login
+\end{verbatim}
+  \end{center}
+Remplacez évidemment \verb|login| par votre login (le même que celui avec lequel vous avez accédé à nivose). Vous devez ensuite saisir le mot de passe par défaut : \verb|urquinaona|. Vous êtes désormais connecté à la base de données. 
+Vous avez chacun un nom d’utilisateur (votre login) et un schéma pour travailler (\verb|projet_login|). 
+
+Lors de la première connexion, changer votre mot de passe, tapez (en remplaçant {\tt login} par
+votre login et {\tt mdp} par votre nouveau mot de passe:\\
+  \begin{center}
+{\tt ALTER USER login WITH PASSWORD 'mdp';}
+  \end{center}
+%Attention~: N'utilisez pas le même mot de passe que pour votre login.
+%Si vous oubliez ce mot de passe, --> nous demander ?.
+
+Il est important de changer le schéma par défaut au début de chaque connexion à la base. En effet à la connexion vous êtes sur le schéma "public" de la base, accessible à tous. 
+
+Pour changer le schéma par défaut:
+\verb|SET search_path TO projet_login ;|
+
+Pour connaître le schéma courant :
+\verb|SHOW search_path ;|
+
+Apres la commande \verb|set search_path to projet_login| toute nouvelle table sera créé dans ce schéma.
+
+\medskip
+
+{\tt PostgreSQL}
+n'est (à priori) pas sensible à la casse des lettres (le fait que ce soit une
+majuscule ou une minuscule) dans les commandes.
+Vous pouvez utiliser la tabulation pour obtenir
+une complétion automatique. Voici quelques commandes \verb+psql+ utiles :
+\begin{description}
+	\item {\tt \textbackslash help} pour obtenir de l'aide 
+	\item   {\tt \textbackslash ?} donne toutes les commandes 
+	\item  	{\tt \textbackslash h} ou 	{\tt  \textbackslash h mot\_cle} donne une aide sur les commandes SQL
+	\item {\tt \textbackslash i commandes.sql} permet d'importer un fichier de commandes SQL. Ce script doit bien sûr se trouver dans le même r\'epertoire que celui dans lequel vous étiez lorsque vous avez lanc\'e PostgreSQL. Nous vous encourageons à écrire toutes vos requêtes dans un fichier pour garder une trace de votre travail.
+
+	\item  {\tt \textbackslash q} pour quitter {\tt PostgreSQL}
+	
+	\item {\tt \textbackslash d} pour obtenir de l'information sur vos	tables (leur définition)
+	\item {\tt \textbackslash d matable} pour obtenir de l'information sur une table particulière
+	\item {\tt \textbackslash echo message} permet d'afficher un message, par exemple le numéro de la question à laquelle va répondre la requête;
+	\item {\tt \textbackslash e} édite la dernière commande (mode vi ou emacs)
+	\item {\tt \textbackslash ! ls} effectuer la commande \texttt{ls} (marche pour toute commande Unix) 
+	\item {\tt \textbackslash cd} change de r\'epertoire 
+	\item {\tt fleche haut} revenir \`a la commande pr\'ec\'edente ;
+	\item {\tt CTRL-a} aller au d\'ebut de la ligne ;
+	\item {\tt CTRL-e} aller \`a la fin de la ligne ;
+	\item {\tt CTRL-d} effacer le caractère suivant ;
+	\item {\tt CTRL-k} effacer tout jusqu'\`a la fin de la ligne ;
+	\item {\tt \textbackslash pset pager off} désactive l'utilisation du paginateur pour les requêtes et les affichages de l'aide de psql (confortable lorsque le nombre de résultats attendus pour certaines requêtes est élevé). 
+\end{description}
+
+
+\section*{Mise en place}
+
+Pour chaque TP, cr\'eez
+un r\'epertoire BD/TP$i$. 
+Placez-vous dans ce r\'epertoire puis lancez \verb!psql!.
+Toujours dans ce r\'epertoire, cr\'eez et \'editez 
+un script TP$i$sol.sql qui contient les commandes  demand\'ees, 
+plut\^ot que de taper les commandes directement sous psql. 
+Pour chaque requête, mettre par exemple
+{\verb+\! echo Requête <<i>>: +} suivi de la requ\^ete SQL. Soignez
+bien l'indentation des requ\^etes pour qu'elles soient lisibles.
+En travaillant ainsi, vous gagnerez du temps, et aurez une solution de votre TP 
+qui pourra vous \^etre utile au moment des r\'evisions.
+
+%Pour lancer un script contenu dans un fichier appel\'e {\tt TP1.sql}, tapez \verb!\i TP1.sql! sous mysql.  
+
+
+
+\section*{La base de données Livraison}
+
+La base représente des magasins  et les usines qui les approvisionnent, ainsi que les produits livrés aux magasins. Un même produit peut être fabriqué par différentes usines.
+
+%Le schéma de la base est le suivant:
+%
+%\begin{quote}
+%produit (\underline{ref\_prod}, nom\_prod, couleur, poids)\\
+%usine (\underline{ref\_usine}, nom\_usine, ville)\\
+%magasin (\underline{ref\_mag}, nom\_mag, ville)\\
+%provenance (\underline{{\em ref\_prod, ref\_usine, ref\_mag}}, quantite)\\
+%\end{quote}
+
+Il y a quatre tables~:
+La table  {\tt produit} donne la référence (unique) du produit, son nom, sa 
+couleur
+ et son poids en kilos.
+La table {\tt usine} donne la référence (unique) de l'usine, son nom et la
+ ville où 
+elle est située.
+La table {\tt magasin} donne la référence (unique) du magasin, son nom et la
+ ville où 
+il est situé.
+La table {\tt provenance} indique la quantité livrée 
+pour chaque produit commandé et livré à un magasin par une usine.
+
+\paragraph{Chargement de la base }
+
+Pour cela chargez d'abord le fichier \verb+TP1.1.sql+ qui se trouve sur Moodle. Utilisez ensuite éventuellement la commande \verb+scp+ pour importer le fichier sur votre répertoire personnel si vous travaillez depuis chez vous sur le serveur distant.  
+Ensuite, chargez sous {\tt psql} ce ficher qui créera les tables et les remplira. 
+Pour cela tapez dans psql:
+\begin{verbatim}
+\i chemin/vers/répertoire/travail/TP1.1.sql
+\end{verbatim}
+(Remplacez {\tt chemin/vers/répertoire/travail} par l'emplacement adéquat dans votre système de fichiers.)
+Le fichier ayant déjà été chargé dans le répertoire \verb|/ens/zielonka/BD|, vous pouvez également utiliser la commande suivante :
+
+\begin{verbatim}
+\i /ens/zielonka/BD/BD6/TP1.1.sql
+\end{verbatim}
+
+\noindent
+Vous pouvez regarder ce qu'il y a dans le fichier \verb+TP1.1.sql+ pour
+avoir une idée de comment créer des tables et comment les remplir.
+Nous allons voir cela en détail plus tard.\\
+
+\noindent
+Le contenu de toutes les tables~:
+
+\begin{verbatim}
+produit:     ref_prod |    nom_prod     | couleur | poids 
+            ----------+-----------------+---------+-------
+                    1 | tabouret        | rouge   |     5
+                    2 | evier           | bleu    |    65
+                    3 | bureau          | jaune   |    45
+                    4 | lampe a petrole | vert    |    15
+                    5 | ordinateur      | rouge   |    10
+                    6 | telephone       | bleu    |     8
+                    7 | tabouret        | violet  |     1
+                    8 | evier           | bleu    |    65
+                    9 | tabouret        | orange  |     3
+                   10 | lampe halogene  | rose    |    11
+                   11 | lampe a souder  | noir    |     3
+                   12 | telephone       | bleu    |     2
+                   13 | casse-noix      | vert    |     1
+                   14 | casse-pied      | marron  |    55
+                   15 | casse-oreille   | violet  |    15
+
+usine:       ref_usine | nom_usine |   ville   
+            -----------+-----------+-----------
+                   109 | martin    | Nantes
+                   189 | leroux    | Marseille
+                   213 | dupont    | Bordeaux
+                   402 | peugeot   | Toulouse
+                   200 | peugeot   | Marseille
+                   302 | rover     | Londres
+
+magasin:     ref_mag |  nom_mag   |   ville   
+            ---------+------------+-----------
+                  14 | Stock10    | Paris
+                  16 | JaiTout    | Marseille
+                  18 | EnGros     | Bordeaux
+                  20 | PrixBas    | Toulouse
+                  22 | BasPrix    | Marseille
+                  24 | DuBon      | Lyon
+                  26 | DuBeau     | Toulouse
+                  28 | BasDeGamme | Dublin
+                  30 | PasCher    | Lyon
+                  32 |            | Rennes    
+                  34 | NULL       | Metz      
+                  36 |            | Nantes
+
+provenance:  ref_prod | ref_usine | ref_mag | quantite 
+            ----------+-----------+---------+----------
+                    1 |       109 |      14 |       80
+                    1 |       109 |      16 |      100
+                    1 |       302 |      16 |      213
+                    2 |       189 |      30 |      213
+                    3 |       402 |      14 |      315
+                    4 |       200 |      18 |      985
+                    5 |       302 |      20 |      858
+                    6 |       213 |      16 |      315
+                    6 |       109 |      22 |      458
+                    7 |       109 |      16 |      213
+                    8 |       302 |      16 |     2000
+                    9 |       189 |      30 |      175
+                   10 |       402 |      14 |      100
+                   11 |       109 |      16 |      750
+                   11 |       302 |      16 |      100
+                   12 |       189 |      30 |      315
+                   12 |       200 |      16 |      589
+                   12 |       189 |      22 |      213
+                   13 |       402 |      14 |      499
+                   14 |       109 |      18 |      213
+                   15 |       189 |      20 |     1958
+                   15 |       189 |      16 |      333
+\end{verbatim}
+
+%\newpage
+\Exo{Requêtes}
+
+Affichez les informations suivantes à l'aide de requêtes dans PostgreSQL.
+
+Quand vous le pouvez, traduisez ensuite ces requêtes en algèbre relationnelle. 
+%Dans les cas où plusieurs solutions existent, argumentez sur leur efficacité respective.
+
+\begin{enumerate}
+
+\item la définition de chacune des tables que vous venez de créer;
+\item  le contenu de chaque table;
+\item  les villes o\`u il y a une usine;
+Comment éviter les doublons ?
+\item  les noms et les couleurs de chaque produit;
+\item  la référence et la quantité de chaque produit livré au magasin
+avec la référence $14$;
+\item  la référence,  le nom et la ville de toutes les usines de Marseille;
+\item  les références des magasins qui sont approvisionnés par l'usine  de référence 109
+en produit de référence 1;
+\item la référence et le nom de tous les produits rouges;
+\item le nom des magasins dans une ville qui commence 
+avec la lettre 'L';
+\item la référence et le nom de tous les produits dont le nom commence par "casse"; %(utilisez la contrainte \verb+like 'casse%'+)
+\item la référence des magasins auxquels on livre quelque chose.
+Faites la requête sans préciser {\tt DISTINCT} puis avec;
+\item les noms et les couleurs des produits qui pèsent entre $15$ et $45$;
+\item les noms des produits jaunes ou bleus qui pèsent moins que $20$;
+\item les noms des produits jaunes ou des produits bleus qui pèsent moins que $20$; 
+Quelle est la différence avec la requête précédente ?
+\item les lampes {\bf et} les produits qui pèsent plus que $30$;
+\item les références des magasins qui ont le nom "NULL";
+\item les références des magasins qui n'ont pas de nom;
+\item les références des produits fabriqués par l'usine martin de Nantes;
+répondez d'abord en utilisant deux requêtes successives (requêtes \emph{monotables}), ensuite une seule (\emph{jointure} de deux tables);
+\item les noms des usines qui sont dans une ville où il y a aussi un magasin;
+\item les références et les quantités des produits livrés aux magasins 
+dont le nom commence avec "P";
+\item les noms des usines où on fabrique des ordinateurs;
+\item les noms des produits dont le poids correspond à une référence;
+(par exemple tabouret)
+
+% \item 
+% \item la référence des magasins auxquels on ne livre rien; %(utilisez \verb+EXCEPT+)
+% \item les villes qui ont un magasin ou une usine;
+% \item les villes qui ont un magasin et une usine;
+% \item les villes qui ont un magasin mais pas d'usine.
+\end{enumerate}
+
+
+
+\end{document}
+
+
+
+

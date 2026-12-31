@@ -1,0 +1,61 @@
+Interfaces Graphiques | TP4
+Interfaces Graphiques | Clic, clic, clic...
+Accueil
+Supports
+TP1
+TP2
+TP3
+TP4
+TP5
+Projet 2010—2011
+Projet 2011—2012
+Compléments
+Supports Vidéos
+Buts
+Manipulation des dialogues
+Accueil
+>
+Supports
+>
+TP4
+>
+Travail pratique n°4
+Exercice n°1
+Reprendre l’exercice n°4 du
+TP n°3
+(sauver l’image dessinée dans un fichier) et faire en sorte que l’utilisateur puisse choisir où sauver le fichier et comment nommer le fichier (JFileChooser). Cette fonctionnalité doit être obtenue au moins par un choix dans un menu (Fichier > Sauver sous...). On devra se débrouiller qu’entre deux sauvegardes, le répertoire de sauvegarde précédent soit mémoriser (cela pour éviter à l’utilisateur de reprendre depuis le début à chaque fois).
+Exercice n°2
+Rajouter l’option de lecture (Fichier > Ouvrir...).
+Exercice n°3
+Reprendre l’exercice n°6 du
+TP n°3
+(choisir une couleur) et faire en sorte que le choix s’effectue à l’aide d’un JColorChooser, sa modalité n’est pas spécifiée on choisira quelque chose d’adapté. Cette fonctionnalité devra pouvoir être activée (si elle ne l’est pas déjà) par une option de menu (Dessin > Couleur du crayon)
+Exercice n°4
+Continuer l’exercice précédent de sorte que les dix dernières couleurs choisies soient conservées dans le même menu (10 items permettant d’activer directement l’un des dix dernières couleurs).
+Exercice n°5
+Faire en sorte qu’un dialogue de confirmation apparaisse si l’on tente de quitter l’application sans avoir sauvé le dessin alors qu’il a été modifié depuis la dernière sauvegarde.
+Exercice n°6
+Rajouter une option de menu (Imprimer...) permettant d’imprimer le dessin.
+©2012 Jean-Baptiste Yunès
+Contactez-moi
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/supports/tps/tp4.html
+
+Liens de la page :
+Accueil : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/
+Supports : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/supports/supports.html
+TP1 : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/supports/tps/tp1.html
+TP2 : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/supports/tps/tp2.html
+TP3 : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/supports/tps/tp3.html
+TP4 : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/supports/tps/tp4.html
+TP5 : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/supports/tps/tp5.html
+Projet 2010—2011 : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/supports/tps/projet.html
+Projet 2011—2012 : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/supports/tps/projet1112.html
+Compléments : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/supports/complements.html
+Supports Vidéos : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/videos/page9.html
+Accueil : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/
+Supports : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/supports/supports.html
+TP4 : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/supports/tps/tp4.html
+TP n°3 : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/supports/tps/tp3.html
+TP n°3 : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/supports/tps/tp3.html
+Contactez-moi : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/supports/tps/tp4.html#

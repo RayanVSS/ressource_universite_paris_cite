@@ -1,0 +1,1 @@
+Ce document (qui ne vient pas du cours) résume la notation UML pour différents types de diagrammes.

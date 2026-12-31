@@ -1,0 +1,8 @@
+entre(P,Q,X):-P>Q,!,fail.
+entre(P,Q,P).
+entre(P,Q,X):-P1 is P+1, entre(P1,Q,X).
+
+div(X,Y):-X=<Y, (X=:=Y; (Y1 is Y-X, div(X,Y1))).
+
+nonpr(N):- P is N-1, entre(2,P,X), div(X,N).
+premier(X):-not(nonpr(X)).

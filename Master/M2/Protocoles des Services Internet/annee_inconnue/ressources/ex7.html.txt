@@ -1,0 +1,21 @@
+Exemple JavaScript
+Exemple JavaScript
+Votre navigateur n'est pas configur� pour supporter JavaScript
+Le consortium W
+3
+:
+W3C
+.
+Le site de
+Netscape
+.
+Le site de
+MicroSoft
+.
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/javascript/ex7.html
+
+Liens de la page :
+W3C : http://www.w3.org/
+Netscape : http://www.netscape.com/
+MicroSoft : http://www.microsoft.com/

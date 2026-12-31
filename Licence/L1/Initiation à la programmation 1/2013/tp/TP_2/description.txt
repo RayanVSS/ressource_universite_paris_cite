@@ -1,0 +1,2 @@
+* [Javadoc pour l'exercice 12](http://didel.script.univ-paris-diderot.fr/courses/IF1/document/Feuilles_tp/Propositions/DocTP2/Exercice12/docExercice12.html)
+* [Javadoc pour l'exercice 13](http://didel.script.univ-paris-diderot.fr/courses/IF1/document/Feuilles_tp/Propositions/DocTP2/Exercice13/index.html)

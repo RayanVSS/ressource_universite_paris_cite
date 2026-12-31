@@ -1,0 +1,15 @@
+Cours Internet - Les Services Web (Web Services)
+Les Services Web (Web Services)
+L'auteur de cette page est :
+Jean-Baptiste Yunes
+Cette
+  page est actuellement en construction...
+Le Web est depuis quelques ann�es tout autant utilis� comme moyen de
+  communiquer des informations � des utilisateurs que comme vecteur de donn�es
+  d'applications communicantes. Les services Web (Web Services) sont
+  simplement les interfaces de programmation (API) utilis�es par ses
+  applications pour communiquer.
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/webservices/
+
+Liens de la page :

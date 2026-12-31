@@ -1,0 +1,98 @@
+
+<!-- saved from url=(0073)http://www.pps.univ-paris-diderot.fr/~buccia/COURS/Prolog/prolog/sol2.txt -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1"></head><body><pre style="word-wrap: break-word; white-space: pre-wrap;">
+
+/* exo 2 */ 
+
+afficher(0) :- write(0).
+afficher(N) :- N&gt;0, M is N-1,afficher(M),nl,write(N).
+
+/* exo 3*/ 
+
+boucle:- write('choisir un entier'),
+         nl,
+         read(X),
+         test(X).
+
+test(0).
+
+test(_):-boucle.
+
+/* exo 4*/ 
+
+
+concat([],L,L).
+concat([X|L],L1,[X|L2]) :-
+      concat(L,L1,L2).
+
+
+concat(L1,[_,_,_],L).
+
+concat([_,_,_|L1],[_,_,_],L).
+
+
+dernier1(X,L) :- concat(_,[X],L).
+
+dernier2(X,[X]).
+dernier2(X,[_|L]) :- dernier2(X,L).
+
+
+longueurpaire([]).
+longueurpaire([_|L]) :- longueurimpaire(L).
+longueurimpaire([_|L]) :- longueurpaire(L).
+
+
+renverse1([],[]).
+renverse1([X|L],L1) :-
+         renverse1(L,L2),
+         concat(L2,[X],L1).
+
+/* exo 5 */
+
+insert(X,[],[X]).
+insert(X,[Y|R],[X,Y|R]):-X=&lt;Y.
+insert(X,[Y|R],[Y|N]):-X&gt;Y, insert(X,R,N).
+
+tri([],[]).
+tri([X|L],R):-tri(L,R1),insert(X,R1,R).
+
+
+/* deux solutions possibles pour trie/2 */
+trie(L):-tri(L,L).
+
+trie([]).
+trie([X]).
+trie([X,Y|L]):-X=&lt;Y,trie([Y|L]).
+/* exo 6 */ 
+
+transform(0,0).
+transform(s(X),Y) :- transform(X,Z), Y is Z + 1.
+
+somme(0,X,X).
+somme(s(Y),X,s(Z)) :- somme(Y,X,Z).
+
+produit(s(0),X,X).
+produit(s(X),Y,Z) :- produit(X,Y,Z1), somme(Y,Z1,Z).
+
+
+puissance(X,0,s(0)).
+puissance(X,s(Y),R):-puissance(X,Y,T), produit(X,T,R).
+
+
+/* exo 7 */
+
+/* a(n,m) reussit si m est la somme des entiers naturels jusqu'a n*/
+/* cas particulier: pour n= 5 on a m= 15 */
+
+/* b(n,m) reussit si m est la somme des n premier nombres impairs*/
+/* autrement dit, si m=n^2*/
+/* cas particulier: pour n= 9 on a m= 81 */
+
+/* c(n,m) reussit si m est 2^n*/
+/* cas particulier: pour n= 7 on a m= 128 */
+
+/* d(n,m,l) reussit si l=n^m*/
+/* cas particulier: pour n= 5, m=3  on a l=125*/
+
+
+</pre></body></html>

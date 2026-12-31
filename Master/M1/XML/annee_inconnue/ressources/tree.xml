@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<node id="N01">
+  <node id="N02">
+    <node id="N03"/>
+    <node id="N04"/>
+    <node id="N05"/>
+  </node>
+  <node id="N06">
+    <node id="N07">
+      <node id="N08"/>
+      <node id="N09"/>
+      <node id="N10"/>
+    </node>
+    <node id="N11">
+      <node id="N12">
+	<node id="N13">
+	  <node id="N14"/>
+	  <node id="N15"/>
+	  <node id="N16"/>
+	</node>
+      </node>
+      <node id="N17">
+	<node id="N18">
+	  <node id="N19"/>
+	  <node id="N20"/>
+	  <node id="N21"/>
+	</node>
+      </node>
+    </node>
+    <node id="N22">
+      <node id="N23"/>
+    </node>
+  </node>
+  <node id="N24">
+    <node id="N25">
+      <node id="N26"/>
+      <node id="N27"/>
+      <node id="N28"/>
+    </node>
+  </node>
+</node>

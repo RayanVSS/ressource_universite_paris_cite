@@ -1,0 +1,109 @@
+Les 6 premiers exercices sont des actions à réaliser, il n’y a pas de correction.
+
+
+### Exercice 7
+
+La commande `ls` permet de lister les fichiers du répertoire (dossier) courant. L’option `-l`affiche plus d’informations sur les fichiers. On peut le voir en testant ou en cherchant `-l` dans la page de manuel (c’est-à-dire en tapant `man ls`, puis `/-l`).
+
+
+### Exercice 8
+
+1. Tapez simplement `xemacs nom_prenom.txt` et validez en appuyant sur la touche <kbd><kbd>Entrée</kbd></kbd>.
+2. Il ne se passe rien, la commande ne s’exécute pas.
+3. L’invite de commande (<span lang="en">prompt</span>) revient, et le terminal affiche quelquechose comme <code class="nocode">[1]+ Stoppé xemacs nom_prenom.txt</code>.
+4. Tapez simplement `bg` et validez.
+5. En utilisant le caractère `&` en fin de commande, l’étape 2 marche correctement.
+
+En fait, utiliser le caractère `&` en fin de commande permet de lancer cette commande en arrière-plan, ce qui fait qu’on peut lancer d’autres commandes ensuite, sans attendre la fin de la première. Ici, la commande se termine quand on ferme l’éditeur. Si on oublie le caractère `&`, on peut stopper la commande avec <kbd><kbd>Ctrl</kbd>+<kbd>Z</kbd></kbd>, puis taper `bg` pour la mettre en arrière-plan (<b>b</b>ack<b>g</b>round).
+
+
+### Exercice 9
+
+Pour voir si votre répertoire *home* contient des fichiers, tapez `cd ~` ou simplement `cd` (les deux sont équivalents, et vous « déplacent » dans le répertoire *home*).
+
+
+### Exercice 10
+
+Tapez et valider `cd ..` autant que possible. Arrêtez-vous lorsque le répertoire courant ne change plus. C’est le répertoire racine, `/`.
+
+### Exercice 11
+
+Assurez-vous d’être dans votre répertoire *home* (vous pouvez taper `cd` ou `cd ~`), puis utilisez la commande `mkdir` pour créer l’arborescence:
+
+<pre><code class="lang-bsh">mkdir L1
+mkdir L1/IF1
+mkdir L1/MT1
+mkdir L1/IF1/TP0
+mkdir L1/IF1/TP1
+mkdir L1/IF1/TP2
+mkdir L1/MT1/TP1
+mkdir L1/MT1/TP2</code></pre>
+
+Vous pouvez aussi utiliser la commande `cd`:
+
+<pre><code class="lang-bsh">mkdir L1
+cd L1
+mkdir IF1
+mkdir MT1
+cd IF1
+mkdir TP0
+mkdir TP1
+mkdir TP2
+cd ..
+cd MT1
+mkdir TP1
+mkdir TP2</code></pre>
+
+Astuce: vous pouvez utiliser l’option `-p` de `mkdir` pour créer tous les répertoires d’un chemin d’un seul coup. Par exemple, au lieu de taper:
+
+<pre><code class="lang-bsh">mkdir L1
+mkdir L1/IF1
+mkdir L1/IF1/TP0</code></pre>
+
+…Vous pouvez taper `mkdir -p L1/IF1/TP0`, qui créera tous les répertoires.
+
+
+### Exercice 12
+
+<pre><code class="lang-bsh">mv ~/nom_prenom.txt ~/L1/IF1/TP0/nom_prenom.txt</code></pre>
+
+Vous pouvez aussi omettre le nom du fichier si vous le déplacez sous le même nom dans un répertoire différent :
+
+<pre><code class="lang-bsh">mv ~/nom_prenom.txt ~/L1/IF1/TP0/</code></pre>
+
+
+### Exercice 13
+
+<pre><code class="lang-bsh">cp ~/L1/IF1/TP0/nom_prenom.txt ~/presentation
+cd ~/L1/MT1
+mv ~/presentation ./</code></pre>
+
+Rappelez-vous que le point `.` désigne le répertoire courant.
+
+
+### Exercice 14
+
+L’option est `-r`. On peut le voir en regardant dans la page de manuel (`man cp`).
+
+
+### Exercice 15
+
+<pre><code class="lang-bsh">rm ~/presentation
+rm ~/L1/MT1/presentation</code></pre>
+
+
+### Exercice 16
+
+1. On ne peut pas supprimer le répertoire car il n’est pas vide
+2. L’option est `-R`. On peut le voir en regardant la page de manuel (`man rm`).
+
+
+### Exercice 18
+
+1. <code class="lang-bsh">ls /usr/bin/k?????</code>
+2. <code class="lang-bsh">ls /usr/share/java/*.jar</code>
+
+
+### Exercice 19
+
+Tapez `tar cvf test.tar fic1 fic2 fic3 fic4`, ou utilisez les jokers vus dans l’exercice précédent: `tar cvf test.tar fic?`.

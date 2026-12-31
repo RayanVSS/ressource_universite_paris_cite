@@ -1,0 +1,50 @@
+Jean-Baptiste Yunès — Interfaces Graphiques - tp n°4 (Interface réactive)
+Jean-Baptiste Yunès
+Maître de conférences
+Habilité à diriger des recherches
+20-12
+2019
+Interfaces Graphiques - tp n°4 (Interface réactive)
+Réaction
+Reprenez les applications écrite au
+tp précédent
+et rajoutez de quoi les arrêter en fermant la dernière fenêtre ouverte ou en utilisant l’option
+Quitter
+de leur menu.
+Réaction…
+Créez une application simple composée d’une fenêtre principale contenant une jauge (slider) et deux boutons (« et »). Ces composants devront être les vues et contrôleurs d’un modèle (réduit à un entier que l’on peut manipuler via
+next()
+,
+previous()
+et
+getValue()
+, cet entier ne pourra par ailleurs varier qu’à l’intérieur de bornes prédéfinies).
+Ajouter comme vue une étiquette (label).
+Ajouter un menu permettant avec une option (“Nouvelle vue”) permettant de rajouter une vue au modèle dans l’interface (la vue sera d’un type prédéfini).
+Réaction, interface dynamique
+Créez une application simple composée d’une fenêtre principale contenant 16 boutons rangés en une grille 4x4 (avec un
+LayoutManager
+adapté) et faire en sorte que lorsqu’on appuie sur le dernier, un nouveau bouton apparaît. Veillez à ce que l’interface réagisse correctement (retaille nécessaire, etc).
+Ce nouveau bouton devient alors le dernier et la fonctionnalité doit lui être attachée (et à lui seul).
+Lorsqu’on clique sur le premier bouton, le dernier est supprimé (sauf le premier).
+Rajoutez les mêmes fonctionnalités via un menu “Opérations” (“Ajouter”, “Supprimer”).
+Utilisez des actions pour simplifier le code.
+Testez avec une barre d’outils permettant d’obtenir la même fonctionnalité via des outils de la barre.
+Auteur : Jean-Baptiste Yunès
+© 2011—2019 JBY
+Site généré à l'aide
+      de
+webgen
+. Style adapté de
+      « Variant Stream » fourni par
+Andreas Viklund
+.
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/IG/Swing/2015/tp4.html
+
+Liens de la page :
+ : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/IG/Swing/2015/tp4.html
+Jean-Baptiste Yunès : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/IG/index.html
+tp précédent : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/IG/Swing/2015/tp3.html
+webgen : http://webgen.rubyforge.org
+Andreas Viklund : http://andreasviklund.com/

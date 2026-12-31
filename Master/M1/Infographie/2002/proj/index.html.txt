@@ -1,0 +1,28 @@
+projection
+Informatique Graphique
+Projections
+Soit la figure suivante :
+Au point
+se situe l'
+il de l'observateur (à une hauteur
+). Il regarde une
+	échelle située derrière un écran (
+et
+).
+	Cette échelle étant
+	constituée de barreaux espacés de 20 cm.
+	Calculer les hauteurs au sol des projections des barreaux numéros
+	5 et 6 sur l'écran avec
+,
+,
+et
+quelconque.
+	Dans chaque cas, dites s'il existe un point de fuite, si oui
+	calculez sa hauteur au sol (l'echelle est située dans un plan
+	parallèle à celui de l'écran).
+Jean-Baptiste Yunes
+2002-01-21
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/raw/infographie.old/projection3/index.html
+
+Liens de la page :

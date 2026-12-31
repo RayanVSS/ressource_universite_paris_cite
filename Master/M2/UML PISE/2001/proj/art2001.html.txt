@@ -1,0 +1,45 @@
+Projet DESS ART - JAVA
+Projet Java (DESS ART - Promotion 2001-2002)
+But
+On se propose de r�aliser une application client/serveur �crite en Java
+permettant d'�changer des images � travers le r�seau. Il est donc demand�
+d'�crire l'application cliente et l'application serveur. Le principe de
+fonctionnement est tr�s similaire au syst�me de news USENET.
+Description
+Le service d'�change est compos� de th�mes (ex: paysage, automobile,
+animaux, etc) pouvant �tre cr�es par n'importe quel utilisateur.
+L'application serveur centralise la liste des th�mes disponibles et pour
+chacun d'eux la liste des images disponibles. Un utilisateur se connecte au
+service par l'interm�diaire d'une appplication cliente permettant : de
+s'identifier, d'obtenir la liste des th�mes auxquels il est abonn�, de
+s'abonner ou de se d�sabonner de certains th�mes, de s�lectionner un th�me
+auquel il est abonn� pour faire apparaitre la liste des images disponibles
+(visualisation non graphique), d'obtenir la visualisation d'une image en
+particulier, d'envoyer une image � destination d'un th�me vers le serveur, de
+sauver en local une image de son choix.
+Une "image" sera repr�sent�e (dans la liste des images d'un th�me) par :
+un nom (unique), une taille, un propri�taire (identit� de l'exp�diteur) et
+une date.
+L'interface pourrait ressembler � ce qui suit :
+Un menu de gestion de pr�s�lection des th�mes serait pratique, ainsi
+qu'une gestion de pr�f�rences (serveur par d�faut, identification, etc.)
+Travail
+On se devra de r�aliser un serveur et un client en langage Java. De plus
+un rapport devra �tre fourni, indiquant les choix effectu�s (protocole,
+repr�sentation des donn�es, etc.) Le sujet do�t �tre consid�r� comme un
+"guide" (ne devant pas �tre pris au pied de la lettre); toutefois on se devra
+d'en respecter l'esprit.
+De plus le travail devra �tre r�alis� par groupe de trois personnes au
+plus.
+La date limite de remise des projets n'est pas encore fix�e, mais elle se
+situera dans le courant du mois de Juin, ainsi que la date des soutenances
+(des informations compl�mentaires vous seront communiqu�es
+ult�rieurement).
+L'auteur de cette page est :
+Jean-Baptiste Yunes
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/PROGJAVA/art2001.html
+
+Liens de la page :
+ : http://validator.w3.org/check/referer
+ : http://jigsaw.w3.org/css-validator/

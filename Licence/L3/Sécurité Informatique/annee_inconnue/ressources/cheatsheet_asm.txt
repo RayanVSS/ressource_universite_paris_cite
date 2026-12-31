@@ -1,0 +1,118 @@
+* Arithmétique
+
+`ADDQ src, dst`
+  dst = dst + src
+`SUBQ src, dst`
+  dst = dst - src
+`IMULQ src, dst`
+  dst = dst * src
+`SALQ src, dst`, `SHLQ src, dst`
+  dst = dst << src
+`SARQ src, dst`
+  dst = dst >> src (shift arithmetique)
+`SHRQ	src, dst`
+  dst = dst >> src (shift logique)
+`XORQ src, dst`
+  dst = dst ^ src
+`ANDQ src, dst`
+  dst = dst & src
+`ORQ src,dst`
+  dst = dst | src
+
+`INCQ dst`
+  dst = dst + 1
+`DECQ dst`
+  dst = dst - 1
+`NEGQ dst`
+  dst = - dst
+`NOTQ dst`
+  dst = ~dst
+
+* Tests explicites
+
+`CMP src2, src1`
+  équivalent à calculer `src1 - src2`
+
+  ZF <=> src1 - src2 = 0 <=> src1 = src2
+  SF <=> src1 - src2 < 0 <=> src1 < src2
+
+
+`TEST src2, src1`
+  équivalent à calculer `src1 & src2`
+
+  ZF <=> src1 & src2 = 0
+
+* Lecture des codes conditionés
+
+`SETcc dstB`: lit flags
+  dstB ∈ {ah, al, ch, cl, dh, dl, bh, bl}
+
+  `SETE dstB`
+    dstB = ZF   ;; égal / zéro
+  `SETNE dstB`
+    dstB = ~ZF  ;; pas égal / différent de zéro
+  `SETS dstB`
+    dstB = SF   ;; négatif
+  `SETNS dstB`
+    dstB = ~SF  ;; positif ou nul
+  `SETG dstB`
+    dstB = ~(SF ^ CF) & ~ZF  ;; plus grand / ''greater'' (signé)
+  `SETGE dstB`
+    dstB = ~(SF ^ CF)        ;; plus grand ou égal  / ''greater or equal'' (signé)
+  `SETL dstB`
+    dstB = SF ^ CF           ;; plus petit / ''less'' (signé)
+  `SETLE dstB`
+    dstB = (SF ^ CF) | ZF    ;; plus petit ou égal / ''less or equal'' (signé)
+  `SETA dstB`
+    dstB = ~CF & ~ZF         ;; au-dessus / ''above'' (non-signé)
+  `SETB dstB`
+    dstB = CF                ;; en-dessous / ''below'' (non-signé)
+
+* Sauts conditionnés
+
+`Jcc address`: saut conditionnel
+  `JO addr`
+    ;; saute si overflow (OF = 1)
+  `JNO addr`
+    ;; saute si pas overflow (OF = 0)
+  `JS addr`
+    ;; saute si signe (SF = 1)
+  `JNS addr`
+    ;; saute si pas signe (SF = 0)
+  `JE/JZ addr`
+    ;; saute si égal (ZF = 1)
+  `JNE/JNZ addr`
+    ;; saute si pas égal (ZF = 0)
+  `JB/JNAE/JC addr`
+    ;; saute si en dessous (non-signé, CF = 1)
+  `JNB/JAE/JNC addr`
+    ;; saute si pas en dessous (non-signé, CF = 0)
+  `JBE/JNA addr`
+    ;; saute si en dessous ou égal (non-signé, CF = 1 | ZF = 1)
+  `JA/JNBE addr`
+    ;; saute si au dessus (non-signé, CF = 0 & ZF = 0)
+  `JL/JNGE addr`
+    ;; saut si inférieur (signé, SF ^ OF, aka SF != OF)
+  `JGE/JNL addr`
+    ;; saut si supérieur ou égal (signé, SF = OF)
+  `JLE/JNG addr`
+    ;; saut si inférieur ou égal (signé, ZF || (SF ^ OF))
+  `JG/JNLE addr`
+    ;; saut si supérieur (signé, ZF = 0 & SF = OF)
+  `JCXZ addr`
+    ;; saut si %cx = 0
+  `JECXZ addr`
+    ;; saut si %ecx = 0
+* Mouvement de données
+
+`MOVQ src, dst`
+
+Schéma d'adressage général
+
+  `D(Rb, Ri, S)` -> `Mem[%Rb + S * %Ri + D]`
+     D : constante de déplacement
+     Rb : registre de base
+     Ri : registre d'indice
+     S ∈ {1, 2, 4, 8} : facteur
+  `LEA src, dst`
+    en C: `dst = &src[i]`

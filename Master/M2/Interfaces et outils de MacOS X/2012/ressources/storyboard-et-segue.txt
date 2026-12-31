@@ -1,0 +1,105 @@
+Storyboard et Segue… – Webspace de JBY
+Webspace de JBY
+Rechercher :
+Accueil
+Enseignement
+Recherche
+Contact
+English
+yunes
+mac
+,
+tp
+5 janvier 2012
+Comments Disabled
+Storyboard et Segue…
+But : Un diaporama iOS vachement plus mieux que tout ce qui a été fait jusqu’à présent
+Technologies : quelques possibilités supplémentaires de l’UIKit, storyboarding, segue, etc.
+Segue…
+But : reprendre le code du
+TP n°3
+et le modifier de sorte qu’une fenêtre dédiée à la configuration de l’application soit utilisée
+revenir à l’édition du storyboard, rajouter un
+Navigation Controller
+(consulter la documentation des
+UINavigationController
+). a. supprimer immédiatement le
+Root View Controller
+(de type
+Table View Controller
+) qui lui est associé.
+éditer les propriétés du
+Navigation Controller
+pour en faire le
+Initial View Controller
+, c’est-à-dire le controleur présent au démarrage de l’application.
+connecter, en tirant un lien, le contrôleur de navigation à votre controleur de vue et choisissez le type de relation
+Root View Controller
+.
+modifier le code du délégué de l’application qui recherchait le controleur afin d’y récupérer des informations… Un intermédiaire a été ajouté!
+compiler et tester que tout fonctionne à l’identique.
+ajouter un
+View Controller
+supplémentaire dans votre storyboard.
+ajouter un bouton dans le
+View Controller
+principal et le placer dans le coin inférieur droit (en respectant les règles de placement). Modifier le type du bouton en choisissant
+Info Light
+.
+établir un lien de navigation entre le bouton et le second contrôleur. Choisir le type modal. Sélectionner le lien et configurer l’action de transition.
+compiler et tester qu’une touche sur le bouton provoque l’apparition (via une animation) de la seconde vue.
+créer une nouvelle classe de nom
+ConfigViewController
+sous-classe de
+UIViewController
+, et utiliser cette classe comme classe pour le second contrôleur de vue.
+ajouter dans la seconde vue un bouton de titre approprié comme « Terminé ».
+établir un lien de type action entre le bouton et le contrôleur qui pilote la vue (nommer cette action
+done
+par exemple).
+dans le code de cette action ajouter
+[self dismissViewControllerAnimated:YES completion:nil];
+. Consulter la documentation de cette méthode et de sa classe associée…
+Compiler et tester que la navigation entre écrans est correcte.
+Déplacer le slider et sa gestion dans l’écran de configuration… Modifier le code en conséquence. (Attention le travail n’est pas trivial, il faut lire la documentation… La première piste est la méthode
+prepareForSegue
+).
+capturer les glissements sur la surface (
+UIGestureRecognizer
+) pour permettre à l’utilisateur de passer d’une image à l’autre manuellement, en avant ou an arrière…
+modifier l’écran de configuration de sorte que l’on puisse choisir un mode manuel ou automatique. Le choix doit s’opérer via un élément de type
+UISwitch
+.
+Compiler, tester.
+mac
+tp
+Previous Post
+xcode+uikit = ios
+Next Post
+Pic et pic et colégram
+Copyright 2026 Webspace de JBY
+WordPress theme designed by
+Siteturner
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/storyboard-et-segue/
+
+Liens de la page :
+Webspace de JBY : https://yunes.informatique.univ-paris-diderot.fr/
+ : https://yunes.informatique.univ-paris-diderot.fr/storyboard-et-segue/#nav
+ : https://yunes.informatique.univ-paris-diderot.fr/storyboard-et-segue/#hide
+Accueil : https://yunes.informatique.univ-paris-diderot.fr/
+Enseignement : https://yunes.informatique.univ-paris-diderot.fr/accueil/enseignement/
+Recherche : https://yunes.informatique.univ-paris-diderot.fr/accueil/recherche/
+Contact : https://yunes.informatique.univ-paris-diderot.fr/accueil/contact/
+English : https://yunes.informatique.univ-paris-diderot.fr/en/jbys-webspace/
+yunes : https://yunes.informatique.univ-paris-diderot.fr/author/yunes/
+mac : https://yunes.informatique.univ-paris-diderot.fr/category/mac/
+tp : https://yunes.informatique.univ-paris-diderot.fr/category/mac/tp/
+5 janvier 2012 : https://yunes.informatique.univ-paris-diderot.fr/storyboard-et-segue/
+Segue… : http://fr.wikipedia.org/wiki/Segue
+TP n°3 : https://yunes.informatique.univ-paris-diderot.fr//cours/macosx/tps/1213/tp4.html
+mac : https://yunes.informatique.univ-paris-diderot.fr/tag/mac/
+tp : https://yunes.informatique.univ-paris-diderot.fr/tag/tp/
+Previous Postxcode+uikit = ios : https://yunes.informatique.univ-paris-diderot.fr/xcodeuikit-ios/
+Next PostPic et pic et colégram : https://yunes.informatique.univ-paris-diderot.fr/pic-et-pic-et-colegram/
+Siteturner : http://siteturner.com

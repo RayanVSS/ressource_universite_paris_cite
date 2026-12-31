@@ -1,0 +1,159 @@
+Projet Programmation Objet 2005-2006
+Projet de Programmation Orient�e Objets
+Licence 3,
+  2005-2006
+Borodino
+Auteurs: MM. G. Capron, B. Gentou,
+  Y. Jurski, J-B. Yun�s. Sous le contr�le de M. E. Asarin.
+Objectif
+On d�terminera apr�s analyse puis on impl�mentera en langage Java les
+  structures objets r�alisant un jeu baptis�
+Borodino
+.
+Le jeu
+Le jeu se d�roule sur un
+plateau
+, simple
+grille de
+    cases
+.
+Les
+pions
+sont de diff�rents types. Certains se d�placent
+  de fa�on �l�mentaire: un pion ne passe d'une case � une autre que si les
+  deux cases concern�es sont directement voisines.
+Lorsqu'au moins deux pions se situent sur une m�me case
+  des
+combats
+s'engagent, � l'issue desquels un seul pion
+  reste (un seul gagnant).
+� chaque
+tour
+de jeu, les pions qui le peuvent se
+  d�placent et d'eventuels combats s'engagent, ainsi de suite. On d�terminera
+  soi-m�me ce qui constituera la
+fin du jeu
+.
+Les pions
+Il existe diff�rents types de pions:
+les
+pions-joueurs
+qui repr�sentent les joueurs
+  humains. Chaque joueur poss�de un pion-joueur. Ces pions peuvent se
+  d�placer,
+les
+pions-m�chants
+qui repr�sentent des joueurs
+    simul�s. Ces pions peuvent se d�placer,
+� chaque pion correspond:
+sa
+vitalit�
+, c'est-�-dire son capital-vie. Cette
+    quantit� diminue � chaque combat et augmente � chaque
+    victoire. Lorsque la vitalit� est nulle ou n�gative le pion 
+    dispara�t du jeu,
+sa
+force
+de frappe, c'est-�-dire sa capacit� �
+    faire diminuer la vitalit� de ses adversaires. Cette quantit� augmente
+    � chaque combat gagn�,
+son
+h�ritage
+, c'est-�-dire la vitalit� transmise � son
+  adversaire lorsque celui-ci le vainc.
+Les combats
+D�s que deux pions sont en pr�sence un combat s'engage � l'issue duquel
+  l'un des pions dispara�t du plateau. L'engagement commence apr�s que l'un
+  des deux pionss ait �t� choisi comme attaquant (c'est-�-dire celui qui
+  inflige des dommages). Ces dommages sont fonction de la force de frappe de
+  l'attaquant, et constitue pour le d�fenseur une perte   correspondante de
+  vitalit�. Ensuite les r�les s'inversent et ce jusqu'� ce   que l'un des deux
+  protagonistes perdent toute sa vitalit�. � ce moment, le gagnant h�rite du
+  perdant ses points d'h�ritage, qui lui permettent de reconstituer sa
+  vitalit�.
+Un tour de jeu
+Un tour de jeu est d'abord constitu� par le d�placement des pions (les
+  pions simul�s se d�placent selon un algorithme � d�terminer, les pions des
+  joueurs se d�placent au gr� du bon vouloir de ces derniers), puis par
+  la r�solution des combats. Il est possible qu'� un instant donn� plusieurs
+  pions soient sur la m�me case. En ce cas, une suite de combats s'engagent de
+  telle sorte qu'� la fin reste plus qu'un seul pion sur cette case. Un
+  combat ne faisant intervenir que deux protagonistes, on choisira donc sur un
+  crit�re non fix� (mais � d�terminer!) deux pions parmi ceux pr�sents sur la
+  case, et ce tant, que cela est possible.
+� r�aliser
+On remarquera que cette sp�cification est incompl�te, c'est � la fois
+  volontaire (comment le jeu se termine-t-il ?) et in�vitable (les auteurs
+  sont humains ?). Il faudra donc rendre � la fois coh�rente et
+  compl�te cette sp�cification (une lecture attentive et une analyse sont donc
+  n�cessaires). Il faudra notamment sp�cifier les r�gles exactes de calcul
+  des dommages, et de la modification de la vitalit�, de la force de frappe
+  et/ou de l'h�ritage (on peut imaginer que plus on gagne de combats plus on
+  est fort, etc).
+Ensuite, il faudra d�terminer quels sont les «concepts»
+  pertinents n�cessaires � une mise en place/simulation «objet» du
+  probl�me.
+Il est aussi demand� d'implanter le tout dans le langage Java, langage dans
+  lequel il est rappel� qu'une conception objet s'impl�mente normalement assez
+  naturellement.
+On notera qu'
+aucun graphisme �volu� n'est demand�
+: il ne
+  faut pas perdre de temps � cela! Un simple affichage utilisant des
+  caract�res standards suffira bien assez. La pr�sence d'une telle interface
+  ne sera jug�e et appr�ci�e que si la conception globale du programme est
+  int�ressante.
+Extensions
+Des extensions sont possibles � condition qu'elles s'int�grent
+  naturellement dans la conception, c'est-�-dire sans en modifier les
+  fondements... De plus ces extensions ne doivent �tre envisag�es que si la
+  r�alisation du sujet de base fonctionne d�j�, elles ne seront donc jug�es et
+  appr�ci�es que dans ce cas. Ainsi il sera possible (donc non n�cessaire ni
+  exhaustif):
+d'ajouter ci et l� un peu de non d�terminisme pour rendre le jeu plus
+    piquant (
+sic!
+),
+de rajouter diff�rents types de pions, par exemple des pions invincibles,
+    des pions r�g�n�rants (n'ayant aucune force, ni vitalit� mais uniquement un
+    h�ritage), des pions ne se d�pla�ant pas, etc.
+d'ajouter de nouvelles caract�ristiques aux pions, par exemple ajouter
+  une capacit� de t�l�portation � certains joueurs, une capacit� � rena�tre de
+  ses cendres, la possibilit� de «sniffer» un joueur humain pour
+  le pister sur la grille, etc.
+Programmation
+Nous insistons sur le fait que le programme devra �tre r�alis� en
+  utilisant une structuration objet des concepts. Le choix des
+  interfaces/classes et objets devra �tre longuement pens�. D'autre part,
+  l'utilisation justifi�e de classes
+Java
+pr�d�finies dans les
+  packages par d�faut sera jug� comme un point positif (inutile et absurde de
+  r�inventer la roue � chaque fois).
+Il est demand� de documenter correctement les classes et interfaces
+  con�ues, l'utilisation de
+javadoc
+est tr�s fortement
+  recommand�e.
+Un rapport faisant �tat des reflexions men�es et des choix de conceptions
+  r�alis�s devra accompagner le code source.
+Ce projet fera l'objet d'une soutenance au cours de laquelle l'ensemble du
+  groupe ayant travaill� dessus devra �tre pr�sent (aucune abscence ne sera
+  tol�r�e) et chaque individu sera encourag� � intervenir. Une petite
+  pr�paration de cette soutenance sera bienvenue.
+Le projet devra �tre r�alis� par groupe de 2 ou 3 personnes (
+ni
+plus, ni moins
+).
+Les dates de remise de projet et de soutenances seront pr�cis�es
+  ult�rieurement et communiqu�es par les enseignants et par voie d'affichage
+  (Web et panneaux).
+On notera que le conseil d'UFR a vot� � l'unanimit� qu'aucune dispense de
+  projet ne sera accord�e pour le cours de programmation orient�e objet. Un
+  �tudiant ne pr�sentant pas de projet sera donc cr�dit� de la note 0.
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/PROGJAVA/proj0506.html
+
+Liens de la page :
+ : http://validator.w3.org/check/referer
+ : http://jigsaw.w3.org/css-validator/

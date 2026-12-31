@@ -1,0 +1,40 @@
+anglais([an1|L]):-aux(L).
+anglais([an2|L]):-aux(L).
+anglais([X|L]):-X\==an1,X\==an2,anglais(L).
+
+aux([]).
+aux([X|L]):-X\==an1,X\==an2,aux(L).
+
+fin_etudes([se|L]):-aux1(L).
+fin_etudes([pp|L]):-aux1(L).
+fin_etudes([tr|L]):-aux1(L).
+fin_etudes([X|L]):-X\==se,X\==pp,X\==tr,fin_etudes(L).
+
+aux1([]).
+aux1([X|L]):-X\==se,X\==pp,X\==tr,aux1(L).
+
+ects_sem(X,[],0).
+ects_sem(X,[Y|G],N):-ue(Y,M,X),ects_sem(X,G,K), N is M+K.
+ects_sem(X,[Y|G],N):-ue(Y,M,Z), X=\=Z, ects_sem(X,G,N).
+
+coherent(L):- anglais(L), fin_etudes(L),ects_sem(1,L,N1), 
+N1>=30,ects_sem(2,L,N2),N2>=30.
+
+inclus([],Y).
+inclus([A|G],Y):-member(A,Y),inclus(G,Y).
+
+inter([],T,[]).
+inter([C|G],T,[C|P]):- member(C,T),inter(G,T,P).
+inter([C|G],T,R):- not(member(C,T)),inter(G,T,R).
+
+compte([],0).
+compte([P|L],N):-ue(P,M,_),compte(L,Q), N is M+Q.
+
+append([],L,L).
+append([X|L],L1,[X|L2]):-append(L,L1,L2).
+
+en-accord(Pr,X):-parcours(X,Ob,Opt), inclus(Ob,Pr), 
+append(Ob,Opt,T),
+inter(Pr,T,L), compte(L,N),N>=51.
+
+acceptable(X):-coh(X),en-accord(X,Y).

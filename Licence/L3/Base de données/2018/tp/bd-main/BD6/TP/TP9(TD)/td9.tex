@@ -1,0 +1,202 @@
+% -*- TeX -*- -*- FR -*-
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[francais]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumerate}
+\usepackage{amsmath}
+\usepackage{graphicx}
+
+\begin{document}
+\begin{center}
+{\huge Bases de Données - TD 9}
+\medskip
+
+{\Large Licence 2 d'Informatique 2018-2019}
+\medskip
+
+
+\end{center}
+
+\medskip
+
+\hrule
+\medskip
+\begin{center}
+{\bf\Large  Modélisation, normalisation et dépendances fonctionnelles}
+\end{center}
+\medskip
+\hrule
+
+
+\newcommand{\cloture}[2]{C_{#1}({#2})}
+\newcommand{\cloturef}[1]{{#1}^+}
+\newtheorem{definition}{}
+
+
+\section*{Définition}
+\begin{em}
+Une relation avec un ensemble de dépendances fonctionnelles $\mathcal{F}$ est en forme normale de Boyce-Codd (FNBC) si pour toute DF non triviale $X \rightarrow Y$ impliquée par $\mathcal{F}$, $X$ est une clef.
+Une base de données est en FNBC si toutes ses relations sont en FNBC.
+\end{em}
+
+
+
+\section{Modélisation et normalisation}
+
+
+\subsection*{Exercice 1 (Thèses)}
+L’objectif de cet exercice est de produire une “bonne” modélisation des informations suivantes concernant des thèses soutenues par des étudiants et encadrées par des enseignants. Chaque thèse est écrite par un seul étudiant, encadrée par un seul encadrant et associée à un département et une faculté. Un étudiant soutient une seule thèse. Pour une thèse,  le département  coïncide avec le département de l'enseignant encadrant, et la faculté coïncide avec la faculté de l'étudiant. Le département de l'encadrant ne doit pas nécessairement être dans la faculté de l'étudiant, mais un enseignant est affilié à un seul département et un étudiant est inscrit dans une seule faculté.
+Supposer avoir représenté ces information avec le diagramme E/R suivant :
+
+\begin{center}
+\includegraphics[scale = 0.5]{er-theses.pdf}
+\end{center}
+
+\begin{enumerate}
+\item Ajouter les contraintes externes, non exprimées par ce diagramme;
+\item Sur la base de ces contraintes expliquer pourquoi le diagramme ci-dessus n’est pas un bonne modélisation E/R;
+\item Proposer une modélisation E/R qui évite ces problèmes;
+\item Traduire le diagramme E/R dans le modèle relationnel. Exprimer les contraintes comme des dépendances fonctionnelles sur ce schéma.  Vérifier si le schéma obtenu est en FNBC par rapport à ces dépendances;
+\item Est-ce que le diagramme E/R obtenu permet de représenter la faculté de tous les étudiants?
+Modifier le diagramme si nécessaire;
+\end{enumerate}
+
+\subsection*{Exercice 2 (Maternité)}
+On souhaite représenter des informations concernant les naissances dans une maternité.
+Pour chaque enfant né il faut représenter 
+\begin{itemize}
+\item
+son nom, sa date de naissance, son poids à la naissance et son groupe sanguin;
+\item
+sa mère (avec nom, numéro de sécurité sociale et groupe sanguin) ;
+\item
+les sages femmes présentes à l’accouchement;
+\item
+les docteurs présents à l’accouchement.
+\end{itemize}
+Un accouchement peut se dérouler sans docteur, mais au moins une sage femme doit être présente.
+Supposer qu’il n’y a pas de cas de jumeaux pour l’instant. Procéder comme suit.
+\begin{enumerate}
+\item Partir du diagramme E/R ci-dessous,
+\begin{center}
+\includegraphics[scale = 0.5]{er-maternite.pdf}
+\end{center}
+le traduire en un schéma relationnel. Exprimer les DF dérivant de la spécification ci-dessus. Par rapport à ces DF, le schéma relationnel obtenu est-il en FNBC? en 3NF?
+
+\item Se laisser guider par cette analyse pour comprendre les “problèmes” de cette modélisation. Est-ce que l’analyse des dépendances fonctionnelles suffit à expliquer toutes les anomalies ?
+\item Proposer une amélioration du diagramme  E/R pour résoudre ces problèmes. 
+Travailler directement sur le diagramme E/R (à la place de procéder par décomposition du schéma relationnel). Est-ce que le schéma résultant est en FNBC ? Est-ce qu’il résout les autres problèmes identifiés ?
+
+\item Modifier le diagramme E/R pour chacun des cas suivants.  Vérifier que la traduction dans le modèle relationnel est encore en FNBC par rapport aux nouvelles contraintes.
+	\begin{enumerate}
+  	\item[a)] Supposer que tous les accouchements d’une même mère sont assistés par le même docteur. Modifier le schéma;
+	\item[b)] Une mère peut avoir des jumeaux.
+	\end{enumerate}
+\end{enumerate}
+
+
+
+\subsection*{Exercice 3 (Projets)}
+On souhaite représenter des informations concernant les projets des étudiants et leur encadrement.
+Chaque étudiant peut être affecté à plusieurs projets; sur chaque projet il a un ou plusieurs enseignants encadrants (les encadrants d’un étudiant peuvent être différents d’un projet à l’autre).
+Le même projet peut être affecté à plusieurs étudiants, pas nécessairement avec les mêmes encadrants. Un enseignant peut encadrer les projets de plusieurs étudiants. Un étudiant est identifié par un code et a un nom. Idem pour les encadrants. Un projet a un identifiant et un titre.
+Dans chacun des cas suivants, produire un diagramme E/R, le traduire dans le modèle relationnel, identifier les dépendances fonctionnelles et vérifier si le schéma relationnel produit est en FNBC sans perte de dépendances fonctionnelles.
+\begin{enumerate}
+\item[a)] Un enseignant encadre un étudiant sur un projet pendant un intervalle de temps.  Ces intervalles de temps peuvent varier d’un encadrant à l’autre pour un même projet et un même étudiant.
+\item[b)] Supposer que pour un même projet et un même étudiant, tous les encadrements ont lieu pendant un même intervalle de temps. Est-ce que le schéma relationnel produit au point a) est encore en FNBC ? Modifier directement le diagramme E/R pour résoudre les problèmes éventuels.
+\item[c)] Supposer qu’un étudiant évalue chaque encadrant pour chaque projet. Une évaluation est caractérisée par une note et un commentaire. Modifier les modélisations du cas a) et b) pour représenter les évaluations des étudiants.. Dans le cas b) représenter également le cas où l'étudiant évalue uniquement ses projets (et non pas les encadrants).
+\end{enumerate}
+
+%\subsection*{Exercice 4 (Adresses)}
+%Considérer le diagramme E/R suivant
+%\begin{center}
+%\includegraphics[scale = 0.5]{er-adresses.pdf}
+%\end{center}
+%
+%\begin{enumerate}
+%\item[a)] Le traduire en un schéma relationnel.
+%\item[b)] Trouver l’ensemble $F$ des dépendances fonctionnelles pour la relation \verb|Adresse|.
+%\item[c)] Est-ce que le schéma de relation \verb|Adresse| est en 3NF?
+%\item[d)] Démontrer que le schéma relationnel~:
+%\begin{center}
+%\verb|Adresse (ville, rue, numéro, CP)| avec $F$
+%\end{center}
+%n’admet pas de décomposition FNBC sans perte de dépendances fonctionnelles.
+%\item[e)] Trouver un autre schéma relationnel qui représente la même information et qui admet une décomposition 
+%FNBC sans perte de DF.  Cette fois modifier directement le schéma relationnel \verb|Adresse|. (\textbf{Attention} : par le point d. ci dessus, il ne peut pas s’agir d’une décomposition du schéma \verb|Adresse| d’origine).
+%\item[f)] Trouver une décomposition FNBC de R par rapport à ces DF, sans perte de DF.
+%\item[g)] Produire une diagramme E/R  qui aurait pu donner directement ce schéma relationnel.
+%
+%\end{enumerate}
+
+\section{Dépendances fonctionnelles}
+\subsection*{Exercice 5 (Clôture transitive)}
+
+Soit $R(A, B,C, D, E, G, H)$
+
+Soit $F = \{AB \rightarrow C, B\rightarrow D, CD \rightarrow E, CE \rightarrow GH, G \rightarrow A\}$\\
+
+\begin{enumerate}
+\item
+Calculer la clôture de AB, et la clôture de BG.
+\item
+Est-ce que $AB \rightarrow E, BG \rightarrow C$ et $AB \rightarrow G$ sont impliquées par F ?
+\end{enumerate}
+
+
+
+\subsection*{Exercice 6 (Clôture transitive)}
+
+Soit $R(A,B,C,D,E,G)$.
+
+Soit $F = \{AB\rightarrow C, C \rightarrow A, BC \rightarrow D , 
+  ACD \rightarrow B , BE \rightarrow C, D \rightarrow EG , 
+  CG \rightarrow BD, 
+  CE \rightarrow AG\}$
+
+\begin{enumerate}[(a)]
+\item Trouver $\cloture{F}{C}$, $\cloture{F}{BD}$.
+\item 
+  En déduire des dépendances non-triviales impliquées par F et qui 
+  n'appartiennent pas à F.
+%\item Modifier les dépendances de F pour que dans chaque règle, un seul attribut apparaisse à droite (forme canonique).
+%\item Calculer une couverture minimale de F.
+\end{enumerate}
+
+
+\subsection*{Exercice 7 (Equivalence)}
+
+Deux ensembles F et G de dépendances fonctionnelles sont équivalents
+ssi chaque dépendance de G est
+impliquée par celles de F et vice-versa.
+
+%Un ensemble de dépendance F est minimal, si (1)
+%aucune dépendance de F est impliqué par les autres,
+%(2) aucune dépendance a plus qu'un attribut dans sa partie droite et
+%(3) chaque dépendance est minimale à droite (c.-à-d. on ne peut pas supprimer
+%un attribut à gauche, de sorte que l'ensemble obtenu soit équivalent à 
+%l'ensemble de départ)
+
+Soit 
+  $F = \{A \rightarrow B, CE \rightarrow H, 
+  C \rightarrow E, A \rightarrow C, A \rightarrow H\}$
+  
+Soit $G = \{A \rightarrow BC, C \rightarrow EH\}$
+
+%Soit $J = \{ A \rightarrow B, AB \rightarrow C, C \rightarrow B \}$
+
+\begin{enumerate}
+\item[] F et G sont-ils équivalents ?
+%\item L'ensemble F est-il une couverture minimale de lui-même ?
+%\item L'ensemble G est-il une couverture minimale de lui-même ?
+%\item L'ensemble J est-il une couverture minimale de lui-même ?
+%\item Donnez une couverture minimale de F, une de G et une de J.
+\end{enumerate}
+
+
+
+
+
+\end{document}

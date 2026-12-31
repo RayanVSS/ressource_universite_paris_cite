@@ -1,0 +1,340 @@
+Question 1
+ trip_id |   route_name   | passengers | max_passengers 
+---------+----------------+------------+----------------
+     101 | RER A          |       2800 |           3180
+     102 | RER A          |       3100 |           3180
+     103 | RER A          |       2950 |           3180
+     104 | RER A          |       3100 |           3180
+     105 | RER A          |       3000 |           3180
+     106 | RER A          |       3180 |           3180
+     107 | RER A          |       2890 |           3180
+     201 | RER B          |       2600 |           3500
+     202 | RER B          |       3400 |           3500
+     203 | RER B          |       3300 |           3500
+     204 | RER B          |       3500 |           3500
+     205 | RER B          |       3250 |           3500
+     206 | RER B          |       3380 |           3500
+     301 | RER C          |       2500 |           3700
+     302 | RER C          |       3600 |           3700
+     303 | RER C          |       3550 |           3700
+     304 | RER C          |       3700 |           3700
+     305 | RER C          |       3400 |           3700
+     401 | TER Nord       |       5400 |           5450
+     402 | TER Nord       |       5000 |           5450
+     403 | TER Nord       |       5450 |           5450
+     404 | TER Nord       |       5150 |           5450
+     405 | TER Nord       |       5050 |           5450
+     501 | TER Est        |       4600 |           5050
+     502 | TER Est        |       4900 |           5050
+     503 | TER Est        |       5050 |           5050
+     504 | TER Est        |       4950 |           5050
+     505 | TER Est        |       4700 |           5050
+     601 | Roissy Express |       6100 |           6300
+     602 | Roissy Express |       6200 |           6300
+     603 | Roissy Express |       5800 |           6300
+     604 | Roissy Express |       6300 |           6300
+     605 | Roissy Express |       6000 |           6300
+     606 | Roissy Express |       6150 |           6300
+(34 rows)
+
+Question 2
+ trip_id |   route_name   | passengers | max_passengers 
+---------+----------------+------------+----------------
+     101 | RER A          |       2800 |           3180
+     102 | RER A          |       3100 |           3180
+     103 | RER A          |       2950 |           3180
+     104 | RER A          |       3100 |           3180
+     105 | RER A          |       3000 |           3180
+     106 | RER A          |       3180 |           3180
+     107 | RER A          |       2890 |           3180
+     201 | RER B          |       2600 |           3500
+     202 | RER B          |       3400 |           3500
+     203 | RER B          |       3300 |           3500
+     204 | RER B          |       3500 |           3500
+     205 | RER B          |       3250 |           3500
+     206 | RER B          |       3380 |           3500
+     301 | RER C          |       2500 |           3700
+     302 | RER C          |       3600 |           3700
+     303 | RER C          |       3550 |           3700
+     304 | RER C          |       3700 |           3700
+     305 | RER C          |       3400 |           3700
+     401 | TER Nord       |       5400 |           5450
+     402 | TER Nord       |       5000 |           5450
+     403 | TER Nord       |       5450 |           5450
+     404 | TER Nord       |       5150 |           5450
+     405 | TER Nord       |       5050 |           5450
+     501 | TER Est        |       4600 |           5050
+     502 | TER Est        |       4900 |           5050
+     503 | TER Est        |       5050 |           5050
+     504 | TER Est        |       4950 |           5050
+     505 | TER Est        |       4700 |           5050
+     601 | Roissy Express |       6100 |           6300
+     602 | Roissy Express |       6200 |           6300
+     603 | Roissy Express |       5800 |           6300
+     604 | Roissy Express |       6300 |           6300
+     605 | Roissy Express |       6000 |           6300
+     606 | Roissy Express |       6150 |           6300
+(34 rows)
+
+Question 3
+   route_name   | trip_date  | revenue | cumul_revenue 
+----------------+------------+---------+---------------
+ RER A          | 2025-03-01 |   18000 |         18000
+ RER A          | 2025-03-02 |   19900 |         37900
+ RER A          | 2025-03-03 |   19000 |         56900
+ RER A          | 2025-03-04 |   20000 |         76900
+ RER A          | 2025-03-05 |   19400 |         96300
+ RER A          | 2025-03-06 |   20500 |        116800
+ RER A          | 2025-03-07 |   18800 |        135600
+ RER B          | 2025-03-01 |   17000 |         17000
+ RER B          | 2025-03-03 |   22500 |         39500
+ RER B          | 2025-03-04 |   21800 |         61300
+ RER B          | 2025-03-06 |   23000 |         84300
+ RER B          | 2025-03-07 |   21600 |        105900
+ RER B          | 2025-03-08 |   22200 |        128100
+ RER C          | 2025-03-02 |   16200 |         16200
+ RER C          | 2025-03-05 |   23800 |         40000
+ RER C          | 2025-03-06 |   23600 |         63600
+ RER C          | 2025-03-07 |   24500 |         88100
+ RER C          | 2025-03-08 |   22900 |        111000
+ TER Nord       | 2025-03-01 |   52000 |         52000
+ TER Nord       | 2025-03-04 |   48500 |        100500
+ TER Nord       | 2025-03-06 |   52600 |        153100
+ TER Nord       | 2025-03-07 |   49200 |        202300
+ TER Nord       | 2025-03-08 |   48800 |        251100
+ TER Est        | 2025-03-02 |   47000 |         47000
+ TER Est        | 2025-03-06 |   50000 |         97000
+ TER Est        | 2025-03-07 |   51200 |        148200
+ TER Est        | 2025-03-08 |   50500 |        198700
+ TER Est        | 2025-03-09 |   47900 |        246600
+ Roissy Express | 2025-03-01 |   61000 |         61000
+ Roissy Express | 2025-03-03 |   62500 |        123500
+ Roissy Express | 2025-03-05 |   59000 |        182500
+ Roissy Express | 2025-03-06 |   63900 |        246400
+ Roissy Express | 2025-03-07 |   60600 |        307000
+ Roissy Express | 2025-03-08 |   62000 |        369000
+(34 rows)
+
+Question 4
+   route_name   | trip_id | passengers | rang_passengers 
+----------------+---------+------------+-----------------
+ RER A          |     106 |       3180 |               1
+ RER A          |     102 |       3100 |               2
+ RER A          |     104 |       3100 |               2
+ RER A          |     105 |       3000 |               4
+ RER A          |     103 |       2950 |               5
+ RER A          |     107 |       2890 |               6
+ RER A          |     101 |       2800 |               7
+ RER B          |     204 |       3500 |               1
+ RER B          |     202 |       3400 |               2
+ RER B          |     206 |       3380 |               3
+ RER B          |     203 |       3300 |               4
+ RER B          |     205 |       3250 |               5
+ RER B          |     201 |       2600 |               6
+ RER C          |     304 |       3700 |               1
+ RER C          |     302 |       3600 |               2
+ RER C          |     303 |       3550 |               3
+ RER C          |     305 |       3400 |               4
+ RER C          |     301 |       2500 |               5
+ TER Nord       |     403 |       5450 |               1
+ TER Nord       |     401 |       5400 |               2
+ TER Nord       |     404 |       5150 |               3
+ TER Nord       |     405 |       5050 |               4
+ TER Nord       |     402 |       5000 |               5
+ TER Est        |     503 |       5050 |               1
+ TER Est        |     504 |       4950 |               2
+ TER Est        |     502 |       4900 |               3
+ TER Est        |     505 |       4700 |               4
+ TER Est        |     501 |       4600 |               5
+ Roissy Express |     604 |       6300 |               1
+ Roissy Express |     602 |       6200 |               2
+ Roissy Express |     606 |       6150 |               3
+ Roissy Express |     601 |       6100 |               4
+ Roissy Express |     605 |       6000 |               5
+ Roissy Express |     603 |       5800 |               6
+(34 rows)
+
+Question 5
+ route_family | trip_id | passengers | quartile 
+--------------+---------+------------+----------
+ Intercity    |     501 |       4600 |        1
+ Intercity    |     505 |       4700 |        1
+ Intercity    |     502 |       4900 |        1
+ Intercity    |     504 |       4950 |        1
+ Intercity    |     402 |       5000 |        2
+ Intercity    |     405 |       5050 |        2
+ Intercity    |     503 |       5050 |        2
+ Intercity    |     404 |       5150 |        2
+ Intercity    |     401 |       5400 |        3
+ Intercity    |     403 |       5450 |        3
+ Intercity    |     603 |       5800 |        3
+ Intercity    |     605 |       6000 |        3
+ Intercity    |     601 |       6100 |        4
+ Intercity    |     606 |       6150 |        4
+ Intercity    |     602 |       6200 |        4
+ Intercity    |     604 |       6300 |        4
+ Urban        |     301 |       2500 |        1
+ Urban        |     201 |       2600 |        1
+ Urban        |     101 |       2800 |        1
+ Urban        |     107 |       2890 |        1
+ Urban        |     103 |       2950 |        1
+ Urban        |     105 |       3000 |        2
+ Urban        |     102 |       3100 |        2
+ Urban        |     104 |       3100 |        2
+ Urban        |     106 |       3180 |        2
+ Urban        |     205 |       3250 |        2
+ Urban        |     203 |       3300 |        3
+ Urban        |     206 |       3380 |        3
+ Urban        |     202 |       3400 |        3
+ Urban        |     305 |       3400 |        3
+ Urban        |     204 |       3500 |        4
+ Urban        |     303 |       3550 |        4
+ Urban        |     302 |       3600 |        4
+ Urban        |     304 |       3700 |        4
+(34 rows)
+
+Question 6
+ route_family | trip_id |   route_name   | passengers | pct_rank 
+--------------+---------+----------------+------------+----------
+ Intercity    |     501 | TER Est        |       4600 |    0.000
+ Intercity    |     505 | TER Est        |       4700 |    0.067
+ Intercity    |     502 | TER Est        |       4900 |    0.133
+ Intercity    |     504 | TER Est        |       4950 |    0.200
+ Intercity    |     402 | TER Nord       |       5000 |    0.267
+ Intercity    |     405 | TER Nord       |       5050 |    0.333
+ Intercity    |     503 | TER Est        |       5050 |    0.333
+ Intercity    |     404 | TER Nord       |       5150 |    0.467
+ Intercity    |     401 | TER Nord       |       5400 |    0.533
+ Intercity    |     403 | TER Nord       |       5450 |    0.600
+ Intercity    |     603 | Roissy Express |       5800 |    0.667
+ Intercity    |     605 | Roissy Express |       6000 |    0.733
+ Intercity    |     601 | Roissy Express |       6100 |    0.800
+ Intercity    |     606 | Roissy Express |       6150 |    0.867
+ Intercity    |     602 | Roissy Express |       6200 |    0.933
+ Intercity    |     604 | Roissy Express |       6300 |    1.000
+ Urban        |     301 | RER C          |       2500 |    0.000
+ Urban        |     201 | RER B          |       2600 |    0.059
+ Urban        |     101 | RER A          |       2800 |    0.118
+ Urban        |     107 | RER A          |       2890 |    0.176
+ Urban        |     103 | RER A          |       2950 |    0.235
+ Urban        |     105 | RER A          |       3000 |    0.294
+ Urban        |     102 | RER A          |       3100 |    0.353
+ Urban        |     104 | RER A          |       3100 |    0.353
+ Urban        |     106 | RER A          |       3180 |    0.471
+ Urban        |     205 | RER B          |       3250 |    0.529
+ Urban        |     203 | RER B          |       3300 |    0.588
+ Urban        |     206 | RER B          |       3380 |    0.647
+ Urban        |     202 | RER B          |       3400 |    0.706
+ Urban        |     305 | RER C          |       3400 |    0.706
+ Urban        |     204 | RER B          |       3500 |    0.824
+ Urban        |     303 | RER C          |       3550 |    0.882
+ Urban        |     302 | RER C          |       3600 |    0.941
+ Urban        |     304 | RER C          |       3700 |    1.000
+(34 rows)
+
+Question 7
+   route_name   | trip_date  | passengers | prev_passengers | diff_passengers 
+----------------+------------+------------+-----------------+-----------------
+ RER A          | 2025-03-01 |       2800 |                 |                
+ RER A          | 2025-03-02 |       3100 |            2800 |             300
+ RER A          | 2025-03-03 |       2950 |            3100 |            -150
+ RER A          | 2025-03-04 |       3100 |            2950 |             150
+ RER A          | 2025-03-05 |       3000 |            3100 |            -100
+ RER A          | 2025-03-06 |       3180 |            3000 |             180
+ RER A          | 2025-03-07 |       2890 |            3180 |            -290
+ RER B          | 2025-03-01 |       2600 |                 |                
+ RER B          | 2025-03-03 |       3400 |            2600 |             800
+ RER B          | 2025-03-04 |       3300 |            3400 |            -100
+ RER B          | 2025-03-06 |       3500 |            3300 |             200
+ RER B          | 2025-03-07 |       3250 |            3500 |            -250
+ RER B          | 2025-03-08 |       3380 |            3250 |             130
+ RER C          | 2025-03-02 |       2500 |                 |                
+ RER C          | 2025-03-05 |       3600 |            2500 |            1100
+ RER C          | 2025-03-06 |       3550 |            3600 |             -50
+ RER C          | 2025-03-07 |       3700 |            3550 |             150
+ RER C          | 2025-03-08 |       3400 |            3700 |            -300
+ TER Nord       | 2025-03-01 |       5400 |                 |                
+ TER Nord       | 2025-03-04 |       5000 |            5400 |            -400
+ TER Nord       | 2025-03-06 |       5450 |            5000 |             450
+ TER Nord       | 2025-03-07 |       5150 |            5450 |            -300
+ TER Nord       | 2025-03-08 |       5050 |            5150 |            -100
+ TER Est        | 2025-03-02 |       4600 |                 |                
+ TER Est        | 2025-03-06 |       4900 |            4600 |             300
+ TER Est        | 2025-03-07 |       5050 |            4900 |             150
+ TER Est        | 2025-03-08 |       4950 |            5050 |            -100
+ TER Est        | 2025-03-09 |       4700 |            4950 |            -250
+ Roissy Express | 2025-03-01 |       6100 |                 |                
+ Roissy Express | 2025-03-03 |       6200 |            6100 |             100
+ Roissy Express | 2025-03-05 |       5800 |            6200 |            -400
+ Roissy Express | 2025-03-06 |       6300 |            5800 |             500
+ Roissy Express | 2025-03-07 |       6000 |            6300 |            -300
+ Roissy Express | 2025-03-08 |       6150 |            6000 |             150
+(34 rows)
+
+Question 8
+   route_name   | trip_date  | next_trip_date | days_to_next 
+----------------+------------+----------------+--------------
+ RER A          | 2025-03-01 | 2025-03-02     |            1
+ RER A          | 2025-03-02 | 2025-03-03     |            1
+ RER A          | 2025-03-03 | 2025-03-04     |            1
+ RER A          | 2025-03-04 | 2025-03-05     |            1
+ RER A          | 2025-03-05 | 2025-03-06     |            1
+ RER A          | 2025-03-06 | 2025-03-07     |            1
+ RER A          | 2025-03-07 |                |             
+ RER B          | 2025-03-01 | 2025-03-03     |            2
+ RER B          | 2025-03-03 | 2025-03-04     |            1
+ RER B          | 2025-03-04 | 2025-03-06     |            2
+ RER B          | 2025-03-06 | 2025-03-07     |            1
+ RER B          | 2025-03-07 | 2025-03-08     |            1
+ RER B          | 2025-03-08 |                |             
+ RER C          | 2025-03-02 | 2025-03-05     |            3
+ RER C          | 2025-03-05 | 2025-03-06     |            1
+ RER C          | 2025-03-06 | 2025-03-07     |            1
+ RER C          | 2025-03-07 | 2025-03-08     |            1
+ RER C          | 2025-03-08 |                |             
+ TER Nord       | 2025-03-01 | 2025-03-04     |            3
+ TER Nord       | 2025-03-04 | 2025-03-06     |            2
+ TER Nord       | 2025-03-06 | 2025-03-07     |            1
+ TER Nord       | 2025-03-07 | 2025-03-08     |            1
+ TER Nord       | 2025-03-08 |                |             
+ TER Est        | 2025-03-02 | 2025-03-06     |            4
+ TER Est        | 2025-03-06 | 2025-03-07     |            1
+ TER Est        | 2025-03-07 | 2025-03-08     |            1
+ TER Est        | 2025-03-08 | 2025-03-09     |            1
+ TER Est        | 2025-03-09 |                |             
+ Roissy Express | 2025-03-01 | 2025-03-03     |            2
+ Roissy Express | 2025-03-03 | 2025-03-05     |            2
+ Roissy Express | 2025-03-05 | 2025-03-06     |            1
+ Roissy Express | 2025-03-06 | 2025-03-07     |            1
+ Roissy Express | 2025-03-07 | 2025-03-08     |            1
+ Roissy Express | 2025-03-08 |                |             
+(34 rows)
+
+Question 9
+ route_family |   route_name   | revenue_sum 
+--------------+----------------+-------------
+ Intercity    | Roissy Express |      369000
+ Intercity    | TER Est        |      246600
+ Intercity    | TER Nord       |      251100
+ Intercity    |                |      866700
+ Urban        | RER A          |      135600
+ Urban        | RER B          |      128100
+ Urban        | RER C          |      111000
+ Urban        |                |      374700
+              |                |     1241400
+(9 rows)
+
+Question 10
+ destination  | hops | total_min |                        path                        
+--------------+------+-----------+----------------------------------------------------
+ CDG Airport  |    3 |        33 | {Chatelet,"Gare du Nord","St Denis","CDG Airport"}
+ CDG Airport  |    3 |        49 | {Chatelet,"Paris Est",Meaux,"CDG Airport"}
+ Gare du Nord |    1 |         6 | {Chatelet,"Gare du Nord"}
+ La Defense   |    1 |        11 | {Chatelet,"La Defense"}
+ Massy        |    3 |        41 | {Chatelet,"La Defense",Versailles,Massy}
+ Meaux        |    2 |        29 | {Chatelet,"Paris Est",Meaux}
+ Paris Est    |    1 |         7 | {Chatelet,"Paris Est"}
+ St Denis     |    2 |        15 | {Chatelet,"Gare du Nord","St Denis"}
+ Versailles   |    2 |        25 | {Chatelet,"La Defense",Versailles}
+(9 rows)
+

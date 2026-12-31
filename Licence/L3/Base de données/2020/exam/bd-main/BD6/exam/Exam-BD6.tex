@@ -1,0 +1,531 @@
+%\documentclass[11pt,answers]{exam}
+\documentclass[11pt]{exam}
+\input{tdmacros}
+
+\newcommand{\field}[1]{\mathbb{#1}}
+\newcommand{\R}{\field{R}}
+\newcommand{\C}{\field{C}}
+%\newcommand{\N}{\field{N}}
+%\newcommand{\Z}{\field{Z}}
+\newcommand{\Q}{\field{Q}}
+\newcommand{\EE}{\field{E}}
+\newcommand{\FF}{\field{F}}
+\newcommand{\GG}{\field{G}}
+\renewcommand{\L}{\field{L}}
+
+\newcommand{\G}{{\mathcal G}}
+\newcommand{\e}{{\mathcal E}}
+\newcommand{\F}{{\mathcal F}}
+\newcommand{\Loi}{{\mathcal L}}
+\newcommand{\n}{{\mathcal N}}
+\newcommand{\A}{{\mathcal A}}
+\newcommand{\B}{{\mathcal B}}
+\newcommand{\V}{{\mathcal V}}
+\newcommand{\W}{{\mathcal V}}
+\newcommand{\M}{{\mathcal M}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\CC}{\mathcal{C}}
+\newcommand{\X}{\mathcal{X}}
+
+\newcommand{\set}[1]{\left\{#1\right\}}
+
+\usepackage{fancyvrb}
+
+\newcommand{\vrai}{\ifcorr \item[$\boxtimes$] \else \item[$\square$] \fi}
+\newcommand{\faux}{\item[$\square$]}
+\newcommand{\vrai}{\item[$\square$]}
+
+\rhead{\textsf{BD6 \\ 2020-2021}} 
+\lhead{{\sf  Examen de bases de données du 17 mai 2021 \\ 2h \quad \textbf{Documents autorisés : trois feuilles A4 recto-verso et personnelles. Les ordinateurs et les téléphones mobiles sont interdits.}
+%\notd
+}}
+
+\newif\ifcorr
+\corrtrue % commenter pour enlever correction
+
+\renewcommand{\arraystretch}{1.5}
+\newcommand{\sel}[2]{\sigma_{\tt #1}\left(\tt #2\right)}
+\newcommand{\pro}[2]{\pi_{\tt #1}\left(\tt{\tt #2}\right)}
+\newcommand{\join}[3]{\tt{#2}\bowtie_{\tt #1}\tt{#3}}
+
+\begin{document}
+
+
+
+
+%{\bf
+%	Nom~: \hspace{4cm} Prénom~:%\textbf{SUJET A}
+%}
+\vspace{2cm}
+
+\noindent Le sujet comprend 4 exercices. Tous les exercices sont à faire sur le sujet.\\
+\bigskip
+
+
+
+On utilisera le schéma \texttt{world} ci-dessous dans les deux premiers exercices. L'attribut \verb|countrycode| est la clef primaire de la table \verb|country|. L'attribut \verb|id| est la clef primaire de la table \verb|city|. Les deux attributs \verb|countrycode| et \verb|language| forment la clef primaire de la table \verb|countrylanguage|. Les clefs étrangères sont de la forme :
+\begin{itemize}
+\item \verb|Countrylanguage(countrycode)| $\subseteq$ \verb|Country(countrycode)|
+\item  \verb|Country(capital)| $\subseteq$ \verb|City(id)| 
+\end{itemize}
+
+
+
+\medskip 
+\includegraphics[width=13cm]{world-schema.png}
+
+%\section*{Exercice 1}
+%A exactement quelle question répond la requête ci-dessous ? (schéma sakila)
+%\begin{lstlisting}
+%with R as (select actor_id, name, count(film_id) as nbf from sakila.film_actor natural join sakila.film_category natural join sakila.category
+%where name!='Sports'
+%group by actor_id, category_id)
+%select first_name, last_name, name, nbf from sakila.actor natural join R where nbf>=ALL (select nbf from R);
+%\end{lstlisting}
+%\begin{solution}
+%\vspace{2cm}
+%\end{solution}
+
+\section{Exercice : écriture de requêtes}
+
+\begin{enumerate}[\bf 1)]
+\item  Écrire une requête en algèbre relationnelle retournant les pays (\verb|name_country|) dont l'une des langues officielles est le Français (\verb|french|).
+\begin{solutionorbox}[4cm]  Test  \end{solutionorbox}
+\item  Écrire une requête en algèbre relationnelle retournant les pays (\verb|countrycode|) qui n'ont pas de langue officielle.
+\begin{solutionorbox}[4cm]  Test  \end{solutionorbox}
+%\item Écrire une requête en algèbre relationnelle retournant les pays (\verb|countrycode|) ayant une langue officielle en commun avec la Suisse (\verb|countrycode| : \verb|CH|).
+%\begin{solutionorbox}[4cm]  Test  \end{solutionorbox}
+\item Écrire une requête en SQL retournant les pays (\verb|countrycode|) dont toutes les langues sont officielles. 
+\begin{solutionorbox}[4cm]  Test  \end{solutionorbox}
+\item Écrire une requête en SQL donnant pour chaque continent la langue la plus parlée. 
+\begin{solutionorbox}[4cm]  Test  \end{solutionorbox}
+
+%\item Écrire une requête en SQL donnant le nom des villes dont la population représente plus de la moitié de la population de leur pays.
+
+%\item Écrire une requête en SQL donnant le nom et le nombre d'habitants de chaque continent.
+
+%\item Écrire une requête donnant le nom des pays dont la population urbaine (le nombre de personnes vivant dans des villes) représente plus de la moitié de la population du pays.
+
+%\item (Schéma world) Écrire une requête donnant le nom des pays dont la capitale est la ville la plus peuplée du pays. On donnera aussi le nom de la capitale.
+%\begin{solution}
+%\vspace{3.5cm}
+%\end{solution}
+%
+%
+%\bigskip
+%
+%\item (Schéma sakila) Écrire une requête donnant la catégorie de film qui a rapporté le plus d'argent.
+%\begin{solution}
+%\vspace{3.5cm}
+%\end{solution}
+%
+%\item (Schéma world) Écrire une requête donnant les régions où une même langue est officielle dans tous les pays.
+%\begin{solution}
+%\vspace{4cm}
+%\end{solution}
+
+\end{enumerate}
+
+
+
+%\newpage
+\section{QCM}
+%
+Pour toutes les questions, cochez \textbf{toutes  les requêtes} dont le résultat contient \textbf{exactement} la réponse à la question.
+ Il y a toujours au moins une solution. Le QCM (c'est à dire, la question 2 de l'examen) ne pourra pas donner lieu à des points négatifs (la note minimum pour l'exercice sera de 0). En revanche, les réponses fausses à une question seront pénalisées. %Par exemple, si la question comporte deux réponses correctes sur quatre, que vous donnez une réponse correcte et une (voire, deux) réponse fausse, vous n'obtiendrez aucun point pour la question ; alors que si vous ne donnez qu'une seule réponse, mais correcte, vous aurez la moitié des points.
+%
+%On suppose que le schéma est spécifié en amont, on s'autorise donc les raccourcis du type \lstinline|'SELECT * FROM country'| au lieu de \lstinline|'SELECT * FROM world.country'|.
+%Dans toutes les questions  le schéma utilisé est world.
+
+
+\begin{enumerate}[\bf 1)]
+%\item Quels sont les noms des pays qui ont exactement une langue officielle~?
+%
+%
+%	\begin{itemize}
+%	
+%	\vrai
+%	\begin{lstlisting}	
+% with A as (select countrycode,language from countrylanguage where isofficial),
+%B as (select distinct countrycode from A where not exists (select AA.countrycode from A as AA where
+%AA.countrycode=A.countrycode and AA.language!=A.language))
+%select name_country from country natural join B order by name_country;
+%	\end{lstlisting}	
+%	\vspace{-.5cm}
+%	
+%	\vrai
+%	\begin{lstlisting}	
+%with A as (select c1.countrycode from countrylanguage as c1, countrylanguage as c2 where c1.countrycode=c2.countrycode and c1.language<>c2.language and c1.isofficial and c2.isofficial),
+%B as (select countrycode from countrylanguage where isofficial except (select countrycode from A))
+%select name_country from country natural join B order by name_country;
+%	\end{lstlisting} \vspace{-.5cm}
+%	
+%	\vrai
+%	\begin{lstlisting}	
+%select name_country from countrylanguage natural join country where isofficial group by name_country having count(language)<=1 order by name_country;
+%	\end{lstlisting}	\vspace{-.5cm}
+%	
+%	\end{itemize}
+%	
+%\item Quels sont les noms des pays et de leur capitale où la capitale est la ville la plus peuplée du pays~?
+%
+%	\begin{itemize}
+%	
+%	\vrai
+%	\begin{lstlisting}	
+%with A as (select country.countrycode, population_city from country join city on capital=id),
+%B as (select A.countrycode from A , city where A.countrycode=city.countrycode and city.population_city>A.population_city),
+%C as (select countrycode from A except (select countrycode from B))
+%select  name_country, name_city from country join city on capital=id join C on country.countrycode= C.countrycode;
+%	\end{lstlisting}	
+%	\vspace{-.5cm}
+%	
+%	\faux
+%	\begin{lstlisting}	
+%select name_country, name_city from country natural join city where
+%population_city >= all(select population_city from city as c where     c.countrycode=country.countrycode);
+%\end{lstlisting}
+%\vspace{-.5cm}
+%
+%	\vrai
+%	\begin{lstlisting}	
+%with A as (select countrycode, max(population_city) as mpop from city group by countrycode)
+%select name_country, name_city from country join city on capital=id  join A on country.countrycode=A.countrycode where population_city=mpop;
+%	\end{lstlisting}
+%	\vspace{-.5cm}
+%	
+%	\faux
+%	\begin{lstlisting}	
+%select name_country, name_city from country join city on capital=id where
+%population_city >= any(select population_city from city as c where      c.countrycode=country.countrycode);
+%	
+%	\end{lstlisting}	
+%	
+%	\end{itemize}
+%	
+\item  Parmi les requêtes suivantes, laquelle ou lesquelles calculent: \\
+les noms des pays où plus de 2 villes ont plus de 5 millions d'habitants
+
+	\begin{itemize}
+	
+	\faux
+	\begin{lstlisting}	
+WITH CC as (SELECT countrycode FROM city NATURAL JOIN country GROUP BY countrycode HAVING COUNT(name_city)>=2 and SUM(population_city) >= 5000000 )
+SELECT name_country FROM country NATURAL JOIN CC;
+	\end{lstlisting}
+	
+	\vrai
+	\begin{lstlisting}	
+WITH CC as (SELECT DISTINCT c1.countrycode FROM city as c1, city as c2 WHERE c1.countrycode=c2.countrycode AND c1.id!=c2.id AND c1.population_city>=5000000 AND c2.population_city>=5000000) SELECT name_country FROM country NATURAL JOIN CC;
+	\end{lstlisting}
+	\newpage
+	\vrai
+	
+	\begin{lstlisting}	
+WITH CC as (SELECT countrycode FROM city NATURAL JOIN country WHERE population_city >= 5000000 GROUP BY countrycode HAVING COUNT(name_city)>=2 )
+SELECT name_country FROM country NATURAL JOIN CC;
+	\end{lstlisting}	
+	
+	\end{itemize}
+
+	\begin{solution} A,C \end{solution}
+	
+	
+%	\item Parmi les requêtes suivantes, laquelle ou lesquelles calculent: \\
+%	Les noms des pays dont une langue est parlée par au moins $70\%$ de la population. 
+%	\begin{itemize}
+%	\faux
+%	\begin{lstlisting}
+%	select countrycode from countrylanguage 
+%		where percentage >= 70
+%	\end{lstlisting}\vspace{-10mm}
+%
+%\vrai
+%	\begin{lstlisting}
+%	select name_country from country as a , countrylanguage as b 
+%			where percentage >=70 and a.countrycode = b.countrycode
+%	\end{lstlisting}	\vspace{-10mm}
+%	
+%	\vrai
+%	\begin{lstlisting}
+%	select name_country from country as a , countrylanguage as b 
+%			where  a.countrycode = b.countrycode and percentage not in 
+%				(select percentage from countrylanguage where percentage < 70) 
+%	\end{lstlisting}\vspace{-10mm}
+%	
+%	\faux
+%	\begin{lstlisting}
+%	select name_country from country, countrylanguage  
+%			where percentage >=70	
+%	\end{lstlisting}\vspace{-10mm}
+%\end{itemize}
+%	\begin{solution} B,C,D \end{solution}
+	
+%	
+
+	\item Parmi les requêtes suivantes, laquelle ou lesquelles calculent: \\
+	 le continent où l'espérance de vie moyenne est la plus grande.
+
+\begin{itemize}
+
+\vrai
+	\begin{lstlisting}
+	with R as(select continent, sum(population_country*lifeexpectancy)/sum(population_country) as espv from country group by continent),
+		S as (select max(espv) from R)
+select continent from R where espv=all(select * from S);
+	\end{lstlisting}\vspace{-10mm}
+
+\vrai
+	\begin{lstlisting}
+	with R as(select continent, sum(population_country*lifeexpectancy)/sum(population_country) as espv from country group by continent),
+		S as (select max(espv) from R)
+select continent from R where espv=any(select * from S);	
+	\end{lstlisting}	\vspace{-10mm}
+	
+	\vrai
+	\begin{lstlisting}
+	with R as(select continent, sum(population_country*lifeexpectancy)/sum(population_country) as espv from country group by continent),
+		S as (select max(espv) from R)
+select continent from R where espv in (select * from S);
+	\end{lstlisting}\vspace{-10mm}
+	
+	\faux
+	\begin{lstlisting}
+	with R as(select continent, sum(population_country*lifeexpectancy)/sum(population_country) as espv from country group by continent order by espv),
+S as (select continent, max(espv) from R group by continent)
+select continent from S;	
+	\end{lstlisting}\vspace{-10mm}
+\end{itemize}
+
+%\end{enumerate}
+
+%\section*{Exercice 3}
+%Dans les questions suivantes, il y a toujours au moins une bonne réponse.
+%\begin{enumerate}
+%	
+	\item Parmi les requêtes suivantes, laquelle ou lesquelles calculent: \\
+	Le noms des villes qui apparaissent dans au moins deux pays.
+	
+\begin{itemize}
+\vrai
+	\begin{lstlisting}
+	select name_city from city 
+			group by name_city having count(countrycode)>=2;	
+	\end{lstlisting}\vspace{-10mm}
+	
+\faux
+	\begin{lstlisting}
+	select name_city , count(countrycode) from city 
+			group by name_city where count >=2;	
+	\end{lstlisting}	\vspace{-10mm}
+	
+\vrai	
+	\begin{lstlisting}
+	select a.name_city from city as a, city as b
+			where a.name_city = b.name_city and a.countrycode != b.countrycode;	
+	\end{lstlisting}\vspace{-10mm}
+	
+\faux	
+	\begin{lstlisting}
+	select a.name_city from city as a, city as b
+			where a.name_city = b.name_city;	
+	\end{lstlisting}\vspace{-10mm}
+	
+\end{itemize}
+
+	\begin{solution} A,C \end{solution}
+%	
+%	
+%	\item Parmi les requêtes suivantes, laquelle ou lesquelles calculent: \\
+%	Les noms des pays dont une langue est parlée par plus de $70\%$ de la population. 
+%	\begin{itemize}
+%	\faux
+%	\begin{lstlisting}
+%A)	select countrycode from countrylanguage 
+%		where percentage > 70
+%	\end{lstlisting}\vspace{-10mm}
+%
+%\vrai
+%	\begin{lstlisting}
+%B)	select name_country from country as a , countrylanguage as b 
+%			where percentage >70 and a.countrycode = b.countrycode
+%	\end{lstlisting}	\vspace{-10mm}
+%	
+%	\vrai
+%	\begin{lstlisting}
+%C)	select name_country from country as a , countrylanguage as b 
+%			where  a.countrycode = b.countrycode and percentage not in 
+%				(select percentage from countrylanguage where percentage <=70) 
+%	\end{lstlisting}\vspace{-10mm}
+%	
+%	\vrai
+%	\begin{lstlisting}
+%D)	select name_country from country natural join countrylanguage  
+%			where percentage >70	
+%	\end{lstlisting}\vspace{-10mm}
+%\end{itemize}
+%	\begin{solution} B,C,D \end{solution}
+%	
+%	
+%	\item Parmi les requêtes suivantes, laquelle ou lesquelles calculent: \\
+%	 le continent où l'espérance de vie moyenne est la plus grande.
+%\begin{itemize}
+%
+%\vrai
+%	\begin{lstlisting}
+%A)	with R as(select continent, sum(population_country*lifeexpectancy)/sum(population_country) as espv from country group by continent),
+%		S as (select max(espv) from R)
+%select continent from R where espv=all(select * from S);
+%	\end{lstlisting}\vspace{-10mm}
+%
+%\vrai
+%	\begin{lstlisting}
+%B)	with R as(select continent, sum(population_country*lifeexpectancy)/sum(population_country) as espv from country group by continent),
+%		S as (select max(espv) from R)
+%select continent from R where espv=any(select * from S);	
+%	\end{lstlisting}	\vspace{-10mm}
+%	
+%	\vrai
+%	\begin{lstlisting}
+%C)	with R as(select continent, sum(population_country*lifeexpectancy)/sum(population_country) as espv from country group by continent),
+%		S as (select max(espv) from R)
+%select continent from R where espv in (select * from S);
+%	\end{lstlisting}\vspace{-10mm}
+%	
+%	\faux
+%	\begin{lstlisting}
+%D)	with R as(select continent, sum(population_country*lifeexpectancy)/sum(population_country) as espv from country group by continent order by espv),
+%S as (select continent, max(espv) from R group by continent)
+%select continent from S;	
+%	\end{lstlisting}\vspace{-10mm}
+%\end{itemize}
+%
+%	\begin{solution} A,B,C \end{solution}
+%
+%\end{enumerate}
+
+%\medskip
+%\section{Requêtes}
+%
+%
+%Donner des requêtes SQL ou en algèbre relationnelle pour répondre aux questions suivantes. Si vous utilisez des requêtes intermédiaires (définies avec \lstinline|WITH ... AS ...| expliquez brièvement ce que fait cette requête).
+%
+%\bigskip
+%
+%
+%\begin{enumerate}
+%\def\labelenumi{\arabic{enumi}.}
+%%%%%%%%%%
+%\item Quels sont les noms des villes qui sont une capitale.
+%\begin{solution}
+%	\begin{Verbatim}[fontsize=\scriptsize]
+%	SELECT b.name_city 
+%	FROM country as a , city as b
+%	WHERE a.capital = b.id;
+%	\end{Verbatim}
+%\end{solution}
+%
+%
+%\item Quels sont les noms des langues qui sont parlées dans deux continents.
+%\begin{solution}
+%	\begin{Verbatim}[fontsize=\scriptsize]
+%	SELECT c.language 
+%	FROM country as a , country as b, countrylanguage as c , countrylanguage as d
+%	WHERE a.countrycode = c.countrycode and b.countrycode = d.countrycode
+%		and a.continent != c.continent and b.language = d.language;
+%	\end{Verbatim}
+%\end{solution}
+%
+%\item Quels sont les noms de pays dont la capitale est la plus grande ville (en nombre d'habitants) ?
+%
+%\begin{solution}
+%\begin{Verbatim}[fontsize=\scriptsize]
+%with R as (select countrycode, max(population_city) as maxpop from city  group by countrycode)
+%
+%-- calcul les couple pays / population de la plus grande ville du pays
+%
+%select name_country from (country natural join R) join city on capital=id
+%where population_city=maxpop order by name_country;
+%\end{Verbatim}
+%\end{solution}
+%
+%
+%\item Quel sont les pays où le nombre de langues parlées est égal au tiers du nombre de langues parlées dans sa région ? 
+%
+%\begin{solution}
+%\begin{Verbatim}[fontsize=\scriptsize]
+%with R as (select countrycode, count(language) as nblc 
+%	from countrylanguage group by countrycode),
+%
+%S as (select region, count(distinct language) as nblr 
+%	from country natural join countrylanguage group by region)
+%
+%select name_country, nblc, region 
+%from country natural join R
+%where (region, 3*nblc) = any(select * from S);
+%\end{Verbatim}
+%\end{solution}
+%
+%
+%
+\end{enumerate}
+\newpage
+\section{Exercice : requêtes récursives}
+
+Calculez le résultat des deux requêtes suivantes :
+
+\begin{verbatim}
+WITH RECURSIVE t(n) AS 
+( VALUES (1)
+UNION
+SELECT n+1 FROM t WHERE n < 5 )
+SELECT sum(n) FROM t;
+\end{verbatim}
+\begin{solutionorbox}[1cm]  15  \end{solutionorbox}
+
+
+\begin{verbatim}
+WITH RECURSIVE t(n) AS 
+( VALUES (1)
+UNION
+SELECT mod((n+1)::int,2) FROM t WHERE n < 5 )
+SELECT sum(n) FROM t;
+\end{verbatim}
+\begin{solutionorbox}[1cm]  1  \end{solutionorbox}
+
+
+\underline{Extrait du manuel de Postgres} :  \verb|VALUES| calcule une valeur de ligne ou un ensemble de valeurs de lignes spécifiées par des expressions. C'est généralement utilisé pour générer une « table statique » à l'intérieur d'une commande plus large mais elle peut aussi être utilisée séparément.
+
+Quand plus d'une ligne est indiquée, toutes les lignes doivent avoir le même nombre d'éléments. Les types de données des colonnes de la table résultante sont déterminés en combinant les types explicites et les types inférés des expressions apparaissant dans cette colonne, en utilisant les mêmes règles que pour l'\verb|UNION|.
+
+À l'intérieur de grosses commandes, \verb|VALUES| est autorisé au niveau de la syntaxe partout où la commande \verb|SELECT| l'est. Comme la grammaire traite cette commande comme un \verb|SELECT|, il est possible d'utiliser les clauses \verb|ORDER BY|, \verb|LIMIT| (ou de façon équivalente \verb|FETCH FIRST|) et \verb|OFFSET| avec une commande \verb|VALUES|. 
+
+\underline{Remarque} : \verb|mod((n+1)::int,2)| retourne le reste de la division entière de \verb|n+1| par \verb|2| (\verb|::| est un opérateur de conversion de type, si vous testez les deux dernières requêtes avec postgres, vous constaterez que la conversion en entier est nécessaire pour pouvoir utiliser ici la fonction \verb|mod|).
+
+
+\section{Exercice : modélisation}
+
+On cherche à informatiser l'activité d'un opérateur téléphonique. L'opérateur possède des clients identifiés
+par un numéro de client. Pour chaque client, on connaît son nom, son prénom, son adresse de facturation, et 
+sa date d'anniversaire. Chaque client possède un ou plusieurs abonnements téléphoniques (un par numéro de téléphone). 
+Dans le cadre de chaque abonnement, le client a choisi des prestations (avec ou sans appels illimités, avec ou sans données internet,...), à une date donnée pour 
+une durée fixée à l'avance. 
+Chaque opérateur se doit de garder la trace de certaines informations liées aux appels téléphoniques dans le cadre de chaque abonnement.  
+Chaque appel téléphonique est donc enregistré (numéro appelant, numéro appelé, date et heure de l'appel, durée).  
+
+	
+\begin{enumerate}[\bf 1)]
+	\item Proposer une modélisation E/R pour décrire l'activité de cet opérateur. On précisera les entités, les clefs primaires, les associations, on indiquera pour chaque association les cardinalités. On spécifiera également les contraintes externes.
+	
+
+	\item 	Proposer une traduction dans le modèle relationnel. On précisera les clefs primaires et les contraintes dont la syntaxe a été vue en cours (clefs étrangères, contraintes de non nullité, d'unicité, de vérification). Vous pouvez spécifier la structure des tables et les contraintes en français si vous ne vous souvenez plus de la syntaxe SQL (par exemple en spécifiant les clefs étrangères avec des inclusions, c.f. description du schéma \verb|world| page 1 du sujet).
+		
+
+\end{enumerate}	
+
+
+
+
+	
+
+\end{document}

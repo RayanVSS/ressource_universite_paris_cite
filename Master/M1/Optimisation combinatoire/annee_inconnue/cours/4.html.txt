@@ -1,0 +1,7 @@
+Optimisation Combinatoire, Cours 4
+Arbre couvrant minimum et autres Algorithmes Gloutons: Video
+
+Source : http://fabien.viger.free.fr/oc/cours/4.html
+
+Liens de la page :
+Arbre couvrant minimum et autres Algorithmes Gloutons: Video : https://youtu.be/EkZQrToFBxs

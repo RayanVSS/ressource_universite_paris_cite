@@ -1,0 +1,147 @@
+%\scrollmode
+
+
+\documentclass[french,a4paper,11pt]{article}
+
+\usepackage{babel}
+\usepackage{t1enc}
+\usepackage{epsfig}
+\usepackage{a4wide}
+\usepackage{url}
+\usepackage[utf8]{inputenc}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\addtolength\textheight{4.7cm}
+\addtolength\topmargin{-2.8cm}
+
+\begin{document}
+\begin{center}
+{\huge Bases de Données - TP 8}
+\medskip
+
+{\Large Licence 3 d'Informatique 2024-2025}
+\medskip
+
+
+\end{center}
+
+\medskip
+
+\hrule
+\medskip
+\begin{center}
+{\bf\Large  Requêtes récursives en SQL}
+\end{center}
+%\medskip
+\hrule
+
+\medskip
+
+
+\section{Jeu de données}
+Nous travaillerons avec les données fournies par le Syndicat des Transports en Île-de-France (STIF), au format GTFS, que vous avez modélisées et chargées lors du TP3. 
+Si ce n'est pas deja fait, suivez les étapes indiquées dans la Section 2 du TP3 pour charger ces données (et relisez cette section vous vous rappeler la structure de ces données).
+
+
+
+\textbf{IMPORTANT} : Dans la recherche de trajets, on considérera possible un changement de transport en commun entre deux arrêts quelconques qui se trouvent dans la même zone (c'est-à-dire deux arrêts qui ont la même station parent).
+
+
+\section{Requêtes sur la base}
+Pour chacune des questions suivantes, proposer une requête SQL qui renvoie les informations demandées ; ne pas hésiter à construire les requêtes petit à petit pour vérifier qu’elles renvoient des informations cohérentes. 
+
+
+Il peut être utile (voire nécessaire) d'ajouter des indexes sur les tables pour rendre l'exécution des requêtes plus efficace.
+
+Pour vous aider, il est indiqué après chaque question le nombre de résultats que cette requête est censée renvoyer. %Des requêtes récursives sont demandées à partir de la question \ref{rec}. Bien que ces requêtes soient exprimables sans la récursion, l'utilisation de la récursion simplifiera leur écriture.
+
+Pour désactiver la pagination du résultat dans le client en ligne de commande de PostgreSQL utiliser la commande
+%\begin{quote}
+\verb|\pset pager off|
+%\end{quote}
+au début de votre session \verb|psql|. Vous pouvez aussi utiliser la commande
+%\begin{quote}
+\verb|\timing|
+%\end{quote}
+afin de comparer les temps d'execution avec et sans index. N'hésitez pas non plus à préfixer vos requêtes avec le mot clef
+%\begin{quote}
+\verb|EXPLAIN|
+%\end{quote}
+pour voir le plan d'execution de votre requête.
+
+\begin{enumerate} \itemsep10pt
+
+
+\item Calculez 
+\begin{itemize}
+\item les zones d'arrêt qui ne sont pas de \verb|location_type = 1|
+\item les arrêts avec \verb|location_type = 1| dont le \verb|stop_id| ne commence pas par "StopArea" 
+\item les arrêts dont le \verb|stop_id| commence pas "StopArea" qui ne sont pas des zones d'arrêts
+\end{itemize}
+\hfill (0 résultats pour les trois requêtes)
+
+(On en déduit qu'il y a trois façons alternatives de reconnaître les zones d'arrêts :
+\begin{itemize}
+\item les arrêts qui sont parent d'un autre arrêt;
+\item les arrêts qui ont \verb|location_type| = 1;
+\item les arrêts dont le \verb|stop_id| commence par "\verb|StopArea|").
+\end{itemize}
+
+\item Quelles sont les zones d'arrêts présents dans la table \verb|stop_times|? \hfill (0 résultats)
+
+\item Quels sont les \verb|stop_id| des vrais arrêts (c'est-à-dire des arrêts qui ne représentent pas des zones d'arrêts) ?
+\hfill (44497 résultats) 
+
+\item Quels sont les \verb|stop_id| des zones d'arrêts ?
+\hfill (18944 résultats)
+
+
+
+\item Quels sont les arrêts de transport en commun qui se trouvent dans la zone de la "GARE DE BAGNEUX"? Pour chaque arrêt, renvoyer son identifiant et son nom. Les résultats doivent être triés par nom.
+\hfill (9 résultats)
+
+\item Quels sont les lignes de transport en commun (c-à-d les routes) qui ont un arrêt dans la zone de la "GARE DE BAGNEUX" ? Pour chaque ligne, renvoyer le nom long de la ligne. Les résultats doivent être triés.
+\hfill (5 résultats)
+
+\item Quels sont les arrêts accessibles en prenant un transport en commun dans la zone de la ``GARE DE BAGNEUX", sans changement ? Renvoyer à la fois le nom de l’arrêt et le nom long de la ligne de transport permettant d’y accéder. Les résultats doivent être triés par nom de ligne, puis par nom d’arrêt. Ne pas oublier que pour qu'un arrêt \verb|s2| soit accessible depuis un arrêt \verb|s1| par une ligne de transport en commun, \verb|s2| doit suivre \verb|s1| dans le trajet de cette ligne (numéro de séquence plus élevé). \hfill (152 résultats)
+
+
+\item Refaire la requête précédente, en sélectionnant cette fois ci uniquement les arrêts accessibles en train (exclure bus, métro, tram etc). Se rappeler que le type de transport en commun est décrit par l'attribut \verb|route_type| de la table \verb|routes|. 
+\hfill (46 résultats)
+
+
+\item \label{rec} Quelles sont les zones d'arrêt accessibles en prenant au plus deux trains successifs (c-à-dire au plus un changement) depuis la zone de la "GARE DE BAGNEUX" ? 
+Remarquer que les lignes empruntées doivent être uniquement des trains (on ne s'intéresse pas aux autres modes de transport). 
+Remarquer également qu'un changement peut avoir lieu entre deux arrêts quelconques qui se trouvent dans la même zone (i.e. qui ont la même station parent).
+Pour cette requête vous pouvez utiliser l'information que la "GARE DE BAGNEUX" en tant que zone d'arrêt porte le \verb|stop_id| "\verb|StopArea:8775868|".
+Renvoyer pour chaque résultat le nom de la zone d'arrêt ainsi que le nombre de trains successifs qui permettent d'y accéder depuis la zone de la "GARE DE BAGNEUX" (0, 1 ou 2).
+Les résultats doivent être triés par nombre de trains, puis par nom de zone. \hfill (294 résultats)
+
+\item Refaire la requête précédente, mais renvoyer cette fois-ci, pour chaque zone d'arrêt dans le résultat, son nom ainsi que le nombre minimum de trains successifs qui permettent d'y accéder. Les résultats doivent être triés par nombre minimum de trains, puis par nom de zone.
+\hfill (247 résultats)
+
+
+
+\item Refaire la requête précédente mais renvoyer cette fois-ci, pour chaque zone d'arrêt dans le résultat, son nom ainsi que les séquences possibles de lignes de train utilisables pour y accéder (utilisant un nombre minimum de trains). 
+On pourra représenter une séquence de lignes de train par la concaténation des noms longs de la ligne, séparés par des espaces. Attention à ne pas commencer une séquence par un espace.
+ %utiliser la fonction d’agrégation \verb|array_agg| pour agréger les séquences possibles pour un même arrêt. 
+%On interdira les séquences du type « B B ». 
+Les résultats doivent être triés par séquence de trains, ensuite par nom de gare.
+\hfill (266 résultats)
+
+
+\item Refaire la requête précédente mais renvoyer cette fois-ci, pour chaque zone d'arrêt dans le résultat, la concaténation de toutes les séquences possibles de lignes de train utilisables pour y accéder (utilisant un nombre minimum de trains). 
+Utiliser la fonction d’agrégation \verb|array_agg| pour agréger les séquences possibles pour un même arrêt.  
+Les résultats doivent être triés par nom de gare.
+\hfill (247 résultats)
+
+
+
+
+\item Quels sont les zones d'arrêt accessibles depuis la zone de la GARE DE BAGNEUX en effectuant au plus 3 arrêts en tout (destination incluse, origine exclue)? On peut utiliser uniquement des transports en commun sur rail, et les changements de ligne sont autorisés (un changement de ligne compte comme un arrêt). Par exemple on peut arriver à la zone de l'"Aeroport Orly Ouest" avec 3 arrêts parce qu'on peut se rendre de la "GARE de BAGNEUX" à la zone de la "GARE D'ANTONY" en RER B avec un seul arrêt intermédiaire ("BOURG-LA-REINE"), et donc deux arrêts en tout; ensuite dans la zone de la "GARE D'ANTONY" on peut prendre l'"ORLYVAL" qui est direct jusqu'à la zone de l'"Aeroport Orly Ouest".
+Renvoyer pour chaque zone d'arrêt dans le résultat le nombre minimum d'arrêts (0,1, 2 ou 3) depuis la "GARE DE BAGNEUX". Les résultats doivent être triés par nombre d'arrêts, puis par nom d’arrêt.
+
+\hfill (15 résultats)
+
+\end{enumerate}
+
+\end{document}

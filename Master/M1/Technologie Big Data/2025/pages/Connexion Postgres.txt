@@ -1,0 +1,11 @@
+IFEBY310_*Technologie Big Data: Connexion Postgres | MoodleUP
+https://moodle2025.u-pariscite.fr/mod/page/view.php?id=1317719
+
+Conditions d’achèvement
+
+Pour pouvoir effectuer des requêtes sur le serveur Postgres de l'UFR de Mathématiques, il est indispensable d'ouvrir un compte machine; Les instructions pour ce faire sont dans le fichier joint.
+
+https://moodle2025.u-pariscite.fr/pluginfile.php/2866173/mod_page/content/1/stp.pdf
+
+
+Modifié le: mercredi 15 janvier 2025, 20:35

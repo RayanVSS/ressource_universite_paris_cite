@@ -1,0 +1,6 @@
+Examen du 26 Mai 2010 - durée : 2h30
+
+Exercice 1 - Tas (3 points)
+Exercice 2 - AVL (4 points)
+Exercice 3 - Tri Rapide (5 points)
+Problème 4 - Algorithmes et complexité (8 points)

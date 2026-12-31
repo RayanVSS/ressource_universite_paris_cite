@@ -1,0 +1,5 @@
+Codage/numérisation des données non numériques
+
+Support de cours de Jean-Marie Rifflet 
+
+http://www.pps.univ-paris-diderot.fr/~jmr/

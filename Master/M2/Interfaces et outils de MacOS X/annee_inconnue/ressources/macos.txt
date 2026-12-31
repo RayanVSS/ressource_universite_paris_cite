@@ -1,0 +1,153 @@
+Programmation MacOS et iOS – Webspace de JBY
+Webspace de JBY
+Rechercher :
+Accueil
+Enseignement
+Recherche
+Contact
+English
+Programmation MacOS et iOS
+Informations générales
+Dans ce cours de programmation iOS (iPhone), MacOSX nous nous emploierons à passer en revue diverses technologies de l’environnement ©Apple.
+Ce cours est à destination d’étudiants en seconde année de Master Informatique de l’Université Paris Diderot et suppose la maîtrise de langages objets (comme Java ou C++) et la pratique d’outils de développement (type Eclipse ou autre). Au travers des principaux outils de développement d’Apple, tels que XCode, on propose de montrer qu’une certaine unité existe, et que la difficulté du développement réside non dans l’expertise que l’on peut avoir d’un langage, mais plutôt dans la maîtrise des concepts « cachés » de l’environnement. Parmi les technologies survolées on trouvera : le langage Swift, les frameworks Foundation, Cocoa, UIKit, WebKit, SpriteKit…
+Cet enseignement est constitué à la fois de cours magistraux durant lesquels des démonstrations seront réalisées et de séances de travaux pratiques pendant lesquelles les étudiants sont invités à réaliser de petites applications illustrant des points particuliers. En annexe, des démonstrations enregistrées et commentées sont fournies afin d’illustrer certaines techniques.
+Ce cours ne présuppose aucune connaissance relative aux technologies ©Apple, mais une bonne connaissance et pratique de la programmation objet, de l’utilisation de patterns et d’outils de développement.
+Le déroulement
+Le cours a lieu (à déterminer.
+Il est limité à 30 étudiants au plus, 15 par groupe.
+Il n’est pas nécessaire de posséder un ordinateur Apple, l’UFR a à disposition des machines pour y pallier. Il sera par contre possible de finir par travailler à deux si le nombre de machines en prêt est insuffisant.
+Attention
+, ce prêt n’est pas à long terme; le matériel n’est prêté que pour la durée du cours (les deux heures).
+Les supports de cours
+Cours
+Attention! Beaucoup de ces supports sont incomplets ou obsolètes. Les technologies évoluant sans cesse, l’auteur a renoncé à mettre tout à jour systématiquement. Le contenu réél du cours est lui, par contre, à jour.
+l’essentiel de
+Swift
+, (dont une plus ancienne version
+ici
+)
+reste valable pour ceux qui souhaitent relire du code le support sur le langage
+Objective-C
+. Même si le language est très intéressant, il n’est plus vraiment recommandé de développer
+from scratch
+en l’utilisant. Attention, le langage a continué d’évoluer (légèrement) depuis…
+des éléments de
+Foundation
+.
+des éléments de
+Cocoa
+(dont une plus ancienne version
+ici
+).
+TPs
+Certaines années sont manquantes…
+2021—2022
+le template
+2019—2020
+TP n°1 –
+StarWars
+TP n°2 –
+Gallery
+2015—2016
+TP n°1 –
+VisuImage
+TP n°2 –
+Foody
+2014—2015
+TP n°2 –
+SuperDestructor
+2013—2014
+TP n°1 –
+Diaporama
+(Quartz Compose)
+TP n°2 –
+XCode
+TP n°3 –
+Quartz composer + XCode
+TP n°4 –
+Parsing XML, iOS
+2012—2013
+TP n°1 –
+XCode + ObjC + Cocoa + Actions
+TP n°2 –
+XCode + ObjC + Quartz Composer = Diaporama
+TP n°2 bis –
+XCode + ObjC + Quartz Composer = Diaporama
+TP n°3 –
+XCode + UIKit + … = iOS
+TP n°3 bis –
+Storyboard et Segue
+TP n°3 ter –
+Pic et pic et colégram
+Sinon vous pouvez consulter le
+fil des TPs
+.
+Tutoriels
+Avant toute chose, laissez-moi vous faire profiter de la promotion de l’application révolutionnaire iMelt qui vous permet de faire fondre la neige grâce à votre iPhone dès que celle-ci vous embête :
+Attention, comme pour le reste certaines vidéos sont obsolètes, les technologies changent très rapidement. D’autre part, le canal correspondant n’est pas ordonné (des changements futurs sont à venir qui devraient remettre de l’ordre).
+Subscribe to my channel
+«
+Prev
+1
+/
+4
+Next
+»
+Exemple de composition Quartz
+Quartz – tp1 – partie 1
+Quartz – tp1 – partie 2
+SpriteKit Game Demo
+Game Demo II
+Introduction à XCode 3  (Université Paris Diderot)
+Apple Swift, XCode 6 et le playground : tutoriel
+Dashboard 1 – Présentation / Université Paris Diderot
+Dashboard 2 – Dashcode et la création d'un widget / Université Paris Diderot
+«
+Prev
+1
+/
+4
+Next
+»
+Copyright 2026 Webspace de JBY
+WordPress theme designed by
+Siteturner
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/accueil/enseignement/macos/
+
+Liens de la page :
+Webspace de JBY : https://yunes.informatique.univ-paris-diderot.fr/
+ : https://yunes.informatique.univ-paris-diderot.fr/accueil/enseignement/macos/#nav
+ : https://yunes.informatique.univ-paris-diderot.fr/accueil/enseignement/macos/#hide
+Accueil : https://yunes.informatique.univ-paris-diderot.fr/
+Enseignement : https://yunes.informatique.univ-paris-diderot.fr/accueil/enseignement/
+Recherche : https://yunes.informatique.univ-paris-diderot.fr/accueil/recherche/
+Contact : https://yunes.informatique.univ-paris-diderot.fr/accueil/contact/
+English : https://yunes.informatique.univ-paris-diderot.fr/en/jbys-webspace/
+Programmation MacOS et iOS : https://yunes.informatique.univ-paris-diderot.fr/accueil/enseignement/macos/
+ : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/MACOS/shapeimage_1.png
+Swift : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/MACOS/Swift.pdf
+ici : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/MACOS/Swift2.2.pdf
+Objective-C : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/MACOS/N-ObjC.pdf
+Foundation : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/MACOS/N-Foundation.pdf
+Cocoa : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/MACOS/N-Cocoa.pdf
+ici : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/MACOS/Cocoa.pdf
+le template : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/MACOS/MD.zip
+StarWars : https://yunes.informatique.univ-paris-diderot.fr/tp-macos-starwars
+Gallery : https://yunes.informatique.univ-paris-diderot.fr/tp-ios-gallerie/
+VisuImage : https://yunes.informatique.univ-paris-diderot.fr/visuimage
+Foody : https://yunes.informatique.univ-paris-diderot.fr/foody
+SuperDestructor : https://yunes.informatique.univ-paris-diderot.fr/superdestructor
+Diaporama : https://yunes.informatique.univ-paris-diderot.fr/diaporama
+XCode : https://yunes.informatique.univ-paris-diderot.fr/xcode-decouverte
+Quartz composer + XCode : https://yunes.informatique.univ-paris-diderot.fr/mix-xcodequartz
+Parsing XML, iOS : https://yunes.informatique.univ-paris-diderot.fr/iosxml
+XCode + ObjC + Cocoa + Actions : https://yunes.informatique.univ-paris-diderot.fr/xcode-objc-cocoa-actions
+XCode + ObjC + Quartz Composer = Diaporama : https://yunes.informatique.univ-paris-diderot.fr/xcode-quartz-kvc
+XCode + ObjC + Quartz Composer = Diaporama : https://yunes.informatique.univ-paris-diderot.fr/xcode-quartz-bis
+XCode + UIKit + … = iOS : https://yunes.informatique.univ-paris-diderot.fr/xcodeuikit-ios
+Storyboard et Segue : https://yunes.informatique.univ-paris-diderot.fr/sortyboard-et-segue
+Pic et pic et colégram : https://yunes.informatique.univ-paris-diderot.fr/pic-et-pic-et-colegram
+fil des TPs : https://yunes.informatique.univ-paris-diderot.fr/accueil/enseignement/programmation-macos-et-ios/tp-du-cours-de-programmation-maco-ios
+Subscribe to my channel : https://www.youtube.com/user/DjiBeeTheLord?sub_confirmation=1
+Siteturner : http://siteturner.com

@@ -1,0 +1,148 @@
+Programmation Avancée – Webspace de JBY
+Webspace de JBY
+Rechercher :
+Accueil
+Enseignement
+Recherche
+Contact
+English
+Programmation Avancée
+Informations générales
+Cet enseignement ouvre pour l’année 2019. Les informations présentes sont donc succinctes et partielles.
+Le but de ce cours est de creuser plus profondément certains aspects de la programmation, soit à travers l’étude d’API ayant un caractère technique particulier, soit par l’étude de mécanismes propres aux langages.
+Informations pour l’année 2021—2022
+L’
+enseignement
+est assuré par
+Jean-Baptiste Yunès
+et a lieu le
+Mardi 14h00 à 17h30
+.
+Le premier cours aura lieu le Mardi 30 Novembre 2021 en distanciel via zoom.
+Les cours
+Java avancé
+Java 8,
+java.time
+pour la gestion avancée des dates et temps.
+Exemple 1
+Exemple 2
+Exemple 3
+Exemple 4
+Exemple 5
+Exemple 6
+Exemple 7
+le
+sujet du premier TP
+Java 8,
+java.util.stream
+pour le traitement des flots de données
+Exemples
+le
+sujet du second TP
+AccessEntry.java
+,
+UserAgent.java
+, la
+documentation
+access.log à télécharger (25Mo)
+error.log à télécharger (5Mo)
+texte n°1 à télécharger
+texte n°2 à télécharger
+Python
+les bases du langage, un
+troisième tp
+.
+à propos des fichiers et regex (le
+notebook des regexp
+), un
+quatrième tp
+,
+lafontaine.txt
+,
+forbidden.txt
+.
+fichiers et regexp (le retour) : un
+cinquième TP
+.
+classes/objets : un
+sixième TP
+.
+Les applications client/serveur : un
+septième TP
+. L’
+exemple du cours
+.
+Le
+protocole HTTP 1.1 sur Wikipédia
+.
+La RFC 2616 de l’IETF :
+Hypertext Transfer Protocol — HTTP/1.1
+Oldies
+Forensic in C
+FAT
+la
+version 1.03 de la spécification de FAT32
+un
+dump de clé USB (35Mo)
+de la lecture sur FAT :
+La page Wikipédia sur le sujet
+The Electronic Lives Manufacturing
+,
+Marc Liberatore – COMPSCI 395/590F
+,
+Microsoft Technet on FAT File System
+le
+sujet de TP
+Copyright 2026 Webspace de JBY
+WordPress theme designed by
+Siteturner
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/accueil/enseignement/programmation-avancee/
+
+Liens de la page :
+Webspace de JBY : https://yunes.informatique.univ-paris-diderot.fr/
+ : https://yunes.informatique.univ-paris-diderot.fr/accueil/enseignement/programmation-avancee/#nav
+ : https://yunes.informatique.univ-paris-diderot.fr/accueil/enseignement/programmation-avancee/#hide
+Accueil : https://yunes.informatique.univ-paris-diderot.fr/
+Enseignement : https://yunes.informatique.univ-paris-diderot.fr/accueil/enseignement/
+Recherche : https://yunes.informatique.univ-paris-diderot.fr/accueil/recherche/
+Contact : https://yunes.informatique.univ-paris-diderot.fr/accueil/contact/
+English : https://yunes.informatique.univ-paris-diderot.fr/en/jbys-webspace/
+Programmation Avancée : https://yunes.informatique.univ-paris-diderot.fr/accueil/enseignement/programmation-avancee/
+Jean-Baptiste Yunès : https://www.irif.fr/~yunes//index.html
+Exemple 1 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/PROGAVANCEE/2019/Date1.java_.html
+Exemple 2 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/PROGAVANCEE/2019/Date2.java_.html
+Exemple 3 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/PROGAVANCEE/2019/Date3.java_.html
+Exemple 4 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/PROGAVANCEE/2019/Date4.java_.html
+Exemple 5 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/PROGAVANCEE/2019/Date5.java_.html
+Exemple 6 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/PROGAVANCEE/2019/Date6.java_.html
+Exemple 7 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/PROGAVANCEE/2019/Date7.java_.html
+sujet du premier TP : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/PROGAVANCEE/2021/tp1.pdf
+Exemples : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/PROGAVANCEE/2019/Main.java_.html
+sujet du second TP : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/PROGAVANCEE/2021/tp2.pdf
+AccessEntry.java : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/PROGAVANCEE/2019/AccessEntry.java_.html
+UserAgent.java : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/PROGAVANCEE/2019/UserAgent.java_.html
+documentation : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/index.html
+access.log à télécharger (25Mo) : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/PROGAVANCEE/datas/access.log_.gz
+error.log à télécharger (5Mo) : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/PROGAVANCEE/datas/error.log_.gz
+texte n°1 à télécharger : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/PROGAVANCEE/datas/pg20372.txt.gz
+texte n°2 à télécharger : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/PROGAVANCEE/datas/discours1wpl.txt.gz
+troisième tp : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/PROGAVANCEE/2021/tp3.pdf
+notebook des regexp : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/PROGAVANCEE/2021/regexp.ipynb_.zip
+quatrième tp : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/PROGAVANCEE/2021/tp4.pdf
+lafontaine.txt : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/PROGAVANCEE/datas/lafontaine.txt
+forbidden.txt : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/PROGAVANCEE/datas/forbidden.txt
+cinquième TP : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/PROGAVANCEE/2021/tp5.pdf
+sixième TP : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/PROGAVANCEE/2021/tp6.pdf
+septième TP : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/PROGAVANCEE/2021/tp7.pdf
+exemple du cours : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/PROGAVANCEE/2021/sc.zip
+protocole HTTP 1.1 sur Wikipédia : https://fr.wikipedia.org/wiki/Hypertext_Transfer_Protocol#HTTP_1.1
+Hypertext Transfer Protocol — HTTP/1.1 : https://www.ietf.org/rfc/rfc2616.txt
+version 1.03 de la spécification de FAT32 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/PROGAVANCEE/datas/fatspec.pdf
+dump de clé USB (35Mo) : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/PROGAVANCEE/datas/USBKeyDump.bz2
+La page Wikipédia sur le sujet : https://en.wikipedia.org/wiki/Design_of_the_FAT_file_system
+The Electronic Lives Manufacturing : http://elm-chan.org/docs/fat_e.html
+Marc Liberatore – COMPSCI 395/590F : https://people.cs.umass.edu/~liberato/courses/2017-spring-compsci365/lecture-notes/11-fats-and-directory-entries/
+Microsoft Technet on FAT File System : https://social.technet.microsoft.com/wiki/contents/articles/6771.the-fat-file-system.aspx
+sujet de TP : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/PROGAVANCEE/2019/tp3.pdf
+Siteturner : http://siteturner.com

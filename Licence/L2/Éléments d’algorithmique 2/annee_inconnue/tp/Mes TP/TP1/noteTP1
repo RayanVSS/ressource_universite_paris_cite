@@ -1,0 +1,173 @@
+Exercice 1
+3/
+Cela rajoute dans la liste d'identificateurs connus 'hello']
+
+4/
+On constate que le terminal renvoie une erreur. Quand on rajoute a la première ligne #!/usr/bin/env python3 cela exécute bien le fichier (on le demande de lancer l'environnement python3)
+
+5/
+Quand on fait / cela renvoie un float, un entier avec virgule alors que quand on fait // cela fait un division euclidienne
+
+6/
+from math import sqrt
+sqrt(3)+56/9.0* abs(-1/4)+63**2
+
+7/ 
+Cela n'affiche pas la 2eme ligne (Bonjour le monde!)
+
+8/
+On ne peut plus faire hello.NomFonction (cela renvoie une erreur)
+
+Exercice 2
+
+1/
+Lorsque Z est non définie, cela renvoie une erreur 'NameError'
+Quand Z vaut None, cela renvoie None
+Et quand Z a une chaine vide "", python affiche une ligne vide car il n'y a rien
+
+2/
+Z == None
+
+3/
+"sans valeur" if(Z == None) else "chaine vide" if(Z == "") else "autre" 
+
+4/
+A) True if x > 0 else False
+X = 3 renvoie True
+X = -5 renvoie False
+X = None renvoie une erreur de typage
+X = "" renvoie une erreur de typage 
+
+B) None if x is None else True if x > 0 else False
+X = 3 renvoie True
+X = -5 renvoie False
+X = None renvoie rien (None)
+X = "" renvoie une erreur de typage 
+
+Exercice 3
+
+1/
+for i in range(0, 10): print(i)
+
+2/
+list = []
+for i in range(0,10): list.append(i)
+list
+
+
+list2 = []
+for i in range(2,11): list2.append(i)`
+list2
+
+list3 = []
+for i in range(2,11,2): list3.append(i)
+list3
+
+list4 = []
+for i in range(10,1,-2): list4.append(i)
+list4
+
+3/
+A)
+[i for i in range (0,13,2)]
+[i for i in "abcdef"]
+
+B)
+l1 = [i for i in range (0,13,2)]
+l1.reverse()
+l1
+
+C)
+l1 = [i for i in range (0,13,2)]
+l2 = [i for i in "abcdef"]
+l3 = list(zip(l2,l1))
+
+4/
+A)
+l3[5:3:-1]
+
+B)
+l3[0:6:2]
+
+C)
+l4 = l3
+
+D)
+l5 = [i*7 for i in range(0,20)]
+for i in range(len(l5)):
+	if i%3 == 2 : l5[i] = 0
+l5
+
+5/
+def crible_eratosthene(n):
+    # Initialisation de la liste des nombres premiers
+    primes = [True] * (n + 1)
+    # 0 et 1 ne sont pas premiers
+    primes[0:2] = [False, False]
+
+    # Parcours des entiers de 2 à sqrt(n)
+    p = 2
+    while p * p <= n:
+        # Si p est premier
+        if primes[p]:
+            # Élimination de ses multiples
+            primes[p * p:n + 1:p] = [False] * len(primes[p * p:n + 1:p])
+        p += 1
+
+    return primes
+
+
+table = crible_eratosthene(10)
+for i in range(len(table)):
+    if table[i]:
+        print(i)
+
+
+6/
+L = []
+for i in range(37):
+     if i % 3 == 2 :
+         L.append(i)
+print(L)
+
+LG = L[0:len(L)//2:1]
+print(LG)
+
+LD = L[len(L)//2:len(L):1]
+print(LD)
+
+def f(tab):
+    tab[0] = tab[0] + 2022
+
+f(LG)
+print(LG)
+
+def g(tab):
+    tab[len(tab)-1] = tab[len(tab)-1] + 2022
+
+g(L)
+print(L)
+
+g(L[0:len(L)//2:1])
+print(L)
+
+9/
+help(tp1_ex3.somme_impairs)
+
+Help on function somme_impairs in module tp1_ex3:
+
+somme_impairs(x)
+    # A REMPLIR
+(END)
+
+
+help(tp1_ex3.testDataSomme)
+Help on function testDataSomme in module tp1_ex3:
+
+testDataSomme()
+    retourne un jeu de tests
+(END)
+
+Il y a un commentaire avec """ """ dans testDataSomme et non dans somme_impairs
+
+

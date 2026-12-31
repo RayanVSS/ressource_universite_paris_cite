@@ -1,0 +1,47 @@
+Interfaces Graphiques | Informations générales
+Interfaces Graphiques | Clic, clic, clic...
+Accueil
+Supports
+Compléments
+Supports Vidéos
+Enseignants :
+M. Vincent Padovani
+M. Jean-Baptiste Yunès
+Cours :
+Jeudi, 16h30-18h30, Amphi 4C
+TP :
+Mardi 14h30-16h30, 548C
+Vendredi 14h30-16h30, 548C
+Accueil
+>
+Cette page est dédiée au cours « Interfaces Graphiques » du Master professionnalisant de l’U.F.R d’informatique de l’université Paris Diderot - Paris 7. On y trouvera différents documents et liens vers des supports pédagogiques : cours, travaux pratiques.
+Pré-requis
+Suivre ce cours nécessite la maîtrise des concepts essentiels de la programmation objet (si possible le langage Java) : utilisation à bon escient la généralisation/spécialisation, de l’agrégation et de la composition; savoir lire un diagramme de classes UML; savoir implémenter dans un langage orienté objet un tel diagramme.
+But
+À la fin de cet enseignement, il est demandé d’être capable :
+de construire dans les règles une interface graphique de base comprenant divers objets interactifs des boutons, des champs de saisie, et des menus; divers containers ordinaires comme des panneaux; des politiques de placement adéquates (layouts).
+de séparer la logique métier de l’interface (pattern MVC)
+d’utiliser les mécanismes d’internationalisation.
+Divers
+Le calendrier est accessible sur le web
+ici
+ou via un abonnement webcal
+ici
+.
+Ces pages ont été créées et sont maintenues grâce au logiciel
+RapidWeaver
+.
+©2012 Jean-Baptiste Yunès
+Contactez-moi
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/
+
+Liens de la page :
+Accueil : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/
+Supports : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/supports/supports.html
+Compléments : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/supports/complements.html
+Supports Vidéos : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/videos/page9.html
+Accueil : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/
+ici : http://ical.me.com/jean.baptiste.yunes/Cours
+RapidWeaver : http://www.realmacsoftware.com/
+Contactez-moi : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/#

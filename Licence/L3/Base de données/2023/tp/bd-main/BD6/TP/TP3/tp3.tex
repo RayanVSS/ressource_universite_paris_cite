@@ -1,0 +1,247 @@
+
+%\scrollmode
+
+
+\documentclass[french,a4paper,11pt]{article}
+
+\usepackage{babel}
+\usepackage{t1enc}
+\usepackage{epsfig}
+\usepackage{a4wide}
+\usepackage{url}
+\usepackage[utf8]{inputenc}
+\usepackage{hyperref}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\addtolength\textheight{4.5cm}
+\addtolength\topmargin{-2.8cm}
+
+\begin{document}
+\begin{center}
+{\huge Bases de Données - TP 3}
+\medskip
+
+{\Large Licence 3 d'Informatique 2023-2024}
+\medskip
+
+
+\end{center}
+
+\medskip
+
+\hrule
+\medskip
+\begin{center}
+{\bf\Large SQL : Data Definition Language et Data Modification Language}
+\end{center}
+\medskip
+\hrule
+
+\medskip
+
+\section{Echauffement : retour sur la base Rugby du TP 2}
+
+%\subsection{Analyse du fichier de création de données}
+Commencer par analyser le fichier \verb|tp2.sql|, qui crée et remplit les tables
+de la base Rugby utilisée dans le TP 2.
+Ce fichier est composé de plusieurs parties:
+
+\smallskip
+\begin{itemize}
+\item Si certaines des tables que l'on souhaite créer existent déjà, elles sont d'abord effacées.
+\item Les tables sont alors créées. Observer les différents types des attributs
+  (que signifie \verb|serial| ?) et la manière dont les contraintes sont indiquées (clefs primaires, étrangères, contraintes de non nullité).
+\item Les tables sont remplies avec des valeurs.
+\end{itemize}
+
+\medskip
+\begin{enumerate}
+\item[1.] Observer le remplissage
+  de la table \verb|matchs|. Pourquoi n'y a-t-il que quatre attributs
+  alors que la table en a cinq ?
+  \item[2.] Ajouter un nouveau match dans la table matchs.
+  \item [3.] Essayer d'ajouter un nouveau tournoi dans la table tournois. En cas d'échec, ne pas se démoraliser et passer directement à la question suivante.
+  \item[4.] Après avoir observé le remplissage de la table tournois et analysé le contenu des tables \verb|matchs_mid_seq| et \verb|tournois_tid_seq|, réfléchir, relire éventuellement le cours et trouver comment faire pour ajouter un tournoi dans la table tournois.
+  \end{enumerate}
+
+%Rappel : pour avoir des informations sur une table
+%\verb+nom_de_la_table+, les noms de ses colonnes,
+%les contraintes, etc. entrer la commande \verb?\d+ nom_de_la_table? dans psql.
+
+
+Au rugby pendant les coupes du monde, un joueur peut jouer avec une équipe nationale sans avoir la nationalité de cette équipe.
+Un joueur peut au cours de sa carrière jouer dans des équipes nationales
+différentes.
+
+\begin{enumerate}
+\item[5.] Pour refléter ceci, créer une table {\tt joueurs} ayant comme attributs au moins {\tt Nom}, {\tt Prénom}, {\tt Date de Naissance}, {\tt Nationalité}.
+Choisissez les bons types pour ces attributs.
+Pour choisir les noms des attributs, observer le fichier \verb|joueur1.sql|
+disponible sur Moodle, qui sera utilisé après pour remplir la table.
+Pour définir une clef primaire, on pourrait utiliser une clef composite formée de plusieurs attributs. On préférera ici avoir un identificateur supplémentaire.
+Quel type est adapté ?
+\item[6.] Remplir ensuite la table grâce au fichier \verb|joueur1.sql|.
+%	\item Quelle est la clef primaire de cette relation ?
+\item[7.] Comment peut-on relier cette relation avec les autres afin de pouvoir répondre à des requêtes du type ``\textit{quels joueurs ont joué dans l'équipe numéro 12 ?}''. Créer la relation, les attributs et les contraintes nécessaires.
+  Choisir le nom et les attributs de la relation de sorte qu'on
+  puisse utiliser le fichier \verb|joueur2.sql| pour la remplir.
+	\item[8.] Remplir la nouvelle table avec \verb|joueur2.sql|.
+        \item[9.] Ajouter dans la nouvelle table une ligne indiquant que le premier
+          joueur a aussi joué pour l'équipe $30$. Est-ce que c'est possible ?
+          \item [10.] Essayer de supprimer l'équipe des All Blacks. Que se passe-t-il ?
+        \item[11.] Modifier les contraintes de la table matchs de sorte que lorsqu'une équipe est supprimée les matchs auxquels elle a participé sont aussi supprimés. Indication: utiliser \verb+ALTER TABLE+, \verb+ DROP CONSTRAINT+ et \verb+ADD+.
+        \item[12.] Modifier également de la même façon
+          les contraintes de la table participation
+          et de la table créée précédemment.
+          \item [13.] Supprimer les joueurs Italiens.
+          \item [14.] Supprimer les joueurs ayant joué en Italie.
+
+
+\end{enumerate}
+
+\section{Travailler avec l'open data : récupération et chargement d'un jeu de données}
+Nous travaillerons avec les données fournis par le Syndicat des Transports en Île-de-France (STIF), au format GTFS,
+téléchargeables sous la forme d’un fichier ZIP depuis
+%\url{https://opendata.stif.info/explore/ dataset/offre-horaires-tc-gtfs-idf/table/}
+\href{https://data.iledefrance-mobilites.fr/api/v2/catalog/datasets/offre-horaires-tc-gtfs-idfm/files/a925e164271e4bca93433756d6a340d1}{\emph{ce lien}}. Pour traiter ce TP, nous aurons besoin des fichiers \verb|routes|, \verb|stop_times|, \verb|stops| et \verb|trips| uniquement. Ce TP est à faire de préférence en local plutôt que sur nivose (risque de surcharge de par la taille du jeu de données). Si vous n'avez pas encore installé postgres sur votre machine personnelle, c'est donc le bon moment pour le faire.
+\begin{itemize}
+\item Récupérer ces données et étudier leur contenu.
+Ces données respectent un format général pour les données de transport (appelé GTFS), mais elles n'utilisent pas toutes les colonnes de ce format, car certaines sont optionnelles.
+Vous trouverez une description du format de données GTFS implémenté par ces données
+%sur \url{https: //developers.google.com/transit/gtfs/reference/}.
+sur \href{https://data.iledefrance-mobilites.fr/api/datasets/1.0/offre-horaires-tc-gtfs-idfm/attachments/idfm_documentation_gtfs_pdf/}{\emph{ce document}} (qui spécifie les colonnes effectivement utilisées et leur signification).
+
+
+
+\item Créer quatre tables au sein de PostgreSQL permettant d’héberger ces données. Ces tables doivent avoir pour nom le nom du fichier correspondant (sans le .txt), et comme noms d'attributs les noms de colonnes figurant en première ligne du fichier. Pensez à proposer un type adéquat pour chaque colonne, et à spécifier les clefs primaires, clefs étrangères et éventuelles colonnes uniques (cela aura un impact important sur la performance des requêtes que nous écrirons sur cette base plus tard dans le semestre). %suggérer d'utiliser la commande pgfutter pour créer automatiquement les tables ?
+Remarquez qu'il convient d'importer les champs contenant des nombres hexadécimaux comme des chaînes de 6 caractères; les horaires comme des chaînes de 8 caractères.
+%Les conversions entre chaînes de caractères et entiers pourrons être faites directement dans les requêtes si besoin.
+\item À l’aide de la commande \verb|\copy| du client en ligne de commande de PostgreSQL, charger le contenu de chacun des quatre fichiers dans la table correspondante. Cette commande utilisée sous la forme :
+
+\begin{quote}
+\verb|\copy nom_de_table FROM fichier.txt WITH (option, ...)|
+\end{quote}
+
+charge le contenu du fichier (stocké chez le client) dans la table. Les options possibles sont décrites ici \url{https://www.postgresql.org/docs/current/static/sql-copy.html}; choisissez les bonnes options. Pour ce faire remarquez que les fichiers dont vous disposez sont au format CSV (Comma Separated Values); contiennent les noms des colonnes en première ligne; les valeurs sur la même ligne sont séparées par une virgule; les valeurs textuelles peuvent être entourées par des doubles guillemets (mais ne le sont pas systématiquement); si une valeur contient un double guillemet il est répété deux fois; les valeurs absentes (NULL) sont représentées par une chaîne vide sans guillemets.
+\end{itemize}
+
+\section{Description des données}
+
+
+\paragraph{La table} \verb|routes| décrits les lignes de transport en commun (par exemple la ligne B du RER, la ligne de bus 96, la ligne 1 du metro, la Navette Paris-Beauvais, etc.).
+
+\paragraph{La table} \verb|trips| décrit les trajets des lignes (avec nom, direction etc., mais sans les arrêts). Chaque trajet est effectué par une ligne de transport en commun représentée par l'attribut \verb|route_id| de la table.
+
+\paragraph{La table} \verb|stop| décrit les arrêts de transport en commun. Certains ne sont pas des vrais arrêts, mais  décrivent une zone desservie par plusieurs lignes de transports en commun. Les arrêts qui décrivent une zone d'arrêt sont ceux qui n'ont pas de \verb|parent_station|.
+
+En revanche un arrêt avec une station parent (attribut \verb|parent_station| non-NULL) est un vrai arrêt d'une ligne de transport en commun;  sa station parent fait référence à la zone d'arrêt dans laquelle l'arrêt se trouve.
+Par exemple "DENFERT-ROCHEREAU" est la station parent de plusieurs autres arrêts (l'arrêt "DENFERT-ROCHEREAU-METRO-RER" l'arrêt de bus "DENFERT-ROCHEREAU - ARAGO", "DENFERT-ROCHEREAU - DAGUERRE", etc.). Cela indique que tous ces arrêts sont dans la zone de "DENFERT-ROCHEREAU" et sont donc proches entre eux.
+
+Par conséquent on dira qu'un arrêt \verb|s1| se trouve "dans la zone" de \verb|s2| si \verb|s2| est la station parent de \verb|s1|. On appellera les stations parent des "zones d'arrêt".
+
+
+%\textbf{IMPORTANT} : Dans la recherche de trajets, on considérera possible un changement de transport en commun entre deux arrêts quelconques qui se trouvent dans la même zone (c'est-à-dire deux arrêts qui ont la même station parent).
+
+\paragraph{La table} \verb|stop_times| décrit les arrêts desservis par chaque trajet, avec leurs horaires. Remarquer que seuls des vrais arrêts peuvent faire partie d'un trajet (c'est-à-dire qu'on ne retrouve pas dans cette table les zones d'arrêts, qui sont des arrêts fictifs).
+
+\end{document}
+\section{Requêtes sur la base}
+Pour chacune des questions suivantes, proposer une requête SQL qui renvoie les informations demandées ; ne pas hésiter à construire les requêtes petit à petit pour vérifier qu’elles renvoient des informations cohérentes.
+
+
+Il peut être utile (voire nécessaire) d'ajouter des indexes sur les tables pour rendre l'exécution des requêtes plus efficace.
+
+Pour vous aider, il est indiqué après chaque question le nombre de résultats que cette requête est censée renvoyer. %Des requêtes récursives sont demandées à partir de la question \ref{rec}. Bien que ces requêtes soient exprimables sans la récursion, l'utilisation de la récursion simplifiera leur écriture.
+
+Pour désactiver la pagination du résultat dans le client en ligne de commande de PostgreSQL utiliser la commande
+%\begin{quote}
+\verb|\pset pager off|
+%\end{quote}
+au début de votre session \verb|psql|. Vous pouvez aussi utiliser la commande
+%\begin{quote}
+\verb|\timing|
+%\end{quote}
+afin de comparer les temps d'execution avec et sans index. N'hésitez pas non plus à préfixer vos requêtes avec le mot clef
+%\begin{quote}
+\verb|EXPLAIN|
+%\end{quote}
+pour voir le plan d'execution de votre requête.
+
+\begin{enumerate} \itemsep10pt
+
+
+\item Calculez
+\begin{itemize}
+\item les zones d'arrêt qui ne sont pas de \verb|location_type = 1|
+\item les arrêts avec \verb|location_type = 1| dont le \verb|stop_id| ne commence pas par "StopArea"
+\item les arrêts dont le \verb|stop_id| commence pas "StopArea" qui ne sont pas des zones d'arrêts
+\end{itemize}
+\hfill (0 résultats pour les trois requêtes)
+
+(On en déduit qu'il y a trois façons alternatives de reconnaître les zones d'arrêts :
+\begin{itemize}
+\item les arrêts qui sont parent d'un autre arrêt;
+\item les arrêts qui ont \verb|location_type| = 1;
+\item les arrêts dont le \verb|stop_id| commence par "\verb|StopArea|").
+\end{itemize}
+
+\item Quelles sont les zones d'arrêts présents dans la table \verb|stop_times|? \hfill (0 résultats)
+
+\item Quels sont les \verb|stop_id| des vrais arrêts (c'est-à-dire des arrêts qui ne représentent pas des zones d'arrêts) ?
+\hfill (44204 résultats)
+
+\item Quels sont les \verb|stop_id| des zones d'arrêts ?
+\hfill (18852 résultats)
+
+
+
+\item Quels sont les arrêts de transport en commun qui se trouvent dans la zone de la "GARE DE BAGNEUX"? Pour chaque arrêt, renvoyer son identifiant et son nom. Les résultats doivent être triés par nom.
+\hfill (9 résultats)
+
+\item Quels sont les lignes de transport en commun (c-à-d les routes) qui ont un arrêt dans la zone de la "GARE DE BAGNEUX" ? Pour chaque ligne, renvoyer le nom long de la ligne. Les résultats doivent être triés.
+\hfill (5 résultats)
+
+\item Quels sont les arrêts accessibles en prenant un transport en commun dans la zone de la ``GARE DE BAGNEUX", sans changement ? Renvoyer à la fois le nom de l’arrêt et le nom long de la ligne de transport permettant d’y accéder. Les résultats doivent être triés par nom de ligne, puis par nom d’arrêt. Ne pas oublier que pour qu'un arrêt \verb|s2| soit accessible depuis un arrêt \verb|s1| par une ligne de transport en commun, \verb|s2| doit suivre \verb|s1| dans le trajet de cette ligne (numéro de séquence plus élevé). \hfill (152 résultats)
+
+
+\item Refaire la requête précédente, en sélectionnant cette fois ci uniquement les arrêts accessibles en train (exclure bus, métro, tram etc). Se rappeler que le type de transport en commun est décrit par l'attribut \verb|route_type| de la table \verb|routes|.
+\hfill (46 résultats)
+\end{enumerate}
+
+\end{document}
+
+
+\subsection{Requêtes simples}
+
+Donner des requêtes, d'abord en algèbre relationnelle (quand c'est possible) puis en SQL, pour:
+
+
+\begin{enumerate}
+\item le contenu de la table {\tt joueurs} trié par date de naissance;
+\item l'âge des joueurs;
+\item les (noms des) joueurs du XV de la rose;
+\item les matchs joués par le joueur ???;
+\item les joueurs ayant participé à la coupe du monde 1987.
+\end{enumerate}
+
+\subsection{Requêtes plus complexes}
+
+Afficher en SQL :
+
+\begin{enumerate}
+\item Les joueurs ayant joué dans au moins deux équipes différents.
+\item Les équipes ayant gagnée au moins deux matchs.
+\item Les équipes n'ayant aucun joueurs anglais. Utilisez {\tt EXISTS}.
+\item Les équipes n'ayant aucun joueurs anglais. Utilisez {\tt IN}.
+\item Les joueurs n'ayant jamais joué dans une équipe qui a
+perdu tous ses matchs (Il y en a 5).
+\end{enumerate}
+
+\subsection{Suppression}
+
+Supprimer les lignes suivantes. Pour cela vérifiez qu'elles ne violent pas une contrainte (par exemple qu'elles contiennent des clefs référencées ailleurs).
+
+\begin{enumerate}
+\item L'équipe d'Australie,
+\item Les joueurs italiens,
+\item Les joueurs ayant joué en Italie.
+\end{enumerate}

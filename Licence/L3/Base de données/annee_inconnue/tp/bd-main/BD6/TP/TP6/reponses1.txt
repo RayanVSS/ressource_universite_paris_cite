@@ -1,0 +1,161 @@
+(a)
+Nom et année de la naissance des joueurs ayant participé à Roland Garros en 1994.
+     nom     | annaiss 
+-------------+---------
+ MARTINEZ    |    1972
+ NAVRATILOVA |    1957
+ GRAF        |    1969
+ HALARD      |    1970
+ LECONTE     |    1963
+ FORGET      |    1965
+ FLEURIAN    |    1965
+ SAMPRAS     |    1972
+(8 rows)
+
+(b)
+Nom et nationalité des joueurs ayant participé à la fois au tournoi de Roland Garros et à celui de Wimbledon, en 1992.
+     nom     | nationalite 
+-------------+-------------
+ NAVRATILOVA | Etats-Unis
+ GRAF        | Allemagne
+ EDBERG      | Suede
+ FORGET      | France
+ McENROE     | Etats-Unis
+ SAMPRAS     | Etats-Unis
+(6 rows)
+
+(c)
+Nom et nationalité des joueurs ayant  été sponsorisés par Peugeot et ayant gagné à Roland Garros au moins un match (avec un sponsor quelconque).
+   nom   | nationalite 
+---------+-------------
+ LECONTE | France
+ SAMPRAS | Etats-Unis
+(2 rows)
+
+(d)
+Numéros des joueurs qui ont toujours perdu à Wimbledon et toujours gagné à Roland Garros.
+ nuperdant 
+-----------
+        13
+(1 row)
+
+(e)
+Liste des vainqueurs de tournoi, mentionnant le nom du joueur avec le lieu et l’année du tournoi qu’il a gagné.
+   lieutournoi   | annee |   nom    
+-----------------+-------+----------
+ Flushing Meadow |  1989 | CONNORS
+ Wimbledon       |  1989 | WILANDER
+ Roland Garros   |  1990 | McENROE
+ Flushing Meadow |  1991 | CONNORS
+ Roland Garros   |  1992 | McENROE
+ Wimbledon       |  1992 | EDBERG
+ Wimbledon       |  1993 | SAMPRAS
+ Roland Garros   |  1994 | SAMPRAS
+(8 rows)
+
+(f)
+Nom des joueurs ayant participé à tous les tournois disputés en 1992.
+     nom     
+-------------
+ NAVRATILOVA
+ GRAF
+ EDBERG
+ FORGET
+ McENROE
+ SAMPRAS
+(6 rows)
+
+(g)
+Nombre de rencontres en total.
+ count 
+-------
+    37
+(1 row)
+
+(h)
+Liste des tournois et années avec le nombre de joueurs participants.
+   lieutournoi   | annee | count 
+-----------------+-------+-------
+ Roland Garros   |  1990 |     6
+ Roland Garros   |  1994 |     8
+ Wimbledon       |  1992 |     8
+ Roland Garros   |  1992 |    10
+ Flushing Meadow |  1991 |     2
+ Wimbledon       |  1993 |     8
+ Flushing Meadow |  1989 |     4
+ Wimbledon       |  1989 |     6
+(8 rows)
+
+(i)
+Numéros des joueurs ayant eu au moins deux sponsors. Donnez deux solutions (une avec count et une sans).
+ nujoueur 
+----------
+        2
+        3
+        5
+        7
+        8
+        9
+       11
+       12
+       13
+       14
+(10 rows)
+
+(j)
+Numéros des joueurs ayant eu exactement deux sponsors. Donnez deux solutions (une avec count et une sans).
+ nujoueur 
+----------
+        2
+        3
+        5
+        7
+       11
+       12
+       13
+       14
+(8 rows)
+
+(k)
+Les moyennes des primes gagnées par année.
+ annee | moyprimes 
+-------+-----------
+  1991 |   1400000
+  1989 |    765000
+  1992 |    572222
+  1990 |    650000
+  1993 |    675000
+  1994 |    850000
+(6 rows)
+
+(l)
+Valeur de la plus forte prime attribuée lors d’un tournoi en 1992, et noms des joueurs qui l’ont touchée.
+   nom   |  prime  
+---------+---------
+ McENROE | 1500000
+(1 row)
+
+(m)
+Somme gagnée en 1992 par chaque joueur, pour l’ensemble des tournois auxquels il a participé (présentation par ordre de gain décroissant).
+     nom     | somme_primes 
+-------------+--------------
+ EDBERG      |      2100000
+ McENROE     |      1900000
+ NAVRATILOVA |      1400000
+ GRAF        |      1400000
+ SAMPRAS     |       900000
+ FORGET      |       600000
+ LECONTE     |       500000
+ WILANDER    |       500000
+ PIERCE      |       300000
+ HALARD      |       300000
+ CONNORS     |       200000
+ LARSSON     |       200000
+(12 rows)
+
+(n)
+Noms des pays qui ont eu un vainqueur de tournoi chaque année.
+ nationalite 
+-------------
+ Etats-Unis
+(1 row)

@@ -1,0 +1,365 @@
+Programmation réseau – Webspace de JBY
+Webspace de JBY
+Rechercher :
+Accueil
+Enseignement
+Recherche
+Contact
+English
+Programmation réseau
+Informations générales
+Dans cette unité d’enseignement nous nous emploierons à passer en revue les principales constructions nécessaires à la communication entre applications à travers le réseau. Il ne s’agit pas d’un cours de réseau, mais d’un cours de programmation réseau, c’est-à-dire un cours orientée communication. Donc la couche réseau la plus importante ici est la couche application, et par conséquent le contenu des messages et l’ordonnancement de ceux-ci plus que les techniques d’acheminement de ces messages.
+Ce cours intitulé « programmation réseau » est à destination d’étudiants en Licence troisième année d’informatique de l’Université Paris Diderot. Le suivre suppose la maîtrise des langages Java et C (donc de la programmation objet).
+Sont fournis ici, différents supports pédagogiques :
+cours
+,
+vidéos
+,
+codes sources
+,
+travaux pratiques
+et
+examens
+.
+Une
+chaîne Youtube
+est associée à mes enseignements filmés dont celui-ci,
+programmation réseau
+, que vous pouvez consulter en vous reportant en bas de page
+Le cours
+Les supports en PDF
+00 –
+Informations
+, quelques informations générales sur le cours
+01 –
+Introduction
+, généralités sur le réseau et les outils Unix d’exploration
+02 –
+API Java TCP
+, les classes et méthodes Java utiles pour communiquer à travers des flux TCP sur le réseau
+03 –
+La concurrence en Java
+, l’exécution concurrente en Java, processus et threads, problèmes et solutions
+04 –
+API Java UDP
+, les classes et méthodes Java utiles pour communiquer en mode paquet sur le réseau.
+05 –
+Sérialisation
+, les techniques de sérialisation en Java, sérialisation interne et sérialisation externe, XML, etc.
+06 –
+API C TCP
+, l’interface de programmation réseau en C (adresses Internet, adresses de sockets, résolution de nom, socket, TCP)
+07 –
+API C UDP
+, les socket de type
+SOCK_DGRAM
+08 –
+Diffusion
+, la diffusion intégrale (broadcast) et la multidiffusion (multicast)
+09 –
+E/S non-bloquantes en Java
+aka
+java.nio.channels
+10 –
+E/S non-bloquantes en C
+aka
+select
+,
+poll
+11 – Codage en direct d’un
+serveur HTTP
+élémentaire
+12 –
+RMI, Activation
+et
+Sécurité
+13 –
+RPC/XDR
+Quelques supports annexes qui ont pu être projetés à l’occasion et pas toujours complets :
+la communication sécurisée
+SSL en Java
+les communications distribuées
+Pair
+à pair
+la normalisation du nommage
+URL Java
+les
+protocoles applicatifs
+, quelques protocoles très courants de la couche application (SMTP, HTTP)
+la
+communication hors bande
+(OOB)
+Des codes sources conçus en cours
+2014
+Une communiation élémentaire en TCP :
+Client TCP
+et
+Serveur TCP Multithreadé
+Un prototype très primitif de système de fichiers distribués
+Client SFD
+,
+Serveur SFD
+.
+2013
+Cours n°2
+Un exemple de base illustrant les
+Threads
+,
+Un
+Client/Serveur
+TCP.
+Cours n°3
+Deux
+exemples
+d’émission et réception de messages en UDP; l’émetteur en rafale associé au récepteur long/lent permet d’observer la perte de message UDP par débordement de la couche UDP du récepteur.
+Cours n°4
+Un
+exemple
+de transport d’objet sur une liaison TCP.
+Cours n°5
+Tout d’abord quelques
+conversions
+de chaînes et d’adresses
+Utilisation de
+gethostbyname()
+pour obtenir une résolution de nom
+Utilisation de
+getaddrinfo()
+pour des résolutions plus fines
+Un
+serveur TCP
+en langage C…
+Cours n°6
+Un
+client UDP en C
+et le
+serveur
+correspondant
+Un service ECHO en C:
+la partie cliente
+et
+la partie serveur
+Du broadcast en Java :
+envoyeur
+et
+récepteur
+et en C
+envoyeur
+et
+récepteur
+Du multicast en Java :
+envoyeur
+et
+récepteur
+et en C
+envoyeur
+et
+récepteur
+Travaux Pratiques
+2007 (archives mal classées/indexées)
+TP n°1
+,
+TP n°2
+,
+TP n°3
+,
+TP n°4
+,
+TP n°5
+,
+TP n°6
+,
+TP n°7
+,
+TP n°8
+,
+TP n°9
+,
+TP n°10
+du code (de l’époque)
+Controle.java
+,
+Allumettes.java
+,
+Synch.java
+,
+SmtpClient.java
+,
+Security.java
+,
+Portes.java
+,
+SNTP
+(Simple Network Time Protocol),
+TP n°10
+(SSL),
+unknown
+,
+TP n°2
+,
+UDP
+.
+2016
+TP n°1
+,
+TP n°2
+,
+TP n°3
+,
+TP n°4
+,
+TP n°5
+,
+TP n°6
+Projets
+2012
+: un système de diffusion de nouvelles
+2013
+: un arbre à palabres
+2014
+: un prototype de Skype
+Examens
+Mai 2012
+et la correction
+ServeurTransfertFichier.java
+,
+ClientTransfertFichier.java
+,
+Transfert.java
+Juin 2012
+Mai 2013
+Juin 2013
+Mai 2014
+Supports vidéos
+Subscribe to my channel
+«
+Prev
+1
+/
+2
+Next
+»
+Introduction du cours de programmation réseau
+Cours programmation socket  (réseau) n°1 – Introduction
+Cours programmation socket (réseau) n°2 – TCP en Java
+Cours programmation socket (réseau) n°3 – Thread, UDP, Java
+Cours programmation socket (réseau) n°4 – Sérialisation en Java
+Cours programmation socket (réseau) n°5 –  TCP en langage C
+Cours programmation socket (réseau) n°6 p.1 –  UDP en langage C
+Cours programmation socket (réseau) n°6 p.2 –  Broadcast et Multicast en Java et C)
+Cours programmation socket (réseau) n°7 –  E/S non-bloquantes en Java
+«
+Prev
+1
+/
+2
+Next
+»
+Copyright 2026 Webspace de JBY
+WordPress theme designed by
+Siteturner
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/accueil/enseignement/programmation-reseau/
+
+Liens de la page :
+Webspace de JBY : https://yunes.informatique.univ-paris-diderot.fr/
+ : https://yunes.informatique.univ-paris-diderot.fr/accueil/enseignement/programmation-reseau/#nav
+ : https://yunes.informatique.univ-paris-diderot.fr/accueil/enseignement/programmation-reseau/#hide
+Accueil : https://yunes.informatique.univ-paris-diderot.fr/
+Enseignement : https://yunes.informatique.univ-paris-diderot.fr/accueil/enseignement/
+Recherche : https://yunes.informatique.univ-paris-diderot.fr/accueil/recherche/
+Contact : https://yunes.informatique.univ-paris-diderot.fr/accueil/contact/
+English : https://yunes.informatique.univ-paris-diderot.fr/en/jbys-webspace/
+Programmation réseau : https://yunes.informatique.univ-paris-diderot.fr/accueil/enseignement/programmation-reseau/
+cours : https://yunes.informatique.univ-paris-diderot.fr/accueil/enseignement/programmation-reseau/#cours
+vidéos : https://yunes.informatique.univ-paris-diderot.fr/accueil/enseignement/programmation-reseau/#videos
+codes sources : https://yunes.informatique.univ-paris-diderot.fr/accueil/enseignement/programmation-reseau/#codes
+travaux pratiques : https://yunes.informatique.univ-paris-diderot.fr/accueil/enseignement/programmation-reseau/#tps
+examens : https://yunes.informatique.univ-paris-diderot.fr/accueil/enseignement/programmation-reseau/#examens
+chaîne Youtube : https://www.youtube.com/user/DjiBeeTheLord
+programmation réseau : https://yunes.informatique.univ-paris-diderot.fr/accueil/enseignement/programmation-reseau/#videos
+Informations : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/000-Informations.pdf
+Introduction : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/010-Introduction.pdf
+API Java TCP : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/020-API-Java-TCP.pdf
+La concurrence en Java : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/030-Java-Threads.pdf
+API Java UDP : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/040-API-Java-UDP.pdf
+Sérialisation : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/045-Serialisation.pdf
+API C TCP : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/047-API-C.pdf
+API C UDP : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/048-API-C-UDP.pdf
+Diffusion : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/050-API-Multicast.pdf
+E/S non-bloquantes en Java : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/060-JavaNIO.pdf
+E/S non-bloquantes en C : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/065-C-NIO.pdf
+serveur HTTP : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/code/2013/cours9/httpd.java_.html
+RMI, Activation : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/070-RMI.pdf
+Sécurité : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/069-Security.pdf
+RPC/XDR : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/080-RPC-XDR.pdf
+SSL en Java : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/100-SSL.pdf
+Pair : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/PairAPair.pdf
+à pair : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/PairAPair.pdf
+URL Java : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/06-URL.pdf
+protocoles applicatifs : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/025-Protocoles-1.pdf
+communication hors bande : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/055-TCP-OOB.pdf
+Client TCP : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/code/2014/Client.java_.html
+Serveur TCP Multithreadé : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/code/2014/Serveur.java_.html
+Client SFD : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/code/2014/NFIS.java_.html
+Serveur SFD : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/code/2014/SNFIS.java_.html
+Threads : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/code/2013/cours2/Threads/
+Client/Serveur : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/code/2013/cours2/ClientServeur/
+exemples : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/code/2013/cours3/
+exemple : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/code/2013/cours4/
+conversions : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/code/2013/cours5/convert.c.html
+gethostbyname() : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/code/2013/cours5/hbn.c.html
+getaddrinfo() : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/code/2013/cours5/gai.c.html
+serveur TCP : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/code/2013/cours5/serveur.c.html
+client UDP en C : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/code/2013/cours6/client.c.html
+serveur : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/code/2013/cours6/server.c.html
+la partie cliente : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/code/2013/cours6/clientechoudp.c.html
+la partie serveur : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/code/2013/cours6/serveurechoudp.c.html
+envoyeur : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/code/2013/cours6/bcast/Sender.java.html
+récepteur : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/code/2013/cours6/bcast/Receiver.java.html
+envoyeur : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/code/2013/cours6/bcast/sender.c.html
+récepteur : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/code/2013/cours6/bcast/receiver.c.html
+envoyeur : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/code/2013/cours6/mcast/Sender.java.html
+récepteur : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/code/2013/cours6/mcast/Receiver.java.html
+envoyeur : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/code/2013/cours6/mcast/sender.c.html
+récepteur : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/code/2013/cours6/mcast/receiver.c.html
+TP n°1 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/2007/td1.pdf
+TP n°2 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/2007/td2.pdf
+TP n°3 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/2007/td3.pdf
+TP n°4 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/2007/td4.pdf
+TP n°5 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/2007/td5.pdf
+TP n°6 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/2007/td6.pdf
+TP n°7 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/2007/td7.pdf
+TP n°8 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/2007/td8.pdf
+TP n°9 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/2007/td9.pdf
+TP n°10 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/2007/td10.pdf
+Controle.java : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/code/2007/Controle.java
+Allumettes.java : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/code/2007/Allumettes.java
+Synch.java : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/code/2007/Synch.java
+SmtpClient.java : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/code/2007/SmtpClient.java
+Security.java : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/code/2007/Security.java
+Portes.java : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/code/2007/Portes.java
+SNTP : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/code/2007/SNTP.tar.gz
+TP n°10 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/code/2007/td10.tar.gz
+unknown : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/code/2007/unknown.zip
+TP n°2 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/code/2007/tp2.zip
+UDP : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/code/2007/UDP.zip
+TP n°1 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/2016/tp1.pdf
+TP n°2 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/2016/tp2.pdf
+TP n°3 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/2016/tp3.pdf
+TP n°4 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/2016/tp4.pdf
+TP n°5 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/2016/tp5.pdf
+TP n°6 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/2016/tp6.pdf
+2012 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/2012/Projet2012.pdf
+2013 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/2013/Projet2013.pdf
+2014 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/2014/Projet2014.pdf
+Mai 2012 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/2012/Examen2012.pdf
+ServeurTransfertFichier.java : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/2012/ServeurTransfertFichier.java_.html
+ClientTransfertFichier.java : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/2012/ClientTransfertFichier.java_.html
+Transfert.java : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/2012/Transfert.java_.html
+Juin 2012 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/2012/Examen2012-2.pdf
+Mai 2013 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/2013/Examen2013.pdf
+Juin 2013 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/2013/Examen2013-2.pdf
+Mai 2014 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/2014/Examen2014.pdf
+Subscribe to my channel : https://www.youtube.com/user/DjiBeeTheLord?sub_confirmation=1
+Siteturner : http://siteturner.com

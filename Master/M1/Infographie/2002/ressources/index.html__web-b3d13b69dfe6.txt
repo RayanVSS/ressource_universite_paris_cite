@@ -1,0 +1,43 @@
+zbuffer
+Informatique Graphique
+Faces cachées
+Le Z-Buffer
+Soit deux triangles
+et
+de couleur rouge (
+) et vert
+	(
+).
+est formé des point
+,
+et
+.
+est formé des points
+,
+et
+.
+	Soit
+l'écran (
+) inclus dans le plan
+	d'équation
+et limité
+	par les plans
+,
+,
+et
+.
+Calculer l'image par l'algorithme du Z-Buffer de la projection
+	de centre
+sur l'écran des deux triangles. Avec
+,
+,
+,
+,
+, et
+. L'infini est de couleur noir.
+Jean-Baptiste Yunes
+2002-01-21
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/raw/infographie.old/zbuffer/index.html
+
+Liens de la page :

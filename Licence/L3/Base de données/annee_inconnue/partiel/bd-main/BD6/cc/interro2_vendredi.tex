@@ -1,0 +1,271 @@
+\documentclass[11pt,a4paper,french]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{tikz,fp}
+\usepackage{amssymb,amsmath,amscd,pdfsync}
+\usepackage{a4wide,graphicx,alltt,moreverb}
+\usepackage[a4paper,margin=18mm]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\usepackage{color}
+\usepackage{listings}
+
+
+
+
+
+
+% Utilis\'e par le pretty print de highlight.
+\newcommand{\hlstd}[1]{\textcolor[rgb]{0,0,0}{#1}}
+\newcommand{\hlnum}[1]{\textcolor[rgb]{0.16,0.16,1}{#1}}
+\newcommand{\hlesc}[1]{\textcolor[rgb]{1,0,1}{#1}}
+\newcommand{\hlstr}[1]{\textcolor[rgb]{1,0,0}{#1}}
+\newcommand{\hldstr}[1]{\textcolor[rgb]{0.51,0.51,0}{#1}}
+\newcommand{\hlslc}[1]{\textcolor[rgb]{0.51,0.51,0.51}{\it{#1}}}
+\newcommand{\hlcom}[1]{\textcolor[rgb]{0.51,0.51,0.51}{\it{#1}}}
+\newcommand{\hldir}[1]{\textcolor[rgb]{0,0.51,0}{#1}}
+\newcommand{\hlsym}[1]{\textcolor[rgb]{0,0,0}{#1}}
+\newcommand{\hlline}[1]{\textcolor[rgb]{0.33,0.33,0.33}{#1}}
+\newcommand{\hlkwa}[1]{\textcolor[rgb]{0,0,0}{\bf{#1}}}
+\newcommand{\hlkwb}[1]{\textcolor[rgb]{0.51,0,0}{#1}}
+\newcommand{\hlkwc}[1]{\textcolor[rgb]{0,0,0}{\bf{#1}}}
+\newcommand{\hlkwd}[1]{\textcolor[rgb]{0,0,0.51}{#1}}
+\definecolor{bgcolor}{rgb}{1,1,1}
+
+
+\definecolor{mygreen}{rgb}{0,0.6,0}
+\definecolor{mygray}{rgb}{0.5,0.5,0.5}
+\definecolor{mymauve}{rgb}{0.58,0,0.82}
+
+\lstset{ %
+  language = sql,
+  backgroundcolor=\color{white},   % choose the background color; you must add \usepackage{color} or \usepackage{xcolor}
+  basicstyle=\footnotesize,        % the size of the fonts that are used for the code
+  breakatwhitespace=false,         % sets if automatic breaks should only happen at whitespace
+  breaklines=true,                 % sets automatic line breaking
+  captionpos=b,                    % sets the caption-position to bottom
+  commentstyle=\color{mygreen},    % comment style, put "white" for hiding inline comments
+  deletekeywords={...},            % if you want to delete keywords from the given language
+  escapeinside={\%*}{*)},          % if you want to add LaTeX within your code
+  extendedchars=true,              % lets you use non-ASCII characters; for 8-bits encodings only, does not work with UTF-8
+ frame=single,                    % adds a frame around the code
+  keepspaces=true,                 % keeps spaces in text, useful for keeping indentation of code (possibly needs columns=flexible)
+  keywordstyle=\color{blue},       % keyword style
+  language=sql,                 % the language of the code
+  morekeywords={*,...},            % if you want to add more keywords to the set
+  numbers=left,                    % where to put the line-numbers; possible values are (none, left, right)
+  numbersep=2pt,                   % how far the line-numbers are from the code
+  numberstyle=\tiny\color{mygray}, % the style that is used for the line-numbers
+  rulecolor=\color{black},         % if not set, the frame-color may be changed on line-breaks within not-black text (e.g. comments (green here))
+  showspaces=false,                % show spaces everywhere adding particular underscores; it overrides 'showstringspaces'
+  showstringspaces=false,          % underline spaces within strings only
+  showtabs=false,                  % show tabs within strings adding particular underscores
+  stepnumber=0,                    % the step between two line-numbers. If it's 1, each line will be numbered
+  stringstyle=\color{mymauve},     % string literal style
+  tabsize=2,                       % sets default tabsize to 2 spaces
+  title={\color{mygreen}\it \lstname},                   % show the filename of files included with \lstinputlisting; also try caption instead of title
+ %  morecomment=[is]{"""}{"""}  %  hide the comments 
+}
+
+\newcommand\N{\mathbb{N}}
+
+\parindent=0mm
+
+\newtheorem{exi}{Exercice}
+\newenvironment{exo}{\begin{exi}\em}{\end{exi}}
+
+\parindent=0pt
+
+\begin{document}
+%\vspace*{-1cm}
+\hrule
+\medbreak
+\centerline{\textsf{B{\small ases de} D{\small onnées BDD} }}
+\medbreak
+\hrule
+\medbreak
+\centerline{\textsf{Interro 2 (groupe 5A vendredi 8h30)}}
+\medbreak
+\hrule
+
+\begin{tikzpicture}[scale=.9,overlay,shift={(-7mm,-15mm)}] 
+\fill[white](0,0.75) rectangle (1.75,4.25);
+\node[black,rotate=90] at (-0.05,2.78) {\sf\tiny universite};
+\node[black,rotate=90] at (.4,1.585) {\textsf{\textbf{\LARGE PAR{\color{red} I}S}}};
+\node[black,rotate=90] at (.77,2.1) {\textsf{\textbf{\LARGE $\cdot$}}};
+\node[black,rotate=90] at (1.1,3.145) {\textsf{\textbf{\LARGE D{\color{red} I}DEROT}}};
+\node[black,scale=.7] at (1.2,1.3) {\sf\tiny PARIS 7};
+\end{tikzpicture}
+
+
+\bigskip
+\bigskip
+\bigskip
+
+
+\begin{minipage}{.2\textwidth}
+NOM: \dotfill 
+\end{minipage}
+\begin{minipage}{.28\textwidth}
+\quad PRENOM: \dotfill
+\end{minipage}
+\begin{minipage}{.23\textwidth}
+\end{minipage}
+\begin{minipage}{.25\textwidth}
+\quad\quad  n$^o$ ETU: \dotfill
+\end{minipage}
+\bigskip\bigskip\bigskip
+
+
+La base de données utilisée contient 2 tables, \texttt{city} et \texttt{country}.
+
+\begin{verbatim}
+country                                    city 
++--------------------+---------------+     +-----------------+--------------+
+| Column             | Type          |     | Column          | Type         |
+|--------------------+---------------|     |-----------------+--------------|
+| countrycode        | character(3)  |     | id              | integer      |
+| name_country       | text          |     | name_city       | text         |
+| continent          | text          |     | countrycode     | character(3) |
+| region             | text          |     | district        | text         |
+| population_country | integer       |     | population_city | integer      |
+| lifeexpectancy     | real          |     +-----------------+--------------+
+| capital            | integer       |
+| governmentform     | text          |
+| gnp                | integer       |
+| surface            | integer       |
++--------------------+---------------+
+
+
+\end{verbatim}
+La base de données satisfait également les contraintes de clefs étrangères suivantes :
+\begin{itemize}
+\item city.countrycode $\subseteq$ country.countrycode,
+\item country.capital $\subseteq$ city.id.
+\end{itemize}
+
+\bigskip
+
+\begin{enumerate}
+
+
+\item Écrire en SQL une requête dont le résultat contient pour chaque pays la ville la plus peuplée de ce pays, par ordre alphabétique sur \verb|countrycode| (tableau résultat : \verb|name_city|, \verb|population_city| ).
+\begin{verbatim}
+SELECT C1.name_city, C1.population_city
+FROM City C1
+WHERE C1.population_city >= ALL
+   (SELECT C2.population_city
+   FROM City C2
+   WHERE C1.countrycode=C2.countrycode)
+ORDER BY C1.countrycode;
+\end{verbatim}
+
+ou 
+
+
+\begin{verbatim}
+SELECT C1.name_city, C1.population_city
+FROM City C1
+WHERE C1.population_city =
+   (SELECT max(C2.population_city)
+   FROM City C2
+   WHERE C1.countrycode=C2.countrycode)
+ORDER BY C1.countrycode;
+\end{verbatim}
+
+ou 
+
+\begin{verbatim}
+SELECT C1.name_city, C1.population_city
+FROM City C1
+WHERE NOT EXISTS
+   (SELECT *
+   FROM City C2
+   WHERE C1.countrycode=C2.countrycode
+   AND C1.population_city < C2.population_city)
+ORDER BY C1.countrycode
+\end{verbatim}
+
+
+\bigskip
+
+\item Écrire en SQL une requête dont le résultat contient le nom des pays dont la surface (qu'on suppose par exemple donnée en nombre de kilomètres carrés) est strictement supérieure à la moitié du nombre d'habitants (tableau résultat : \verb|name_country|)
+
+
+\begin{verbatim}
+SELECT name_country
+FROM Country
+WHERE surface > 0,5 * population_country ; 
+\end{verbatim}
+
+\bigskip
+
+\item Écrire en SQL une requête dont le résultat contient pour chaque continent, la région dont la superficie est la plus grande (tableau résultat : \verb|continent|, \verb|region|, \verb|total_surface|).
+
+\begin{verbatim}
+WITH size_region as (SELECT region, sum(surface) as total_surface
+                     FROM country
+                     GROUP BY region)
+SELECT continent, region, total_surface
+FROM  (country NATURAL JOIN size_region) as J
+WHERE J.total_surface =
+                     (Select max(S.total_surface)
+                     FROM size_region S
+                     WHERE S.continent=J.continent);
+\end{verbatim}
+
+ou
+
+\begin{verbatim}
+SELECT C1.continent, C1.region, sum(C1.surface) as total_surface
+FROM country C1
+GROUP BY C1.continent, C1.region
+HAVING sum(C1.surface) >= ALL
+                      (Select sum(C2.surface)
+                      FROM Country C2
+                      WHERE C1.continent=C2.continent
+                      GROUP BY C2.region);
+\end{verbatim}
+
+
+
+\bigskip
+
+\item Écrire en SQL une requête dont le résultat contient les régions dans lesquelles tous les pays ont la même espérance de vie. Donnez deux versions : une utilisant l'agrégation et l'autre pas.
+
+
+\end{enumerate}
+\begin{verbatim}
+SELECT C1.region 
+FROM Country C1
+WHERE NOT EXISTS (SELECT *
+                 FROM COUNTRY C2
+                 WHERE C1.region=C2.region
+                 AND C1.lifeexpectancy<>C2.lifeexpectancy);
+\end{verbatim}
+
+ou 
+
+\begin{verbatim}
+SELECT C1.region 
+FROM Country C1
+WHERE C1.lifeexpectancy = ALL (SELECT C2.lifeexpectancy
+                 FROM COUNTRY C2
+                 WHERE C1.region=C2.region);
+\end{verbatim}
+
+
+ou (en utilisant l'agrégation)
+
+\begin{verbatim}
+SELECT region 
+FROM Country
+GROUP BY region
+HAVING COUNT(DISTINCT lifeexpectancy)=1;
+\end{verbatim}
+\end{document}
+
+
+
+
+\item Écrire en SQL une requête dont le résultat contient le nom des pays appartenant à une région dont le nom contient le nom du continent, par exemple les pays de la région 'South Asia' dont le nom continent le nom du continent 'Asia' (tableau résultat : \verb|name_country|).

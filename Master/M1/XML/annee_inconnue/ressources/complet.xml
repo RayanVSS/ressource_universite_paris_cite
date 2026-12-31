@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!DOCTYPE gedcom SYSTEM "gedcom.dtd">
+<gedcom>
+  <head>
+    Une liste fictive de données généalogiques (sans cohérence de dates).
+  </head>
+  <indi id="I7">
+    <first-name>Arnaud</first-name>
+    <last-name>Turing</last-name>
+    <sex>M</sex>
+    <birt>
+      <date>1894-10-01</date>
+    </birt>
+    <famc idref="F2"/>
+    <fams idref="F4"/>
+  </indi>
+  <fam id="F1">
+    <husb idref="I1"/>
+    <wife idref="I2"/>
+    <chil idref="I3"/>
+    <chil idref="I4"/>
+    <marr>
+      <date>1987-04-21</date>
+      <plac>United States</plac>
+    </marr>
+  </fam>
+  <fam id="F2">
+    <husb idref="I3"/>
+    <wife idref="I5"/>
+    <chil idref="I7"/>
+    <chil idref="I9"/>
+    <marr>
+      <date>1997-11-15</date>
+      <plac>France</plac>
+    </marr>
+  </fam>
+  <fam id="F4">
+    <husb idref="I7"/>
+    <wife idref="I8"/>
+    <chil idref="I14"/>
+    <chil idref="I15"/>
+    <chil idref="I9"/>
+  </fam>
+  <indi id="I1">
+    <first-name>Jérôme</first-name>
+    <last-name>Turing</last-name>
+    <sex>M</sex>
+    <fams idref="F1"/>
+  </indi>
+  <indi id="I2">
+    <first-name>Estelle</first-name>
+    <last-name>Knuth</last-name>
+    <sex>F</sex>
+    <fams idref="F1"/>
+  </indi>
+  <indi id="I3">
+    <last-name>Turing</last-name>
+    <first-name>Patricia</first-name>
+    <sex>M</sex>
+    <famc idref="F1"/>
+    <fams idref="F2"/>
+  </indi>
+  <indi id="I5">
+    <first-name>Caroline</first-name>
+    <last-name>Rabin</last-name>
+    <sex>F</sex>
+    <fams idref="F2"/>
+  </indi>
+  <indi id="I4">
+    <last-name>Turing</last-name>
+    <first-name>Julie</first-name>
+    <sex>F</sex>
+    <birt>
+      <date>1794-09-01</date>
+      <plac>Paris, France</plac>
+    </birt>
+    <deat>
+      <date>1847-10-01</date>
+    </deat>
+    <fams idref="F3"/>
+    <famc idref="F1"/>
+  </indi>
+  <indi id="I6">
+    <last-name>Büchi</last-name>
+    <sex>M</sex>
+    <fams idref="F3"/>
+  </indi>
+  <indi id="I8">
+    <last-name>Church</last-name>
+    <first-name>Laurence</first-name>
+    <sex>F</sex>
+    <birt>
+      <date>2001-11-27</date>
+      <plac>London, England</plac>
+    </birt>
+    <fams idref="F4"/>
+  </indi>
+  <indi id="I9">
+    <first-name>Manuel</first-name>
+    <last-name>Turing</last-name>
+    <sex>M</sex>
+    <birt>
+      <plac>Paris, France</plac>
+    </birt>
+    <famc idref="F2"/>
+    <fams idref="F5"/>
+    <fams idref="F6"/>
+    <famc idref="F4"/>
+  </indi>
+  <fam id="F3">
+    <husb idref="I6"/>
+    <wife idref="I4"/>
+    <chil idref="I17"/>
+    <chil idref="I11"/>
+    <chil idref="I12"/>
+    <chil idref="I13"/>
+    <marr>
+      <date>2001-12-25</date>
+      <plac>Italie</plac>
+    </marr>
+  </fam>
+  <indi id="I10">
+    <first-name>Nicole</first-name>
+    <last-name>von Neumann</last-name>
+    <sex>F</sex>
+    <fams idref="F5"/>
+  </indi>
+  <indi id="I11">
+    <first-name>Dylan</first-name>
+    <last-name>Büchi</last-name>
+    <sex>M</sex>
+    <famc idref="F6"/>
+    <famc idref="F3"/>
+  </indi>
+  <indi id="I12">
+    <sex>F</sex>
+    <famc idref="F3"/>
+    <famc idref="F6"/>
+  </indi>
+  <indi id="I13">
+    <first-name>Martine</first-name>
+    <last-name>Büchi</last-name>
+    <sex>F</sex>
+    <deat>
+      <date>1886-12-02</date>
+      <plac>Torino, Italy</plac>
+    </deat>
+    <famc idref="F6"/>
+    <famc idref="F3"/>
+  </indi>
+  <indi id="I17">
+    <first-name>Sylvain</first-name>
+    <last-name>Büchi</last-name>
+    <famc idref="F3"/>
+  </indi>
+  <indi id="I14">
+    <first-name>Francoise</first-name>
+    <last-name>Turing</last-name>
+    <sex>F</sex>
+    <famc idref="F4"/>
+    <famc idref="F6"/>
+  </indi>
+  <indi id="I15">
+    <first-name>David</first-name>
+    <last-name>Turing</last-name>
+    <sex>M</sex>
+    <famc idref="F6"/>
+    <famc idref="F4"/>
+  </indi>
+  <indi id="I16">
+    <first-name>Alain</first-name>
+    <last-name>Turing</last-name>
+    <sex>M</sex>
+    <famc idref="F5"/>
+    <famc idref="F6"/>
+    <fams idref="F6"/>
+  </indi>
+  <fam id="F5">
+    <husb idref="I9"/>
+    <wife idref="I10"/>
+    <chil idref="I16"/>
+  </fam>
+  <fam id="F6">
+    <husb idref="I16"/>
+    <wife idref="I9"/>
+    <chil idref="I15"/>
+    <chil idref="I17"/>
+    <chil idref="I12"/>
+    <chil idref="I13"/>
+    <chil idref="I11"/>
+    <chil idref="I14"/>
+    <chil idref="I16"/>
+  </fam>  
+  <trlr>
+    Mis à jour le 19-01-2023 &test;
+  </trlr>
+</gedcom>

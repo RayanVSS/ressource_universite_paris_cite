@@ -1,0 +1,1 @@
+Note : La partie programmation s’appuyait sur des éléments qui avaient été abordés en TP et qui ne l'ont pas été ou peu en 2013/2014 (API Twitter et jQuery).

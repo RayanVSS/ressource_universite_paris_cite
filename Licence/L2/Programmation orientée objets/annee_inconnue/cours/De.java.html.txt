@@ -1,0 +1,56 @@
+Dé.java
+import
+java
+.
+util
+.
+Random
+;
+/**
+* Une implémentation concrète d'un dé. Une autre possibilité aurait
+* été d'aller au plus simple (par exemple pour tester) :
+public class Dé {
+public int jet() {
+return 1;
+}
+}
+*/
+public
+class
+D
+é
+{
+private
+Random
+générateur
+;
+public
+Dé
+()
+{
+générateur
+=
+new
+Random
+();
+}
+public
+int
+jet
+()
+{
+return
+générateur
+.
+nextInt
+(
+6
+)+
+1
+;
+}
+}
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/POOIG/c1/De.java.html
+
+Liens de la page :

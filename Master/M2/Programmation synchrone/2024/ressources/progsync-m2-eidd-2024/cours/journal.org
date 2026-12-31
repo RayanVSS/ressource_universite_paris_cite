@@ -1,0 +1,42 @@
+#+TITLE: Programmation synchrone 2024/2025 -- Journal du cours
+#+AUTHOR: Adrien Guatto
+#+EMAIL: guatto@irif.org
+#+LANGUAGE: fr
+#+OPTIONS: ^:nil p:nil
+#+LATEX_CLASS: article
+#+LATEX_CLASS_OPTIONS: [a4paper,11pt]
+#+LATEX_HEADER: \usepackage{a4wide}
+#+LATEX_HEADER: \usepackage{microtype}
+#+LATEX_HEADER: \hypersetup{hidelinks}
+#+LATEX_HEADER: \usepackage[french]{babel}
+# (org-latex-export-to-pdf)
+
+* Cours 1 <2024-10-01>
+  On lit le syllabus ainsi que le début des notes.
+
+  Le manuel d'Heptagon peut être trouvé sur le dépôt git du projet. On peut
+  cliquer sur le bouton /download/ pour télécharger une copie PDF.
+
+  https://gitlab.inria.fr/synchrone/heptagon/-/blob/ec26be27b91f3e601b98b8b7e15e8d56d4b9afc7/manual/heptagon-manual.pdf
+* Cours 2 <2024-10-08>
+  On lit les notes jusqu'à la réinitialisation, exclue.
+* Cours 3 <2024-10-15>
+  On traite de la réinitialisation et des horloges.
+* Cours 4 <2024-10-22>
+  On traite des automates.
+* Cours 5 <2024-10-29>
+  On traite des structures de contrôle et des constructions qui manipulent les
+  tableaux, itérateurs exclus.
+* Cours 6 <2024-11-05>
+  On traite des itérateurs, ainsi que de l'exemple de synthèse audio temps-réel.
+* Cours 7 <2024-11-12>
+  On traite de l'exemple de synthèse sonore.
+* Cours 8 <2024-11-19>
+  On traite de l'exemple du pendule inversé.
+
+  On commence l'explication du fonctionnement de la compilation des langages
+  synchrones avec l'ordonanncement des équations.
+* Cours 9 <2024-11-26>
+  On couvre la compilation des appels de noeuds, le rôle des horloges, la
+  réduction des automates à des ~switch~ et de ceux-ci aux opérateurs de fusion
+  et sélection.

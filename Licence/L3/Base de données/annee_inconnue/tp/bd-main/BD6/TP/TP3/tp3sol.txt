@@ -1,0 +1,22 @@
+
+On peut se faire afficher les infos sur les colonnes d'une table par
+show columns from participation;
+
+Reponses:
+1.1. Cle primaire: jid (à ajouter)
+1.2. Il faut ajouter une table qu'on appelle joueurEquipes
+1.4.
+Le script d'import de données insère des tuples pour la table tournois en donnant explicitement la clé primaire, l'auto-incrément ne bouge pas et on ne peut plus insérer sans donner la valeur du serial (la dernière valeur d'auto-incrément est déjà prise).
+
+Il est possible de remettre le compteur à une bonne valeur.
+
+=> postgres=# ALTER SEQUENCE tournois_tid_seq RESTART WITH 9;
+ALTER SEQUENCE
+
+Après cela, il est à nouveau possible de faire des insertions qui génèrent les clés sans erreur, comme par exemple
+
+=> INSERT INTO tournois (nom,annee,pays) VALUES ('Coupe du Monde',1970,'Neverland');
+INSERT 0 1
+
+Il est toujours préférable de laisser postgres générer les sériels comme c'est le cas pour la table matchs par exemple.
+

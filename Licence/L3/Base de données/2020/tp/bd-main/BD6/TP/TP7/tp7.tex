@@ -1,0 +1,299 @@
+
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[francais]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{enumerate}
+\usepackage{ifthen}
+
+% \usepackage{amsmath}
+% \usepackage{url}
+% \usepackage{graphicx,hyperref}
+% \usepackage{enumerate}
+
+% \usepackage{tikz}
+% \usetikzlibrary{arrows}
+
+\begin{document}
+\begin{center}
+{\huge Bases de Données - TP 7}
+\medskip
+
+{\Large Licence 3 d'Informatique 2020-2021}
+\medskip
+
+
+\end{center}
+
+\medskip
+
+\hrule
+\medskip
+\begin{center}
+{\bf\Large  Requêtes en SQL}
+\end{center}
+\medskip
+\hrule
+
+\medskip
+
+\subsection*{Le tour de France}
+
+%\providecommand{\solutions}{true}
+\providecommand{\solutions}{false}
+\ifthenelse{\equal{\solutions}{true}}{
+\newenvironment{correction}{\par \textbf{Solution.}~~}{}
+\newcommand{\answer}[1]{\small \textbf{Solution:} {\tt #1}}
+}{
+\newcommand{\answer}[1]{}
+}
+
+
+\parindent=0pt
+\pagestyle{empty}
+\newcommand{\exercice}[1]{\bigskip{\bf \hspace{-0.9em}$\diamond$ Exercice #1}\\}
+
+\addtolength{\textwidth}{20pt}
+\addtolength{\textheight}{40pt}
+\addtolength{\topmargin}{-20pt}
+\addtolength{\oddsidemargin}{-10pt}
+\addtolength{\evensidemargin}{-10pt}
+
+Soit le schéma relationnel suivant 
+(Ici les attributs soulignés sont les clefs primaires et ceux
+avec étoile sont les clefs étrangères):
+
+
+equipestour(\underline{codeEquipe},nomEquipe,
+                        directeurSportif)
+
+coureurs(\underline{numeroCoureur}, nomCoureur,codeEquipe*,codePays*, dateNaiss)
+
+pays(\underline{codePays},nomPays)
+
+etapes(\underline{numeroEtape},dateEtape,villeDepart,villeArrive,nbKm)
+
+temps(\underline{numeroCoureur*, numeroEtape*},tempsRealise)
+
+\paragraph{}Utiliser le fichier \verb+TP7.1.sql+ pour charger la base.
+Donnez les requêtes SQL correspondant aux expressions suivantes :
+
+\begin{enumerate}
+%\item Il existe deux types d'\'etapes~: les contre-la-montre o\`u les
+%coureurs sont seuls et qui font moins de 60 km et les \'etapes en ligne
+%o\`u tous les coureurs partent en m\^eme temps et qui font plus de 100 km.
+%Quelles sont les \'etapes en ligne~?
+
+%\answer{
+%SELECT * FROM ETAPES WHERE NbKms >= 100;
+%}
+
+%\item Quelles sont les \'etapes de contre-la-montre~?
+
+%\answer{
+%SELECT * FROM ETAPES WHERE NbKms <= 60;
+%}
+
+\item Quelles sont les coureurs sans pays~?
+
+\answer{
+SELECT * FROM COUREURS WHERE codePays IS NULL;
+}
+
+\item Affichez avec une requête le nombre de coureurs et le nombre de coureurs qui ont un pays.
+
+\answer{
+SELECT COUNT(*), COUNT(codepays) FROM COUREURS;
+}
+
+\item Quels sont, pour chaque \'etape, les coureurs (num\'eros et nom) ayant
+particip\'e \`a l'\'etape. Le résultat trié par étape.
+
+%\answer{
+%select NumeroCoureur, NumeroEtape from ETAPES;
+%}
+
+\answer{
+COUNT
+}
+\item Le nombre total de coureurs.
+
+\answer{
+AVG et SUM
+}
+\item Le temps moyen et le nombre total de kilomètres parcourus par le coureur numéro 31 sur l'ensemble du tour.
+
+\answer{
+MAX 
+}
+\item L'étape comportant le plus grand nombre de kilomètres.
+
+\answer{
+MIN
+}
+\item Le nom des coureurs (il peut y avoir plusieurs) ayant réalisé le meilleur temps pour l'étape numéro 2.
+
+\answer{
+AVG
+}
+\item La vitesse moyenne (mesurée en km/h) de chaque coureur (donner le nom)
+  pour la dernière étape. L'affichage de vitesse limitée à quatre chiffres dans la partie fractionnelle (par exemple comme dans DECIMAL(7,4)). 
+  Le résultat trié dans l'ordre croissant de vitesse. 
+
+
+
+
+\item L'âge moyen de coureurs.
+
+\item Le nombre de coureurs dont l'âge est supérieur à l'âge moyen.    
+
+\item Le nombre de coureurs par équipe (avec l'affichage du code d'équipe).
+
+\item Même chose que dans la question précédente mais avec l'affichage de code et de nom d'équipe.
+  
+\item Le meilleur temps réalisé par équipe pour l'étape numéro 2.
+
+\item  Le meilleur temps réalisé par équipe pour l'étape la plus courte.
+  
+\item Le meilleur temps réalisé par équipe par étape trié par le numéro d'étape.
+  
+\item Pour chaque étape l'écart de temps entre le pire et le meilleur coureur.
+  Le résultat trié par le numéro d'étape.
+
+\item Les équipes ayant au moins 2 coureurs et leur nombre de coureurs.
+\item Donner la liste des coureurs (num\'eros et noms) ayant particip\'e \`a toutes les
+\'etapes. 
+
+\answer{
+ select NumeroCoureur from temps
+group by numeroCoureurs 
+having count(*) = (select count(*) from etapes);
+}
+
+\item La vitesse moyenne sur l'ensemble du tour par coureur, pour chaque coureur ayant participé à au moins 3 étapes.
+
+\item Donner le temps total réalisé pour chaque coureur n'ayant pas abandonné.
+  Créer une vue pour cette requête.
+  
+\item Donner le numéro du maillot jaune à la fin du Tour. Utiliser la vue créée précédemment.
+
+
+\item Refaire la requête précédente sans
+  utilisation de vue.
+  
+  
+\item Donner le temps total réalisé après chaque étape pour chaque coureur.
+%  Créer une vue pour cette requête.
+  
+\item %Donner le numéro du maillot jaune à la fin de chaque étape.
+  Pour chaque étape $i$ afficher le nom et le numéro du coureur qui porte le maillot jaune à la fin de l'étape, et son temps cumulatif sur 
+tous les étapes jusqu'à l'étape $i$. Le résultat trié par le numéro d'étape.
+(Indication: réutiliser la requête précédente.)
+
+\item Donnez la liste des coureurs (noms et numéros) ayant gagn\'e au
+moins une \'etape.
+% \answer{
+% A = SELECT MIN(TempsRealise) AS TPS,NumeroEtape FROM TEMPS
+%  GROUP BY NumeroEtape;
+% B = SELECT DISTINCT NumeroCoureur from A,TEMPS 
+% WHERE (A.NumeroEtape = TEMPS.NumeroEtape) AND (A.TPS = TEMPS.TempsRealise);
+% }
+
+\item Pour chaque \'equipe dont au moins un des coureurs a termin\'e le
+Tour de France, donner le numéro du coureur le mieux class\'e.
+
+% \answer{
+% select cequipe, numeroCoureurs 
+% from coureurs c
+% where numerocoureurs in ( select NumeroCoureur from 
+%                           group by numeroCoureurs 
+%                                 having count(*) = (select count(*) from etapes))
+%                                and numerocoureurs in (select NumeroCoureur 
+%                                from temps, coureurs
+%                                where temps.numerocoureurs = coureurs.numerocoureurs
+% 			       and coureurs.cequipe = c.cequipe
+%                                     group by numeroCoureurs 
+%                                     having count(*) = (select count(*) from etapes)
+% 			             and sum(tempsRealis) <= all (select  sum(tempsRealis)
+%                                      from temps, coureurs
+% 				     where temps.numerocoureurs = coureurs.numerocoureurs
+%                                      and coureurs.cequipe = c.cequipe
+%                                      group by numeroCoureurs 
+% 			             having count(*) = (select count(*) from etapes) ));
+% }
+
+
+
+\item Quelles \'equipes ont au moins 2 coureurs ayant participé à la dernière étape~?
+
+\item Quels sont les Fran\c{c}ais ayant termin\'e le Tour de France~?
+
+\end{enumerate}
+
+\newpage
+
+\subsection*{Fashion Victims}
+
+Soit le schéma relationnel suivant:
+\vspace{1ex}
+
+{\bf acheteur}(\underline{prenom, nom}, taille)
+
+{\bf modele}(\underline{ref}, createur, type, taille, stock, prix)
+
+{\bf desir}(\underline{prenom*, nom*, createur*, type*})
+
+
+\vspace{2ex}
+
+Utiliser le fichier \verb+TP7.2.sql+ pour charger la base.
+Exprimer les requêtes suivantes en SQL. 
+
+\begin{enumerate}[(a)]
+\item 
+  Quels sont les acheteurs (prénom, nom) dont au moins un désir peut être
+  satisfait ? (produits correspondant à leurs attentes et en stock)
+\item 
+  Quels sont les acheteurs dont tous les désirs ne peuvent être exaucés ? 
+  (Attention ! Il y a deux cas de non-satisfaction. Donnez d'abord deux requêtes séparées
+  pour ces deux cas, utiliser \verb+LEFT JOIN+ si possible)
+\item 
+  Quels sont les acheteurs (prénom, nom) dont aucun désir ne peut être satisfait ?
+\item 
+  Quels sont les créateurs que tous les acheteurs apprécient ? (sans utiliser COUNT)
+\item 
+  Le magasin décide de supprimer les références dont le créateur n'intéresse personne. 
+  Exécutez le DELETE correspondant.
+\item 
+  Quels sont les articles référencés qui n'ont aucune chance de se vendre ?
+\item 
+  Il y a une faute à Lagerfeld (et pas LaguerFeld), corrigez la base.
+\item 
+  Donnez pour chaque créateur le nombre d'admiratrices correspondant.
+\item  
+  On suppose que chaque acheteur ne veut qu'un modèle de chaque sorte. 
+  Quels sont les triplets (createur, type, taille) pour lesquels le nombre de modèles en
+  stock n'est pas suffisant ?
+\item 
+  Définissez une vue qui donne pour chaque acheteur (nom, prénom) les produits
+  qu'il désire et qui sont référencés (référence, stock). 
+  %Utilisez-la pour réécrire requêtes 1,2, 3, 6 et 9.
+\item 
+  Donnez la référence de l'article présentant le plus grand déficit entre le stock et
+  le nombre de demandes.
+\item 
+  Donnez pour chaque créateur son article le plus demandé.
+\item 
+  Donnez pour chaque créateur ses plus grands admirateurs.
+\item  
+  Donnez pour chaque acheteur le montant de son budget s'il achète tout ce
+  qu'il désire et qui existe dans le stock.
+\end{enumerate}
+
+
+\end{document}
+
+
+\end{document}
+

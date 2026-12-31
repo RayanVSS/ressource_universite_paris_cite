@@ -1,0 +1,235 @@
+Exercice 1
+
+1-Non.
+2-Float utilise 32 bits pendant que double utilise 64 bites.
+3-
+Pile
+[
+main
+{
+double x = 3.14;
+double y = 1.414213562373095;
+}
+
+(on efface les valeurs de f car il retourne void)
+{
+f(x)
+{
+x = 4.140000000000001;
+}
+
+f(3.14)
+{
+x = 4.140000000000001;
+}
+
+f(y)
+{
+y = 2.414213562373095;
+}
+}
+(on efface les valeurs de g car il retourne vers System.out.println)
+{
+g(y, x)
+{
+return 4.554213562373095
+}
+}
+]
+
+Tas
+[
+]
+
+4-
+ h2 : 3.14 , 1.41
+ h1 : 1.41 , 3.14
+
+5-
+il donne une erreur car les deux fonctions utilisent une float et un double pendant qu'on donne deux floats.
+
+6-
+ h2 : 3.14 , 1.41
+ h1 : 1.41 , 3.14
+ h3 : 2.71 , 1.41
+
+7-
+Pile
+[
+main
+{
+double x = 3.14;
+float y = 1.41f;
+float z = 2.71f;
+}
+
+h(x, y)/
+{
+}
+
+h(y, x)/
+{
+}
+
+h(z , y)/
+{
+}
+]
+
+Tas
+[
+]
+
+Exercice 2
+
+1-
+Pile
+[
+main
+{
+int [][] u = adress1;
+}
+]
+
+Tas
+[
+adress1 = (adress2 , adress3, adress4)
+adress2 = (7, 4, 8)
+adress3 = (1, 9, 5)
+adress4 = (2, 3, 6)
+]
+
+9
+
+
+2-
+Non, mais la valeur de la liste a adress1 change.
+
+3-4-
+Pile
+[
+main
+{
+int [][] u = adress1;
+}
+
+c(u)/
+{
+u = adress1;
+x = 7;
+}
+]
+
+Tas
+[
+adress1 = (adress2 , adress3, adress4)
+adress2 = (1, 9, 5)
+adress3 = (2, 3, 6)
+adress4 = (7, 4, 8)
+]
+
+il affche 3
+
+5-
+Pile
+[
+main
+{
+int [][] u = adress1;
+}
+
+c(u)/
+{
+u = adress1;
+x = 7;
+}
+
+c(u[1])/
+{
+u = adress3;
+x = 2;
+}
+]
+
+Tas
+[
+adress1 = (adress2 , adress3, adress4)
+adress2 = (1, 9, 5)
+adress3 = (3, 6, 2)
+adress4 = (7, 4, 8)
+]
+
+6-
+il affiche 6
+
+7-
+Pile
+[
+main
+{
+int[][] s = adress1;
+int[][] t = adress6;
+}
+]
+
+Tas
+[
+adress1 = (adress2 , adress3, adress4)
+adress6 = (adress2 , adress5 , adress2)
+adress2 = (8, 4, 6, 5)
+adress3 = (2, 7, 3)
+adress4 = (0, 0)
+adress5 = (1, 9) 
+]
+
+8-
+Pile
+[
+main
+{
+int[][] s = adress1;
+int[][] t = adress6;
+int[][] h = adress7;
+int[][] k = adress10;
+
+f(1, 6)/
+{
+false
+}
+
+f(adress9, adress10)/
+{
+false
+}
+
+f(adress7, adress12)/
+{
+false
+}
+
+f(adress10, adress9)/
+{
+false
+}
+
+}
+]
+
+Tas
+[
+adress1 = (adress2 , adress3, adress4)
+adress6 = (adress2 , adress5 , adress2)
+
+adress2 = (8, 4, 6, 5)
+adress3 = (2, 7, 3)
+adress4 = (0, 0)
+adress5 = (1, 9) 
+
+adress7 = (adress8, adress9)
+adress8 = (1, 2)
+adress9 = (3)
+
+adress10 = (adress11, adress12)
+adress11 = (4)
+adress12 = (5, 6)
+]

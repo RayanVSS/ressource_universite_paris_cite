@@ -1,0 +1,113 @@
+Mix xcode+quartz – Webspace de JBY
+Webspace de JBY
+Rechercher :
+Accueil
+Enseignement
+Recherche
+Contact
+English
+yunes
+mac
+,
+tp
+3 janvier 2013
+Comments Disabled
+Mix xcode+quartz
+On souhaite réaliser un diaporama avec effets graphiques. L’effet de base est illustré dans la vidéo suivante :
+exemple
+. La réalisation est en deux parties :
+réaliser une composition Quartz permettant d’animer l’affichage d’un ensemble d’images
+intégrer et piloter cette composition depuis une application MacOSX
+Première partie : Quartz
+Revenir sur votre composition Quartz d’animation (si vous n’en avez pas une fonctionelle, fabriquez en une simple).
+Modifiez votre composition de sorte à exporter certains paramètres comme des paramètres d’entrée, c’est-à-dire des paramètres dont les valeurs pourront être injectées depuis l’extérieur de la composition. Commencer par le paramètre contrôlant la vitesse de rotation. Sélectionner par clic doirt l’entrée du patch Quartz et choisir
+Publish Inputs
+. Choisir un nom adéquat pour l’export.
+Tester que ce paramètre est effectivement utilisable en sélectionnant l’onglet
+Parameters
+dans la barre d’outils. Modifiez la valeur directement dans le formulaire présenté et vérifier que cela fonctionne comme attendu.
+Seconde partie : XCode
+Créer ou modifier une application xcode intégrant la composition Quartz précédente. Ajouter deux boutons, l’un de libellé
++vite
+l’autre
+-vite
+.
+Ajouter une classe Cocoa descendante de
+NSObject
+contenant un attribut entier correspondant à la valeur vitesse et un Outlet de type
+QCView
+.
+Instancier via le constructeur d’interface un objet de la classe précédente. Établir le lien Outlet entre l’objet et la
+QCView
+.
+Établir un lien réactionnel (une Action) entre les boutons
++vite
+et
+-vite
+et la classe de l’objet métier. Une action s’appellera
+plusVite
+et l’autre
+moinsVite
+.
+Modifier le code de ces méthodes de sorte à modifier en conséquence la valeur de l’attribut stocké par l’objet (afficher cette valeur via un appel à
+NSLog
+. Tester. Question : comment est initialisé l’attribut ? Est-ce la bonne valeur de départ ?
+Rechercher dans la document de la
+QCView
+comment modifier la valeur d’un paramètre exporté d’une composition Quartz jouée dans une
+QCView
+. Faire en sorte que les deux actions modifient le paramètre. Tester.
+Troisième partie : XCode
+Rechercher dans la documentation comment une
+QCView
+peut en retour appeler du code contenu dans l’application (piste: cet appel est effectué sur une base temporelle). Implanter du code de sorte qu’une méthode de l’objet métier soit appelée sur une base temporelle (y placer un appel à
+NSLog
+).
+Rechercher dans la documentation comment les valeurs de paramètres de sortie de composition Quartz peuvent être consultées dans un code applicatif. Modifier la composition Quartz pour produire une valeur indiquant qu’il est temps de changer d’image. Rajouter une entrée publique à la composition permettant d’injeter une image
+NSImage
+.
+Modifier le code de sorte que lorsque cet indicateur est positionné, l’application change d’image tournante (on s’autorisera à basculer entre deux images pour commencer). Consulter la documentation de
+NSImage
+pour retrouver comment des images peuvent être lues depuis le système de fichiers.
+Modifier le code de sorte à ajouter un
+NSOpenPanel
+lorsqu’on choisit l’option
+Ouvrir
+du menu de l’application. Ce
+Panel
+devra permettre de choisir dans le système de fichiers un répertoire contenant des images (on pourra supposer que le répertoire contient effectivement des images et uniquement des images). Les images du répertoire seront utilisées dans l’ordre comme suite d’image à afficher par la composition animée.
+Quatrième partie : cosmétique + extension…
+Fournir une application au standard attendu : icône, etc
+Définir une extension de fichier .dpr (.diaporama) reconnue par l’application dont le contenu pourra être une liste d’URL désignant des images qui seront utilisées lors de la projection
+…
+mac
+tp
+Previous Post
+XCode (découverte)
+Next Post
+iOS+XML
+Copyright 2026 Webspace de JBY
+WordPress theme designed by
+Siteturner
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/mix-xcodequartz
+
+Liens de la page :
+Webspace de JBY : https://yunes.informatique.univ-paris-diderot.fr/
+ : https://yunes.informatique.univ-paris-diderot.fr/mix-xcodequartz#nav
+ : https://yunes.informatique.univ-paris-diderot.fr/mix-xcodequartz#hide
+Accueil : https://yunes.informatique.univ-paris-diderot.fr/
+Enseignement : https://yunes.informatique.univ-paris-diderot.fr/accueil/enseignement/
+Recherche : https://yunes.informatique.univ-paris-diderot.fr/accueil/recherche/
+Contact : https://yunes.informatique.univ-paris-diderot.fr/accueil/contact/
+English : https://yunes.informatique.univ-paris-diderot.fr/en/jbys-webspace/
+yunes : https://yunes.informatique.univ-paris-diderot.fr/author/yunes/
+mac : https://yunes.informatique.univ-paris-diderot.fr/category/mac/
+tp : https://yunes.informatique.univ-paris-diderot.fr/category/mac/tp/
+3 janvier 2013 : https://yunes.informatique.univ-paris-diderot.fr/mix-xcodequartz/
+exemple : https://www.youtube.com/watch?v=pjFAZVEt8pU
+mac : https://yunes.informatique.univ-paris-diderot.fr/tag/mac/
+tp : https://yunes.informatique.univ-paris-diderot.fr/tag/tp/
+Previous PostXCode (découverte) : https://yunes.informatique.univ-paris-diderot.fr/xcode-decouverte/
+Next PostiOS+XML : https://yunes.informatique.univ-paris-diderot.fr/iosxml/
+Siteturner : http://siteturner.com

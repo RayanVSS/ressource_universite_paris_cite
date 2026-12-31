@@ -1,0 +1,13 @@
+sous_liste(_,0,[]):-!.
+sous_liste([X|L],N,[X|R]):-N>0, P is N-1, sous_liste(L,P,R).
+sous_liste([_|L],N,R):-sous_liste(L,N,R).
+
+
+sa(_,0,[]).
+sa([X|L],N,[X|R]):- P is N-1, sa(L,P,R).
+sa([X|[Y|L]],N,[X|R]):- P is N-1, sa(L,P,R).
+
+
+sl(_,0,[]).
+sl(L,T,R):-sa(L,T,R).
+sl([_|L],T,R):-sa(L,T,R).

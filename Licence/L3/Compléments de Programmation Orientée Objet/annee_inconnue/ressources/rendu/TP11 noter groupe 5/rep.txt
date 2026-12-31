@@ -1,0 +1,39 @@
+Question 1: Accès en compétition
+Variables concernées :
+
+Variable cpt, Fichier : Course.java, Déclaration : Ligne 6 (private int cpt;)
+Variable enCours, Fichier : Course.java, Déclaration : Ligne 8 (private boolean enCours;)
+Accès en compétition :
+
+Accès 1 :
+Fichier : Course.java
+Lignes : attendDebut() méthode, lignes où cpt-- et enCours = true; sont exécutés.
+Accès 2 :
+Fichier : Course.java
+Lignes : attendFin() méthode, lignes où cpt++ et enCours = false; sont exécutés.
+Scénario déclencheur :
+
+Supposons que deux threads (coureurs) appellent simultanément la méthode attendDebut() sur le même objet Course. Sans synchronisation, les deux threads pourraient lire la valeur initiale de cpt, par exemple cpt = 4, et chacun décrémenter cpt indépendamment, résultant en cpt = 2 au lieu de cpt = 3. De même, l'attribution de la variable enCours pourrait être effectuée de manière concurrente, entraînant des états incohérents de la course.
+
+Question 2: Opérations non atomiques problématiques
+Opérations non atomiques identifiées :
+
+Modification de cpt :
+
+Opérations : cpt-- dans attendDebut() et cpt++ dans attendFin().
+Problème : Ces opérations de décrément et d'incrément ne sont pas atomiques, ce qui peut entraîner des incohérences lorsque plusieurs threads les exécutent simultanément.
+Lecture et écriture de enCours :
+
+Opérations : Vérification de enCours avec if (enCours) et modification de enCours avec enCours = true; ou enCours = false;.
+Problème : Sans synchronisation, les changements apportés à enCours par un thread peuvent ne pas être visibles immédiatement par les autres threads, menant à des décisions basées sur des états obsolètes.
+Exécution problématique possible :
+
+Imaginez deux threads exécutant attendDebut() simultanément :
+
+Thread A vérifie if (enCours) et trouve que c'est false.
+Thread B fait la même vérification et trouve également false.
+Thread A exécute cpt--, passant de 4 à 3.
+Thread B exécute également cpt--, passant de 3 à 2.
+Les deux threads continuent d'attendre que cpt atteigne 0, mais la course a démarré avec seulement deux coureurs au lieu des quatre prévus.
+Cela peut entraîner un démarrage prématuré de la course ou une gestion incorrecte des inscriptions ultérieures.
+

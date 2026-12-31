@@ -1,0 +1,192 @@
+AccessEntry
+JavaScript is disabled on your browser.
+Skip navigation links
+Package
+Class
+Tree
+Deprecated
+Index
+Help
+All Classes
+SEARCH:
+JavaScript is disabled on your browser.
+Summary:
+Nested |
+Field |
+Constr
+|
+Method
+Detail:
+Field |
+Constr
+|
+Method
+Package
+fr.yunes
+Class AccessEntry
+java.lang.Object
+fr.yunes.AccessEntry
+public class
+AccessEntry
+extends java.lang.Object
+The
+AccessEntry
+class represents entries of Apache access.log files.
+ This is a primitive implementation of what is expected.
+ Thus, this is not for real life usage, only for training purpose.
+Version:
+1.0
+Author:
+yunes
+Constructor Summary
+Constructors
+Constructor
+Description
+AccessEntry
+​(java.lang.String line)
+Constructs a new
+AccessEntry
+from a given
+String
+.
+Method Summary
+All Methods
+Instance Methods
+Concrete Methods
+Modifier and Type
+Method
+Description
+int
+getCode
+()
+java.time.ZonedDateTime
+getDate
+()
+int
+getLength
+()
+java.lang.String
+getProto
+()
+java.lang.String
+getRequest
+()
+java.lang.String
+getText
+()
+java.lang.String
+getURL
+()
+UserAgent
+getUserAgent
+()
+boolean
+isCorrect
+()
+java.lang.String
+toString
+()
+Methods inherited from class java.lang.Object
+equals, getClass, hashCode, notify, notifyAll, wait, wait, wait
+Constructor Detail
+AccessEntry
+public AccessEntry​(java.lang.String line)
+Constructs a new
+AccessEntry
+from a given
+String
+.
+ Strings must roughly be in Apache custom log format,
+i.e.:
+109.184.11.34 - - [12/Dec/2015:18:32:56 +0100] "GET /administrator/ HTTP/1.1" 200 4263 "-" "Mozilla/5.0 (Windows NT 6.0; rv:34.0) Gecko/20100101 Firefox/34.0" "-"
+If the string can't be parsed, the object is in incorrect state and the string is stored in the text property.
+Parameters:
+line
+- the string to be parsed.
+Method Detail
+getProto
+public java.lang.String getProto()
+getCode
+public int getCode()
+getRequest
+public java.lang.String getRequest()
+getURL
+public java.lang.String getURL()
+isCorrect
+public boolean isCorrect()
+getUserAgent
+public
+UserAgent
+getUserAgent()
+getDate
+public java.time.ZonedDateTime getDate()
+getLength
+public int getLength()
+getText
+public java.lang.String getText()
+toString
+public java.lang.String toString()
+Overrides:
+toString
+in class
+java.lang.Object
+Skip navigation links
+Package
+Class
+Tree
+Deprecated
+Index
+Help
+All Classes
+JavaScript is disabled on your browser.
+Summary:
+Nested |
+Field |
+Constr
+|
+Method
+Detail:
+Field |
+Constr
+|
+Method
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/fr/yunes/AccessEntry.html
+
+Liens de la page :
+Skip navigation links : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/fr/yunes/AccessEntry.html#skip.navbar.top
+Package : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/fr/yunes/package-summary.html
+Tree : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/fr/yunes/package-tree.html
+Deprecated : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/deprecated-list.html
+Index : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/index-files/index-1.html
+Help : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/help-doc.html
+All Classes : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/allclasses.html
+Constr : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/fr/yunes/AccessEntry.html#constructor.summary
+Method : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/fr/yunes/AccessEntry.html#method.summary
+Constr : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/fr/yunes/AccessEntry.html#constructor.detail
+Method : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/fr/yunes/AccessEntry.html#method.detail
+fr.yunes : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/fr/yunes/package-summary.html
+AccessEntry : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/fr/yunes/AccessEntry.html#%3Cinit%3E(java.lang.String)
+getCode : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/fr/yunes/AccessEntry.html#getCode()
+getDate : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/fr/yunes/AccessEntry.html#getDate()
+getLength : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/fr/yunes/AccessEntry.html#getLength()
+getProto : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/fr/yunes/AccessEntry.html#getProto()
+getRequest : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/fr/yunes/AccessEntry.html#getRequest()
+getText : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/fr/yunes/AccessEntry.html#getText()
+getURL : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/fr/yunes/AccessEntry.html#getURL()
+UserAgent : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/fr/yunes/UserAgent.html
+getUserAgent : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/fr/yunes/AccessEntry.html#getUserAgent()
+isCorrect : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/fr/yunes/AccessEntry.html#isCorrect()
+toString : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/fr/yunes/AccessEntry.html#toString()
+UserAgent : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/fr/yunes/UserAgent.html
+Skip navigation links : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/fr/yunes/AccessEntry.html#skip.navbar.bottom
+Package : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/fr/yunes/package-summary.html
+Tree : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/fr/yunes/package-tree.html
+Deprecated : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/deprecated-list.html
+Index : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/index-files/index-1.html
+Help : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/help-doc.html
+All Classes : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/allclasses.html
+Constr : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/fr/yunes/AccessEntry.html#constructor.summary
+Method : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/fr/yunes/AccessEntry.html#method.summary
+Constr : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/fr/yunes/AccessEntry.html#constructor.detail
+Method : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/fr/yunes/AccessEntry.html#method.detail

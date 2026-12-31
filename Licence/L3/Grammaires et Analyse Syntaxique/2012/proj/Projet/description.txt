@@ -1,0 +1,1 @@
+Le projet est en deux parties, la première concerne la génération d’un <abbr title="Abstract Syntax Tree" lang="en">AST</abbr> à partir du code d’un programme, et la seconde concerne le typage et l’interprétation.

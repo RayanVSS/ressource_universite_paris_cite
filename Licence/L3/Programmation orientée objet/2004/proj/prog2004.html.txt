@@ -1,0 +1,119 @@
+Projet Algo/Prog 2004-2005
+Projet de Programmation/Algorithmique
+Licence 2004-2005
+Objectif
+Il s'agit d'impl�menter un syst�me de compl�tion permettant de faciliter la
+saisie de texte (un peu � la mani�re de la saisie de SMS offerte par certains
+t�l�phones portables).
+Description
+Le programme devra permettre � son utilisateur de saisir caract�re
+par caract�re une suite de mots. � chaque frappe d'un caract�re le programme
+d�terminera l'ensemble des compl�tions possibles, en offrira une �
+l'utilisateur et permettra � celui-ci de naviguer dans cet ensemble. Une
+compl�tion est une terminaison possible du mot courant
+trouv�e dans un dictionnaire pr�alablement charg�. � tout moment
+l'utilisateur aura la possibilit� de r�aliser la compl�tion (compl�ter le mot
+courant avec le suffixe propos�).
+En entr�e, un dictionnaire sera un simple fichier texte constitu� de mots
+(un par 
+ligne). Il pourra �tre n�cessaire d'effectuer certaines conversions sur le
+fichier du dictionnaire, sa
+version
+en m�moire ou sur le texte
+saisi, sachant qu'
+a priori
+le texte saisi ne le sera qu'en majuscules
+et sans aucun autre caract�re qu'alphab�tique.
+Algorithmique
+Nous insistons sur le fait que le dictionnaire devra �tre repr�sent� en
+m�moire sous la forme
+d'un arbre des pr�fixes.
+Il est demand� de soigner particuli�rement les algorithmes de cr�ation de
+l'arbre, parcours de l'arbre, etc.
+Extensions...
+On pourra imaginer prolonger le sujet en implantant un syst�me
+probabiliste permettant de proposer la liste des compl�tions en utilisant la
+fr�quence d'utilisation des mots (cette fr�quence pouvant �tre par ailleurs
+dynamiquement calcul�e).
+Programmation
+Nous insistons sur le fait que le programme devra �tre r�alis� en
+utilisant une structuration objet des concepts. Le choix des
+interfaces/classes et objets devra �tre longuement pens�. D'autre part,
+l'utilisation justifi�e de classes
+Java
+pr�d�finies dans les
+packages par d�faut sera jug� comme un point positif.
+L'interface avec l'utilisateur pouvant (mais pas n�cessairement, d'autant
+moins que les abstractions sont bien choisies) �tre d�terminante, il est
+possible (mais pas obligatoire) d'utiliser une interface graphique
+(fournie
+plus bas
+).
+Il est demand� de documenter correctement les classes et interfaces
+con�ues, l'utilisation de
+javadoc
+est tr�s fortement
+recommand�e.
+Extensions...
+On pourra imaginer que les mots nouveaux (saisis par l'utilisateur  et
+n'existant pas dans le 
+dictionnaire) seront automatiquement ajout�s � un dictionnaire
+secondaire (lequel est charg� en compl�ment du dictionnaire principal).
+Le dictionnaire principal pourra par ailleurs �tre un param�tre.
+On pourra aussi imaginer par exemple un dictionnaire d'abr�viations
+permettant de r�aliser des
+saisies abr�g�es: saisir
+bjr
+g�n�rera au final le mot
+bonjour
+.
+Fournitures
+Sont fournis:
+la
+documentation
+des interfaces et classes
+  utiles,
+les
+sources
+des interfaces et classes, ainsi
+  qu'un exemple d'utilisation,
+un
+dictionnaire
+(liste de mots du
+  fran�ais, environ 300.000 mots).
+Organisation
+Le projet devra �tre r�alis� par groupe de 2 ou 3 personnes (
+ni
+plus, ni moins
+). Le(s) programme(s) devront
+imp�rativement
+�tre 
+�crits en langage
+Java
+et �tre ex�cutables sur au moins une
+machine de l'UFR.
+Un rapport devra �tre remis au secr�tariat au plus tard le 28 janvier
+2005. Ce rapport devra expliciter clairement l'ensemble des points les plus
+importants du projet. Il devra aussi contenir le code source du projet. Le
+contenu de ce rapport sera jug� et not� (autant �tre pr�cis et concis).
+Les soutenances auront lieu dans la semaine du 31 janvier 2005 au 4
+f�vrier 2005. Les dates exactes seront pr�cis�es ult�rieurement ainsi que
+l'ouverture des inscriptions aux soutenances. La soutenance est
+obligatoire
+(sauf pour les dispenses officielles), toute
+absence conduira le jury � d�livrer la note 0. Chaque personne
+devra
+intervenir (les silences seront jug�s
+tr�s n�gativement). La soutenance sera unique mais conduira le jury � d�livrer
+une note en algorithmique et une note en programmation (les notes �tant
+attribu�es distinctement).
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/PROGJAVA/prog2004.html
+
+Liens de la page :
+plus bas : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/PROGJAVA/prog2004.html#fournitures
+documentation : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/PROGJAVA/T9/
+sources : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/PROGJAVA/T9/T9.tar.gz
+dictionnaire : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/PROGJAVA/mots-francais.txt.gz
+ : http://validator.w3.org/check/referer
+ : http://jigsaw.w3.org/css-validator/

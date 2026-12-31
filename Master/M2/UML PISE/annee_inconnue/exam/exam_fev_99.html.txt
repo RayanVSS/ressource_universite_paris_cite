@@ -1,0 +1,54 @@
+exam_fev_99
+Examen de Programmation Orientée Objet - IUP 3 (02/99)
+Exercice
+Un « client » vous fait parvenir la spécification informelle
+suivante :
+Nous souhaiterions  simuler le  fonctionnement d'un syst�me  d'ascenseurs pour
+notre projet d'h�tel. Nous voudrions utiliser un logiciel permettant de tester
+le fonctionnement  de n ascenseurs desservant  m �tages en  faisant varier ces
+nombres  afin   de  r�duire  raisonnablement  le  temps   d'attente  pour  les
+usagers. Nous vous  rappelons que l'ascenseur peut �tre  appel� � chaque �tage
+afin de descendre ou de  monter (deux boutons diff�rents). Nous souhaitons que
+chaque ascenseur puisse desservir chaque  �tage.  Les usagers se serviront des
+boutons situ�s �  l'int�rieur de la cabine pour  r�aliser leurs demandes.  Les
+boutons devront s'allumer et rester illumin�s � chaque requ�te puis s'�teindre
+lorsque  la requ�te  aura �t�  satisfaite (boutons  d'�tage ou  de  cabine). �
+chaque �tage nous  souhaitons g�rer une file d'attente  de demandes � usagers
+�. La  capacit� des cabines  devra �tre variable  afin de pouvoir  tester les
+possibilit�s.
+Votre choix se porte sur une modélisation objet.
+Identifiez :
+les objets pertinents du problème.
+pour chaque objet ses attributs.
+pour chaque objet les opérations que l'on peut lui demander
+de réaliser.
+Identifiez :
+les relations de ces objets entre eux en donnant le schéma «
+UML » correspondant (précisez les arités, les liens de
+généralisation/spécialisation et les agrégations).
+Quel(s) aspect(s) du problème apparaî(ssen)t dans la spécification
+et que le modèle ne reflète pas ?
+Exercice
+La figure
+1
+est un modèle UML représentant un arbre binaire
+contenant des « entiers » dans ses feuilles.
+Figure 1:
+Diagramme UML
+parmi les méthodes de la classe abstraite Arbre quelles sont celles qui sont
+des méthodes de classe (static) et celles qui sont des méthodes d'instance et
+parmi ces dernières celles qui sont abstraites (abstract) ?
+pour les méthodes d'instance indiquez celles qui lèvent naturellement des
+exceptions.
+donnez le code Java correspondant à toutes ces classes (Arbre, Entier,
+ArbreSimple, ArbreCompose, exceptions diverses) sans oublier d'indiquer
+la visibilité (public, private).
+si l'on désire modéliser des arbres binaires de recherche
+qu'est ce que cela change dans le diagramme ?
+et un arbre de syntaxe abstraite (pouvant représenter 3+4*5) ?
+Jean-Baptiste Yun�s
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/PROGJAVA/exam_fev_99.html
+
+Liens de la page :
+1 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/PROGJAVA/exam_fev_99.html#fig

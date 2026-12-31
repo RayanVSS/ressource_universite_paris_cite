@@ -1,0 +1,89 @@
+Cours 3: Programmation Dynamique
+Extraits de corrections: TD2
+À regarder absolument!
+Correction TD2:
+TopologicalSort()
+Correction TD2:
+LongestPathInDag()
+(contient aussi un dernier commentaire sur TopologicalSort(), au début)
+Liens directs
+(code source):
+Corrigés TD2
+Cours 3: Programmation dynamique
+Video 0
+: Introduction par l'exemple:
+Suite de Fibonacci
+: Formule et implementation récursive naïve
+Video 1
+: Fibonacci, implementation récursive naïve: Complexité (exponentielle!)
+Video 2
+: Fibonacci: Récursive +
+Mémorisation
+Video 3
+: Fibonacci: Implémentation Itérative
+Video 4
+: Fibonacci: Implémentation Itérative optimisée.
+Video 5
+: Aparté sur Fibonacci: un petit problème de denombrement.
+Video 6
+: Rendu de Monnaie: algo glouton, exemple de systeme de monnaire ou il ne marche pas
+Video 7
+: Rendu de Monnaie: formule récurrente.
+Video 8
+: Rendu de Monnaie: Implémentation récursive + mémorisation
+Video 9
+: Rendu de monnaie: approche itérative
+Video 10
+: Rendu de Monnaie: Variante (avec impossibilité potentielle)
+Video 11
+: Rendu de Monnaie: Récupération de la solution optimale, 1/3 (principe)
+Video 12
+: Rendu de Monnaie: Récupération de la solution optimale, 2/3 (code)
+Video 13
+: Rendu de Monnaie: Récupération de la solution optimale, 3/3 (code)
+Video 14
+: Plus longue sous-chaine croissante 1/2
+Video 15
+: Plus longue sous-chaine croissante 2/2
+Video 16
+: Distance d'édition (aka
+Distance de Levenshtein
+): principe
+Video 17
+: Distance d'édition (aka
+Distance de Levenshtein
+): formule
+Aide pour le TD 3
+: à ne regarder qu'après le cours.
+C'est fini! Bonne chance pour le
+TD3
+
+Source : http://fabien.viger.free.fr/oc/cours/3.html
+
+Liens de la page :
+TopologicalSort() : https://youtu.be/tCO2HryZkvk
+LongestPathInDag() : https://youtu.be/NmvdJcN0zFQ
+Corrigés TD2 : http://fabien.viger.free.fr/oc/td2/corrige
+Video 0 : https://youtu.be/xbUsrTUoFrY
+Suite de Fibonacci : https://fr.wikipedia.org/wiki/Suite_de_Fibonacci
+Video 1 : https://youtu.be/hsLxULNwQJc
+Video 2 : https://youtu.be/b9iLRot95Uc
+Video 3 : https://youtu.be/v4xDeA_14c4
+Video 4 : https://youtu.be/UG39aeHRzOg
+Video 5 : https://youtu.be/0oqKO0W6lNY
+Video 6 : https://youtu.be/zB3dv4IFLbg
+Video 7 : https://youtu.be/mDY6rdkU3u8
+Video 8 : https://youtu.be/W3zrhnyD9yI
+Video 9 : https://youtu.be/jF74W4uGYrg
+Video 10 : https://youtu.be/tE33mtSggj8
+Video 11 : https://youtu.be/8PWvEccu1bg
+Video 12 : https://youtu.be/irvpxJkC-W4
+Video 13 : https://youtu.be/nXJioAHBuAc
+Video 14 : https://youtu.be/ngftslks4TE
+Video 15 : https://youtu.be/r7SF5SRhDs0
+Video 16 : https://youtu.be/FkQSP4-3B9A
+Distance de Levenshtein : https://fr.wikipedia.org/wiki/Distance_de_Levenshtein
+Video 17 : https://youtu.be/9v5k54V0Mfs
+Distance de Levenshtein : https://fr.wikipedia.org/wiki/Distance_de_Levenshtein
+Aide pour le TD 3 : https://youtu.be/pG1icKCZU9g
+TD3 : http://fabien.viger.free.fr/oc/td3

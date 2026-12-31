@@ -1,0 +1,33 @@
+Jean-Baptiste Yunès — Interfaces Graphiques - tp n°2 (Interface statique)
+Jean-Baptiste Yunès
+Maître de conférences
+Habilité à diriger des recherches
+20-12
+2019
+Interfaces Graphiques - tp n°2 (Interface statique)
+(Dé)Composition
+En première approximation, on pourra oublier les icônes et placer du texte dans les boutons des barres d’outils
+Lancez
+eclipse
+et observez bien son interface, écrire un programme permettant de reproduire l’apparence statique d’eclipse (i.e. sans redimensionner)n y compris les menus.
+Faites de même avec
+gimp
+et ses multiples fenêtres ouvertes par défaut.
+De même avec firefox et ses onglets de page.
+Auteur : Jean-Baptiste Yunès
+© 2011—2019 JBY
+Site généré à l'aide
+      de
+webgen
+. Style adapté de
+      « Variant Stream » fourni par
+Andreas Viklund
+.
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/IG/Swing/2015/tp2.html
+
+Liens de la page :
+ : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/IG/Swing/2015/tp2.html
+Jean-Baptiste Yunès : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/IG/index.html
+webgen : http://webgen.rubyforge.org
+Andreas Viklund : http://andreasviklund.com/

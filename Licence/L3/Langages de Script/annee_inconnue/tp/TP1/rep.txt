@@ -1,0 +1,6 @@
+Exercice1:
+3) sans  "#!/usr/bin/env python3" ./hello.py ne marche pas
+4)ca marche si on "import hello"
+
+Exercice2:
+1)

@@ -1,0 +1,59 @@
+Projet Java (DESS ART - 2000-2001)
+Projet Java (DESS ART - Promotion 2000-2001)
+But
+Il s'agit de r�aliser, en utilisation le langage Java, une application
+client/serveur permettant de dialoguer � plusieurs en temps-r�el sur
+Internet.
+Description
+Le service doit permettre � ses utilisateurs de communiquer par diffusion
+de messages sign�s. Le m�canisme est assez simple : un utilisateur donn� envoi
+un message au serveur lequel est charg� de le diffuser � tous les autres
+utilisateurs connect�s (sauf restrictions particuli�res). Par exemple :
+Il sera n�cessaire de d�finir le protocole de l'application de fa�on � ce
+qu'il puisse permettre les choses suivantes :
+enregistrement d'un utilisateur (identifi� par nom, pr�nom, adresse
+    �lectronique, mot de passe et pseudo, et �ventuellement d'informations
+    compl�mentaires comme l'adresse postale et autres).
+identification d'un utilisateur pour entrer dans le syst�me (utilisation
+    du nom et mot de passe). Il faut noter qu'un utilisateur particulier
+    poss�de le privil�ge de contr�ler le syst�me (nom: root).
+tout utilisateur doit pouvoir envoyer un message
+tout utilisateur doit pouvoir modifier certaines parties de son identit�
+    (adresse postale, t�l�phone, pseudo ou mot de passe, mais pas ses nom et
+    pr�nom).
+tout utilisateur doit pouvoir changer le statut public/priv� de son
+    identit� (le nom et le pr�nom ainsi que le pseudo sont toujours
+  publics).
+lors d'une session chaque utilisateur doit avoir la possibilit� de
+    conna�tre la liste des pseudos actuellement connect�s, et pouvoir obtenir
+    les informations publiques de celui-ci.
+lors d'une session un utilisateur doit avoir la possibilit� de ne pas
+    recevoir les messages de certains autres utilisateurs.
+l'utilisateur privil�gi� doit pouvoir r�aliser un certain nombre de
+    contr�les comme bannir un utilisateur (temporairement ou
+  d�finitivement).
+Le serveur peut utiliser un historique des derniers messages envoy�s afin
+qu'un utilisateur arrivant puisse conna�tre la teneur des propos pr�c�demment
+�chang�s. De plus il doit �tre possible de garde une trace physique des
+�changes (dans un fichier).
+Le client doit permettre l'acc�s � toutes les fonctionnalit�s pr�c�dentes
+et surtout de visualiser agr�ablement le d�roulement des conversations. Il
+peut �tre implant� sous forme d'une applet ou d'une application (la premi�re
+forme est recommand�e afin de pouvoir agr�menter la page HTML de commentaires
+d'utilisation)...
+L'interface du client pourra ressembler � :
+Travail � r�aliser
+Outre l'ensemble des programmes � r�aliser en Java en utilisant si possible
+la derni�re version du SDK, il est demand� de fournir un rapport indiquant
+pr�cis�ment les choix de r�alisation, les classes/objets pertinents et la
+description du protocole.
+Les d�lais de r�alisation ne sont pas encore fix�s, mais la date de
+livraison devrait �tre courant juin 2001.
+L'auteur de cette page est :
+Jean-Baptiste Yunes
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/PROGJAVA/art2000.html
+
+Liens de la page :
+ : http://validator.w3.org/check/referer
+ : http://jigsaw.w3.org/css-validator/

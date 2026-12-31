@@ -1,0 +1,49 @@
+exam_fev_00
+Examen de Programmation Orientée Objet
+IUP 3
+Janvier 2000
+On vous propose de réaliser un éditeur de diagrammes dont la spécification vous
+est donnée par le texte suivant :
+On  appelle diagramme  une collection  de  bo�tes et  liens. Un  lien est  une
+relation entre deux bo�tes. Chaque  lien est constitu� de segments horizontaux
+ou verticaux  reli�s par un point  de jonction. L'�dition  d'un diagramme doit
+permettre  la cr�ation, destruction,  modification des  bo�tes et  liens. Pour
+cela on doit  disposer d'une s�lection. Celle-ci est  constitu�e d'un ensemble
+de bo�tes et  liens choisis par l'utilisateur. La  s�lection doit permettre la
+r�alisation  d'op�ration de  couper/coller.  Il  doit �tre  aussi  possible de
+modifier  interactivement  les  caract�ristiques  g�om�triques des  bo�tes  et
+liens. De plus � chaque lien est  associ� un texte court, et � chaque bo�te un
+ensemble non  vide de  textes courts. Un  exemple de diagramme  est repr�sent�
+sch�matiquement dans la figure suivante.
+Figure 1:
+Un exemple de diagramme.
+Répondre aux questions suivantes :
+identifiez  les objets et  classes pertinents du problème  en justifiant
+vos choix.
+identifiez les attributs pour chacun des objets et classes.
+identifiez les méthodes pour chacun des objets et classes.
+si c'est possible et intéressant réalisez des abstractions.
+identifiez les  relations entre les différentes objets  et classes. Pour
+cela aidez vous d'un schéma
+à la
+UML.
+écrire   le  squelette  Java  des   différentes  classes/interfaces  en
+choisissant soigneusement les types.
+décrire symboliquement (par  exemple en utilisant un diagramme temporel)
+une  opération de  copier/coller  dans  l'exemple de  la  figure précédente  :
+sélection de la
+Boite1
+et du
+lien1
+, copier puis coller sur la
+Boite 3
+. Il  n'est pas demandé de décrire  les opérations physiques réalisées
+(déplacement de  souris ou  autre) mais simplement  d'exhiber l'ordonnancement
+des interactions entre objets.
+identifiez les points qui  vous semblent importants dans un tel logiciel
+et qui ont été oubliés.
+Jean-Baptiste Yun�s
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/PROGJAVA/exam_fev_00.html
+
+Liens de la page :

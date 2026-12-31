@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<numbers xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<number>
+		<integer>19</integer>
+	</number>
+	<number xsi:type="Float">
+		<float>3.14</float>
+	</number>
+</numbers>

@@ -1,0 +1,147 @@
+Listes mod�r�es
+Listes mod�r�es
+L'auteur de cette page est :
+Jean-Baptiste Yunes
+Envoi d'un courrier sur une liste mod�r�e
+Lorsqu'un message parvient sur une telle liste, celui-ci n'est pas
+distribu�. Il parvient d'abord au mod�rateur de la liste qui est charg�
+d'approuver ou rejeter sa distribution. S'il approuve le courrier est alors
+post� sur la liste avec un champ d'ent�te
+Approved:
+. S'il n'approuve pas le courrier, il est
+recommand� mais pas n�cessaire de pr�venir l'exp�diteur pour lui en expliquer
+les raisons. Voici la proc�dure employ�e :
+Joe
+, qui se trouve en prison, �crit le
+    message suivant :
+Subject: Aidez-moi
+
+Trouvez-moi une pelle...
+Joe
+L'envoi sur la liste
+daltons
+par
+sendmail daltons@bandits.org
+, le message circulant par
+    le courrier est le suivant :
+From joe@jail.texas.us
+From: Joe Dalton <joe@jail.texas.us>
+Subject: Aidez-moi
+
+Trouvez-moi une pelle...
+Joe
+L'alias
+daltons
+sur
+bandits.org
+renvoie sur la commande
+resend -l daltons -r daltons daltons-outgoing
+qui
+    d�tecte la pr�sence de l'option
+moderate =
+    yes
+dans le fichier
+daltons.config
+et
+    renvoie donc le message suivant sur l'alias
+daltons-approval
+(par d�faut, sinon sur la valeur
+    de l'option
+moderator
+) qui pointe dans notre
+    exemple sur
+\ma
+:
+From owner-daltons@bandits.org
+From: owner-daltons@bandits.org
+To: daltons-approval@bandits.org
+Subject: BOUNCE daltons@bandits.org: Approval required: Admin request: /^subject:\s*help\b/i
+
+From \ma
+From: Joe Dalton <joe@jail.texas.us>
+Subject: Aidez-moi
+
+Trouvez-moi une pelle...
+Joe
+Le mod�rateur de la liste (en l'occurence
+ma
+sur
+bandits.org
+)
+    utilise le script
+approve
+qui g�n�re la sortie
+    suivante (en utilisant le fichier
+.majordomo
+qui
+    contient pour chaque liste dont elle est le mod�rateur le mot de passe
+    associ�) :
+Approved: dirtyluke
+From: Joe Dalton <joe@jail.texas.org>
+Subject: Aidez-moi
+
+Trouvez-moi une pelle...
+Joe
+puis l'envoi sur la liste
+daltons
+par
+sendmail daltons@bandits.org
+, le message est
+    alors :
+From owner-daltons@bandits.org
+Approved: dirtyluke
+From: Joe Dalton <joe@jail.texas.org>
+Subject: Aidez-moi
+
+Trouvez-moi une pelle...
+Joe
+Cette fois
+resend -l bandits -r bandits
+    bandits-outgoing
+d�tecte la pr�sence du champ
+Approved:
+, v�rifie la validit� du mot de passe en
+    le comparant avec l'option
+approve_passwd =
+    dirtyluke
+du fichier
+bandits.config
+et
+    distribue le message sur l'alias
+bandits-outgoing
+:
+bandits-outgoing: :include:/utils/majordomo/lists/bandits
+tout en ayant pris soin de supprimer le champ
+Approved:
+. Le fichier en question contient la
+    liste des membres de la liste
+bandits
+:
+Jack Dalton <jack@hotel.daisytown.texas.us>
+William Dalton <william@bank.daisytown.texas.us>
+Averell Dalton <averell@fast-food.daisytown.texas.us>
+Ma Dalton <ma@bandits.org>
+ll@sheriff.daisytown.texas.us
+Le message est alors re�u par
+jack
+,
+william
+,
+averell
+,
+ma
+et
+ll
+sous
+    la forme suivante:
+From owner-daltons@bandits.org
+From: Joe Dalton <joe@jail.texas.us>
+Subject: Aidez-moi
+Reply-To: daltons@bandits.org
+
+Trouvez-moi une pelle...
+Joe
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/lists/approve.html
+
+Liens de la page :

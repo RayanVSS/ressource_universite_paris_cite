@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<properties>
+	<property>
+		<condition>pythagore</condition>
+		<integer>313</integer>
+		<key>sum of the perfect squares</key>
+	</property>
+	<property>
+		<key>composite</key>
+		<integer>314</integer>
+	</property>
+	<property>
+		<integer>510510</integer>
+		<key>bigrement composite</key>
+	</property>
+	<property>
+		<key>aire disque unitaire</key>
+		<condition>grosso modo</condition>
+		<double>3.14</double>
+	</property>
+</properties>

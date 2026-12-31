@@ -1,0 +1,14 @@
+/* exo 1: le predicat perm de la seance de revision */
+
+membre(X,[X|_):-!.
+membre(X,[_|Y]:-member(X,Y).
+
+long([],0).
+long([_|X],Y):-long(X,Z), Y is Z+1.
+
+permaux(_,-1):-!.
+permaux(L,X):-X>=0, Y is X-1, member(X,L), permaux(L,Y).
+
+perm(L):-long(L,N), X is N-1, permaux(L,X).
+
+/*l'exercice 3 n'est pas a faire */

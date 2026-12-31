@@ -1,0 +1,24 @@
+Cours HTML
+		(Auteur : Jean-Baptiste Yunès)
+Mots-clés :
+cours
+,
+HTML
+,
+cours HTML
+Description :
+Vous trouverez ici un cours HTML
+Les normes
+HTML 4.01
+Il s'agit du document de base.
+XHTML 1.0
+Reformulation de HTML 4.01 en XML.
+Le langage
+L'entête
+C'est la balise HEAD
+Le corps
+C'est la balise BODY
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/xml/test.html
+
+Liens de la page :

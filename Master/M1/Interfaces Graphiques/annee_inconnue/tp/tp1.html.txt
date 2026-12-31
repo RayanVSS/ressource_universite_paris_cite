@@ -1,0 +1,126 @@
+Interfaces Graphiques | TP1
+Interfaces Graphiques | Clic, clic, clic...
+Accueil
+Supports
+TP1
+TP2
+TP3
+TP4
+TP5
+Projet 2010—2011
+Projet 2011—2012
+Compléments
+Supports Vidéos
+Buts
+Composition d'interface.
+Containers, composants.
+Placement.
+Internationalisation.
+Accueil
+>
+Supports
+>
+TP1
+>
+Travail pratique n°1
+Exercice n°1
+Créer une fenêtre principale avec un titre (
+JFrame
+). Expérimenter les fonctionnalités associées à
+setDefaultCloseOperation()
+.
+Exercice n°2
+Dans le container principal de l’application, ajouter cinq boutons (
+JButton
+) de sorte qu’ils soient tous visibles. On rappelle que par défaut le
+JRootPane
+d’une
+JFrame
+est
+BorderLayout
+. Penser à faire en sorte que l’application s’ouvre dans des conditions raisonnables (tout doit être visible).
+Exercice n°3
+Expérimenter d’autres politiques de placement en cherchant les informations à partir de la documentation de l’interface
+LayoutManager
+.
+Exercice n°4
+Modifier l’application de sorte que le container principal utilise un
+BorderLayout
+avec quatre
+JLabel
+aux quatre points cardinaux et un
+JPanel
+au centre, lequel utilisera une politique de placement (à déterminer) permettant d’afficher 12 boutons placés comme dans un tableau de 3 colonnes et 4 lignes.
+Exercice n°5
+Utiliser les mécanismes d’internationalisation (
+ResourceBundle
+,
+Locale
+) afin de rendre paramétrable par l’utilisateur l’application : en modifiant son environnement il doit pouvoir choisir sa langue préférée et créer si nécessaire un fichier contenant la traduction adéquate des affichages de l’application.
+Exercice n°6
+Ajouter des menus (
+JMenuBar
+,
+JMenu
+,
+JMenuItem
+) de sorte que l’on dispose au total des boutons suivants : Nouveau, Ouvrir, Enregistrer, Enregistrer sous..., Quitter, Annuler, Rétablir, Couper, Copier, Coller. Prendre soin de respecter l’ergonomie habituelle des interfaces.
+Que signifient les ... dans «Enregistrer sous...» ?
+Exercice n°7
+Ajouter un menu d’aide (
+setHelpMenu
+) avec les options : Manuel, Tutoriel
+Exercice n°8
+Ajouter aux différentes options des menus de quoi naviguer sans utiliser la souris : utiliser les mnémoniques (via le constructeur ou
+setMnemonic
+). Attention sur MacOSX les mnémoniques ne sont pas recommandés, bien qu’ils fonctionnent, car ils violent les principes des interfaces de MacOSX (
+Apple Human Interface Guidelines
+un document intéressant à feuilleter sinon à lire, comme les
+KDE User Interface Guidelines
+, les
+Windows User Experience Interaction Guidelines
+, ou le
+Guide de l’Interface Utilisatuer pour Gnome
+).
+©2012 Jean-Baptiste Yunès
+Contactez-moi
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/supports/tps/tp1.html
+
+Liens de la page :
+Accueil : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/
+Supports : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/supports/supports.html
+TP1 : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/supports/tps/tp1.html
+TP2 : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/supports/tps/tp2.html
+TP3 : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/supports/tps/tp3.html
+TP4 : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/supports/tps/tp4.html
+TP5 : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/supports/tps/tp5.html
+Projet 2010—2011 : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/supports/tps/projet.html
+Projet 2011—2012 : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/supports/tps/projet1112.html
+Compléments : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/supports/complements.html
+Supports Vidéos : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/videos/page9.html
+Accueil : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/
+Supports : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/supports/supports.html
+TP1 : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/supports/tps/tp1.html
+JFrame : http://www.liafa.jussieu.fr/~yunes/cours/annexes/java/docs/api/javax/swing/JFrame.html
+setDefaultCloseOperation() : http://www.liafa.jussieu.fr/~yunes/cours/annexes/java/docs/api/javax/swing/JFrame.html#setDefaultCloseOperation(int)
+JButton : http://www.liafa.jussieu.fr/~yunes/cours/annexes/java/docs/api/javax/swing/JButton.html
+JRootPane : http://www.liafa.jussieu.fr/~yunes/cours/annexes/java/docs/api/javax/swing/JRootPane.html
+JFrame : http://www.liafa.jussieu.fr/~yunes/cours/annexes/java/docs/api/javax/swing/JFrame.html
+BorderLayout : http://www.liafa.jussieu.fr/~yunes/cours/annexes/java/docs/api/java/awt/BorderLayout.html
+LayoutManager : http://www.liafa.jussieu.fr/~yunes/cours/annexes/java/docs/api/java/awt/LayoutManager.html
+BorderLayout : http://www.liafa.jussieu.fr/~yunes/cours/annexes/java/docs/api/java/awt/BorderLayout.html
+JLabel : http://www.liafa.jussieu.fr/~yunes/cours/annexes/java/docs/api/javax/swing/JLabel.html
+JPanel : http://www.liafa.jussieu.fr/~yunes/cours/annexes/java/docs/api/javax/swing/JPanel.html
+ResourceBundle : http://www.liafa.jussieu.fr/~yunes/cours/annexes/java/docs/api/java/util/ResourceBundle.html
+Locale : http://www.liafa.jussieu.fr/~yunes/cours/annexes/java/docs/api/java/util/Locale.html
+JMenuBar : http://www.liafa.jussieu.fr/~yunes/cours/annexes/java/docs/api/javax/swing/JMenuBar.html
+JMenu : http://www.liafa.jussieu.fr/~yunes/cours/annexes/java/docs/api/javax/swing/JMenu.html
+JMenuItem : http://www.liafa.jussieu.fr/~yunes/cours/annexes/java/docs/api/javax/swing/JMenuItem.html
+setHelpMenu : http://www.liafa.jussieu.fr/~yunes/cours/annexes/java/docs/api/javax/swing/JMenuBar.html#setHelpMenu(javax.swing.JMenu)
+setMnemonic : http://www.liafa.jussieu.fr/~yunes/cours/annexes/java/docs/api/javax/swing/AbstractButton.html#setMnemonic(int)
+Apple Human Interface Guidelines : http://developer.apple.com/library/mac/documentation/UserExperience/Conceptual/AppleHIGuidelines/XHIGIntro/XHIGIntro.html#//apple_ref/doc/uid/TP30000894-TP6
+KDE User Interface Guidelines : http://developer.kde.org/documentation/standards/kde/style/basics/
+Windows User Experience Interaction Guidelines : http://msdn.microsoft.com/en-us/library/aa511258.aspx
+Guide de l’Interface Utilisatuer pour Gnome : http://library.gnome.org/devel/hig-book/
+Contactez-moi : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/supports/tps/tp1.html#

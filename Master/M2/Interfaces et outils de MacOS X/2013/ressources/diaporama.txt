@@ -1,0 +1,104 @@
+Diaporama – Webspace de JBY
+Webspace de JBY
+Rechercher :
+Accueil
+Enseignement
+Recherche
+Contact
+English
+yunes
+mac
+,
+tp
+1 janvier 2013
+Comments Disabled
+Diaporama
+On souhaite réaliser un diaporama avec effets graphiques. L’effet de base est illustré dans la vidéo suivante :
+exemple
+. La réalisation est en deux parties :
+réaliser une composition Quartz permettant d’animer l’affichage d’un ensemble d’images
+intégrer et piloter cette composition depuis une application MacOSX
+Première partie : Quartz
+Une animation d’image simple comme dans
+cette vidéo
+.
+Lancer
+Quartz Composer
+et créer une composition vierge. Modifier la couleur du fond de la composition en modifiant les paramètres du patch
+Clear
+.
+Dans un premier temps on essaie d’afficher une simple image. Pour cela dans la bibliothèque rechercher « image » et retrouver un patch adéquat permettant de charger une image.
+Dans les patchs de type
+Render
+trouver un patch permettant de prendre en entrée une image affin de l’afficher. Connecter vos patchs de sorte que l’image chargée soit affichée.
+Modifier les paramètres du patch de visualisation afin d’observer l’usage de chacun d’entre eux. Si le patch ne permet pas de faire tourner l’image autour d’un axe vertical, c’est que ce n’est pas le bon patch…
+À l’aide d’un patch
+Interpolation
+animer l’image de sorte qu’elle tourne autour de son axe vertical sans discontinuer (le tout avec une vitesse raisonnable).
+Rechercher le patch
+Gradient
+l’ajouter à la composition. Normalement les affichages précédents disparaissent… Dans chaque patch de rendering (patchs bleus) modifier le numéro d’ordre situé en haut à droite qui permet d’indiquer l’ordre d’affichage des patchs… Trouver un ordre correct permettant d’afficher votre image qui tourne sur un fond dégradé (peut importe les couleurs du dégradé).
+Sauver la composition pour la garder bien au chaud.
+Seconde partie : Quartz — le retour
+Une animation contrôlée par le temps voir :
+vidéo
+Reprendre la composition précédente. Remplacer le patch
+Interpolation
+par un
+Patch Time
+et utiliser un patch
+Mathematical Expression
+de sorte que l’image tourne sur elle-même à la fréquence d’un tour par seconde.
+Dupliquer ce qui est nécessaire de sorte que l’on fasse tourner une seconde image en même temps que la première.
+Ajouter les patchs mathématiques nécessaires de sorte que pour les tours paris la première image soit affichée et l’autre pour les tours impairs. Pour cela utiliser l’entrée
+Enable
+…
+Ajouter un paramètre (une expression mathématique) permettant de régler la vitesse de rotation. 1 – un tour/sec., 2 – un tour/2sec., etc.
+Troisième partie : Quartz — le retour de la vengeance qui tue
+Cette fois on cherche à charger une image différente en fonction du temps. Trois images sont disponibles
+i0.png
+,
+i1.png
+,
+i2.png
+.
+Modifier le chargeur d’image (en trouver un autre) permettant de charger une image depuis un URL.
+Introduire des patchs de sorte que l’un d’entre eux soit le numéro d’une des trois images, la composition devant simplement charger l’image de numéro donné.
+Quatrième partie : Arnold Quartzenegger is back
+Optimiser afin d’éviter le chargement incessant d’images… Utiliser les itérations…
+mac
+tp
+Previous Post
+Pic et pic et colégram
+Next Post
+XCode (découverte)
+Copyright 2026 Webspace de JBY
+WordPress theme designed by
+Siteturner
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/diaporama
+
+Liens de la page :
+Webspace de JBY : https://yunes.informatique.univ-paris-diderot.fr/
+ : https://yunes.informatique.univ-paris-diderot.fr/diaporama#nav
+ : https://yunes.informatique.univ-paris-diderot.fr/diaporama#hide
+Accueil : https://yunes.informatique.univ-paris-diderot.fr/
+Enseignement : https://yunes.informatique.univ-paris-diderot.fr/accueil/enseignement/
+Recherche : https://yunes.informatique.univ-paris-diderot.fr/accueil/recherche/
+Contact : https://yunes.informatique.univ-paris-diderot.fr/accueil/contact/
+English : https://yunes.informatique.univ-paris-diderot.fr/en/jbys-webspace/
+yunes : https://yunes.informatique.univ-paris-diderot.fr/author/yunes/
+mac : https://yunes.informatique.univ-paris-diderot.fr/category/mac/
+tp : https://yunes.informatique.univ-paris-diderot.fr/category/mac/tp/
+1 janvier 2013 : https://yunes.informatique.univ-paris-diderot.fr/diaporama/
+exemple : https://www.youtube.com/watch?v=pjFAZVEt8pU
+cette vidéo : https://www.youtube.com/watch?v=Wy1DfcbpgUk
+vidéo : https://www.youtube.com/watch?v=97pCTFzdIiE
+i0.png : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/MACOS/i0.png
+i1.png : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/MACOS/i1.png
+i2.png : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/MACOS/i2.png
+mac : https://yunes.informatique.univ-paris-diderot.fr/tag/mac/
+tp : https://yunes.informatique.univ-paris-diderot.fr/tag/tp/
+Previous PostPic et pic et colégram : https://yunes.informatique.univ-paris-diderot.fr/pic-et-pic-et-colegram/
+Next PostXCode (découverte) : https://yunes.informatique.univ-paris-diderot.fr/xcode-decouverte/
+Siteturner : http://siteturner.com

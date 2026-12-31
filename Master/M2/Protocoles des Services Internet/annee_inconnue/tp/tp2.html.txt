@@ -1,0 +1,76 @@
+TP - Protocoles et services Internet - M2-SRI
+Protocoles et services Internet - TP 2
+Sujet
+Il est propos� de r�aliser quelques exp�rimentations avec le
+  serveur
+httpd
+du projet
+  Apache
+.
+1.
+Installer en mode utilisateur un serveur Apache. Pour
+  cela il est recommand� de r�cup�rer le fichier de configuration standard
+  install� sous la r�f�rence
+/etc/httpd/httpd.conf
+sur MacOSX, d'en faire une copie et de la modifier jusqu'� obtenir
+  l'ex�cution d'un serveur HTTP.
+On notera que l'ex�cution du serveur peut �tre obtenue par la
+  commande:
+/usr/sbin/httpd -f
+fichier_de_configuration
+De plus toute modification de
+  la configuration n�cessite soit d'arr�ter le serveur puis de le relancer,
+  soit de lui demander de «relire» son fichier de configuration en
+  lui envoyant le signal SIGHUP.
+2.
+Configurer le serveur de sortie qu'il puisse ex�cuter
+  des scripts CGI. Cr�er un script CGI minimal se contentant d'afficher un
+  messsage de type
+Bonjour tout le monde
+.
+2bis.
+Faire en sorte que le script affiche aussi
+  l'ensemble de ses variables d'environnement (transmises par Apache).
+3.
+Cr�er un formulaire HTML et faire en sorte qu'il
+  envoie ses donn�es au script pr�c�dent. Exp�rimenter les
+  m�thodes
+GET
+et
+POST
+. Faire en sorte que le
+  script r�ceptionne les donn�es quelque soit la m�thode et affiche
+  lisiblement (pour un �tre humain normal) le contenu des diff�rents champs
+  du formulaire.
+3bis.
+Faire en sorte que le script g�n�re un autre formulaire
+  dont les champs seront initialis�s � l'aide des valeurs transmises par le
+  formulaire pr�c�dent. Par exemple: le premier formulaire permet de saisir
+  deux entiers, et le second formulaire (g�n�r� par le script) de saisir un
+  entier dont la valeur par d�faut est la somme des deux premiers.
+4.
+Modifier le document HTML contenant le formulaire afin
+  de valider les saisies avant envoi (ceci en utilisant Javascript). Par
+  exemple, tester si un champ texte contient une valeur num�rique comprise
+  entre 2 valeurs (0 et 10).
+5.
+Configurer le serveur de sorte que certains documents
+  soient prot�g�s par mot de passe en utilisant la m�thode d'identification
+  sp�cifi�e par le protocole HTTP.
+6.
+R�aliser un syst�me d'identification non plus bas� sur
+  l'identification HTTP mais utilisant des formulaires et des scripts CGI.
+7.
+Exp�rimenter les SSI (Server-Side Includes).
+8.
+�crire un script permettant d'obtenir en retour d'une
+  requ�te (� d�finir, ex: r��criture d'URL, formulaire) le r�sultat du manuel
+  en ligne d'Unix.
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/tp2.html
+
+Liens de la page :
+httpd du projet
+  Apache : http://www.apache.org
+ : http://validator.w3.org/check/referer
+ : http://jigsaw.w3.org/css-validator/

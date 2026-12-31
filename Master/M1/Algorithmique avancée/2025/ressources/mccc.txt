@@ -1,0 +1,18 @@
+
+MCCC 2025-2025
+
+Le cours et les td sont assurés en parallèle par Roberto Amadio qui
+couvre les parties optimisation linéaire et optimisation linéaire en
+nombres entiers et par Fabien de Montgolfier qui couvre les parties
+structures de données pour représenter la partition d'un ensemble,
+algorithmes d'approximation et algorithmes stochastiques.
+
+Chaque partie compte pour 50% de la note finale de l'ECUE.
+
+La note de chaque partie est déterminée comme suit :
+
+Session 1 : 50% contrôle continu, 50% épreuve terminale.
+Session 2 : 50% contrôle continu (=note session 1), 50% épreuve terminale.
+
+
+

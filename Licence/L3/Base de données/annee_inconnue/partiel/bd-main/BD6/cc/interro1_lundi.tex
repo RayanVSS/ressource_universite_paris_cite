@@ -1,0 +1,188 @@
+\documentclass[11pt,a4paper,french]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{tikz,fp}
+\usepackage{amssymb,amsmath,amscd,pdfsync}
+\usepackage{a4wide,graphicx,alltt,moreverb}
+\usepackage[a4paper,margin=18mm]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\usepackage{color}
+\usepackage{listings}
+
+
+
+
+
+
+% Utilis\'e par le pretty print de highlight.
+\newcommand{\hlstd}[1]{\textcolor[rgb]{0,0,0}{#1}}
+\newcommand{\hlnum}[1]{\textcolor[rgb]{0.16,0.16,1}{#1}}
+\newcommand{\hlesc}[1]{\textcolor[rgb]{1,0,1}{#1}}
+\newcommand{\hlstr}[1]{\textcolor[rgb]{1,0,0}{#1}}
+\newcommand{\hldstr}[1]{\textcolor[rgb]{0.51,0.51,0}{#1}}
+\newcommand{\hlslc}[1]{\textcolor[rgb]{0.51,0.51,0.51}{\it{#1}}}
+\newcommand{\hlcom}[1]{\textcolor[rgb]{0.51,0.51,0.51}{\it{#1}}}
+\newcommand{\hldir}[1]{\textcolor[rgb]{0,0.51,0}{#1}}
+\newcommand{\hlsym}[1]{\textcolor[rgb]{0,0,0}{#1}}
+\newcommand{\hlline}[1]{\textcolor[rgb]{0.33,0.33,0.33}{#1}}
+\newcommand{\hlkwa}[1]{\textcolor[rgb]{0,0,0}{\bf{#1}}}
+\newcommand{\hlkwb}[1]{\textcolor[rgb]{0.51,0,0}{#1}}
+\newcommand{\hlkwc}[1]{\textcolor[rgb]{0,0,0}{\bf{#1}}}
+\newcommand{\hlkwd}[1]{\textcolor[rgb]{0,0,0.51}{#1}}
+\definecolor{bgcolor}{rgb}{1,1,1}
+
+
+\definecolor{mygreen}{rgb}{0,0.6,0}
+\definecolor{mygray}{rgb}{0.5,0.5,0.5}
+\definecolor{mymauve}{rgb}{0.58,0,0.82}
+
+\lstset{ %
+  language = sql,
+  backgroundcolor=\color{white},   % choose the background color; you must add \usepackage{color} or \usepackage{xcolor}
+  basicstyle=\footnotesize,        % the size of the fonts that are used for the code
+  breakatwhitespace=false,         % sets if automatic breaks should only happen at whitespace
+  breaklines=true,                 % sets automatic line breaking
+  captionpos=b,                    % sets the caption-position to bottom
+  commentstyle=\color{mygreen},    % comment style, put "white" for hiding inline comments
+  deletekeywords={...},            % if you want to delete keywords from the given language
+  escapeinside={\%*}{*)},          % if you want to add LaTeX within your code
+  extendedchars=true,              % lets you use non-ASCII characters; for 8-bits encodings only, does not work with UTF-8
+ frame=single,                    % adds a frame around the code
+  keepspaces=true,                 % keeps spaces in text, useful for keeping indentation of code (possibly needs columns=flexible)
+  keywordstyle=\color{blue},       % keyword style
+  language=sql,                 % the language of the code
+  morekeywords={*,...},            % if you want to add more keywords to the set
+  numbers=left,                    % where to put the line-numbers; possible values are (none, left, right)
+  numbersep=2pt,                   % how far the line-numbers are from the code
+  numberstyle=\tiny\color{mygray}, % the style that is used for the line-numbers
+  rulecolor=\color{black},         % if not set, the frame-color may be changed on line-breaks within not-black text (e.g. comments (green here))
+  showspaces=false,                % show spaces everywhere adding particular underscores; it overrides 'showstringspaces'
+  showstringspaces=false,          % underline spaces within strings only
+  showtabs=false,                  % show tabs within strings adding particular underscores
+  stepnumber=0,                    % the step between two line-numbers. If it's 1, each line will be numbered
+  stringstyle=\color{mymauve},     % string literal style
+  tabsize=2,                       % sets default tabsize to 2 spaces
+  title={\color{mygreen}\it \lstname},                   % show the filename of files included with \lstinputlisting; also try caption instead of title
+ %  morecomment=[is]{"""}{"""}  %  hide the comments 
+}
+
+\newcommand\N{\mathbb{N}}
+
+\parindent=0mm
+
+\newtheorem{exi}{Exercice}
+\newenvironment{exo}{\begin{exi}\em}{\end{exi}}
+
+\parindent=0pt
+
+\begin{document}
+%\vspace*{-1cm}
+\hrule
+\medbreak
+\centerline{\textsf{B{\small ases de} D{\small onnées BDD} }}
+\medbreak
+\hrule
+\medbreak
+\centerline{\textsf{Interro 1}}
+\medbreak
+\hrule
+
+\begin{tikzpicture}[scale=.9,overlay,shift={(-7mm,-15mm)}] 
+\fill[white](0,0.75) rectangle (1.75,4.25);
+\node[black,rotate=90] at (-0.05,2.78) {\sf\tiny universite};
+\node[black,rotate=90] at (.4,1.585) {\textsf{\textbf{\LARGE PAR{\color{red} I}S}}};
+\node[black,rotate=90] at (.77,2.1) {\textsf{\textbf{\LARGE $\cdot$}}};
+\node[black,rotate=90] at (1.1,3.145) {\textsf{\textbf{\LARGE D{\color{red} I}DEROT}}};
+\node[black,scale=.7] at (1.2,1.3) {\sf\tiny PARIS 7};
+\end{tikzpicture}
+
+
+\bigskip
+\bigskip
+\bigskip
+
+
+\begin{minipage}{.2\textwidth}
+NOM: \dotfill 
+\end{minipage}
+\begin{minipage}{.28\textwidth}
+\quad PREMOM: \dotfill
+\end{minipage}
+\begin{minipage}{.23\textwidth}
+\end{minipage}
+\begin{minipage}{.25\textwidth}
+\quad\quad  n$^o$ ETU: \dotfill
+\end{minipage}
+\bigskip\bigskip\bigskip
+
+
+La base de données utilisée contient 2 tables, \texttt{city} et \texttt{country}.
+
+\begin{verbatim}
+country                                    city 
++--------------------+---------------+     +-----------------+--------------+
+| Column             | Type          |     | Column          | Type         |
+|--------------------+---------------|     |-----------------+--------------|
+| countrycode        | character(3)  |     | id              | integer      |
+| name_country       | text          |     | name_city       | text         |
+| continent          | text          |     | countrycode     | character(3) |
+| region             | text          |     | district        | text         |
+| population_country | integer       |     | population_city | integer      |
+| lifeexpectancy     | real          |     +-----------------+--------------+
+| capital            | integer       |
++--------------------+---------------+
+
+
+\end{verbatim}
+La base de données satisfait également les contraintes de clefs étrangères suivantes :
+\begin{itemize}
+\item city.countrycode $\subseteq$ country.countrycode,
+\item country.capital $\subseteq$ city.id.
+\end{itemize}
+
+\bigskip
+
+\begin{enumerate}
+
+
+\item Écrire en SQL et en algèbre relationnelle une requête dont le résultat contient le nom des pays (\texttt{name\_country}) dont l’espérance de vie est supérieure à 70 ans.
+
+
+\bigskip\bigskip\bigskip
+\bigskip\bigskip\bigskip\bigskip\bigskip\bigskip
+\bigskip\bigskip\bigskip
+\bigskip\bigskip\bigskip
+\bigskip\bigskip\bigskip
+
+\item Écrire en SQL et en algèbre relationnelle une requête dont le résultat contient le nom des capitales des pays du continent \texttt{'Europe'}.
+
+
+\bigskip\bigskip\bigskip
+\bigskip\bigskip\bigskip\bigskip\bigskip\bigskip
+\bigskip\bigskip\bigskip
+\bigskip\bigskip\bigskip
+\bigskip\bigskip\bigskip
+\bigskip\bigskip\bigskip
+\item Écrire en SQL une requête dont le résultat contient les regions dans lesquels tous les pays ont une espérance de vie supérieure à 80 ans.
+
+\bigskip\bigskip\bigskip
+\bigskip\bigskip\bigskip\bigskip\bigskip\bigskip
+\bigskip\bigskip\bigskip
+\bigskip\bigskip\bigskip
+\bigskip\bigskip\bigskip\bigskip\bigskip\bigskip
+
+\item Écrire en SQL une requête dont le résultat contient les pays dans lesquels il existe deux villes différentes ayant exactement le même nombre d’habitants.
+
+\bigskip\bigskip\bigskip
+\bigskip\bigskip\bigskip\bigskip\bigskip\bigskip
+\bigskip\bigskip\bigskip
+\bigskip\bigskip\bigskip
+\bigskip\bigskip\bigskip\bigskip\bigskip\bigskip
+\end{enumerate}
+
+
+
+
+
+\end{document}

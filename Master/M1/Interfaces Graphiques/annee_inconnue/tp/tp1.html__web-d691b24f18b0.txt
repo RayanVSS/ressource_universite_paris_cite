@@ -1,0 +1,193 @@
+tp1
+Travaux Pratiques Interfaces Graphiques Master 1
+TP 1 - premiers composants AWT et Swing
+Auteurs: Fabien Baille, St�phane Devismes, Vincent Padovani, Jean-Baptiste Yun�s
+But du TP
+L’objectif est de mettre en �vidence les diff�rences d’apparence 
+entre composants graphiques Swing et AWT, 
+de visualiser la profondeur de hi�rarchie de composants et 
+les strat�gies de diff�rents gestionnaires de disposition.
+Ce TP est pr�vu pour durer 2 s�ances, la premi�re allant jusqu’�
+la partie sur
+l’assemblage de composants
+incluse.
+Vous pouvez vous aider des
+exemples d’utilisation de composants swing
+disponibles
+sur le site de sun, ainsi que de la
+documentation
+des classes java
+. Pour ce TP, quelques liens sont donn�s vers
+la documentation de classes sp�cifiques.
+Programme � r�aliser
+Le programme � �crire se nomme
+PremiersComposants.java
+.
+Il affiche un panneau � onglets, chaque onglet portant le nom d’une 
+classe de composant AWT ou Swing, et contenant un objet de cette classe.
+On utilisera, par exemple, un java.awt.Button, un javax.swing.JButton, une java.awt.Checkbox et une javax.swing.JCheckbox (donc 4 onglets en tout).
+Un menu ’Fichier" contiendra une option ’Quitter’ qui devra permettre de terminer l’application correctement, et cette option devra poss�der le raccourci clavier
+CTRL+Q
+.
+Au final vous devriez obtenir une fen�tre d’affichage ressemblant
+� ceci :
+Cr�ation de la fen�tre principale
+Cr�er une fen�tre principale (
+JFrame
+)
+affichant un panneau � onglets (
+JTabbedPane
+). 
+L’ic�ne de fermeture permettra de sortir de l’application en invoquant
+System.exit
+.
+Affichage de composants
+Cr�er les diff�rents composants et les ajouter dans le panneau � onglets.
+Utilisation de menus
+Cr�er une barre de menu (
+JMenuBar
+) contenant un menu nomm� ’Fichier" (
+JMenu
+), lui-m�me contenant une option ’Quitter’ (
+JMenuItem
+). Le choix de cette option de menu permettra de quitter l’application.
+Utilisation de raccourcis
+Adjoindre � l’option ’Quitter’ un raccourci clavier CTRL-Q, (voir
+JMenuItem
+et sa m�thode
+setAccelerator()
+).
+Assemblage de composants
+D�finir une �usine
+1
+statique de panneaux color�s � disposition
+BoxLayout
+�, c’est-�-dire
+une fonction :
+static JPanel panneauBoxLayout (Color couleur)}
+prenant en argument une couleur de classe
+Color
+, et renvoyant
+un panneau de classe
+JPanel
+de disposition
+BoxLayout
+verticale, de couleur 
+de fond
+couleur
+, muni d’une marge de 10 pixels (c.f. la m�thode
+setBorder
+, dont l’argument peut �tre
+produit par
+BorderFactory
+).
+A l’aide de la fonction pr�c�dente et de
+la classe
+JButton
+,
+construire un assemblage de panneaux ayant la structure suivante :
+Panneau 0
+Panneau 1
+Panneau 2
+Bouton 1
+Panneau 3
+Panneau 4
+Bouton 2
+Bouton 3
+Bouton 4
+Bouton 0
+Utiliser diff�rentes couleurs pour distinguer la profondeur des composants dans la hi�rarchie. Chaque bouton devra �tre �tiquet�.
+Afficher le composant construit dans le panneau � onglet 
+de l’application, avec le titre “PanneauBoxLayout”.
+Gestionnaires de positions
+Le but de cette partie est de cr�er des panneaux munis de boutons,
+utilisant d’autres
+dispositions que celle ci-dessus.
+Ecrire de nouvelles usines
+PanneauFlowLayout
+,
+PanneauBorderLayout
+renvoyant des panneaux munis des dispositions
+FlowLayout
+,
+BorderLayout
+, etc., c.f. le tutorial de swing pour une description de chaque disposition.
+Construire des panneaux � l’aide de ces usines, chacun contenant
+10 boutons.
+Ajouter � la fen�tre principale les panneaux construits dans de nouveaux onglets, comparer les
+r�sultats.
+Menu Look and Feel
+On d�sire rajouter � la fen�tre principale 
+un menu permettant de s�lectionner un “Look and Feel” et 
+de l’appliquer � tous les composants de l’application -
+c.f. la le�on
+Modifying the Look and Feel
+du tutorial de swing ainsi
+que
+celle sur les menus
+.
+Ecrire une m�thode
+static void ajouterSelectionLF (JFrame frame)
+effectuant les actions suivantes :
+interroger le syst�me sur les 
+"Pluggable Look-and-feel" install�s (c.f.
+UIManager
+),
+cr�er un
+JMenu
+form� d’un
+JMenuItem
+par "Pluggable Look-and-feel" disponible.
+cr�er un
+ActionListener
+� l’ecoute de chaque �l�ment
+du menu (par classe anonyme, ou par d�finition d’une nouvelle classe).
+La s�lection d’un �l�ment du menu doit changer 
+le Look and Feel de tous les composants de la fen�tre
+frame
+.
+int�grer ce menu �
+frame
+.
+On complique!
+Au final vous devriez obtenir une fen�tre d’affichage ressemblant
+� ceci :
+1
+En programmation objet, une usine statique est une m�thode statique qui lorqu’elle est appel�e construit des objets en fonction des param�tres pass�s en argument.
+Ce document a �t� traduit de L
+A
+T
+E
+X par
+H
+E
+V
+E
+A
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/TP1/tp1.html
+
+Liens de la page :
+exemples d’utilisation de composants swing : http://java.sun.com/docs/books/tutorial/uiswing/components/index.html
+documentation
+des classes java : http://java.sun.com/j2se/1.5.0/docs/api/index.html
+JFrame : http://java.sun.com/j2se/1.5.0/docs/api/javax/swing/JFrame.html
+JTabbedPane : http://java.sun.com/j2se/1.5.0/docs/api/javax/swing/JTabbedPane.html
+JMenuBar : http://www.liafa.jussieu.fr/~yunes/Java/docs/api/javax/swing/JMenuBar.html
+JMenu : http://www.liafa.jussieu.fr/~yunes/Java/docs/api/javax/swing/JMenu.html
+JMenuItem : http://www.liafa.jussieu.fr/~yunes/Java/docs/api/javax/swing/JMenuItem.html
+JMenuItem : http://www.liafa.jussieu.fr/~yunes/Java/docs/api/javax/swing/JMenuItem.html
+1 : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/TP1/tp1.html#note1
+BoxLayout : http://java.sun.com/j2se/1.5.0/docs/api/javax/swing/BoxLayout.html
+Color : http://java.sun.com/j2se/1.5.0/docs/api/java/awt/Color.html
+JPanel : http://java.sun.com/j2se/1.5.0/docs/api/javax/swing/JPanel.html
+BorderFactory : http://java.sun.com/j2se/1.5.0/docs/api/javax/swing/BorderFactory.html
+JButton : http://java.sun.com/j2se/1.5.0/docs/api/javax/swing/JButton.html
+Modifying the Look and Feel : http://java.sun.com/docs/books/tutorial/uiswing/lookandfeel/index.html
+celle sur les menus : http://java.sun.com/docs/books/tutorial/uiswing/components/menu.html
+UIManager : http://java.sun.com/j2se/1.5.0/docs/api/javax/swing/UIManager.html
+JMenu : http://java.sun.com/j2se/1.5.0/docs/api/javax/swing/JMenu.html
+JMenuItem : http://java.sun.com/j2se/1.5.0/docs/api/javax/swing/JMenuItem.html
+ActionListener : http://java.sun.com/j2se/1.5.0/docs/api/java/awt/event/ActionListener.html
+1 : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/TP1/tp1.html#text1
+HEVEA : http://hevea.inria.fr

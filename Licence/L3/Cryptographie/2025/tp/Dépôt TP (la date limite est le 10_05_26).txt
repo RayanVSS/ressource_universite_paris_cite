@@ -1,0 +1,82 @@
+IFA6E055_*Cryptographie: Dépôt TP (la date limite est le 10/05/26) | MoodleUP
+https://moodle2025.u-pariscite.fr/mod/assign/view.php?id=1029310
+
+Ouvert le : lundi 27 avril 2026, 00:00
+
+
+Chaque équipe comporte entre 3 et 4 membres.  Chaque équipe désigne un
+représentant qui va déposer ici le travail de l'équipe d'ici au
+*** 10/05/2026 *** (23h59, heure de Paris) et qui au besoin
+répond aux questions de l'enseignant.
+Si vous avez accès à un serveur git, il est recommandé de l'utiliser
+pour organiser le travail de l'équipe.
+
+Le travail à rendre comprend les parties suivantes (les références
+numériques sont celles de l'annexe du poly dans sa version
+éléctronique visible sur la page Moodle du cours):
+
+C.4 Réseaux de substitutions et de permutations (questions 1, 2 et 3).
+
+C.6 Partage de secret (questions 2, 3 et 4, mais PAS 1 et 5).
+
+C.8 Calcul du logarithme discret (question 4, mais PAS 1, 2 et 3).
+
+C.10 Un autre protocole de mise en gage (questions 1, 2, 3, 4 et 5).
+
+C.11 Une preuve interactive à divulgation de connaissance nulle pour le Sudoku
+(questions 1, 2 et 3).
+
+Vos solutions seront déposées sur Moodle par le coordinateur de l'équipe (et lui
+seulement) comme un seul fichier comprimé (format tgz
+ou zip par exemple). Quand on décomprime le fichier on doit
+trouver un répertoire qui contient un fichier README avec des instructions précises sur :
+- les documents à lire,
+- le code et les exemples qui illustrent votre solution,
+- la procédure à suivre pour pouvoir tester votre code sur d'autres exemples.
+
+Il est possible EN PLUS d'intégrer documents et code sous la forme d'un notebook
+mais l'enseignant à besoin d'accéder directement à votre code pour
+se convaincre de sa correction.
+
+Remarque 0.
+Il va sans dire que le plagiat au sens académique est interdit
+(par exemple, utiliser des sources sans les citer et/ou partager le
+code entre équipes).
+
+Remarque 1.
+Les TP ci-dessus contiennent des questions `théoriques'
+pour lesquelles vous n'avez PAS à rédiger une réponse MAIS travailler
+ces questions va certainement vous aider à mieux répondre aux
+questions de programmation et aux questions d'examen.
+
+Remarque 2.
+Pour ces TP il convient d'utiliser un langage de
+programmation qui dispose d'un type de données `entiers de taille
+illimitée'.  C'est le cas du langage Python3 (type int) et du langage
+Java à condition d'utiliser la classe Biginteger
+(http://docs.oracle.com/javase/7/docs/api/java/math/BigInteger.html)
+Alternativement, on peut utiliser un langage comme C combiné avec une
+librairie pour l'arithmétique comme GMP (https://gmplib.org/).
+Ce dernier choix va sans doute allonger le temps de développement et
+de test.
+
+Remarque 3.
+On rappelle quelques méthodes qui permettent d'obtenir une mauvaise note :
+- absence de documentation (il ne s'agit pas de réécrire le poly ! Il
+  doit juste y avoir assez d'information pour une personne qui a
+  travaillé les TP),
+- absence de tests et/ou impossibilité de tester davantage le code,
+- fonctionnalités erronées par rapport à la spécification,
+- inefficacité et/ou insécurité pathologique de la mise en oeuvre.
+  Notez que efficacité et sécurité sont liées. Par exemple, si votre
+  mise en oeuvre est inefficace vous serez obligé de choisir un petit
+  paramètre de sécurité. Dans une autre direction, si votre système de
+  cryptoanalyse est inefficace vous aurez tendance à choisir un
+  paramètre de sécurité trop petit.
+
+Remarque 4.
+Il y a aussi une méthode qui permet d'obtenir une note de contrôle continu
+nulle : elle consiste à être souvent absent sans justification et
+notamment aux séances de travaux pratiques qui auront lieu vers la fin
+du semestre pendant lesquelles vous êtes censés discuter avec
+l'enseignant l'avancement de votre travail.

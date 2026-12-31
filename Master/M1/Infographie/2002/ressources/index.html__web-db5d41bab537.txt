@@ -1,0 +1,17 @@
+FFT
+Informatique Graphique
+Tranformée rapide de Fourier
+Calculez le spectre de la transformée de Fourier de la fonction
+	discrète définie
+,
+,
+et
+.
+Calculez le spectre par la méthode de la transformée rapide de
+	fourier.
+Jean-Baptiste Yunes
+2002-01-21
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/raw/infographie.old/FFT/index.html
+
+Liens de la page :

@@ -1,0 +1,127 @@
+UserAgent
+JavaScript is disabled on your browser.
+Skip navigation links
+Package
+Class
+Tree
+Deprecated
+Index
+Help
+All Classes
+SEARCH:
+JavaScript is disabled on your browser.
+Summary:
+Nested |
+Field |
+Constr
+|
+Method
+Detail:
+Field |
+Constr
+|
+Method
+Package
+fr.yunes
+Class UserAgent
+java.lang.Object
+fr.yunes.UserAgent
+public class
+UserAgent
+extends java.lang.Object
+This
+UserAgent
+class roughly represents userparsed user-agent strings.
+Version:
+1.0
+Author:
+yunes
+Constructor Summary
+Constructors
+Constructor
+Description
+UserAgent
+​(java.lang.String text)
+This constructs an object that represents a parsed user-agent string.
+Method Summary
+All Methods
+Instance Methods
+Concrete Methods
+Modifier and Type
+Method
+Description
+java.lang.String
+getCompatibility
+()
+java.lang.String
+toString
+()
+Methods inherited from class java.lang.Object
+equals, getClass, hashCode, notify, notifyAll, wait, wait, wait
+Constructor Detail
+UserAgent
+public UserAgent​(java.lang.String text)
+This constructs an object that represents a parsed user-agent string.
+ Beware that this is a very very poor version of it, intented for training purpose only.
+Parameters:
+text
+- the text to be parsed
+Method Detail
+getCompatibility
+public java.lang.String getCompatibility()
+toString
+public java.lang.String toString()
+Overrides:
+toString
+in class
+java.lang.Object
+Skip navigation links
+Package
+Class
+Tree
+Deprecated
+Index
+Help
+All Classes
+JavaScript is disabled on your browser.
+Summary:
+Nested |
+Field |
+Constr
+|
+Method
+Detail:
+Field |
+Constr
+|
+Method
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/fr/yunes/UserAgent.html
+
+Liens de la page :
+Skip navigation links : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/fr/yunes/UserAgent.html#skip.navbar.top
+Package : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/fr/yunes/package-summary.html
+Tree : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/fr/yunes/package-tree.html
+Deprecated : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/deprecated-list.html
+Index : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/index-files/index-1.html
+Help : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/help-doc.html
+All Classes : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/allclasses.html
+Constr : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/fr/yunes/UserAgent.html#constructor.summary
+Method : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/fr/yunes/UserAgent.html#method.summary
+Constr : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/fr/yunes/UserAgent.html#constructor.detail
+Method : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/fr/yunes/UserAgent.html#method.detail
+fr.yunes : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/fr/yunes/package-summary.html
+UserAgent : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/fr/yunes/UserAgent.html#%3Cinit%3E(java.lang.String)
+getCompatibility : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/fr/yunes/UserAgent.html#getCompatibility()
+toString : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/fr/yunes/UserAgent.html#toString()
+Skip navigation links : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/fr/yunes/UserAgent.html#skip.navbar.bottom
+Package : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/fr/yunes/package-summary.html
+Tree : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/fr/yunes/package-tree.html
+Deprecated : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/deprecated-list.html
+Index : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/index-files/index-1.html
+Help : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/help-doc.html
+All Classes : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/allclasses.html
+Constr : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/fr/yunes/UserAgent.html#constructor.summary
+Method : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/fr/yunes/UserAgent.html#method.summary
+Constr : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/fr/yunes/UserAgent.html#constructor.detail
+Method : https://yunes.informatique.univ-paris-diderot.fr/raw/docs/yunes/descartes/fr/yunes/UserAgent.html#method.detail

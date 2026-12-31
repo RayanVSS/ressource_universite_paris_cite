@@ -1,0 +1,30 @@
+mdp 
+
+global turn : [1 .. 2];
+
+label "CS1" = (p=3);
+module P1
+		D1 : bool init false;
+		p : [0..3] init 0;
+		eq1 : bool;
+	[] (p=0) -> (eq1'=!eq1) ;
+	[] (p=0) -> (p'=1) & (D1'=true) & (eq1'=!eq1);
+	[] (p=1) -> (p'=2) & (turn'=2) & (eq1'=!eq1); 
+	[] (p=2) & ((turn=1) | (D2=false)) -> (p'=3) & (eq1'=!eq1);
+	[] (p=2) & ((turn=2) & (D2=true)) -> (p'=2) & (eq1'=!eq1);
+	[] (p=3) -> (p'=0) & (D1'=false) & (eq1'=!eq1);
+endmodule
+
+label "CS2"=(q=3);
+module P2
+		D2 : bool init false;
+		q : [0..3] init 0;
+	[] (q=0) ->  true ;
+	[] (q=0) -> (q'=1) & (D2'=true) ;
+	[] (q=1) -> (q'=2) & (turn'=1);
+	[] (q=2) & ((turn=2) | (D1=false)) -> (q'=3);
+	[] (q=2) & ((turn=1) & (D1=true)) -> (q'=2);
+	[] (q=3) -> (q'=0) & (D2'=false);
+endmodule
+
+

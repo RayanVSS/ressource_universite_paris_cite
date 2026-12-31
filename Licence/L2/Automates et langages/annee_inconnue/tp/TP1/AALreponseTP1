@@ -1,0 +1,64 @@
+grep -E -n 'Odette' swann.txt > test.txt
+
+grep -E -o 'Odette' swann.txt > test.txt    
+449
+
+grep -E -c 'Gilberte' swann.txt > test.txt
+99
+
+
+grep -E -o 'Gilberte' swann.txt > test.txt | wc -l
+100
+
+grep -E -n 'Gilberte.*Gilberte' swann.txt 
+15397:Gilberte, peut-être même plus que Gilberte, comme il convenait à des
+C'est parce que on peut avoir plusieurs fois Gilberte sur la même ligne
+
+grep -E -c 'Gilberte|Odette' swann.txt 
+547
+
+grep -E -n 'Gilberte.*Odette |Odette.*Gilberte' swann.txt
+15526:beauté d'Odette,--moi, qui avais d'abord aimé Gilberte, dès Combray, à
+C'est parce que si on fait la somme de Gilberte et Odette on ne prend pas en compte qu'ils peuvent être sur la même ligne
+
+grep -E -c "\+" swann.txt
+0
+
+grep -E -c "\?" swann.txt 
+274
+
+grep -E -n "[1234567890]" swann.txt 
+576:les autres, qu'à Paris, quand M. Swann venait le 1er janvier lui
+1866:je connaissais si peu Françoise que, le 1er janvier, avant d'entrer
+3257:pas! Je les ai vus en 70; ils n'ont plus peur de la mort, dans ces
+7067:«lâcheraient» pour le jour de Noël et le 1er janvier. La tante du
+13552:étourdiment: «Oui, mon petit, nous partons le 19, on t'enverra une vue
+14280:quand il coûte 10.000 francs, est d'être ressemblant et d'une
+14867:disant: «En somme, vous pourriez rester à Venise du 20 avril au 29 et
+
+grep -E -n "z[:lower:]" swann.txt
+
+grep -E -n "z[^:lower:]" swann.txt
+
+grep -E -n "\?$" swann.txt 
+
+grep -E -n "^ab" swann.txt
+
+grep -E -n "«.*»." swann.txt
+
+grep -E -c "«[^»]*$" swann.txt
+577
+
+grep -E -c "^[«][^»]*$" swann.txt
+37
+
+
+
+
+
+
+
+
+
+
+

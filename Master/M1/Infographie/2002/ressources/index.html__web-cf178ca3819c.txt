@@ -1,0 +1,35 @@
+raytracing
+Informatique Graphique
+Lancé de rayon
+L'
+il de l'observateur se situe en
+,
+	le regard s'en va dans la direction du point
+.
+Calculer les intersections du rayon issu de l'
+il avec les deux
+	objets suivants:
+Sphère de centre
+et de rayon 100,
+Facette triangulaire formée de trois points,
+,
+et
+.
+Quel objet est vu par l'
+il ?
+L'
+il de l'observateur est situe en
+, le regard
+	s'en va vers l'axe des
+. D�terminer l'intersection de ce rayon
+	avec l'objet suivant :
+Un cylindre de diam�tre 20, enroul� autour  du segment de droite
+	situ�     entre    les      deux    points
+et
+.
+Jean-Baptiste Yunes
+2002-01-21
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/raw/infographie.old/raytracing/index.html
+
+Liens de la page :

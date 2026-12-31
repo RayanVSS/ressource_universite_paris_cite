@@ -1,0 +1,291 @@
+Java (PISE remix) – Webspace de JBY
+Webspace de JBY
+Rechercher :
+Accueil
+Enseignement
+Recherche
+Contact
+English
+Java (PISE remix)
+Ce cours fait partie du cursus
+PISE
+.
+But
+Initier à la programmation orientée objet en Java. Cet enseignement va de pair avec le
+cours UML
+du même cursus.
+Les cours
+Le cours était anciennement assuré (il y a longtemps) par M. Pierre Charbit qui avait rédigé (il y a longtemps) un support. Je l’ai partiellement remanié il est disponible ici :
+Le
+support de cours
+initié par Pierre Charbit et remanié par mes soins.
+Année 2021—2022
+Les éléments de base de la programmation Java, main, types, méthodes statiques. Le
+code du cours
+. Le
+premier TP
+.
+Les éléments de base de la programmation objet : références, objets, type d’objets, méthodes, constructeurs. Le
+second TP
+. Une solution «équivalente» :
+TP2.zip
+.
+Les statics. Le
+code du cours
+. Le
+troisième TP
+.
+Une
+correction partielle du TP n°3
+. Le
+quatrième TP
+.
+L’
+interrogation n°1
+.
+Sous-classes, Classes abstraites, Interfaces. Exemples du cours:
+src5.zip
+,
+src6.zip
+. Le
+cinquième TP
+, le
+sixième TP
+: une possible correction
+src7.zip
+.
+Connexion aux bases de données
+src8.zip
+.
+Les interfaces graphiques, l’
+exemple du cours
+.
+L’
+interrogation n°2
+.
+Les capsules vidéo
+Subscribe to my channel
+«
+Prev
+1
+/
+5
+Next
+»
+Cours Java (1) : les structures de données de base…
+Cours Java (2) : Un triangle en ASCII en Java
+Cours Java (3) : Synthétiser l'algo d'affichage d'un triangle ASCII
+Cours Java (4) : Le monde des objets (Partie 1)
+Cours Java (5) : Le monde des objets (Partie 2)
+Cours Java (6) : La création d'une classe
+Cours Java (7) : Une classe personnalisée et le monde des objets Java
+Cours Java (8) : Le passage par valeur (Part I)
+Cours Java (9) : Le passage par valeur (Part II)
+«
+Prev
+1
+/
+5
+Next
+»
+Année 2020—2021
+En plus des cours assurés en hybride (présentiel et distanciel), il est conseillé de visionner les capsules vidéos (juste en dessous) fabriquées l’an dernier lors du confinement et qui sont suggérées pour chaque intervention.
+Les types de base en Java (vidéo n°1,
+le code fait en cours
+).
+Les exercices d’application
+.
+Le monde des objets (vidéos n°4, 5, 6, 7,
+le code du cours
+)
+lecture recommandée du chapitre 6 du
+support de cours
+«classes et objets».
+lecture recommandée de l’extrait en langue anglaise du livre «Data Structures and Software Development in an Object Oriented Domain: Java Edition», J.-P. Tremblay & G. Cheston,
+cover
+,
+page 57
+,
+page 58
+,
+page 59
+,
+page 60
+,
+page 61
+,
+page 62
+,
+page 63
+,
+page 64
+,
+page 65
+.
+lecture recommandée de l’extrait en langue anglaise du livre «A Theory of Objects», M. Abadi & L. Cardelli,
+cover
+,
+page 7
+,
+page 8
+,
+page 9
+,
+page 10
+.
+lecture recommandée de l’extrait en langue française du livre «Eiffel, le langage» B. Meyer,
+couverture
+,
+page 5
+,
+page 6
+,
+page 7
+,
+page 8
+.
+lecture recommandée de l’extrait en langue anglaise du livre «Concepts in Programming Languages», J. Michell,
+cover
+,
+page 277
+,
+page 278
+,
+page 279
+.
+lecture recommandée de l’extrait en langue anglaise du livre «Object Oriented Modeling and Design», J. Rumbaugh & M. Blaha & W. Premerlani & F. Eddy & W. Lorensen,
+cover
+,
+page 1
+,
+page 2
+,
+page 3
+.
+L’exemple du cours (
+Compte en Banque
+).
+les
+exercices d’application
+.
+Les getters, setters, packages et attributs/méthodes de classe (le code du cours de la classe
+Nombre
+)
+les
+exercices d’application
+.
+Entrées/Sorties
+les
+exercices
+.
+Polymorphisme. L’exemple du cours avec
+les animaux
+.
+les
+exercices
+.
+Base de données et interfaces Graphiques : l’exemple des
+bases de données
+et celui des
+interfaces
+.
+le
+tp
+.
+Année 2019—2020
+Compte tenu des mesures de confinement du mois de mars et prises à la suite de l’épidémie de Covid-19, les cours n’auront pas lieu physiquement. Des documents et matériaux pédagogiques seront rendus disponibles autant que possible et des travaux seront à rendre afin d’assurer un suivi pédagogique minimal. Restez donc à l’écoute et surveillez régulièrement l’évolution de cette page…
+Java de base (types primitifs et structure de contrôle, type String, tableaux), (vidéo n°1)
+Les objets, (vidéos n°4, 5, 6, 7, 8, 9, 10, 11, 12)
+Les packages, statics, les exceptions (vidéos n°13, 14, 15, 16)
+Les entrées/sorties de texte sur fichiers (et les exceptions) , (vidéo n°17)
+L’extension de classe et le polymorphisme par sous-typage, (vidéos n°18, 19, 20, 21, 22)
+La factorisation de code et la généralisation conceptuelle, des classes aux classes abstraites et aux interfaces, (vidéos n°23, 24 et 25)
+Les interfaces usuelles,
+Comparable<T>
+,
+Comparator<T>
+et
+Serializable
+(vidéos n°26 et 27)
+L’interface avec les bases de données, les vidéos n°28 et 29
+L’interface graphique, les vidéos n°30, 31, 32, 33, 34 et 35.
+Copyright 2026 Webspace de JBY
+WordPress theme designed by
+Siteturner
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/accueil/enseignement/java/
+
+Liens de la page :
+Webspace de JBY : https://yunes.informatique.univ-paris-diderot.fr/
+ : https://yunes.informatique.univ-paris-diderot.fr/accueil/enseignement/java/#nav
+ : https://yunes.informatique.univ-paris-diderot.fr/accueil/enseignement/java/#hide
+Accueil : https://yunes.informatique.univ-paris-diderot.fr/
+Enseignement : https://yunes.informatique.univ-paris-diderot.fr/accueil/enseignement/
+Recherche : https://yunes.informatique.univ-paris-diderot.fr/accueil/recherche/
+Contact : https://yunes.informatique.univ-paris-diderot.fr/accueil/contact/
+English : https://yunes.informatique.univ-paris-diderot.fr/en/jbys-webspace/
+Java (PISE remix) : https://yunes.informatique.univ-paris-diderot.fr/accueil/enseignement/java/
+PISE : http://pise.info
+cours UML : https://yunes.informatique.univ-paris-diderot.fr/accueil/enseignement/uml/
+support de cours : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/JAVA-PISE/poly_java.pdf
+code du cours : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/JAVA-PISE/2022/Demo1.zip
+premier TP : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/JAVA-PISE/2022/TP1.pdf
+second TP : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/JAVA-PISE/2022/TP2.pdf
+TP2.zip : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/JAVA-PISE/2022/TP2.zip
+code du cours : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/JAVA-PISE/2022/src.zip
+troisième TP : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/JAVA-PISE/2022/TP3.pdf
+correction partielle du TP n°3 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/JAVA-PISE/2022/src3.zip
+quatrième TP : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/JAVA-PISE/2022/TP4.pdf
+interrogation n°1 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/JAVA-PISE/2022/Interro1.pdf
+src5.zip : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/JAVA-PISE/2022/src5.zip
+src6.zip : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/JAVA-PISE/2022/src6.zip
+cinquième TP : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/JAVA-PISE/2022/TP5.pdf
+sixième TP : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/JAVA-PISE/2022/TP6.pdf
+src7.zip : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/JAVA-PISE/2022/src7.zip
+src8.zip : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/JAVA-PISE/2022/src8.zip
+exemple du cours : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/JAVA-PISE/2022/GUI.zip
+interrogation n°2 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/JAVA-PISE/2022/interro2.pdf
+Subscribe to my channel : https://www.youtube.com/user/DjiBeeTheLord?sub_confirmation=1
+le code fait en cours : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/JAVA-PISE/2021/Demo1.zip
+Les exercices d’application : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/JAVA-PISE/2020/TP1.pdf
+le code du cours : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/JAVA-PISE/2020/TypeDeDonneesDemo.zip
+support de cours : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/JAVA-PISE/poly_java.pdf
+cover : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/JAVA-PISE/2020/IMG_8917_r.jpg
+page 57 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/JAVA-PISE/2020/IMG_8919_r.jpg
+page 58 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/JAVA-PISE/2020/IMG_8920_r.jpg
+page 59 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/JAVA-PISE/2020/IMG_8921_r.jpg
+page 60 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/JAVA-PISE/2020/IMG_8922_r.jpg
+page 61 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/JAVA-PISE/2020/IMG_8923_r.jpg
+page 62 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/JAVA-PISE/2020/IMG_8924_r.jpg
+page 63 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/JAVA-PISE/2020/IMG_8925_r.jpg
+page 64 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/JAVA-PISE/2020/IMG_8926_r.jpg
+page 65 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/JAVA-PISE/2020/IMG_8927_r.jpg
+cover : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/JAVA-PISE/2020/IMG_8928_r.jpg
+page 7 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/JAVA-PISE/2020/IMG_8929_r.jpg
+page 8 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/JAVA-PISE/2020/IMG_8930_r.jpg
+page 9 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/JAVA-PISE/2020/IMG_8931_r.jpg
+page 10 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/JAVA-PISE/2020/IMG_8932_r.jpg
+couverture : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/JAVA-PISE/2020/IMG_8933_r.jpg
+page 5 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/JAVA-PISE/2020/IMG_8934_r.jpg
+page 6 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/JAVA-PISE/2020/IMG_8935_r.jpg
+page 7 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/JAVA-PISE/2020/IMG_8936_r.jpg
+page 8 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/JAVA-PISE/2020/IMG_8937_r.jpg
+cover : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/JAVA-PISE/2020/IMG_8938_r.jpg
+page 277 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/JAVA-PISE/2020/IMG_8939_r.jpg
+page 278 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/JAVA-PISE/2020/IMG_8940_r.jpg
+page 279 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/JAVA-PISE/2020/IMG_8941_r.jpg
+cover : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/JAVA-PISE/2020/IMG_8942_r.jpg
+page 1 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/JAVA-PISE/2020/IMG_8943_r.jpg
+page 2 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/JAVA-PISE/2020/IMG_8944_r.jpg
+page 3 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/JAVA-PISE/2020/IMG_8945_r.jpg
+Compte en Banque : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/JAVA-PISE/2021/ExempleObjetCours.zip
+exercices d’application : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/JAVA-PISE/2021/TP2.pdf
+Nombre : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/JAVA-PISE/2021/Nombre.zip
+exercices d’application : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/JAVA-PISE/2021/TP3.pdf
+exercices : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/JAVA-PISE/2021/TP4.pdf
+les animaux : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/JAVA-PISE/2021/animaux.zip
+exercices : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/JAVA-PISE/2021/TP5.pdf
+bases de données : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/JAVA-PISE/2021/TestDB.zip
+interfaces : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/JAVA-PISE/2021/TestUI.zip
+tp : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/JAVA-PISE/2021/TP6.pdf
+Siteturner : http://siteturner.com

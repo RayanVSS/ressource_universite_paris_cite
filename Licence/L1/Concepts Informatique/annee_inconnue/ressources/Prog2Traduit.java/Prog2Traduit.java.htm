@@ -1,0 +1,73 @@
+<!DOCTYPE html PUBLIC "-//IETF//DTD HTML//EN">
+<html><head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="GENERATOR" content="GNU source-highlight 3.1.7
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite">
+<title>Prog2Traduit.java</title>
+</head>
+<body bgcolor="white">
+<pre><tt><b><font color="#000080">import</font></b> java<font color="#990000">.</font>util<font color="#990000">.*;</font>
+
+<b><font color="#0000FF">class</font></b> <font color="#008080">BlocActivationPerdant</font> <font color="#FF0000">{</font>
+  <b><font color="#0000FF">public</font></b> <font color="#009900">int</font> valeur<font color="#990000">;</font>
+  <b><font color="#0000FF">public</font></b> <font color="#009900">int</font> retour<font color="#990000">;</font>
+  <b><font color="#0000FF">public</font></b> <font color="#009900">int</font> adresseDeRetour<font color="#990000">;</font>
+  <b><font color="#0000FF">public</font></b> <b><font color="#000000">BlocActivationPerdant</font></b><font color="#990000">(</font><font color="#009900">int</font> v<font color="#990000">,</font><font color="#009900">int</font> adr<font color="#990000">)</font> <font color="#FF0000">{</font>
+    valeur <font color="#990000">=</font> v<font color="#990000">;</font> adresseDeRetour <font color="#990000">=</font> adr<font color="#990000">;</font>
+  <font color="#FF0000">}</font>
+<font color="#FF0000">}</font>
+
+<b><font color="#0000FF">public</font></b> <b><font color="#0000FF">class</font></b> <font color="#008080">Prog2Traduit</font> <font color="#FF0000">{</font>
+  <b><font color="#0000FF">public</font></b> <b><font color="#0000FF">static</font></b> <font color="#009900">void</font> <b><font color="#000000">main</font></b><font color="#990000">(</font>String <font color="#990000">[]</font>a<font color="#990000">)</font> <font color="#FF0000">{</font>
+    <font color="#009900">boolean</font> fin <font color="#990000">=</font> <b><font color="#0000FF">false</font></b><font color="#990000">;</font>
+    <font color="#009900">int</font> ic <font color="#990000">=</font> <font color="#993399">1</font><font color="#990000">;</font>
+    <font color="#008080">Scanner</font> s <font color="#990000">=</font> <b><font color="#0000FF">new</font></b> <b><font color="#000000">Scanner</font></b><font color="#990000">(</font>System<font color="#990000">.</font>in<font color="#990000">);</font> <i><font color="#9A1900">// on admet l'existence de cet objet</font></i>
+    <font color="#008080">Stack&lt;BlocActivationPerdant&gt;</font> pileAppel <font color="#990000">=</font> <b><font color="#0000FF">new</font></b> Stack<font color="#990000">&lt;</font>BlocActivationPerdant<font color="#990000">&gt;();</font>
+    <font color="#008080">BlocActivationPerdant</font> ba <font color="#990000">=</font> <b><font color="#0000FF">null</font></b><font color="#990000">;</font>
+    <i><font color="#9A1900">// 0: v, 1: b</font></i>
+    <font color="#009900">int</font> <font color="#990000">[]</font>mem <font color="#990000">=</font> <b><font color="#0000FF">new</font></b> <font color="#009900">int</font><font color="#990000">[</font><font color="#993399">2</font><font color="#990000">];</font>
+    <b><font color="#0000FF">while</font></b> <font color="#990000">(!</font>fin<font color="#990000">)</font> <font color="#FF0000">{</font>
+      <b><font color="#0000FF">switch</font></b><font color="#990000">(</font>ic<font color="#990000">)</font> <font color="#FF0000">{</font>
+      <b><font color="#0000FF">case</font></b> <font color="#993399">1</font><font color="#990000">:</font>
+        System<font color="#990000">.</font>out<font color="#990000">.</font><b><font color="#000000">print</font></b><font color="#990000">(</font><font color="#FF0000">"Donnez un nombre : "</font><font color="#990000">);</font> ic<font color="#990000">++;</font> <b><font color="#0000FF">break</font></b><font color="#990000">;</font>
+      <b><font color="#0000FF">case</font></b> <font color="#993399">2</font><font color="#990000">:</font>
+        mem<font color="#990000">[</font><font color="#993399">0</font><font color="#990000">]</font> <font color="#990000">=</font> s<font color="#990000">.</font><b><font color="#000000">nextInt</font></b><font color="#990000">();</font> ic<font color="#990000">++;</font> <b><font color="#0000FF">break</font></b><font color="#990000">;</font>
+      <b><font color="#0000FF">case</font></b> <font color="#993399">3</font><font color="#990000">:</font>
+        ba <font color="#990000">=</font> <b><font color="#0000FF">new</font></b> <b><font color="#000000">BlocActivationPerdant</font></b><font color="#990000">(</font>mem<font color="#990000">[</font><font color="#993399">0</font><font color="#990000">],</font><font color="#993399">4</font><font color="#990000">);</font>
+        pileAppel<font color="#990000">.</font><b><font color="#000000">push</font></b><font color="#990000">(</font>ba<font color="#990000">);</font>
+        ic <font color="#990000">=</font> <font color="#993399">100</font><font color="#990000">;</font>
+        <b><font color="#0000FF">break</font></b><font color="#990000">;</font>
+      <b><font color="#0000FF">case</font></b> <font color="#993399">4</font><font color="#990000">:</font>
+        ba <font color="#990000">=</font> pileAppel<font color="#990000">.</font><b><font color="#000000">pop</font></b><font color="#990000">();</font>
+        mem<font color="#990000">[</font><font color="#993399">1</font><font color="#990000">]</font> <font color="#990000">=</font> ba<font color="#990000">.</font>retour<font color="#990000">;</font>
+        ic<font color="#990000">++;</font> <b><font color="#0000FF">break</font></b><font color="#990000">;</font>
+      <b><font color="#0000FF">case</font></b> <font color="#993399">5</font><font color="#990000">:</font>
+        <b><font color="#0000FF">if</font></b> <font color="#990000">(</font>mem<font color="#990000">[</font><font color="#993399">1</font><font color="#990000">]==</font><font color="#993399">1</font><font color="#990000">)</font> ic <font color="#990000">=</font> <font color="#993399">1</font><font color="#990000">;</font>
+        <b><font color="#0000FF">else</font></b> ic<font color="#990000">++;</font>
+        <b><font color="#0000FF">break</font></b><font color="#990000">;</font>
+      <b><font color="#0000FF">case</font></b> <font color="#993399">6</font><font color="#990000">:</font>
+        System<font color="#990000">.</font>out<font color="#990000">.</font><b><font color="#000000">println</font></b><font color="#990000">(</font><font color="#FF0000">"Gagné!"</font><font color="#990000">);</font> fin <font color="#990000">=</font> <b><font color="#0000FF">true</font></b><font color="#990000">;</font> <b><font color="#0000FF">break</font></b><font color="#990000">;</font>
+      <b><font color="#0000FF">case</font></b> <font color="#993399">100</font><font color="#990000">:</font>
+        ba <font color="#990000">=</font> pileAppel<font color="#990000">.</font><b><font color="#000000">peek</font></b><font color="#990000">();</font> ic<font color="#990000">++;</font> <b><font color="#0000FF">break</font></b><font color="#990000">;</font>
+      <b><font color="#0000FF">case</font></b> <font color="#993399">101</font><font color="#990000">:</font>
+        <b><font color="#0000FF">if</font></b> <font color="#990000">(</font>ba<font color="#990000">.</font>valeur<font color="#990000">%</font><font color="#993399">2</font><font color="#990000">==</font><font color="#993399">1</font><font color="#990000">)</font> ic<font color="#990000">++;</font>
+        <b><font color="#0000FF">else</font></b> ic <font color="#990000">=</font> <font color="#993399">103</font><font color="#990000">;</font>
+        <b><font color="#0000FF">break</font></b><font color="#990000">;</font>
+      <b><font color="#0000FF">case</font></b> <font color="#993399">102</font><font color="#990000">:</font>
+        System<font color="#990000">.</font>out<font color="#990000">.</font><b><font color="#000000">println</font></b><font color="#990000">(</font><font color="#FF0000">"Raté!"</font><font color="#990000">);</font> ic<font color="#990000">++;</font> <b><font color="#0000FF">break</font></b><font color="#990000">;</font>
+      <b><font color="#0000FF">case</font></b> <font color="#993399">103</font><font color="#990000">:</font>
+        <b><font color="#0000FF">if</font></b> <font color="#990000">(</font>ba<font color="#990000">.</font>valeur<font color="#990000">%</font><font color="#993399">2</font><font color="#990000">==</font><font color="#993399">1</font><font color="#990000">)</font> ba<font color="#990000">.</font>retour <font color="#990000">=</font> <font color="#993399">1</font><font color="#990000">;</font>
+        <b><font color="#0000FF">else</font></b> ba<font color="#990000">.</font>retour <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font>
+        ic<font color="#990000">++;</font> <b><font color="#0000FF">break</font></b><font color="#990000">;</font>
+      <b><font color="#0000FF">case</font></b> <font color="#993399">104</font><font color="#990000">:</font>
+        ic <font color="#990000">=</font> ba<font color="#990000">.</font>adresseDeRetour<font color="#990000">;</font> <b><font color="#0000FF">break</font></b><font color="#990000">;</font>
+      <font color="#FF0000">}</font>
+    <font color="#FF0000">}</font>
+  <font color="#FF0000">}</font>
+<font color="#FF0000">}</font>
+</tt></pre>
+
+
+</body></html>

@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<!DOCTYPE message SYSTEM "message.dtd">
+<message key="B95C4052" lang="fr">
+    <author>Fry</author>
+	<subject>Pff</subject>
+	<date format="dd MMMM yyyy HH:mm:ss z">20 janvier 3026 04:58:09 CET</date>
+	<body>Pfff cours de XML...</body>
+    <replies>
+        <message key="DCC8E395">
+            <author>Leela</author>
+            <date format="dd-MM-yyyy HH:mm:ss">20-01-3026 05:12:17</date>
+            <body>Ca devrait commencer tranquille</body>
+            <!--    <replies>
+                    </replies> -->
+        </message>
+    </replies>
+</message>

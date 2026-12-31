@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <xsd:annotation>
+    <xsd:documentation xml:lang="fr">
+      Schéma XML pour forum.xml
+    </xsd:documentation>
+  </xsd:annotation>
+  <xsd:element name="forum">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="message" type="Message" maxOccurs="unbounded"/>
+			</xsd:sequence>
+			<xsd:attribute name="name" type="xsd:NMTOKEN" use="required"/>
+		</xsd:complexType>
+  </xsd:element>
+  <xsd:complexType name="Message">
+		<xsd:sequence>
+			<xsd:element name="author"    type="xsd:string"/>
+			<xsd:element name="subject"   type="xsd:string" minOccurs="0"/>
+			<xsd:element name="date">
+				<xsd:complexType>
+					<xsd:simpleContent>
+						<xsd:extension base="xsd:string"> <!-- "xsd:dateTime" instead -->
+							<xsd:attribute name="format" type="xsd:string" default="MM/dd/yyyy HH:mm:ss"/>
+						</xsd:extension>
+					</xsd:simpleContent>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="body"      type="xsd:string"/>
+			<xsd:element name="replies" 	minOccurs="0">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="message" type="Message" minOccurs="0" maxOccurs="unbounded"/>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+		</xsd:sequence>
+		<xsd:attribute name="key" type="xsd:hexBinary" use="required"/>
+		<xsd:attribute name="lang" type="xsd:NMTOKEN"/> <!--  use="required" -->
+  </xsd:complexType>
+</xsd:schema>

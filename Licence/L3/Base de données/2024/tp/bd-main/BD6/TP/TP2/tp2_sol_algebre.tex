@@ -1,0 +1,115 @@
+%\scrollmode
+
+
+\documentclass[french,a4paper,11pt]{article}
+
+\usepackage{babel}
+\usepackage{t1enc}
+\usepackage{epsfig}
+\usepackage{a4wide}
+\usepackage{url}
+\usepackage[utf8]{inputenc}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\addtolength\textheight{4.5cm}
+\addtolength\topmargin{-2.8cm}
+
+\begin{document}
+\begin{center}
+{\huge Bases de Données - TP 2}
+\medskip
+
+{\Large Licence 2 d'Informatique 2024-2025}
+\medskip
+
+
+\end{center}
+
+\medskip
+
+\hrule
+\medskip
+\begin{center}
+{\bf\Large  Requêtes en algèbre relationnelle et en SQL}
+\end{center}
+\medskip
+\hrule
+
+\subsection{Simple}
+
+\begin{enumerate}
+ \item[2.] $\pi_{t.annee}(\sigma_{t.pays='Nouvelle-Zelande'}(t))$
+ \item[3.] $\pi_{e.nom}(\sigma_{e.nom='XV de France'}(e))$
+ \item[4.] $\pi_{m.gagnant}(m)$
+\end{enumerate}
+
+\subsection{Avec jointure}
+
+\begin{enumerate}
+ \item $\pi_{e.nom}(\sigma_{m.gagnant = e.eid}(m \times e))$
+ \item $\pi_{t.nom,t.annee}(\sigma_{t.tid = m.tournois}(t \times \sigma_{m.perdant=2}(m)))$
+ \item[2'.] $\pi_{t.nom,t.annee}(\sigma_{t.tid = m.tournois \wedge m.perdant = 2}(t \times m))$
+ \item $\pi_{m.mid}(\sigma_{e.eid=m.perdant}(m \times \sigma_{e.nom = 'Wallabies'}(e)))$
+ \item $\pi_{m.mid}(\sigma_{m.gagnant=e.eid \vee m.perdant=e.eid}(m \times \sigma_{e.nom='All Blacks'}(e)))$
+ \item $\pi_{p.eid}(\sigma_{t.tid=p.tid}(\sigma_{t.annee = 1991}(t) \times p))$
+\end{enumerate}
+
+\subsection{Avec double jointure}
+
+\begin{enumerate}
+ \item $\pi_{e.nom}(\sigma_{t.tid=p.tid}(\sigma_{t.annee=1991}(t) \times \sigma_{e.eid=p.eid}(e \times p)))$
+ \item $\pi_{t.nom,t.annee}(\sigma_{t.tid = m.tournois}(t \times\sigma_{m.perdant = e.eid}(\sigma_{e.nom = 'XV de France'}(e) \times m)))$
+ \item $\pi_{e.nom,t.annee}(\sigma_{t.tid = m.tournois}(t \times \sigma_{m.gagnant = e.eid}(\sigma_{m.tour = 'finale'}(m) \times e)))$
+ \item $\pi_{e.nom}(\sigma_{e.eid = m1.gagnant}(e \times \sigma_{m1.tournois = m2.tournois \wedge m1.gagnant = m2.perdant}(m1 \times m2)))$
+\item Pour alléger les notations on définit la condition suivante, qui sera réutilisée trois fois :
+
+$$\varphi_{finales} := (m1.tour = finale \wedge m2.tour = finale \wedge m1.mid \neq m2.mid)$$
+
+$\pi_{e.nom}(\sigma_{e.eid = m1.gagnant}(e \times \sigma_{m1.gagnant = m2.gagnant \wedge \varphi_{finales}}(m1 \times m2)))$
+
+$\cup$
+
+$\pi_{e.nom}(\sigma_{e.eid = m1.gagnant}(e \times \sigma_{m1.perdant = m2.perdant \wedge \varphi_{finales}}(m1 \times m2)))$
+
+$\cup$
+
+$\pi_{e.nom}(\sigma_{e.eid = m1.gagnant}(e \times \sigma_{m1.gagnant = m2.perdant \wedge \varphi_{finales}}(m1 \times m2)))$
+
+\end{enumerate}
+
+\subsection{Existence et inexistence}
+
+\begin{enumerate}
+ \item $\pi_{e.nom,e.pays}(e) - \pi_{e.nom,e.pays}(\sigma_{t.pays = e.pays}(t \times e))$
+ \item $\pi_{e.nom}(e) - \pi_{e.nom}(\sigma_{e.eid = m.gagnant \vee e.eid = m.perdant}(e \times \sigma_{m.tour='finale'}(m)))$
+ \item 
+ %$\pi_{t.nom,t.annee}(t) - \\ \pi_{t.nom,t.annee}(\sigma_{t.tid = m.tournois}(t \times \sigma_{m.gagnant = e.eid}(m \times \sigma_{e.nom='XV de France'}(e))))$
+
+$L := \pi_{tournois}
+       ( \sigma_{nom='XV de France'}
+           (matchs \bowtie_{matchs.perdant = equipes.eid} equipes) )$
+
+\noindent $W := \pi_{tournois}
+       ( \sigma_{nom='XV de France'}
+           (matchs \bowtie_{matchs.gagnant = equipes.eid} equipes) )$
+
+\noindent $T := L  -  W$  
+
+Résultat est $\pi_{nom, annee}( T \bowtie Tournois )$
+
+
+ \item $\pi_{e.nom}(e \bowtie p) - \pi_{e.nom}(\sigma_{m.perdant = e.eid}(m \times e))$
+ \item $\pi_{nom}(equipes \bowtie(\pi_{eid}(equipes) - \pi_{eid}(participation)))$
+  \item $\pi_{nom}(tournois \bowtie(\pi_{tid}(tournois) - \pi_{tournois}(match)))$
+\end{enumerate}
+
+
+
+
+
+
+
+\end{document}
+
+
+
+

@@ -1,0 +1,44 @@
+IFA2E015_*IP2: un mot sur les conversions de type | MoodleUP
+https://moodle2025.u-pariscite.fr/mod/page/view.php?id=703063
+
+Conditions d’achèvement
+
+(Par : d'après Rafaelle Di Donna 2022, adapté pour convenir à cette section)
+
+
+
+
+L'instruction suivante (incorrecte) où le type de poids est int tandis que la valeur 0.1 est un double :
+
+poids = poids + 0.1 * poids;
+
+peut être corrigée de deux manières équivalentes en utilisant le casting :
+
+
+poids += 0.1 * poids;
+poids = poids + (int) (0.1 * poids);
+
+Mais qu'est-ce que le casting ? La valeur 0.1 est un nombre rationnel q = x / y où x = 1 et y = 10 alors que la valeur de poids est un entier n. Il n'est donc pas possible à priori de calculer le produit de q et n parce que ces deux valeurs ne sont pas du même type. Cependant, on sait comment multiplier un nombre rationnel et un nombre entier : il suffit de traiter le nombre entier comme s'il était rationnel. Concrètement, on ne multiplie pas x / y et n, mais plutôt x / y et n / 1. Remarquez que la fonction canonique f qui associe à un nombre entier m le nombre rationnel m / 1 est injective. Par conséquent, étant donné un nombre rationnel de la forme m / 1, on sait toujours identifier l'unique entier m qui est son preimage par f. Intuitivement, appliquer f ne comporte pas une perte d'information. C'est pourquoi cette transformation est réalisée d'une manière implicite en java. On l'appelle casting par elargissement. On peut également comprendre ce qui se passe en utilisant la représentation décimale des nombres rationnels. Par exemple, si on doit multiplier 0.8 et 3, alors on transforme d'abord 3 en 3.0 (ce qui correspond à l'application de f) et puis on évalue le produit de nombres rationnels 0.8 * 3.0 = 2.4.
+
+
+En revenant à notre cas particulier, java réalise implicitement un casting par elargissement quand on lui demande de multiplier q et n. L'évaluation de l'expression q * n produit donc un nombre rationnel r. Si on rajoute n à r, on obtient encore un nombre rationnel. Ce qu'on souhaite produire est, par contre, un entier. On peut alors penser d'approximer r avec un entier. Une solution assez simple est d'appliquer la fonction g qui prend en paramètre un nombre rationnel s et calcule la partie entière inférieure de s, c'est-à-dire le plus grand entier qui est inférieur ou égal à s (une personne pointilleuse pourrait dire, à juste titre, qu'il faudrait utiliser la fonction f définie ci-dessus dans la définition de g en disant que la partie entière inférieure de s est le plus grand entier m tel que f(m) soit inférieur ou égal à s). Si, par exemple, on prend s = 2.4, alors ce qui est renvoyé par g est la valeur entière 2. Si on considère la valeur s = 2.0, alors la fonction g appliquée à s renvoie encore l'entier 2. Remarquez donc que g n'est pas du tout une fonction injective : étant donné un entier m, il est impossible de déterminer un unique nombre rationnel s tel que g(s) = m. Intuitivement, appliquer g comporte une perte d'information. Il faut donc que cette transformation, appelée casting par rétrécissement, soit explicitée dans le code. La syntaxe à adopter pour passer à un type t plus spécifique que celui auquel votre expression e s'évalue est la suivante : (t) (e). Dans notre cas particulier, on peut alors expliciter le casting de rétrécissement en écrivant (int) (q * n). La valeur entière obtenue est enfin additionnée à n. Cependant, dans certains cas, même le casting par rétrécissement est réalisé implicitement. Supposons, par exemple, que x soit une variable de type int initialisée à la valeur entière n. Si on utilise la syntaxe x += q * x pour augmenter la valeur de x, alors java va réaliser implicitement le casting par rétrécissement de l'expression q * x.
+
+
+Le casting peut également concerner des types autres que les types des nombres.
+
+
+
+
+
+En résumant :
+
+
+Le casting par elargissement (automatique) permet de passer d'un type plus petit à un type plus large. Dans le cas des nombres, on a la hiérarchie suivante :
+
+byte -> short -> char -> int -> long -> float -> double
+
+Le casting par rétrécissement (manuel) permet de passer d'un type plus grand à un type plus petit. Dans le cas des nombres :
+
+double -> float -> long -> int -> char -> short -> byte
+
+Modifié le: vendredi 20 janvier 2023, 22:13

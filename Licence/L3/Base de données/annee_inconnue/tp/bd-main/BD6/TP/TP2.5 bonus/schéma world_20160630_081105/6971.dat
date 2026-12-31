@@ -1,0 +1,9 @@
+INSERT INTO code_continent VALUES ('Europe', 1);
+INSERT INTO code_continent VALUES ('Oceania', 2);
+INSERT INTO code_continent VALUES ('Asia', 3);
+INSERT INTO code_continent VALUES ('North America', 4);
+INSERT INTO code_continent VALUES ('Africa', 5);
+INSERT INTO code_continent VALUES ('Antarctica', 6);
+INSERT INTO code_continent VALUES ('South America', 7);
+
+

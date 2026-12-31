@@ -1,0 +1,58 @@
+rec.java
+/**
+*
+* Définition d'une fonction récursive, c'est-à-dire une fonction dont
+* la définition fait appel à elle-même.
+* Une définition naïve fait "exploser" la pile.
+*/
+public
+class
+rec
+{
+public
+static
+void
+f
+()
+{
+//System.out.println("Bonjour");
+f
+();
+}
+static
+public
+void
+g
+()
+{
+System
+.
+out
+.
+println
+(
+"dans g()"
+);
+f
+();
+}
+public
+static
+void
+main
+(
+String
+[]
+a
+)
+{
+g
+();
+f
+();
+}
+}
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/CONCEPTS/2014/rec.java_.html
+
+Liens de la page :

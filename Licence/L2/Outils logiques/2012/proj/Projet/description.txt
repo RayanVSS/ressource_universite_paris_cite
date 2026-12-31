@@ -1,0 +1,3 @@
+Peut compter jusqu'à 50% de la note finale
+
+Ci-joint l'énoncé et les trois fichiers donnés : Ecrivain.java, Execution.java, Lecteur.java

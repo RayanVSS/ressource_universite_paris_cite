@@ -1,0 +1,25 @@
+IFA5E045_*Logique: MP₃ : calcul des séquents propositionnel (à rendre avant le 16 juin) | MoodleUP
+https://moodle2025.u-pariscite.fr/mod/assign/view.php?id=485592
+
+Ouvert le : lundi 1 juin 2026, 00:00
+À rendre : mardi 16 juin 2026, 23:59
+
+Objectif du mini-projet
+
+Le but du mini-projet est d'implémenter la recherche de preuve dans le calcul des séquents propositionnel vu en cours. Vous devez pour cela compléter le fichier calculsequent.ml aux emplacements indiqués par des TODO.
+
+Les types et les commentaires dans calculsequent.ml sont indicatifs. D'autres choix peuvent être pertinents.
+
+La lisibilité de votre code est un critère d'évaluation. Il est important d'inclure des commentaires qui guident la lecture de votre code.
+
+Tester son mini-projet
+
+Plusieurs tests sont disponibles dans le fichier calculsequent.ml. Il est demandé d'ajouter quelques tests supplémentaires de votre choix.
+
+Rendre son mini-projet
+
+date limite : 16 juin 2026
+rendu individuel
+sous la forme d'un fichier calculsequent.ml
+ mp3.zip
+1 juin 2026, 10:05

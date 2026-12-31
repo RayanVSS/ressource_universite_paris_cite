@@ -1,0 +1,43 @@
+/* les carres magiques, avec optimisation  */
+
+concat([],L,L).
+concat([A|G],L,[A|R]):-concat(G,L,R).
+
+liste(1,[1]).
+liste(N,L):-N>1, M is N-1, liste(M,G), concat(G,[N],L).
+
+genere(N,L):-M is N*N, liste(M,L).
+
+perm([],[]).
+perm([X|L],Z):-perm(L,W),insertion(X,W,Z).
+
+insertion(X,L,[X|L]).
+insertion(X,[Y|L],[Y|G]):-insertion(X,L,G).
+
+nombre_magique(N,M):-M is (N*(N*N+1))// 2.
+
+somme_premiers(L,0,0).
+somme_premiers([X|L],N,R):-P is N-1,somme_premiers(L,P,S),R is S+X.
+
+elimine(L,0,L).
+elimine([X|L],N,J):-P is N-1, elimine(L,P,J).
+
+somme_ligne(L,N,1,R):-somme_premiers(L,N,R).
+somme_ligne(L,N,M,R):-elimine(L,N,J),P is M-1,somme_ligne(J,N,P,R).
+
+somme_colonne(L,N,M,R):-P is M-1, elimine(L,P,J),somme_colonne_aux(J,N,R).
+
+somme_colonne_aux([X|L],N,X):-length(L,P),P<N.
+somme_colonne_aux([X|L],N,R):-length(L,P),P>=N, elimine([X|L],N,J),
+somme_colonne_aux(J,N,Q),R is X+Q.
+
+lignes_ok(L,N,V):-ligne_aux(L,N,N,V).
+ligne_aux(L,N,0,V).
+ligne_aux(L,N,M,V):-somme_ligne(L,N,M,V),P is M-1,ligne_aux(L,N,P,V).
+
+
+colonnes_ok(L,N,V):-colonne_aux(L,N,N,V).
+colonne_aux(L,N,0,V).
+colonne_aux(L,N,M,V):-somme_colonne(L,N,M,V),P is M-1,colonne_aux(L,N,P,V).
+
+carre_magique(N,L1):-nombre_magique(N,M),genere(N,L),perm(L,L1),lignes_ok(L1,N,M),colonnes_ok(L1,N,M).

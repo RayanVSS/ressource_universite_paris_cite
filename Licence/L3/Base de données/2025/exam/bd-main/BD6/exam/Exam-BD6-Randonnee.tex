@@ -1,0 +1,469 @@
+%\documentclass[11pt,answers]{exam}
+\documentclass[11pt]{exam}
+\input{tdmacros}
+\usepackage[utf8]{inputenc}
+\printanswers
+
+\newcommand{\field}[1]{\mathbb{#1}}
+\newcommand{\R}{\field{R}}
+\newcommand{\C}{\field{C}}
+\newcommand{\Q}{\field{Q}}
+\newcommand{\EE}{\field{E}}
+\newcommand{\FF}{\field{F}}
+\newcommand{\GG}{\field{G}}
+\renewcommand{\L}{\field{L}}
+
+\newcommand{\G}{{\mathcal G}}
+\newcommand{\e}{{\mathcal E}}
+\newcommand{\F}{{\mathcal F}}
+\newcommand{\Loi}{{\mathcal L}}
+\newcommand{\n}{{\mathcal N}}
+\newcommand{\A}{{\mathcal A}}
+\newcommand{\B}{{\mathcal B}}
+\newcommand{\V}{{\mathcal V}}
+\newcommand{\W}{{\mathcal V}}
+\newcommand{\M}{{\mathcal M}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\CC}{\mathcal{C}}
+\newcommand{\X}{\mathcal{X}}
+
+\newcommand{\set}[1]{\left\{#1\right\}}
+
+\usepackage{fancyvrb}
+
+\newcommand{\faux}{\item[$\square$]}
+\newcommand{\vrai}{\item[$\square$]}
+
+\rhead{\textsf{BD6 \\ 2025-2026}}
+\lhead{{\sf  Examen du 21 mai 2026 \\ 2h \quad \textbf{Documents autorisés : trois feuilles A4 recto-verso et personnelles. Les ordinateurs et les téléphones mobiles sont interdits.}
+}}
+
+\newif\ifcorr
+\corrtrue % commenter pour enlever correction
+
+\renewcommand{\arraystretch}{1.5}
+\newcommand{\sel}[2]{\sigma_{\tt #1}\left(\tt #2\right)}
+\newcommand{\pro}[2]{\pi_{\tt #1}\left(\tt{\tt #2}\right)}
+\newcommand{\join}[3]{\tt{#2}\bowtie_{\tt #1}\tt{#3}}
+
+\begin{document}
+
+\vspace{2cm}
+
+\noindent Le sujet comprend deux parties interdépendantes. Lisez bien l'intégralité du sujet avant de commencer. Donnez les réponses sur le sujet que vous joindrez à votre copie.\\
+
+
+
+\section{Réseau de sentiers : contraintes et requêtes}
+
+Dans tous les exercices suivants, on fixe une base de données utilisée pour recenser des
+sentiers de randonnée, les points d'intérêt qu'ils desservent, et les randonnées effectuées
+par des randonneurs enregistrés.
+La base de données respecte le schéma ci-dessous, où les clefs primaires sont soulignées et les
+clefs étrangères listées à la suite.
+
+\medskip
+
+\fbox{
+  \begin{minipage}{0.9\textwidth}
+  {\tt
+    trail(\underline{\smash{idT}}, name, length\_m, difficulty, region)\\
+    waypoint(\underline{\smash{idW}}, name, latitude, longitude, altitude\_m, water, shelter)\\
+    trailWaypoint(\underline{\smash{idT, idW}}, position)\\
+    hiker(\underline{\smash{idH}}, firstName, lastName, club)\\
+    hike(\underline{\smash{idHike}}, idH, idT, date, duration\_min, rating)
+  }
+
+  \smallskip
+  Clefs étrangères : {\tt idH} dans {\tt hike} fait référence à {\tt idH} dans {\tt hiker} ;
+  {\tt idT} dans {\tt hike} et dans {\tt trailWaypoint} font référence à {\tt idT} dans {\tt trail} ;
+  {\tt idW} dans {\tt trailWaypoint} fait référence à {\tt idW} dans {\tt waypoint}.
+  \end{minipage}
+}
+
+\medskip
+
+Chaque sentier (\verb|trail|) possède un nom, une longueur en mètres, un niveau de
+difficulté et appartient à une région. Les points d'intérêt (\verb|waypoint|) sont des lieux
+remarquables (sommets, sources, refuges\ldots) identifiés par leurs coordonnées GPS et leur
+altitude. L'attribut booléen \verb|water| indique si de l'eau potable est disponible à ce
+point~; \verb|shelter| indique s'il y a un abri. La table \verb|trailWaypoint| relie
+sentiers et points d'intérêt en précisant l'ordre de passage (\verb|position|).
+Un randonneur (\verb|hiker|) peut appartenir à un club.
+Chaque randonnée effectuée (\verb|hike|) enregistre qui a parcouru quel sentier, quand,
+en combien de temps, et avec quelle note (de 1 à 5).
+
+Notez que ce schéma n'est pas parfait. Il vous sera demandé dans la deuxième partie du sujet
+de l'améliorer.
+
+\medskip
+
+
+\subsection*{Exercice 1 : Lecture du schéma relationnel}
+
+Pour chacune des questions suivantes, écrivez \verb|autorisé| si le schéma permet les situations
+décrites et \verb|interdit| sinon.
+\medskip
+
+\begin{enumerate}[\bf 1)]
+\item Un sentier n'a aucun point d'intérêt associé.
+\begin{solutionorbox}[0.6cm] autorisé — rien n'oblige un sentier à apparaître dans \verb|trailWaypoint|. \end{solutionorbox}
+
+\item Deux randonneurs distincts ont exactement le même nom complet.
+\begin{solutionorbox}[0.6cm] autorisé — il n'existe pas de contrainte d'unicité sur \verb|(firstName, lastName)|. \end{solutionorbox}
+
+\item Un même randonneur effectue deux fois le même sentier le même jour.
+\begin{solutionorbox}[0.6cm] autorisé — \verb|idHike| est la clef primaire ; rien n'interdit deux tuples \verb|(idH, idT, date)| identiques. \end{solutionorbox}
+
+\item Un point d'intérêt apparaît deux fois à des positions différentes sur le même sentier.
+\begin{solutionorbox}[0.6cm] interdit — \verb|(idT, idW)| est clef primaire de \verb|trailWaypoint|. \end{solutionorbox}
+\end{enumerate}
+
+
+\subsection*{Exercice 2 : création des tables}
+
+Pour chacune des questions suivantes, dites quels choix faire (contraintes, types de données,
+etc.) à la création des tables pour obtenir les comportements voulus.
+
+La syntaxe SQL précise n'est pas obligatoire : indiquez seulement la nature du choix, et les
+tables et attributs concernés.
+
+\begin{enumerate}[\bf 1)]
+\item Deux points d'intérêt différents ne peuvent pas avoir exactement les mêmes coordonnées GPS (latitude, longitude).
+\begin{solutionorbox}[3cm] Ajouter une contrainte d'unicité sur le couple \verb|(latitude, longitude)| dans la table \verb|waypoint|. \end{solutionorbox}
+
+\item La disponibilité en eau d'un point d'intérêt est toujours renseignée.
+\begin{solutionorbox}[3cm] Ajouter une contrainte \verb|NOT NULL| sur l'attribut \verb|water| dans \verb|waypoint|. \end{solutionorbox}
+
+\item Si un randonneur est supprimé de la base, toutes ses randonnées enregistrées le sont également automatiquement.
+\begin{solutionorbox}[3cm] Déclarer la clef étrangère \verb|idH| dans \verb|hike| avec \verb|ON DELETE CASCADE|. \end{solutionorbox}
+
+\item Il est impossible de se retrouver dans la situation suivante : la randonnée A a une durée de 120 minutes, mais la randonnée B, enregistrée séparément pour le même parcours, affiche une durée de $-10$ minutes.
+\begin{solutionorbox}[3cm]
+La contrainte de vérification suivante suffit à interdire les durées non positives :
+\begin{verbatim}
+ALTER TABLE hike ADD CONSTRAINT duree_pos CHECK(duration_min > 0)
+\end{verbatim}
+On peut également imposer \verb|CHECK(rating BETWEEN 1 AND 5)| pour garantir la cohérence des notes.
+\end{solutionorbox}
+\end{enumerate}
+
+
+
+Dans les trois prochaines questions, \textbf{on suppose que nos données satisfont la contrainte
+d'intégrité suivante} : pour tout sentier \verb|idT| ayant au moins un point d'intérêt, il
+existe toujours au moins un tuple de \verb|trailWaypoint| dans lequel \verb|idT| prend cette
+valeur. Notez que ceci vous permettra de simplifier l'écriture de vos requêtes.
+
+\subsection*{Exercice 3 : requêtes SQL}
+
+Proposez des requêtes SQL permettant d'extraire les informations demandées.
+
+\medskip
+
+\begin{enumerate}[\bf 1)]
+
+\item La liste des noms de points d'intérêt pour lesquels l'information sur la disponibilité en eau est inconnue.
+
+\begin{solutionorbox}[3cm]
+\begin{verbatim}
+SELECT name FROM waypoint WHERE water IS NULL;
+\end{verbatim}
+\end{solutionorbox}
+
+\item La liste des sentiers dont au moins un point d'intérêt possède un abri, sans doublon.
+
+\begin{solutionorbox}[3cm]
+\begin{verbatim}
+SELECT DISTINCT idT FROM trailWaypoint
+WHERE idW IN (SELECT idW FROM waypoint WHERE shelter);
+\end{verbatim}
+Ou, avec une jointure explicite :
+\begin{verbatim}
+SELECT DISTINCT TW.idT
+FROM trailWaypoint TW, waypoint W
+WHERE TW.idW = W.idW AND W.shelter;
+\end{verbatim}
+\end{solutionorbox}
+
+\item Les points d'intérêt situés à la plus haute altitude.
+
+\begin{solutionorbox}[3cm]
+\begin{verbatim}
+SELECT name FROM waypoint
+WHERE altitude_m = (SELECT MAX(altitude_m) FROM waypoint);
+\end{verbatim}
+ou
+\begin{verbatim}
+SELECT name FROM waypoint
+WHERE altitude_m >= ALL (SELECT altitude_m FROM waypoint);
+\end{verbatim}
+\end{solutionorbox}
+
+\item La liste des sentiers qui ne comportent aucun point d'eau.
+
+\begin{solutionorbox}[3cm]
+\begin{verbatim}
+SELECT name FROM trail T
+WHERE NOT EXISTS
+  (SELECT * FROM trailWaypoint TW, waypoint W
+   WHERE TW.idT = T.idT
+   AND TW.idW = W.idW
+   AND W.water);
+\end{verbatim}
+\end{solutionorbox}
+
+\newpage
+
+\item Pour chaque randonneur ayant effectué au moins une randonnée, son nombre total de
+randonnées et sa durée moyenne (tableau résultat : (\verb|idH|, \verb|nb_hikes|,
+\verb|avg_duration|)).
+
+\begin{solutionorbox}[5cm]
+\begin{verbatim}
+SELECT idH, COUNT(*) AS nb_hikes, AVG(duration_min) AS avg_duration
+FROM hike
+GROUP BY idH;
+\end{verbatim}
+\end{solutionorbox}
+
+\medskip
+
+\item Pour chaque région comptant au moins 5 sentiers, le sentier le mieux noté en moyenne
+(tableau résultat : (\verb|region|, \verb|trail_name|, \verb|avg_rating|)). Les résultats
+doivent être triés dans l'ordre décroissant de la note moyenne.
+
+\begin{solutionorbox}[5cm]
+\begin{verbatim}
+WITH region_ok AS (
+  SELECT region FROM trail GROUP BY region HAVING COUNT(*) >= 5
+),
+ratings AS (
+  SELECT T.region, T.idT, T.name, AVG(H.rating) AS avg_rating
+  FROM trail T JOIN hike H ON T.idT = H.idT
+  WHERE T.region IN (SELECT region FROM region_ok)
+  GROUP BY T.region, T.idT, T.name
+)
+SELECT region, name AS trail_name, avg_rating
+FROM ratings R1
+WHERE avg_rating >= ALL (
+  SELECT R2.avg_rating FROM ratings R2 WHERE R1.region = R2.region
+)
+ORDER BY avg_rating DESC;
+\end{verbatim}
+\end{solutionorbox}
+
+\end{enumerate}
+
+
+\subsection*{Exercice 4 : vues et requêtes récursives avec postgres}
+
+Un club de randonnée souhaite modéliser la connectivité entre points d'intérêt : deux
+waypoints sont \emph{voisins} s'ils apparaissent à des positions consécutives ($p$ et $p+1$)
+sur un même sentier. Un bénévole crée la vue suivante :
+
+\begin{verbatim}
+CREATE VIEW neighbors AS
+(SELECT TW1.idW AS wpA, TW2.idW AS wpB, TW1.idT AS trail
+ FROM trailWaypoint TW1, trailWaypoint TW2
+ WHERE TW1.idT = TW2.idT
+   AND TW2.position = TW1.position + 1);
+\end{verbatim}
+
+\medskip
+
+\begin{enumerate}[\bf 1)]
+
+\item Proposez une requête SQL retournant tous les points d'intérêt accessibles depuis le
+waypoint « Refuge du Lac » (dont l'identifiant est 31) en enchaînant un nombre arbitraire de
+tronçons. Vous retournerez seulement les identifiants de waypoint.
+
+\begin{solutionorbox}[5cm]
+\begin{verbatim}
+WITH RECURSIVE Reachable(wp) AS
+(
+  SELECT wpB FROM neighbors WHERE wpA = 31
+  UNION
+  SELECT N.wpB
+  FROM neighbors N, Reachable R
+  WHERE N.wpA = R.wp
+)
+SELECT * FROM Reachable;
+\end{verbatim}
+\end{solutionorbox}
+
+\item Une coulée de boue rend le waypoint « Col des Vents » (identifiant 17) inaccessible.
+Le bénévole tente de supprimer les entrées correspondantes via la vue :
+
+\begin{verbatim}
+DELETE FROM neighbors WHERE wpA = 17 OR wpB = 17;
+\end{verbatim}
+
+Que se passe-t-il ? Expliquez-lui comment améliorer sa solution.
+
+\begin{solutionorbox}[5cm]
+La mise à jour est refusée car la vue comporte une jointure (auto-jointure sur
+\verb|trailWaypoint|) : PostgreSQL ne peut pas propager la modification vers la
+table sous-jacente de façon non ambiguë. Il faut modifier directement la table
+\verb|trailWaypoint| en supprimant le ou les tuples \verb|(idT, 17)|, ou mieux,
+créer une nouvelle vue excluant ce waypoint et l'utiliser pour les calculs
+d'itinéraire. On note que dans les deux cas, supprimer uniquement ce waypoint
+créera une rupture de séquence dans l'attribut \verb|position| ; il sera alors
+nécessaire de renuméroter les positions suivantes, ou d'accepter ce trou dans la
+séquence en adaptant les requêtes en conséquence.
+\end{solutionorbox}
+
+\end{enumerate}
+
+
+\subsection*{Exercice 5 : requêtes en algèbre relationnelle}
+
+Proposez des requêtes d'algèbre relationnelle permettant d'extraire les informations
+demandées.
+\medskip
+
+\begin{enumerate}[\bf 1)]
+
+\item Le nom des sentiers ayant au moins un point d'intérêt avec de l'eau potable.
+\begin{solutionorbox}[3cm]
+$$\pi_{\tt name}\!\left(\,{\tt trail}
+  \bowtie_{\tt idT=idT}
+  {\tt trailWaypoint}
+  \bowtie_{\tt idW=idW}
+  \sigma_{\tt water}({\tt waypoint})\right)$$
+\end{solutionorbox}
+
+\item Les sentiers sur lesquels aucun point d'intérêt ne dispose d'un abri.
+\begin{solutionorbox}[3cm]
+$$\rho_{{\tt idT} \rightarrow {\tt idT}}(\pi_{\tt idT}({\tt trail}))
+  - \pi_{\tt idT}\!\left(
+    \sigma_{\tt shelter}({\tt waypoint})
+    \bowtie_{\tt idW=idW}
+    {\tt trailWaypoint}
+  \right)$$
+puis jointure avec \verb|trail| pour récupérer \verb|name|.
+\end{solutionorbox}
+
+\end{enumerate}
+
+
+
+\section{Modélisation : reverse engineering, enrichissement et amélioration du schéma}
+
+
+\begin{enumerate}
+\item Proposer une modélisation E/R correspondant au schéma relationnel décrit précédemment.
+On précisera les entités, les identifiants, les associations, on indiquera pour chaque
+association les cardinalités. Listez les contraintes externes avec soin et expliquez comment
+les implémenter lorsque ceci est possible avec les notions vues en cours. Vous pouvez si
+nécessaire critiquer ce schéma et suggérer comment l'améliorer (par exemple, le choix de
+clef pour \verb|hike| est-il vraiment judicieux ?).
+
+\newpage
+\begin{solutionorbox}[3cm]
+(On fera ici abstraction des grandes qualités esthétiques des diagrammes.)
+
+On identifie quatre entités~: \textbf{Trail} (\verb|idT|, \verb|name|, \verb|length_m|,
+\verb|difficulty|, \verb|region|), \textbf{Waypoint} (\verb|idW|, \verb|name|,
+\verb|latitude|, \verb|longitude|, \verb|altitude_m|, \verb|water|, \verb|shelter|),
+\textbf{Hiker} (\verb|idH|, \verb|firstName|, \verb|lastName|, \verb|club|) et
+\textbf{Hike}.
+
+Les associations sont~: Trail--Waypoint (0-n / 0-n avec attribut \verb|position|,
+d'où l'entité associative \verb|trailWaypoint|) et Hiker--Trail via Hike (0-n / 0-n
+avec attributs \verb|date|, \verb|duration_min|, \verb|rating|).
+
+Parmi les contraintes externes~: \verb|duration_min > 0|, \verb|rating| $\in \{1\ldots 5\}$,
+\verb|position > 0|, \verb|altitude_m| cohérente avec les coordonnées GPS.
+
+Concernant la clef de \verb|hike|~: \verb|idHike| est un identifiant artificiel qui
+autorise deux tuples identiques sur \verb|(idH, idT, date)|. Un randonneur pourrait
+théoriquement parcourir le même sentier deux fois le même jour (aller-retour), ce qui est
+plausible mais doit être documenté. Une entité faible identifiée par
+\verb|(idH, idT, date, heure_depart)| serait plus rigoureuse si l'on souhaite éviter les
+doublons non intentionnels. La notion d'entité faible est ici pertinente (situation
+similaire à l'entité voyage du projet). Notez que prendre comme clef primaire un
+sur-ensemble de \verb|idHike| tel que \verb|(idHike, idH, idT)| ne résout en rien le
+problème. Morale~: dans le contexte des bases de données relationnelles, il est fondamental
+de choisir soigneusement ses clefs.
+\end{solutionorbox}
+
+\item Les smartphones des randonneurs étant désormais utilisés pour tracer les parcours GPS,
+il a été décidé d'enregistrer les \textbf{positions GPS effectives} relevées toutes les
+minutes lors de chaque randonnée afin de comparer le parcours réel au tracé théorique du
+sentier. Par ailleurs, un aménagement du calendrier a été décidé~: les sentiers de haute
+montagne seront balisés différemment selon la saison (été ou hiver). Modifiez le schéma E/R
+que vous avez proposé afin d'accommoder ces nouveaux besoins. N'oubliez pas de lister les
+contraintes externes.
+
+\begin{solutionorbox}[3cm]
+On note la ressemblance avec le cas pratique considéré en TP dans lequel on distingue types
+de vol et vols effectués. On peut proposer~:
+
+Une entité \textbf{HikeType} correspondant au couple \verb|(idH, idT)| planifié, et une
+entité faible \textbf{HikeEffective} correspondant à la randonnée réellement effectuée,
+identifiée par \verb|(idH, idT, date, heure_depart)|. On y adjoint une entité faible
+\textbf{GPSRecord} identifiée par \verb|(idHike, timestamp)| avec attributs
+\verb|lat_eff|, \verb|lon_eff|, \verb|alt_eff|.
+
+Pour la saisonnalité, on ajoute un attribut \verb|season| (booléen ou énuméré
+\verb|ete|/\verb|hiver|) à \verb|trailWaypoint| ou à une nouvelle entité
+\textbf{TrailSeason} associant un sentier à une saison avec ses propres attributs de
+balisage.
+
+Contraintes externes~: \verb|timestamp| de \verb|GPSRecord| doit être compris dans
+l'intervalle \verb|[date, date + duration_min]| de la randonnée associée ; les valeurs de
+\verb|lat_eff|, \verb|lon_eff| doivent être dans des plages géographiques valides
+($[-90,90]$ et $[-180,180]$) ; \verb|alt_eff| doit être supérieure à $-500\,\text{m}$.
+\end{solutionorbox}
+
+\item Proposez une traduction de votre diagramme dans le modèle relationnel. Précisez les
+clefs primaires et les contraintes référentielles (en particulier les clefs étrangères).
+\end{enumerate}
+
+\begin{solutionorbox}[3cm]
+Schéma logique :
+\medskip
+
+\fbox{
+  \begin{minipage}{0.9\textwidth}
+  {\tt
+    trail(\underline{\smash{idT}}, name, length\_m, difficulty, region)\\
+    waypoint(\underline{\smash{idW}}, name, latitude, longitude, altitude\_m, water, shelter)\\
+    trailWaypoint(\underline{\smash{idT, idW}}, position)\\
+    trailSeason(\underline{\smash{idT, season}}, waymarking\_notes)\\
+    hiker(\underline{\smash{idH}}, firstName, lastName, club)\\
+    hike(\underline{\smash{idH, idT, date, heure\_depart}}, duration\_min, rating)\\
+    gps\_record(\underline{\smash{idH, idT, date, heure\_depart, timestamp}},
+      lat\_eff, lon\_eff, alt\_eff)
+  }
+
+  \smallskip
+  \end{minipage}
+}
+
+Clefs étrangères~: \verb|idH| dans \verb|hike| fait référence à \verb|idH| dans
+\verb|hiker| ; \verb|idT| dans \verb|hike|, \verb|trailWaypoint| et \verb|trailSeason|
+fait référence à \verb|idT| dans \verb|trail| ; \verb|idW| dans \verb|trailWaypoint| fait
+référence à \verb|idW| dans \verb|waypoint| ; le quadruplet
+\verb|(idH, idT, date, heure_depart)| dans \verb|gps_record| fait référence à la clef
+primaire de \verb|hike|.
+
+Parmi les autres contraintes~: \verb|CHECK(duration_min > 0)|,
+\verb|CHECK(rating BETWEEN 1 AND 5)|, \verb|CHECK(latitude BETWEEN -90 AND 90)|,
+\verb|CHECK(longitude BETWEEN -180 AND 180)|. La plupart des attributs non clefs peuvent
+être déclarés \verb|NOT NULL|, sauf \verb|club|, \verb|water|, \verb|shelter| et
+\verb|waymarking_notes| selon les réquisits du client. La détermination d'un choix judicieux
+pour les types est laissée en exercice au lecteur.
+
+\medskip
+PostScriptum~: une solution alternative aurait consisté à conserver un identifiant
+artificiel \verb|idHike| dans \verb|hike| tout en déclarant le quadruplet
+\verb|(idH, idT, date, heure_depart)| comme unique — c'est tout à fait valide~! L'important
+pour l'examen était de noter le risque d'incohérences potentielles lié au choix de la clef.
+\end{solutionorbox}
+
+
+
+
+\end{document}

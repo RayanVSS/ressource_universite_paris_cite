@@ -1,0 +1,1 @@
+Le cours provient du site d’[Antonio Bucciarelli](http://www.pps.univ-paris-diderot.fr/~buccia/COURS/Prolog/prolog/).

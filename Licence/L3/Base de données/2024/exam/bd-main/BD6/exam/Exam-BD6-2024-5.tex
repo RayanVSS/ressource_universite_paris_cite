@@ -1,0 +1,422 @@
+%\documentclass[11pt,answers]{exam}
+\documentclass[11pt]{exam}
+\input{tdmacros}
+\usepackage[utf8]{inputenc}
+\printanswers
+
+\newcommand{\field}[1]{\mathbb{#1}}
+\newcommand{\R}{\field{R}}
+\newcommand{\C}{\field{C}}
+%\newcommand{\N}{\field{N}}
+%\newcommand{\Z}{\field{Z}}
+\newcommand{\Q}{\field{Q}}
+\newcommand{\EE}{\field{E}}
+\newcommand{\FF}{\field{F}}
+\newcommand{\GG}{\field{G}}
+\renewcommand{\L}{\field{L}}
+
+\newcommand{\G}{{\mathcal G}}
+\newcommand{\e}{{\mathcal E}}
+\newcommand{\F}{{\mathcal F}}
+\newcommand{\Loi}{{\mathcal L}}
+\newcommand{\n}{{\mathcal N}}
+\newcommand{\A}{{\mathcal A}}
+\newcommand{\B}{{\mathcal B}}
+\newcommand{\V}{{\mathcal V}}
+\newcommand{\W}{{\mathcal V}}
+\newcommand{\M}{{\mathcal M}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\CC}{\mathcal{C}}
+\newcommand{\X}{\mathcal{X}}
+
+\newcommand{\set}[1]{\left\{#1\right\}}
+
+\usepackage{fancyvrb}
+
+%\newcommand{\vrai}{\ifcorr \item[$\boxtimes$] \else \item[$\square$] \fi}
+\newcommand{\faux}{\item[$\square$]}
+\newcommand{\vrai}{\item[$\square$]}
+
+\rhead{\textsf{BD6 \\ 2024-2025}} 
+\lhead{{\sf  Examen du 16 mai 2025 \\ 2h \quad \textbf{Documents autorisés : trois feuilles A4 recto-verso et personnelles. Les ordinateurs et les téléphones mobiles sont interdits.}
+%\notd
+}}
+
+\newif\ifcorr
+\corrtrue % commenter pour enlever correction
+
+\renewcommand{\arraystretch}{1.5}
+\newcommand{\sel}[2]{\sigma_{\tt #1}\left(\tt #2\right)}
+\newcommand{\pro}[2]{\pi_{\tt #1}\left(\tt{\tt #2}\right)}
+\newcommand{\join}[3]{\tt{#2}\bowtie_{\tt #1}\tt{#3}}
+
+\begin{document}
+
+
+
+
+%{\bf
+%	Nom~: \hspace{4cm} Prénom~:%\textbf{SUJET A}
+%}
+
+\vspace{2cm}
+
+\noindent Le sujet comprend deux parties interdépendantes. Lisez bien l'intégralité du sujet avant de commencer. Donnez les réponses sur le sujet que vous joindrez à votre copie.\\
+
+
+
+\section{Réseaux de citations : contraintes et requêtes}
+
+Dans tous les exercices suivants, on fixe une base de données utilisée pour recenser des articles scientifiques qui se citent mutuellement. 	
+La base de données respecte le schéma ci-dessous, où les clefs primaires sont soulignées et les
+clefs étrangères listées à la suite.
+
+\medskip
+
+\fbox{
+	\begin{minipage}{0.9\textwidth}
+	{\tt
+		papers(\underline{\smash{idP}}, title, year, venue)\\
+		author(\underline{\smash{idA}}, firstName, lastName, affiliation)\\
+		paperAuthor(\underline{\smash{idP,artid}})\\
+		paperRef(\underline{\smash{idP1, idP2}})
+	}
+
+	\smallskip
+	Clefs étrangères : {\tt firstS}, {\tt lastS} dans {\tt line}, {\tt destS}, {\tt sourceS} dans {\tt route} et dans {\tt distance} font référence à {\tt idS} dans {\tt station} ; {\tt line} dans {\tt route} fait référence à {\tt idL} dans {\tt line}.
+	\end{minipage}
+}
+
+
+\medskip
+Ce service comporte plusieurs lignes de métro (tuples de la table \verb|line|). Certaines lignes sont automatiques, c'est à dire que les trains circulent sans conducteur, d'autres non (attribut de type Booléen \verb|auto|).
+
+Certaines des stations (tuples de la table \verb|station|) desservies par ces lignes sont également stations de départ (attribut \verb|firstS| dans la table \verb|line|) ou bien terminus (attribut \verb|lastS| dans la table \verb|line|) d'une ou plusieurs ligne(s). Certaines stations sont accessibles aux personnes à mobilité réduite, d'autres non (attribut de type Booléen \verb|prm|).
+
+
+
+Les itinéraires possibles peuvent être reconstruits grâce à la table \verb|route|. On suppose que les horaires de départ et d'arrivée des trains sont identiques quel que soit le jour de l'année et que chaque métro s'arrête à toutes les stations de la ligne qu'il parcourt. Dans la table \verb|route|, pour une ligne \verb|line| donnée les attributs \verb|destS, sourceS| représentent un couple de stations adjacentes sur cette ligne, avec \verb|deptime| un horaire de départ depuis \verb|destS| et \verb|arrtime| l'horaire d'arrivée à \verb|arrS| correspondant. Par exemple sur la ligne 14 le métro qui part de Châtelet à 5h34 arrive à Gare de Lyon à 5h37. La table \verb|distance| représente la distance séparant deux stations \verb|destS| et \verb|sourceS|. Par exemple la distance séparant Châtelet et Gare de Lyon est de 2487 mètres.
+
+Notez que ce schéma n'est pas parfait. Il vous sera demandé dans la deuxième partie du sujet de l'améliorer.
+
+
+
+
+
+\medskip
+
+
+
+\subsection*{Exercice 1 : Lecture du schéma relationnel}    
+
+Pour chacune des questions suivantes, écrivez \verb|autorisé| si le schéma permet les situations décrites et \verb|interdit| sinon.
+\medskip
+
+\begin{enumerate}[\bf 1)]
+\item Une ligne a pour gare de départ son terminus.
+\begin{solutionorbox}[0.6cm]  oui  \end{solutionorbox}
+\item Pour une même ligne, un même horaire de départ et une même station de départ, la base de données contient deux horaires différents d'arrivée à la même station.
+\begin{solutionorbox}[0.6cm]  oui  \end{solutionorbox}
+\item Il y a une station sans nom.
+\begin{solutionorbox}[0.6cm]  oui  \end{solutionorbox}
+\end{enumerate}
+
+
+\subsection*{Exercice 2 : création des tables}
+
+
+Pour chacune des questions suivantes, dites quels choix faire (contraintes, types de données, etc.) 
+à la création des tables pour obtenir les comportements voulus.
+
+La syntaxe SQL précise n'est pas obligatoire : indiquez seulement la nature du choix, et les tables
+et attributs concernés.
+
+
+Un article peut se citer lui-même.
+Deux auteurs peuvent avoir le même nom, le même prénom et la même affiliation.
+Un article publié en 2024 peut être cité par un article publié en 2012.
+
+
+Les articles dont tous les auteurs ont écrit au moins 5 articles.
+
+Les articles dont tous les auteurs ont écrit un article sans co-auteur.
+
+Les venues dans lesquels tous les articles publiés l'ont été
+
+
+Le Bacon-Erdos number d'un auteur.
+
+Le h-index d'un auteur est égal au nombre h le plus élevé de ses publications qui ont reçu au moins h citations chacune.
+\medskip
+
+\begin{enumerate}[\bf 1)]
+
+%\item Toutes les stations ont des noms différents.
+%\begin{solutionorbox}[3cm]  1  \end{solutionorbox}
+\item Deux stations différentes ont des longitudes et lattitudes différentes.
+\begin{solutionorbox}[3cm]  Ajouter une contrainte d'unicité sur ce couple d'attributs  \end{solutionorbox}
+\item L'accessibilité des stations aux personnes à mobilité réduite est forcément renseignée.
+\begin{solutionorbox}[3cm]  Ajouter une contrainte de non nullité sur \verb|prm|  \end{solutionorbox}
+\item Si une ligne est rebaptisée (par exemple, si on décide de rebaptiser ligne 42 la ligne 14), cette modification est automatiquement répercutée dans l'ensemble de la base de données.
+\begin{solutionorbox}[3cm]  Supprimer la contrainte de clef étrangère et la récréer en spécifiant ON UPDATE CASCADE  \end{solutionorbox}
+\item  Il est impossible de se retrouver dans le type de situation suivante. La distance entre Châtelet et Gare de Lyon est de 2487 mètres. En revanche la distance entre Gare de Lyon et Châtelet est de 487 mètres.
+
+\begin{solutionorbox}[3cm]   
+La contrainte de vérification suivante suffit à empêcher cette contrainte, puisque seule la distance entre Châtelet et Gare de Lyon sera explicitement représentée (``Gare de Lyon'' n'étant pas inférieur à ``Châtelet'' dans l'ordre lexicographique) :
+ \begin{verbatim}
+ALTER TABLE distance ADD CONSTRAINT asym CHECK(destS < sourceS)
+\end{verbatim}
+Attention par la suite à bien utiliser des disjonctions dans les requêtes pour tenir compte de cette asymétrie. 
+
+Il est également possible d'utiliser la vue suivante \verb|distance_vue| à la place de la table \verb|distance| dans les requêtes :
+
+\begin{verbatim}
+CREATE VIEW distance_vue AS
+           (SELECT * FROM distance
+                      UNION
+           SELECT sourceS as destS, destS as sourceS, meters FROM distance);
+\end{verbatim}
+L'utilisation de cette vue ne dispense évidemment pas de créer en premier lieu la contrainte de vérification obligeant la table \verb|distance| à être asymétrique. La vue ne fait que restaurer virtuellement la symétrie. Contraindre en revanche la table \verb|distance| à être symétrique doublerait inutilement la taille de celle-ci et requerrait un trigger afin d'assurer la vérification de la contrainte de symétrie lors d'éventuelles insertions et mises à jour de la table.
+\end{solutionorbox}
+\end{enumerate}
+
+
+
+\newpage
+
+Dans les trois prochaines questions, \textbf{on suppose que nos données satisfont la contrainte d'intégrité suivante} : pour toute station \verb|idS| desservie par une ligne \verb|line|, il existe toujours au moins un tuple de \verb|route| dans lequel \verb|destS| a pour valeur \verb|idS|, ainsi qu'un autre tuple dans lequel \verb|sourceS| a pour valeur \verb|idS|. Notez que ceci vous permettra incidemment de simplifier l'écriture de vos requêtes.
+
+\subsection*{Exercice 3 : requêtes SQL}
+
+Proposez des requêtes SQL permettant d'extraire les informations demandées. 
+
+\medskip
+
+
+
+\begin{enumerate}[\bf 1)]
+
+
+
+\item La liste des noms de stations pour lesquelles il n'y a pas d'information quant à l'accessibilité aux personnes à mobilité réduite.
+
+\begin{solutionorbox}[3cm]  
+\begin{verbatim}
+SELECT nameS FROM station WHERE prm IS NULL;
+\end{verbatim}  \end{solutionorbox}
+\item La liste des lignes dont au moins une station est accessible aux personnes à mobilité réduite, sans doublon.
+
+
+\begin{solutionorbox}[3cm]  \begin{verbatim}
+SELECT distinct line FROM route WHERE destS IN (SELECT idS FROM station where prm)
+\end{verbatim}
+Ou :
+\begin{verbatim}
+SELECT distinct line FROM route WHERE sourceS IN (SELECT idS FROM station where prm) ;
+\end{verbatim} \end{solutionorbox}
+\item Les deux stations les plus éloignées l'une de l'autre.
+
+\begin{solutionorbox}[3cm]  \begin{verbatim}
+SELECT destS, sourceS FROM distance WHERE meters = (SELECT MAX(meters) FROM distance);
+\end{verbatim}
+ou 
+\begin{verbatim}
+SELECT destS, sourceS FROM distance WHERE meters >= ALL (SELECT meters FROM distance);
+\end{verbatim} \end{solutionorbox}
+%\item La liste des stations (\verb|nameS|) qui sont éloignés d'au moins 200 mètres de toutes les autres stations. %(Si vous avez répondu à la question 5 de l'exercice 5 vous pouvez considérer que votre base de données implémente la contrainte proposée).
+%\begin{verbatim}
+%SELECT nameS
+%FROM station
+%WHERE idS NOT IN (SELECT destS FROM distance WHERE meters < 200)
+%AND  idS NOT IN (SELECT sourceS FROM distance WHERE meters < 200);
+%\end{verbatim}
+%\begin{solutionorbox}[3cm]  1  \end{solutionorbox}
+\item La liste des lignes qui ne desservent aucune station accessible aux personnes à mobilité réduite.
+
+\begin{solutionorbox}[3cm]\begin{verbatim}
+SELECT line FROM line L
+WHERE NOT EXISTS
+(SELECT * FROM route R, station S
+WHERE R.line=L.line
+AND R.sourceS=S.idS
+AND S.prm);
+\end{verbatim} \end{solutionorbox}
+%\item L'heure de départ du prochain métro au départ du terminus de la ligne 14, sachant qu'il est 03:00 heure du matin.
+
+%\begin{solutionorbox}[5cm] \begin{verbatim}
+%SELECT deptime FROM route R1 WHERE line=14 AND R1.deptime > 03:00
+%AND NOT EXISTS
+%(SELECT * FROM route R2
+%WHERE R2.line=14
+%AND R2.deptime > 03:00
+%AND R1.deptime<>R2.deptime 
+%AND R2.deptime<R1.deptime);
+%\end{verbatim}\end{solutionorbox}
+\newpage
+
+\item Pour chaque station, le nombre de lignes par lesquelles elle est desservie (tableau résultat : (\verb|station|, \verb|nb|)).
+
+\begin{solutionorbox}[5cm]\begin{verbatim}
+SELECT sourceS as station, COUNT(distinct line) as nb 
+FROM route
+GROUP BY  sourceS ;
+\end{verbatim} \end{solutionorbox}
+
+
+\medskip
+
+\item Pour chaque ligne comptant au moins 10 stations, la station la plus centrale, i.e., desservie par le plus de lignes (tableau résultat : (\verb|line|, \verb|station|)). Les résultats doivent être triés dans l'ordre décroissant du nombre total de lignes desservies.
+
+\begin{solutionorbox}[5cm]\begin{verbatim}
+WITH nblines AS (SELECT line, sourceS as station, COUNT(distinct line) as nb 
+                FROM route
+                GROUP BY  line, sourceS
+                HAVING COUNT(distinct line)>10)
+SELECT line, station FROM nblines N1
+WHERE nb >= ALL (SELECT N2.nb FROM nblines N2 WHERE N1.line=N2.line)
+ORDER BY nb DESC;
+\end{verbatim} \end{solutionorbox}
+\end{enumerate}
+
+
+%La liste des lignes non automatiques de plus de 5 stations, avec pour chacune son nombre total de stations, triée par nombre total de stations.
+
+
+\subsection*{Exercice 4 : vues et requêtes récursives avec postgres}
+
+Un mouvement social intense s'empare de la France. En cette période de grève générale, seules les lignes automatiques fonctionnent. Dans ce contexte, la table \verb|route| ne peut plus être utilisée de manière fiable pour le calcul d'itinéraire. \`A la place, un stagiaire créé et utilise la vue suivante :
+
+\begin{verbatim}
+CREATE VIEW social_traitre AS  
+(SELECT idR, line, sourceS, destS, deptime, arrtime
+FROM line, route
+WHERE idL=line
+AND auto);
+\end{verbatim}
+
+\medskip
+
+\medskip
+\begin{enumerate}[\bf 1)]
+%\item Proposez une requêtes SQL retournant les couples de stations accessibles via une autre station pendant la grève. La réponse contiendra par exemple le couple formé par les stations Bercy et Bibliothèque François Mitterand, toutes deux sur la ligne automatique 14 et séparées uniquement par la station Cour-St-\'Emilion. Elle contiendra également le couple formée par la station Louvre Rivoli, située sur la ligne automatique 1 et la station Pyramides, située sur la ligne 14. En effet la station Châtelet, qui est sur la ligne 1, est accessible depuis la station Louvre Rivoli en une seule étape (i.e., sans passer par une autre station) et la station Pyramides est également accessible en une seule étape depuis la station Châtelet, qui est sur la ligne 14. Vous utiliserez la vue définie à la question précédente et vous retournerez les identifiants de station (et non les noms).
+%\begin{solutionorbox}[5cm]  1  \end{solutionorbox}
+\item Proposez une requête SQL retournant les stations accessibles pendant la grève depuis la station Châtelet (dont l'identifiant de station est 66) via un nombre arbitraire de stations. Vous retournerez seulement les identifiants de station.
+\begin{solutionorbox}[5cm] \begin{verbatim}
+WITH RECURSIVE Access(station) AS
+(
+SELECT destS FROM social_traitre WHERE sourceS=66
+UNION
+SELECT S.destS
+FROM social_traitre S, Access A
+WHERE S.sourceS = A.destS
+)
+SELECT *  FROM Access ;
+\end{verbatim}  \end{solutionorbox}
+
+
+\item La station Tuileries (dont l'identifiant de station est 42) prend feu suite à une émeute. Elle est donc fermée jusqu'à nouvel ordre. Notre stagiaire essaie alors de modifier la vue \verb|social_traitre| afin de tenir compte de ce désagrément. Il utilise la requête suivante :
+
+\begin{verbatim}
+DELETE FROM social_traitre WHERE sourceS=42 OR destS=42;
+\end{verbatim}
+Que se passe-t-il ? Expliquez-lui comment améliorer sa solution.
+\begin{solutionorbox}[5cm]  La mise à jour de la table \verb|route| via la vue est refusée puisque la vue comporte une jointure. On préconise au stagiaire de mettre directement à \verb|jour| la table route (s'il dispose des droits nécessaires, évidemment), ou mieux, de créer une nouvelle vue. On note que dans les deux cas, il y aura de toutes façons des soucis pour le calcul d'itinéraire, car en pratique la connection entre Concorde et Palais Royal musée du Louvre ne sera vraisemblablement pas perdue, le train ne marquera juste pas d'arrêt à Tuileries. Les modifications requises sur la table \verb|route| seront donc plus complexes que de simples suppressions de tuples. \end{solutionorbox}
+
+\end{enumerate}
+
+
+
+
+
+\subsection*{Exercice 5 : requêtes en algèbre relationnelle}
+
+Proposez des requêtes d'algèbre relationnelle permettant d'extraire les informations demandées.
+\medskip
+
+
+
+\begin{enumerate}[\bf 1)]
+
+
+\item Lee nom des stations dans lesquelles il y a des trains dès 05:00 du matin.
+\begin{solutionorbox}[3cm]  
+
+$$\pi_{nameS}(station \bowtie_{idS=sourceS} \sigma_{deptime <= 05:00}(route)) $$
+
+
+ \end{solutionorbox}
+\item Les lignes dont aucune station n'est accessible aux personnes à mobilité réduite.
+\begin{solutionorbox}[3cm] 
+$$ \rho_{idL \rightarrow line}( \pi_{idL}(line)) -\pi_{line}(\sigma_{prm}(station)\bowtie_{idS=sourceS} route)$$
+
+ \end{solutionorbox}
+%\item Les lignes dont toutes les stations sont accessibles aux personnes à mobilité réduite. \\
+%(\underline{Indice} : si vous avez compris l'opération algébrique de division, c'est le moment de l'utiliser. Il est également possible d'écrire la requête sans cet opérateur.)
+%\begin{solutionorbox}[4cm]  1  \end{solutionorbox}
+\end{enumerate}
+
+
+
+\section{Modélisation : reverse engineering, enrichissement et amélioration du schéma}
+
+
+\begin{enumerate}
+\item Proposer une modélisation E/R correspondant au schéma relationnel décrit précédemment. On précisera les entités, les identifiants, les associations, on indiquera pour chaque association les cardinalités. Listez les contraintes externes avec soin et expliquez comment les implémenter lorsque ceci est possible avec les notions vues en cours. Vous pouvez si nécessaire critiquer ce schéma et suggérer comment l'améliorer (par exemple, le choix de clef pour \verb|route| est-il vraiment judicieux ?).
+\newpage 
+\begin{solutionorbox}[3cm] 
+(On fera ici abstraction des grandes qualités esthétiques des diagrammes.)
+
+Le diagramme suivant constitue un reverse engineering possible du schéma de l'énoncé. Les attributs \verb|deptime| et \verb|artime| pourraient être disposés au niveau des associations source et destination (un nom d'attribut \verb|time| moins spécifique pourrait alors être utilisé). Les deux modélisations sont équivalentes.
+
+\begin{center}
+\includegraphics[width=100mm]{mod1.png}
+\end{center}
+La question était ouverte et de nombreuses améliorations du diagramme étaient possibles. Par exemple, rien n'indique la directionalité des routes et les attributs \verb|firstS| et \verb|lastS| n'ont pas un statut très satisfaisant... La correction de ce souci est laissée en exercice au lecteur. Pour saisir toute la complexité inhérente à ce type de cas pratique, vous pouvez analyser le schéma du TP8 (sur le réseau des transports d'Ile de France).
+
+On propose ici simplement de corriger le problème flagrant posé par l'identifiant de route. Celui-ci est un potentiel facteur d'incohérence, puisqu'il permet deux passages d'un métro à la même heure dans une même gare avec des arrivées à des heures différentes à la même gare. La notion d'entité faible est définitivement requise ici (la situation est similaire à celle de l'entité voyage du projet). On propose :
+ \begin{center}
+\includegraphics[width=100mm]{mod2.png}
+\end{center}
+Notez que \verb|(source, destination, line, deptime)| sera la clef primaire de ce qui deviendra la table \verb|Route|, ce qui corrige notre problème initial d'incohérences potentielles.
+Remarquez également que contrairement à ce qui a été indiqué sur certaines copies, prendre comme clef primaire un sur-ensemble de \verb|idr| tel que \verb|(idr, source, destination)| ne corrige en rien le problème. Il n'est pas judicieux non plus de considérer \verb|(source, destination)| (ceci induirait un seul passage par jour au plus entre les deux stations...). L'attribut \verb|deptime| doit être ajouté comme discriminant. Attention, considérer \verb|(deptime, artime)| comme discriminant nous exposerait à nouveau à des incohérences. Morale : dans le contexte des bases de données relationnelle, il est fondamental de choisir soigneusement ses clefs.
+
+Il y a tout un ensemble de contraintes externes, e.g., : \verb|deptime < artime|, la distance entre $A$ et $B$ doit être la même qu'entre $B$ et $A$. Il ne devrait pas y avoir de distance enregistrée entre $A$ et $A$. Les tupls de route ne concernent que des stations adjacentes. Les données de latitudes et longitude doivent être cohérentes avec les données de distance enregistrées (mais de manière seulement approximative évidemment, puisque les chemins empruntées par les métros entre les stations sont rarement parfaitement droits), etc.
+ \end{solutionorbox}
+\item Les métros ayant récemment été équipés de traqueurs GPS, il a été décidé en hauts lieux d'enregistrer leurs horaires de passage effectifs afin de surveiller leur ponctualité. Un aménagement plus rationnel des horaires a par ailleurs été décidé : les trains rouleront plus tard tous les vendredi, samedi et veilles de jour férié. Modifiez le schéma E/R que vous avez proposé afin d'accommoder ces nouveaux besoins. N'oubliez pas de lister les contraintes externes.
+\begin{solutionorbox}[3cm] 
+On note la ressemblance avec le cas pratique considéré en tp dans lequel on distingue types de vol et vols effectués. Le cas de la bibliothèque est assez similaire (livre versus exemplaire). On peut proposer :
+
+ \begin{center}
+\includegraphics[width=120mm]{mod3.png}
+\end{center}
+L'attribut \verb|special_day| sera typé comme Booléen. Attention, pour \verb|deptime, artime| les types utilisés seront différents de ceux de \verb|deptime_eff, artime_eff| . Dans le second cas on utilisera de préférence des timestamp. 
+ \end{solutionorbox}
+ \item Proposez une traduction de votre diagramme dans le modèle relationnel. Précisez les clefs primaires et les contraintes référentielles (en particulier les clefs étrangères). 
+\end{enumerate}
+\begin{solutionorbox}[3cm] 
+Schéma logique :
+\medskip
+
+\fbox{
+	\begin{minipage}{0.9\textwidth}
+	{\tt
+		station(\underline{\smash{idS}}, nameS, lattitude, longitude, prm)\\
+		line(\underline{\smash{idL}}, firstS, lastS, auto)\\
+		route$\_$type(\underline{\smash{line,sourceS,destS,deptime}}, artime, special$\_$day)\\
+		route$\_$effective(\underline{\smash{line,sourceS,destS,deptime,deptime$\_$eff}}, arrtime$\_$eff)\\
+		distance(\underline{\smash{destS, sourceS}}, meters)
+	}
+
+	\smallskip
+	\end{minipage}
+}
+
+	Clefs étrangères : {\tt firstS}, {\tt lastS} dans {\tt line}, {\tt destS}, {\tt sourceS} dans {\tt route} et dans {\tt distance} font référence à {\tt idS} dans {\tt station} ; {\tt line} dans {\tt route} fait référence à {\tt idL} dans {\tt line}. {\tt line,sourceS,destS,deptime,deptime$\_$eff} dans {\tt route$\_$effective} fait référence à la clef primaire de  {\tt route$\_$type}.
+	
+	Parmi les autres contraintes, la plupart des attributs non clefs peuvent être déclarés non nulls, sauf peut être \verb|latitude, longitude, prm, auto, meters| (en fonction des réquisits du client). On peut imposer également au niveau de la table distance {\tt CHECK(destS < sourceS)}. La détermination d'un choix judicieux pour les types est laissé en exercice au lecteur.
+\medskip
+
+PostScriptum : une solution alternative (et peut être même préférable en termes de gestion des index !) aurait consisté à garder la clef de route choisie initialement mais à déclarer le tuple d'attributs \verb|(line,sourceS,destS,deptime)| de \verb|Route| comme unique, c'est tout à fait valide aussi ! L'important pour l'examen était de noter le risque d'incohérences potentielles...
+ \end{solutionorbox}
+\end{document}
+

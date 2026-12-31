@@ -1,0 +1,96 @@
+<?xml version="1.0"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <xsd:annotation>
+    <xsd:documentation xml:lang="fr">
+      Collections d'exemples de types simples
+			obtenus par dérivation
+			pour illustrater quelques facettes...
+    </xsd:documentation>
+  </xsd:annotation>
+  
+	<!-- dérivation par restriction -->
+	
+	<xsd:simpleType name="Year">
+		<xsd:restriction base="xsd:integer">
+			<xsd:minInclusive value="1970"/>
+			<xsd:maxInclusive value="2070"/>
+		</xsd:restriction>
+	</xsd:simpleType>
+	
+	<xsd:simpleType name="NewDate">
+		<xsd:restriction base="xsd:date">
+			<xsd:minExclusive value="2026-01-31"/>
+		</xsd:restriction>
+	</xsd:simpleType>
+
+	<xsd:simpleType name="Language">
+		<xsd:restriction base="xsd:language">
+			<xsd:enumeration value="en"/>
+			<xsd:enumeration value="fr"/>
+			<xsd:enumeration value="al"/>
+		</xsd:restriction>
+	</xsd:simpleType>
+
+	<xsd:simpleType name="ISBN">
+		<xsd:restriction base="xsd:string">
+			<xsd:pattern value="\d-\d{2}-\d{6}-[\dX]"/>
+			<xsd:pattern value="\d-\d{3}-\d{5}-[\dX]"/>
+			<xsd:pattern value="\d-\d{4}-\d{4}-[\dX]"/>
+			<xsd:pattern value="\d-\d{5}-\d{3}-[\dX]"/>
+		</xsd:restriction>
+	</xsd:simpleType>
+
+	<xsd:simpleType name="Identifier">
+		<xsd:restriction base="xsd:string">
+			<xsd:pattern value="[:_A-Za-z][-.:_0-9A-Za-z]*"/>
+		</xsd:restriction>
+	</xsd:simpleType>
+
+
+	<!-- dérivation par liste -->
+
+	<xsd:simpleType name="IntList">
+		<xsd:list itemType="xsd:integer"/>
+	</xsd:simpleType>
+	
+	<xsd:simpleType name="IntList5">
+		<xsd:restriction base="IntList">
+			<xsd:length value="5"/>
+		</xsd:restriction>
+	</xsd:simpleType>
+
+
+	<!-- dérivation par union -->
+	
+	<xsd:simpleType name="IntegerOrUnbounded">
+		<xsd:union memberTypes="xsd:nonNegativeInteger Unbounded"/>
+	</xsd:simpleType>
+	<xsd:simpleType name="Unbounded">
+		<xsd:restriction base="xsd:string">
+			<xsd:enumeration value="unbounded"/>
+		</xsd:restriction>
+	</xsd:simpleType>
+
+	
+	<!-- dérivation par liste vs union -->
+	
+	<xsd:simpleType name="UnionList">
+		<xsd:list>
+			<xsd:simpleType> <!-- type anonyme correspond à "entier non-nul" -->
+				<xsd:union memberTypes="xsd:negativeInteger xsd:positiveInteger"/>
+			</xsd:simpleType>
+		</xsd:list>
+	</xsd:simpleType>
+	
+	<xsd:simpleType name="ListUnion">
+			<xsd:union>
+				<xsd:simpleType> <!-- type anonyme -->
+					<xsd:list itemType="xsd:negativeInteger"/>
+				</xsd:simpleType>
+				<xsd:simpleType> <!-- type anonyme -->
+					<xsd:list itemType="xsd:positiveInteger"/>
+				</xsd:simpleType>
+			</xsd:sunion>
+	</xsd:simpleType>
+
+</xsd:schema>

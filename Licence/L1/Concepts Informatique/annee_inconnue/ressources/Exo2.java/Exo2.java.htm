@@ -1,0 +1,441 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<html><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<title>Exo2.java</title>
+<style type="text/css">
+<!--
+body.hl	{ background-color:#ffffff; }
+pre.hl	{ color:#000000; background-color:#ffffff; font-size:10pt; font-family:Courier New;}
+.num	{ color:#000000; }
+.esc	{ color:#bd8d8b; }
+.str	{ color:#bd8d8b; }
+.dstr	{ color:#bd8d8b; }
+.slc	{ color:#ac2020; font-style:italic; }
+.com	{ color:#ac2020; font-style:italic; }
+.dir	{ color:#000000; }
+.sym	{ color:#000000; }
+.line	{ color:#555555; }
+.kwa	{ color:#9c20ee; font-weight:bold; }
+.kwb	{ color:#208920; }
+.kwc	{ color:#0000ff; }
+.kwd	{ color:#000000; }
+//-->
+</style>
+</head>
+<body class="hl">
+<pre class="hl"><span class="kwa">import</span> java<span class="sym">.</span>util<span class="sym">.*;</span>
+
+<span class="kwa">public class</span> Exo2 <span class="sym">{</span>
+    <span class="com">/*</span>
+<span class="com">      Question 2:</span>
+<span class="com">        Attention: on peut écrire le troisième cas comme</span>
+<span class="com">	  if (m&gt;n) return f(m-n,n);</span>
+<span class="com">	mais ce n'est pas vraiment une traduction de la définition dans laquelle</span>
+<span class="com">	il est explicitement écrit "sinon". Bien entendu, le résultat est le</span>
+<span class="com">	même, mais la méthode de calcul n'est pas tout à fait la même, un test</span>
+<span class="com">	(inutile) y serait systématiquement fait qui ne changerait rien au</span>
+<span class="com">	résultat.</span>
+<span class="com">	Attention: on peut aussi rajouter un test</span>
+<span class="com">	  if (m&lt;1 || n&lt;1) return -1; en première ligne</span>
+<span class="com">	afin de faire quelque chose de la définition mathématique indiquant</span>
+<span class="com">	que n et m appartiennent à l'ensemble des naturels strictement positifs</span>
+<span class="com">	mais ce n'est pas la bonne façon de faire! En efet, ceci n'est qu'une</span>
+<span class="com">	simple précondition ui doit être vérifiée sous peine d'obtenir n'importe</span>
+<span class="com">	quoi. Et d'ailleurs le "return -1" est assez arbitraire et n'existe</span>
+<span class="com">	pas dans la définition de la fonction mathématique. C'est de la</span>
+<span class="com">	responsabilité de celui qui calcule que de vérifier que les données</span>
+<span class="com">	avec lesquelles il calcule appartiennent à l'ensemble de définition...</span>
+<span class="com">    */</span>
+    <span class="kwa">public static</span> <span class="kwb">int</span> <span class="kwd">f</span><span class="sym">(</span><span class="kwb">int</span> n<span class="sym">,</span><span class="kwb">int</span> m<span class="sym">) {</span>
+	<span class="slc">// Juste pour voir les choses se faire (Question 1)</span>
+	<span class="kwc">System</span><span class="sym">.</span>out<span class="sym">.</span><span class="kwd">println</span><span class="sym">(</span><span class="str">"f("</span><span class="sym">+</span>n<span class="sym">+</span><span class="str">","</span><span class="sym">+</span>m<span class="sym">+</span><span class="str">")"</span><span class="sym">);</span>
+	<span class="kwa">if</span> <span class="sym">(</span>n<span class="sym">==</span>m<span class="sym">)</span> <span class="kwa">return</span> n<span class="sym">;</span>
+	<span class="kwa">if</span> <span class="sym">(</span>m<span class="sym">&lt;</span>n<span class="sym">)</span>  <span class="kwa">return</span> <span class="kwd">f</span><span class="sym">(</span>n<span class="sym">-</span>m<span class="sym">,</span>m<span class="sym">);</span>
+	<span class="kwa">else      return</span> <span class="kwd">f</span><span class="sym">(</span>m<span class="sym">-</span>n<span class="sym">,</span>n<span class="sym">);</span>
+    <span class="sym">}</span>
+
+    <span class="slc">// Quelques tests</span>
+    <span class="kwa">public static</span> <span class="kwb">void</span> <span class="kwd">main</span><span class="sym">(</span><span class="kwc">String</span> <span class="sym">[]</span>args<span class="sym">) {</span>
+	<span class="kwb">int</span> r <span class="sym">=</span> <span class="kwd">f</span><span class="sym">(</span><span class="num">1</span><span class="sym">,</span><span class="num">5</span><span class="sym">);</span>
+	<span class="kwc">System</span><span class="sym">.</span>out<span class="sym">.</span><span class="kwd">println</span><span class="sym">(</span><span class="str">"Le résultat de f(1,5) est "</span><span class="sym">+</span>r<span class="sym">);</span>
+	r <span class="sym">=</span> <span class="kwd">f</span><span class="sym">(</span><span class="num">24</span><span class="sym">,</span><span class="num">30</span><span class="sym">);</span>
+	<span class="kwc">System</span><span class="sym">.</span>out<span class="sym">.</span><span class="kwd">println</span><span class="sym">(</span><span class="str">"Le résultat de f(24,30) est "</span><span class="sym">+</span>r<span class="sym">);</span>
+
+	r <span class="sym">=</span> <span class="kwd">f_traduite_recursive</span><span class="sym">(</span><span class="num">24</span><span class="sym">,</span><span class="num">30</span><span class="sym">);</span>
+	<span class="kwc">System</span><span class="sym">.</span>out<span class="sym">.</span><span class="kwd">println</span><span class="sym">(</span><span class="str">"f_traduite_recursive(24,30)="</span><span class="sym">+</span>r<span class="sym">);</span>
+
+	r <span class="sym">=</span> <span class="kwd">f_traduite_recursive_bis</span><span class="sym">(</span><span class="num">24</span><span class="sym">,</span><span class="num">30</span><span class="sym">);</span>
+	<span class="kwc">System</span><span class="sym">.</span>out<span class="sym">.</span><span class="kwd">println</span><span class="sym">(</span><span class="str">"f_traduite_recursive_bis(24,30)="</span><span class="sym">+</span>r<span class="sym">);</span>
+
+	r <span class="sym">=</span> <span class="kwd">f_traduite_recursive_ter</span><span class="sym">(</span><span class="num">24</span><span class="sym">,</span><span class="num">30</span><span class="sym">);</span>
+	<span class="kwc">System</span><span class="sym">.</span>out<span class="sym">.</span><span class="kwd">println</span><span class="sym">(</span><span class="str">"f_traduite_recursive_ter(24,30)="</span><span class="sym">+</span>r<span class="sym">);</span>
+
+	r <span class="sym">=</span> <span class="kwd">f_traduite_finale</span><span class="sym">(</span><span class="num">24</span><span class="sym">,</span><span class="num">30</span><span class="sym">);</span>
+	<span class="kwc">System</span><span class="sym">.</span>out<span class="sym">.</span><span class="kwd">println</span><span class="sym">(</span><span class="str">"f_traduite_finale(24,30)="</span><span class="sym">+</span>r<span class="sym">);</span>
+    <span class="sym">}</span>
+
+    <span class="com">/*</span>
+<span class="com">      Question 3: version récursive...</span>
+<span class="com">        on peut constater que la récursion est effectivement terminale car</span>
+<span class="com">	après avoir fait un appel récursif AUCUN calcul n'est fait avec</span>
+<span class="com">	la valeur de retour. Ce qui s'observe dans le code des</span>
+<span class="com">	cases 12-15 et 20-23. On remarquera d'ailleurs que ces deux portions</span>
+<span class="com">	sont strictement identiques, on aurait donc pu "optimiser" en supprimant</span>
+<span class="com">	21-23 et en remplacement 20 par :</span>
+<span class="com">	  instruction=12; break;</span>
+<span class="com">	mais mieux même l'appel est identique on aurait donc pu supprimer 19-23</span>
+<span class="com">	et remplacer la dernière ligne du cas 18 par</span>
+<span class="com">	  instruction=11; break;</span>
+<span class="com">	Cette modification est observable dans la version nommée</span>
+<span class="com">	f_traduite_recursvie_bis</span>
+<span class="com">	RDV à la version f_traduite_recursive_ter pour le traitement de</span>
+<span class="com">	la récursion terminale...</span>
+<span class="com">    */</span>
+    <span class="kwa">public static</span> <span class="kwb">int</span> <span class="kwd">f_traduite_recursive</span><span class="sym">(</span><span class="kwb">int</span> n<span class="sym">,</span><span class="kwb">int</span> m<span class="sym">) {</span>
+	<span class="slc">// Convention memoire[0] = n, memoire[1] = m,</span>
+	<span class="slc">//            memoire[2] variable temporaire</span>
+	<span class="kwb">int</span> <span class="sym">[]</span>memoire <span class="sym">=</span> <span class="kwa">new</span> <span class="kwb">int</span><span class="sym">[</span><span class="num">3</span><span class="sym">];</span>
+	<span class="kwb">int</span> instruction <span class="sym">=</span> <span class="num">1</span><span class="sym">;</span>
+	<span class="kwb">boolean</span> termine<span class="sym">=</span>false<span class="sym">;</span>
+	<span class="kwc">Frame</span> f <span class="sym">=</span> null<span class="sym">;</span>
+	<span class="kwc">Stack</span><span class="sym">&lt;</span><span class="kwc">Frame</span><span class="sym">&gt;</span> pile <span class="sym">=</span> <span class="kwa">new</span> <span class="kwc">Stack</span><span class="sym">&lt;</span><span class="kwc">Frame</span><span class="sym">&gt;();</span>
+	<span class="kwa">while</span> <span class="sym">(!</span>termine<span class="sym">) {</span>
+	    <span class="kwa">switch</span><span class="sym">(</span>instruction<span class="sym">) {</span>
+	    <span class="kwa">case</span> <span class="num">1</span><span class="sym">:</span> <span class="slc">// appel à f(n,m)</span>
+		pile<span class="sym">.</span><span class="kwd">push</span><span class="sym">(</span><span class="kwa">new</span> <span class="kwc">Frame</span><span class="sym">(</span><span class="num">2</span><span class="sym">,</span><span class="num">0</span><span class="sym">,</span>n<span class="sym">,</span>m<span class="sym">));</span>
+		instruction<span class="sym">=</span><span class="num">4</span><span class="sym">;</span> <span class="kwa">break</span><span class="sym">;</span>
+	    <span class="kwa">case</span> <span class="num">2</span><span class="sym">:</span> <span class="slc">// on revient de l'appel initial</span>
+		f <span class="sym">=</span> pile<span class="sym">.</span><span class="kwd">pop</span><span class="sym">();</span>
+		instruction<span class="sym">++;</span> <span class="kwa">break</span><span class="sym">;</span>
+	    <span class="kwa">case</span> <span class="num">3</span><span class="sym">:</span> <span class="slc">// ok on sort</span>
+		termine <span class="sym">=</span> true<span class="sym">;</span>
+		<span class="kwa">break</span><span class="sym">;</span>
+	    <span class="kwa">case</span> <span class="num">4</span><span class="sym">:</span> <span class="slc">// entrée de f(int n,int m)</span>
+		f <span class="sym">=</span> pile<span class="sym">.</span><span class="kwd">peek</span><span class="sym">();</span>
+		<span class="slc">// Juste pour observer que tout se passe normalement</span>
+		<span class="kwc">System</span><span class="sym">.</span>out<span class="sym">.</span><span class="kwd">println</span><span class="sym">(</span><span class="str">"f_simulée("</span><span class="sym">+</span>f<span class="sym">.</span>n<span class="sym">+</span><span class="str">","</span><span class="sym">+</span>f<span class="sym">.</span>m<span class="sym">+</span><span class="str">")"</span><span class="sym">);</span>
+		instruction<span class="sym">++;</span> <span class="kwa">break</span><span class="sym">;</span>
+	    <span class="kwa">case</span> <span class="num">5</span><span class="sym">:</span>
+	        memoire<span class="sym">[</span><span class="num">0</span><span class="sym">] =</span> f<span class="sym">.</span>n<span class="sym">;</span>
+		instruction<span class="sym">++;</span> <span class="kwa">break</span><span class="sym">;</span>
+	    <span class="kwa">case</span> <span class="num">6</span><span class="sym">:</span>
+		memoire<span class="sym">[</span><span class="num">1</span><span class="sym">] =</span> f<span class="sym">.</span>m<span class="sym">;</span>
+		instruction<span class="sym">++;</span> <span class="kwa">break</span><span class="sym">;</span>
+	    <span class="kwa">case</span> <span class="num">7</span><span class="sym">:</span> <span class="slc">// test n==m</span>
+		<span class="kwa">if</span> <span class="sym">(</span>memoire<span class="sym">[</span><span class="num">0</span><span class="sym">]==</span>memoire<span class="sym">[</span><span class="num">1</span><span class="sym">])</span> instruction<span class="sym">++;</span>
+		<span class="kwa">else</span>                        instruction<span class="sym">=</span><span class="num">9</span><span class="sym">;</span>
+		<span class="kwa">break</span><span class="sym">;</span>
+	    <span class="kwa">case</span> <span class="num">8</span><span class="sym">:</span> <span class="slc">// cas n==m on renvoie n et retour là où il faut</span>
+		f<span class="sym">.</span>valeur <span class="sym">=</span> memoire<span class="sym">[</span><span class="num">0</span><span class="sym">];</span>
+		instruction <span class="sym">=</span> f<span class="sym">.</span>retour<span class="sym">;</span>	<span class="kwa">break</span><span class="sym">;</span>
+	    <span class="kwa">case</span> <span class="num">9</span><span class="sym">:</span> <span class="slc">// test m&lt;n</span>
+		<span class="kwa">if</span> <span class="sym">(</span>memoire<span class="sym">[</span><span class="num">1</span><span class="sym">]&lt;</span>memoire<span class="sym">[</span><span class="num">0</span><span class="sym">])</span> instruction<span class="sym">++;</span>
+		<span class="kwa">else</span>                       instruction<span class="sym">=</span><span class="num">16</span><span class="sym">;</span>
+		<span class="kwa">break</span><span class="sym">;</span>
+	    <span class="kwa">case</span> <span class="num">10</span><span class="sym">:</span> <span class="slc">// cas m&lt;n</span>
+		memoire<span class="sym">[</span><span class="num">0</span><span class="sym">] -=</span> memoire<span class="sym">[</span><span class="num">1</span><span class="sym">];</span>
+		instruction<span class="sym">++;</span> <span class="kwa">break</span><span class="sym">;</span>
+	    <span class="kwa">case</span> <span class="num">11</span><span class="sym">:</span> <span class="slc">// appel récursif</span>
+		pile<span class="sym">.</span><span class="kwd">push</span><span class="sym">(</span><span class="kwa">new</span> <span class="kwc">Frame</span><span class="sym">(</span><span class="num">12</span><span class="sym">,</span><span class="num">0</span><span class="sym">,</span>memoire<span class="sym">[</span><span class="num">0</span><span class="sym">],</span>memoire<span class="sym">[</span><span class="num">1</span><span class="sym">]));</span>
+		instruction<span class="sym">=</span><span class="num">4</span><span class="sym">;</span> <span class="kwa">break</span><span class="sym">;</span>
+	    <span class="kwa">case</span> <span class="num">12</span><span class="sym">:</span> <span class="slc">// retour de l'appel</span>
+		f <span class="sym">=</span> pile<span class="sym">.</span><span class="kwd">pop</span><span class="sym">();</span>
+		instruction<span class="sym">++;</span> <span class="kwa">break</span><span class="sym">;</span>
+	    <span class="kwa">case</span> <span class="num">13</span><span class="sym">:</span> <span class="slc">// on récupère la valeur de retour</span>
+		memoire<span class="sym">[</span><span class="num">0</span><span class="sym">] =</span> f<span class="sym">.</span>valeur<span class="sym">;</span>
+		instruction<span class="sym">++;</span> <span class="kwa">break</span><span class="sym">;</span>
+	    <span class="kwa">case</span> <span class="num">14</span><span class="sym">:</span> <span class="slc">// on positionne le retour de l'appel et fait le return</span>
+		f <span class="sym">=</span> pile<span class="sym">.</span><span class="kwd">peek</span><span class="sym">();</span>
+		instruction<span class="sym">++;</span> <span class="kwa">break</span><span class="sym">;</span>
+	    <span class="kwa">case</span> <span class="num">15</span><span class="sym">:</span>
+		f<span class="sym">.</span>valeur <span class="sym">=</span> memoire<span class="sym">[</span><span class="num">0</span><span class="sym">];</span>
+		instruction <span class="sym">=</span> f<span class="sym">.</span>retour<span class="sym">;</span> <span class="kwa">break</span><span class="sym">;</span>
+	    <span class="kwa">case</span> <span class="num">16</span><span class="sym">:</span> <span class="slc">// cas sinon</span>
+		memoire<span class="sym">[</span><span class="num">2</span><span class="sym">] =</span> memoire<span class="sym">[</span><span class="num">0</span><span class="sym">];</span>
+		instruction<span class="sym">++;</span> <span class="kwa">break</span><span class="sym">;</span>
+	    <span class="kwa">case</span> <span class="num">17</span><span class="sym">:</span>
+		memoire<span class="sym">[</span><span class="num">0</span><span class="sym">] =</span> memoire<span class="sym">[</span><span class="num">1</span><span class="sym">]-</span>memoire<span class="sym">[</span><span class="num">0</span><span class="sym">];</span>
+		instruction<span class="sym">++;</span> <span class="kwa">break</span><span class="sym">;</span>
+	    <span class="kwa">case</span> <span class="num">18</span><span class="sym">:</span>
+		memoire<span class="sym">[</span><span class="num">1</span><span class="sym">] =</span> memoire<span class="sym">[</span><span class="num">2</span><span class="sym">];</span>
+		instruction<span class="sym">++;</span> <span class="kwa">break</span><span class="sym">;</span>
+	    <span class="kwa">case</span> <span class="num">19</span><span class="sym">:</span> <span class="slc">// appel recursif</span>
+		pile<span class="sym">.</span><span class="kwd">push</span><span class="sym">(</span><span class="kwa">new</span> <span class="kwc">Frame</span><span class="sym">(</span><span class="num">20</span><span class="sym">,</span><span class="num">0</span><span class="sym">,</span>memoire<span class="sym">[</span><span class="num">0</span><span class="sym">],</span>memoire<span class="sym">[</span><span class="num">1</span><span class="sym">]));</span>
+		instruction<span class="sym">=</span><span class="num">4</span><span class="sym">;</span> <span class="kwa">break</span><span class="sym">;</span>
+	    <span class="kwa">case</span> <span class="num">20</span><span class="sym">:</span> <span class="slc">// retour de l'appel</span>
+		f <span class="sym">=</span> pile<span class="sym">.</span><span class="kwd">pop</span><span class="sym">();</span> instruction<span class="sym">++;</span> <span class="kwa">break</span><span class="sym">;</span>
+	    <span class="kwa">case</span> <span class="num">21</span><span class="sym">:</span> <span class="slc">// on récupère la valeur de retour</span>
+		memoire<span class="sym">[</span><span class="num">0</span><span class="sym">] =</span> f<span class="sym">.</span>valeur<span class="sym">;</span>
+		instruction<span class="sym">++;</span> <span class="kwa">break</span><span class="sym">;</span>
+	    <span class="kwa">case</span> <span class="num">22</span><span class="sym">:</span> <span class="slc">// on positionne le retour de l'appel et fait le return</span>
+		f <span class="sym">=</span> pile<span class="sym">.</span><span class="kwd">peek</span><span class="sym">();</span> instruction<span class="sym">++;</span> <span class="kwa">break</span><span class="sym">;</span>
+	    <span class="kwa">case</span> <span class="num">23</span><span class="sym">:</span>
+		f<span class="sym">.</span>valeur <span class="sym">=</span> memoire<span class="sym">[</span><span class="num">0</span><span class="sym">];</span> instruction <span class="sym">=</span> f<span class="sym">.</span>retour<span class="sym">;</span> <span class="kwa">break</span><span class="sym">;</span>
+	    <span class="sym">}</span>
+	<span class="sym">}</span>
+	<span class="kwa">return</span> f<span class="sym">.</span>valeur<span class="sym">;</span>
+    <span class="sym">}</span>
+
+    <span class="kwa">public static</span> <span class="kwb">int</span> <span class="kwd">f_traduite_recursive_bis</span><span class="sym">(</span><span class="kwb">int</span> n<span class="sym">,</span><span class="kwb">int</span> m<span class="sym">) {</span>
+	<span class="slc">// Convention memoire[0] = n, memoire[1] = m,</span>
+	<span class="slc">//            memoire[2] variable temporaire</span>
+	<span class="kwb">int</span> <span class="sym">[]</span>memoire <span class="sym">=</span> <span class="kwa">new</span> <span class="kwb">int</span><span class="sym">[</span><span class="num">3</span><span class="sym">];</span>
+	<span class="kwb">int</span> instruction <span class="sym">=</span> <span class="num">1</span><span class="sym">;</span>
+	<span class="kwb">boolean</span> termine<span class="sym">=</span>false<span class="sym">;</span>
+	<span class="kwc">Frame</span> f <span class="sym">=</span> null<span class="sym">;</span>
+	<span class="kwc">Stack</span><span class="sym">&lt;</span><span class="kwc">Frame</span><span class="sym">&gt;</span> pile <span class="sym">=</span> <span class="kwa">new</span> <span class="kwc">Stack</span><span class="sym">&lt;</span><span class="kwc">Frame</span><span class="sym">&gt;();</span>
+	<span class="kwa">while</span> <span class="sym">(!</span>termine<span class="sym">) {</span>
+	    <span class="kwa">switch</span><span class="sym">(</span>instruction<span class="sym">) {</span>
+	    <span class="kwa">case</span> <span class="num">1</span><span class="sym">:</span> <span class="slc">// appel à f(n,m)</span>
+		pile<span class="sym">.</span><span class="kwd">push</span><span class="sym">(</span><span class="kwa">new</span> <span class="kwc">Frame</span><span class="sym">(</span><span class="num">2</span><span class="sym">,</span><span class="num">0</span><span class="sym">,</span>n<span class="sym">,</span>m<span class="sym">));</span>
+		instruction<span class="sym">=</span><span class="num">4</span><span class="sym">;</span> <span class="kwa">break</span><span class="sym">;</span>
+	    <span class="kwa">case</span> <span class="num">2</span><span class="sym">:</span> <span class="slc">// on revient de l'appel initial</span>
+		f <span class="sym">=</span> pile<span class="sym">.</span><span class="kwd">pop</span><span class="sym">();</span>
+		instruction<span class="sym">++;</span> <span class="kwa">break</span><span class="sym">;</span>
+	    <span class="kwa">case</span> <span class="num">3</span><span class="sym">:</span> <span class="slc">// ok on sort</span>
+		termine <span class="sym">=</span> true<span class="sym">;</span>
+		<span class="kwa">break</span><span class="sym">;</span>
+	    <span class="kwa">case</span> <span class="num">4</span><span class="sym">:</span> <span class="slc">// entrée de f(int n,int m)</span>
+		f <span class="sym">=</span> pile<span class="sym">.</span><span class="kwd">peek</span><span class="sym">();</span>
+		<span class="slc">// Juste pour observer que tout se passe normalement</span>
+		<span class="kwc">System</span><span class="sym">.</span>out<span class="sym">.</span><span class="kwd">println</span><span class="sym">(</span><span class="str">"f_simulée_bis("</span><span class="sym">+</span>f<span class="sym">.</span>n<span class="sym">+</span><span class="str">","</span><span class="sym">+</span>f<span class="sym">.</span>m<span class="sym">+</span><span class="str">")"</span><span class="sym">);</span>
+		instruction<span class="sym">++;</span> <span class="kwa">break</span><span class="sym">;</span>
+	    <span class="kwa">case</span> <span class="num">5</span><span class="sym">:</span>
+	        memoire<span class="sym">[</span><span class="num">0</span><span class="sym">] =</span> f<span class="sym">.</span>n<span class="sym">;</span>
+		instruction<span class="sym">++;</span> <span class="kwa">break</span><span class="sym">;</span>
+	    <span class="kwa">case</span> <span class="num">6</span><span class="sym">:</span>
+		memoire<span class="sym">[</span><span class="num">1</span><span class="sym">] =</span> f<span class="sym">.</span>m<span class="sym">;</span>
+		instruction<span class="sym">++;</span> <span class="kwa">break</span><span class="sym">;</span>
+	    <span class="kwa">case</span> <span class="num">7</span><span class="sym">:</span> <span class="slc">// test n==m</span>
+		<span class="kwa">if</span> <span class="sym">(</span>memoire<span class="sym">[</span><span class="num">0</span><span class="sym">]==</span>memoire<span class="sym">[</span><span class="num">1</span><span class="sym">])</span> instruction<span class="sym">++;</span>
+		<span class="kwa">else</span>                        instruction<span class="sym">=</span><span class="num">9</span><span class="sym">;</span>
+		<span class="kwa">break</span><span class="sym">;</span>
+	    <span class="kwa">case</span> <span class="num">8</span><span class="sym">:</span> <span class="slc">// cas n==m on renvoie n et retour là où il faut</span>
+		f<span class="sym">.</span>valeur <span class="sym">=</span> memoire<span class="sym">[</span><span class="num">0</span><span class="sym">];</span>
+		instruction <span class="sym">=</span> f<span class="sym">.</span>retour<span class="sym">;</span>	<span class="kwa">break</span><span class="sym">;</span>
+	    <span class="kwa">case</span> <span class="num">9</span><span class="sym">:</span> <span class="slc">// test m&lt;n</span>
+		<span class="kwa">if</span> <span class="sym">(</span>memoire<span class="sym">[</span><span class="num">1</span><span class="sym">]&lt;</span>memoire<span class="sym">[</span><span class="num">0</span><span class="sym">])</span> instruction<span class="sym">++;</span>
+		<span class="kwa">else</span>                       instruction<span class="sym">=</span><span class="num">16</span><span class="sym">;</span>
+		<span class="kwa">break</span><span class="sym">;</span>
+	    <span class="kwa">case</span> <span class="num">10</span><span class="sym">:</span> <span class="slc">// cas m&lt;n</span>
+		memoire<span class="sym">[</span><span class="num">0</span><span class="sym">] -=</span> memoire<span class="sym">[</span><span class="num">1</span><span class="sym">];</span>
+		instruction<span class="sym">++;</span> <span class="kwa">break</span><span class="sym">;</span>
+	    <span class="kwa">case</span> <span class="num">11</span><span class="sym">:</span> <span class="slc">// appel récursif</span>
+		pile<span class="sym">.</span><span class="kwd">push</span><span class="sym">(</span><span class="kwa">new</span> <span class="kwc">Frame</span><span class="sym">(</span><span class="num">12</span><span class="sym">,</span><span class="num">0</span><span class="sym">,</span>memoire<span class="sym">[</span><span class="num">0</span><span class="sym">],</span>memoire<span class="sym">[</span><span class="num">1</span><span class="sym">]));</span>
+		instruction<span class="sym">=</span><span class="num">4</span><span class="sym">;</span> <span class="kwa">break</span><span class="sym">;</span>
+	    <span class="kwa">case</span> <span class="num">12</span><span class="sym">:</span> <span class="slc">// retour de l'appel</span>
+		f <span class="sym">=</span> pile<span class="sym">.</span><span class="kwd">pop</span><span class="sym">();</span>
+		instruction<span class="sym">++;</span> <span class="kwa">break</span><span class="sym">;</span>
+	    <span class="kwa">case</span> <span class="num">13</span><span class="sym">:</span> <span class="slc">// on récupère la valeur de retour</span>
+		memoire<span class="sym">[</span><span class="num">0</span><span class="sym">] =</span> f<span class="sym">.</span>valeur<span class="sym">;</span>
+		instruction<span class="sym">++;</span> <span class="kwa">break</span><span class="sym">;</span>
+	    <span class="kwa">case</span> <span class="num">14</span><span class="sym">:</span> <span class="slc">// on positionne le retour de l'appel et fait le return</span>
+		f <span class="sym">=</span> pile<span class="sym">.</span><span class="kwd">peek</span><span class="sym">();</span>
+		instruction<span class="sym">++;</span> <span class="kwa">break</span><span class="sym">;</span>
+	    <span class="kwa">case</span> <span class="num">15</span><span class="sym">:</span>
+		f<span class="sym">.</span>valeur <span class="sym">=</span> memoire<span class="sym">[</span><span class="num">0</span><span class="sym">];</span>
+		instruction <span class="sym">=</span> f<span class="sym">.</span>retour<span class="sym">;</span> <span class="kwa">break</span><span class="sym">;</span>
+	    <span class="kwa">case</span> <span class="num">16</span><span class="sym">:</span> <span class="slc">// cas sinon</span>
+		memoire<span class="sym">[</span><span class="num">2</span><span class="sym">] =</span> memoire<span class="sym">[</span><span class="num">0</span><span class="sym">];</span>
+		instruction<span class="sym">++;</span> <span class="kwa">break</span><span class="sym">;</span>
+	    <span class="kwa">case</span> <span class="num">17</span><span class="sym">:</span>
+		memoire<span class="sym">[</span><span class="num">0</span><span class="sym">] =</span> memoire<span class="sym">[</span><span class="num">1</span><span class="sym">]-</span>memoire<span class="sym">[</span><span class="num">0</span><span class="sym">];</span>
+		instruction<span class="sym">++;</span> <span class="kwa">break</span><span class="sym">;</span>
+	    <span class="kwa">case</span> <span class="num">18</span><span class="sym">:</span>
+		memoire<span class="sym">[</span><span class="num">1</span><span class="sym">] =</span> memoire<span class="sym">[</span><span class="num">2</span><span class="sym">];</span>
+		instruction<span class="sym">=</span><span class="num">11</span><span class="sym">;</span> <span class="kwa">break</span><span class="sym">;</span>
+	    <span class="sym">}</span>
+	<span class="sym">}</span>
+	<span class="kwa">return</span> f<span class="sym">.</span>valeur<span class="sym">;</span>
+    <span class="sym">}</span>
+
+    <span class="com">/*</span>
+<span class="com">	Puisque qu'AUCUN calcul n'est fait avec la valeur de retour lors des</span>
+<span class="com">	appels récursifs, nous sommes dans le cas d'une récursion terminale.</span>
+<span class="com">	Dans ce type de récursion terminale où AUCUN calcul n'est fait au retour</span>
+<span class="com">	d'un appel, il est inutile de conserver les valeurs des arguments</span>
+<span class="com">	passés en les empilants. Ce que nous avons fait ici en transformant</span>
+<span class="com">	la Frame (qui ne contient plus que la valeur de retour et l'adresse</span>
+<span class="com">	de retour). Que nous éliminerons ensuite!</span>
+<span class="com">	Attention, ceci dégénère les case 5 et 6 (qu'on éliminera tout à la</span>
+<span class="com">	fin!)</span>
+<span class="com">	L'optimisation suivante consiste donc à éliminer totalement la pile.</span>
+<span class="com">	D'abord il ne sert à rien d'empiler la valeur de retour puisque c'est</span>
+<span class="com">	une valeur totalement inchangée qui est trimballée à chaque retour!</span>
+<span class="com">	Autant la stocker dans une memoire dédiée disons memoire[3] par</span>
+<span class="com">	exemple!</span>
+<span class="com">	D'autre part on observe la stupidité des instruction 11 et 12 dans</span>
+<span class="com">	lesquelles on "pushe" toujours l'instruction de retour 12 afin d'y</span>
+<span class="com">	revenir sauf dans le cas ou n==m où l'on doit sortir de l'appel initial.</span>
+<span class="com">	Donc évitons cet appel et remplaçons le par un simple saut.</span>
+<span class="com">	Toutes ces modifications sont à observer dans f_traduite_finale.</span>
+<span class="com">	Bien entendu les valeurs des sauts, etc devront être modifiés en</span>
+<span class="com">	conséquence...</span>
+<span class="com">    */</span>
+    <span class="kwa">public static</span> <span class="kwb">int</span> <span class="kwd">f_traduite_recursive_ter</span><span class="sym">(</span><span class="kwb">int</span> n<span class="sym">,</span><span class="kwb">int</span> m<span class="sym">) {</span>
+	<span class="slc">// Convention memoire[0] = n, memoire[1] = m,</span>
+	<span class="slc">//            memoire[2] variable temporaire</span>
+	<span class="kwb">int</span> <span class="sym">[]</span>memoire <span class="sym">=</span> <span class="kwa">new</span> <span class="kwb">int</span><span class="sym">[</span><span class="num">3</span><span class="sym">];</span>
+	<span class="kwb">int</span> instruction <span class="sym">=</span> <span class="num">1</span><span class="sym">;</span>
+	<span class="kwb">boolean</span> termine<span class="sym">=</span>false<span class="sym">;</span>
+	Frame_reduite f <span class="sym">=</span> null<span class="sym">;</span>
+	<span class="kwc">Stack</span><span class="sym">&lt;</span>Frame_reduite<span class="sym">&gt;</span> pile <span class="sym">=</span> <span class="kwa">new</span> <span class="kwc">Stack</span><span class="sym">&lt;</span>Frame_reduite<span class="sym">&gt;();</span>
+	<span class="kwa">while</span> <span class="sym">(!</span>termine<span class="sym">) {</span>
+	    <span class="kwa">switch</span><span class="sym">(</span>instruction<span class="sym">) {</span>
+	    <span class="kwa">case</span> <span class="num">1</span><span class="sym">:</span> <span class="slc">// appel à f(n,m)</span>
+		memoire<span class="sym">[</span><span class="num">0</span><span class="sym">] =</span> n<span class="sym">;</span>
+		memoire<span class="sym">[</span><span class="num">1</span><span class="sym">] =</span> m<span class="sym">;</span>
+		pile<span class="sym">.</span><span class="kwd">push</span><span class="sym">(</span><span class="kwa">new</span> <span class="kwd">Frame_reduite</span><span class="sym">(</span><span class="num">2</span><span class="sym">,</span><span class="num">0</span><span class="sym">));</span>
+		instruction<span class="sym">=</span><span class="num">4</span><span class="sym">;</span> <span class="kwa">break</span><span class="sym">;</span>
+	    <span class="kwa">case</span> <span class="num">2</span><span class="sym">:</span> <span class="slc">// on revient de l'appel initial</span>
+		f <span class="sym">=</span> pile<span class="sym">.</span><span class="kwd">pop</span><span class="sym">();</span>
+		instruction<span class="sym">++;</span> <span class="kwa">break</span><span class="sym">;</span>
+	    <span class="kwa">case</span> <span class="num">3</span><span class="sym">:</span> <span class="slc">// ok on sort</span>
+		termine <span class="sym">=</span> true<span class="sym">;</span>
+		<span class="kwa">break</span><span class="sym">;</span>
+	    <span class="kwa">case</span> <span class="num">4</span><span class="sym">:</span> <span class="slc">// entrée de f(int n,int m)</span>
+		f <span class="sym">=</span> pile<span class="sym">.</span><span class="kwd">peek</span><span class="sym">();</span>
+		<span class="slc">// Juste pour observer que tout se passe normalement</span>
+		<span class="kwc">System</span><span class="sym">.</span>out<span class="sym">.</span><span class="kwd">println</span><span class="sym">(</span><span class="str">"f_simulée_ter("</span><span class="sym">+</span>memoire<span class="sym">[</span><span class="num">0</span><span class="sym">]+</span><span class="str">","</span><span class="sym">+</span>memoire<span class="sym">[</span><span class="num">1</span><span class="sym">]+</span><span class="str">")"</span><span class="sym">);</span>
+		instruction<span class="sym">++;</span> <span class="kwa">break</span><span class="sym">;</span>
+	    <span class="kwa">case</span> <span class="num">5</span><span class="sym">:</span>
+		instruction<span class="sym">++;</span> <span class="kwa">break</span><span class="sym">;</span>
+	    <span class="kwa">case</span> <span class="num">6</span><span class="sym">:</span>
+		instruction<span class="sym">++;</span> <span class="kwa">break</span><span class="sym">;</span>
+	    <span class="kwa">case</span> <span class="num">7</span><span class="sym">:</span> <span class="slc">// test n==m</span>
+		<span class="kwa">if</span> <span class="sym">(</span>memoire<span class="sym">[</span><span class="num">0</span><span class="sym">]==</span>memoire<span class="sym">[</span><span class="num">1</span><span class="sym">])</span> instruction<span class="sym">++;</span>
+		<span class="kwa">else</span>                        instruction<span class="sym">=</span><span class="num">9</span><span class="sym">;</span>
+		<span class="kwa">break</span><span class="sym">;</span>
+	    <span class="kwa">case</span> <span class="num">8</span><span class="sym">:</span> <span class="slc">// cas n==m on renvoie n et retour là où il faut</span>
+		f<span class="sym">.</span>valeur <span class="sym">=</span> memoire<span class="sym">[</span><span class="num">0</span><span class="sym">];</span>
+		instruction <span class="sym">=</span> f<span class="sym">.</span>retour<span class="sym">;</span>	<span class="kwa">break</span><span class="sym">;</span>
+	    <span class="kwa">case</span> <span class="num">9</span><span class="sym">:</span> <span class="slc">// test m&lt;n</span>
+		<span class="kwa">if</span> <span class="sym">(</span>memoire<span class="sym">[</span><span class="num">1</span><span class="sym">]&lt;</span>memoire<span class="sym">[</span><span class="num">0</span><span class="sym">])</span> instruction<span class="sym">++;</span>
+		<span class="kwa">else</span>                       instruction<span class="sym">=</span><span class="num">16</span><span class="sym">;</span>
+		<span class="kwa">break</span><span class="sym">;</span>
+	    <span class="kwa">case</span> <span class="num">10</span><span class="sym">:</span> <span class="slc">// cas m&lt;n</span>
+		memoire<span class="sym">[</span><span class="num">0</span><span class="sym">] -=</span> memoire<span class="sym">[</span><span class="num">1</span><span class="sym">];</span>
+		instruction<span class="sym">++;</span> <span class="kwa">break</span><span class="sym">;</span>
+	    <span class="kwa">case</span> <span class="num">11</span><span class="sym">:</span> <span class="slc">// appel récursif</span>
+		pile<span class="sym">.</span><span class="kwd">push</span><span class="sym">(</span><span class="kwa">new</span> <span class="kwd">Frame_reduite</span><span class="sym">(</span><span class="num">12</span><span class="sym">,</span><span class="num">0</span><span class="sym">));</span>
+		instruction<span class="sym">=</span><span class="num">4</span><span class="sym">;</span> <span class="kwa">break</span><span class="sym">;</span>
+	    <span class="kwa">case</span> <span class="num">12</span><span class="sym">:</span> <span class="slc">// retour de l'appel</span>
+		f <span class="sym">=</span> pile<span class="sym">.</span><span class="kwd">pop</span><span class="sym">();</span>
+		instruction<span class="sym">++;</span> <span class="kwa">break</span><span class="sym">;</span>
+	    <span class="kwa">case</span> <span class="num">13</span><span class="sym">:</span> <span class="slc">// on récupère la valeur de retour</span>
+		memoire<span class="sym">[</span><span class="num">0</span><span class="sym">] =</span> f<span class="sym">.</span>valeur<span class="sym">;</span>
+		instruction<span class="sym">++;</span> <span class="kwa">break</span><span class="sym">;</span>
+	    <span class="kwa">case</span> <span class="num">14</span><span class="sym">:</span> <span class="slc">// on positionne le retour de l'appel et fait le return</span>
+		f <span class="sym">=</span> pile<span class="sym">.</span><span class="kwd">peek</span><span class="sym">();</span>
+		instruction<span class="sym">++;</span> <span class="kwa">break</span><span class="sym">;</span>
+	    <span class="kwa">case</span> <span class="num">15</span><span class="sym">:</span>
+		f<span class="sym">.</span>valeur <span class="sym">=</span> memoire<span class="sym">[</span><span class="num">0</span><span class="sym">];</span>
+		instruction <span class="sym">=</span> f<span class="sym">.</span>retour<span class="sym">;</span> <span class="kwa">break</span><span class="sym">;</span>
+	    <span class="kwa">case</span> <span class="num">16</span><span class="sym">:</span> <span class="slc">// cas sinon</span>
+		memoire<span class="sym">[</span><span class="num">2</span><span class="sym">] =</span> memoire<span class="sym">[</span><span class="num">0</span><span class="sym">];</span>
+		instruction<span class="sym">++;</span> <span class="kwa">break</span><span class="sym">;</span>
+	    <span class="kwa">case</span> <span class="num">17</span><span class="sym">:</span>
+		memoire<span class="sym">[</span><span class="num">0</span><span class="sym">] =</span> memoire<span class="sym">[</span><span class="num">1</span><span class="sym">]-</span>memoire<span class="sym">[</span><span class="num">0</span><span class="sym">];</span>
+		instruction<span class="sym">++;</span> <span class="kwa">break</span><span class="sym">;</span>
+	    <span class="kwa">case</span> <span class="num">18</span><span class="sym">:</span>
+		memoire<span class="sym">[</span><span class="num">1</span><span class="sym">] =</span> memoire<span class="sym">[</span><span class="num">2</span><span class="sym">];</span>
+		instruction<span class="sym">=</span><span class="num">11</span><span class="sym">;</span> <span class="kwa">break</span><span class="sym">;</span>
+	    <span class="sym">}</span>
+	<span class="sym">}</span>
+	<span class="kwa">return</span> f<span class="sym">.</span>valeur<span class="sym">;</span>
+    <span class="sym">}</span>
+
+    <span class="com">/*</span>
+<span class="com">        Les curieux pourront s'amuser à éliminer encore quelques petites choses</span>
+<span class="com">	ici...</span>
+<span class="com">	Note : cette solution ou toute variante raisonnable est acceptable</span>
+<span class="com">	comme réponse sans avoir à expliquer toutes les transformations</span>
+<span class="com">	précédentes; mais il faut ABSOLUMENT être conscient de celles-ci afin</span>
+<span class="com">	de bien comprendre et pouvoir justifier l'élimination de la récursion</span>
+<span class="com">	terminale.</span>
+<span class="com">    */</span>
+    <span class="kwa">public static</span> <span class="kwb">int</span> <span class="kwd">f_traduite_finale</span><span class="sym">(</span><span class="kwb">int</span> n<span class="sym">,</span><span class="kwb">int</span> m<span class="sym">) {</span>
+	<span class="slc">// Convention memoire[0] = n, memoire[1] = m,</span>
+	<span class="slc">//            memoire[2] variable temporaire</span>
+	<span class="kwb">int</span> <span class="sym">[]</span>memoire <span class="sym">=</span> <span class="kwa">new</span> <span class="kwb">int</span><span class="sym">[</span><span class="num">3</span><span class="sym">];</span>
+	<span class="kwb">int</span> instruction <span class="sym">=</span> <span class="num">1</span><span class="sym">;</span>
+	<span class="kwb">boolean</span> termine<span class="sym">=</span>false<span class="sym">;</span>
+	<span class="kwc">Stack</span><span class="sym">&lt;</span>Frame_reduite<span class="sym">&gt;</span> pile <span class="sym">=</span> <span class="kwa">new</span> <span class="kwc">Stack</span><span class="sym">&lt;</span>Frame_reduite<span class="sym">&gt;();</span>
+	Frame_reduite f <span class="sym">=</span> null<span class="sym">;</span>
+	<span class="kwa">while</span> <span class="sym">(!</span>termine<span class="sym">) {</span>
+	    <span class="kwa">switch</span><span class="sym">(</span>instruction<span class="sym">) {</span>
+	    <span class="kwa">case</span> <span class="num">1</span><span class="sym">:</span> <span class="slc">// appel intial à f(n,m)</span>
+		memoire<span class="sym">[</span><span class="num">0</span><span class="sym">] =</span> n<span class="sym">;</span>
+		memoire<span class="sym">[</span><span class="num">1</span><span class="sym">] =</span> m<span class="sym">;</span>
+		pile<span class="sym">.</span><span class="kwd">push</span><span class="sym">(</span><span class="kwa">new</span> <span class="kwd">Frame_reduite</span><span class="sym">(</span><span class="num">2</span><span class="sym">,</span><span class="num">0</span><span class="sym">));</span>
+		instruction<span class="sym">=</span><span class="num">4</span><span class="sym">;</span> <span class="kwa">break</span><span class="sym">;</span>
+	    <span class="kwa">case</span> <span class="num">2</span><span class="sym">:</span> <span class="slc">// on revient de l'appel initial</span>
+		f <span class="sym">=</span> pile<span class="sym">.</span><span class="kwd">pop</span><span class="sym">();</span>
+		instruction<span class="sym">++;</span> <span class="kwa">break</span><span class="sym">;</span>
+	    <span class="kwa">case</span> <span class="num">3</span><span class="sym">:</span> <span class="slc">// ok on sort</span>
+		termine <span class="sym">=</span> true<span class="sym">;</span>
+		<span class="kwa">break</span><span class="sym">;</span>
+	    <span class="kwa">case</span> <span class="num">4</span><span class="sym">:</span> <span class="slc">// entrée de f(int n,int m)</span>
+		f <span class="sym">=</span> pile<span class="sym">.</span><span class="kwd">peek</span><span class="sym">();</span>
+		instruction<span class="sym">++;</span> <span class="kwa">break</span><span class="sym">;</span>
+	    <span class="kwa">case</span> <span class="num">5</span><span class="sym">:</span> <span class="slc">// test n==m</span>
+		<span class="slc">// Juste pour observer que tout se passe normalement</span>
+		<span class="kwc">System</span><span class="sym">.</span>out<span class="sym">.</span><span class="kwd">println</span><span class="sym">(</span><span class="str">"f_simulée_finale("</span><span class="sym">+</span>memoire<span class="sym">[</span><span class="num">0</span><span class="sym">]+</span><span class="str">","</span><span class="sym">+</span>memoire<span class="sym">[</span><span class="num">1</span><span class="sym">]+</span><span class="str">")"</span><span class="sym">);</span>
+		<span class="kwa">if</span> <span class="sym">(</span>memoire<span class="sym">[</span><span class="num">0</span><span class="sym">]==</span>memoire<span class="sym">[</span><span class="num">1</span><span class="sym">])</span> instruction<span class="sym">++;</span>
+		<span class="kwa">else</span>                        instruction<span class="sym">=</span><span class="num">7</span><span class="sym">;</span>
+		<span class="kwa">break</span><span class="sym">;</span>
+	    <span class="kwa">case</span> <span class="num">6</span><span class="sym">:</span> <span class="slc">// cas n==m on renvoie n et retour là où il faut</span>
+		f<span class="sym">.</span>valeur <span class="sym">=</span> memoire<span class="sym">[</span><span class="num">0</span><span class="sym">];</span>
+		instruction <span class="sym">=</span> f<span class="sym">.</span>retour<span class="sym">;</span>	<span class="kwa">break</span><span class="sym">;</span>
+	    <span class="kwa">case</span> <span class="num">7</span><span class="sym">:</span> <span class="slc">// test m&lt;n</span>
+		<span class="kwa">if</span> <span class="sym">(</span>memoire<span class="sym">[</span><span class="num">1</span><span class="sym">]&lt;</span>memoire<span class="sym">[</span><span class="num">0</span><span class="sym">])</span> instruction<span class="sym">++;</span>
+		<span class="kwa">else</span>                       instruction<span class="sym">=</span><span class="num">10</span><span class="sym">;</span>
+		<span class="kwa">break</span><span class="sym">;</span>
+	    <span class="kwa">case</span> <span class="num">8</span><span class="sym">:</span> <span class="slc">// cas m&lt;n</span>
+		memoire<span class="sym">[</span><span class="num">0</span><span class="sym">] -=</span> memoire<span class="sym">[</span><span class="num">1</span><span class="sym">];</span>
+		instruction<span class="sym">++;</span> <span class="kwa">break</span><span class="sym">;</span>
+	    <span class="kwa">case</span> <span class="num">9</span><span class="sym">:</span> <span class="slc">// appel itératif</span>
+		instruction<span class="sym">=</span><span class="num">5</span><span class="sym">;</span> <span class="kwa">break</span><span class="sym">;</span>
+	    <span class="kwa">case</span> <span class="num">10</span><span class="sym">:</span> <span class="slc">// cas sinon</span>
+		memoire<span class="sym">[</span><span class="num">2</span><span class="sym">] =</span> memoire<span class="sym">[</span><span class="num">0</span><span class="sym">];</span>
+		instruction<span class="sym">++;</span> <span class="kwa">break</span><span class="sym">;</span>
+	    <span class="kwa">case</span> <span class="num">11</span><span class="sym">:</span>
+		memoire<span class="sym">[</span><span class="num">0</span><span class="sym">] =</span> memoire<span class="sym">[</span><span class="num">1</span><span class="sym">]-</span>memoire<span class="sym">[</span><span class="num">0</span><span class="sym">];</span>
+		instruction<span class="sym">++;</span> <span class="kwa">break</span><span class="sym">;</span>
+	    <span class="kwa">case</span> <span class="num">12</span><span class="sym">:</span>
+		memoire<span class="sym">[</span><span class="num">1</span><span class="sym">] =</span> memoire<span class="sym">[</span><span class="num">2</span><span class="sym">];</span>
+		instruction<span class="sym">=</span><span class="num">9</span><span class="sym">;</span> <span class="kwa">break</span><span class="sym">;</span>
+	    <span class="sym">}</span>
+	<span class="sym">}</span>
+	<span class="kwa">return</span> f<span class="sym">.</span>valeur<span class="sym">;</span>
+    <span class="sym">}</span>
+<span class="sym">}</span>
+
+<span class="kwa">class</span> <span class="kwc">Frame</span> <span class="sym">{</span>
+    <span class="kwa">public</span> <span class="kwb">int</span> retour<span class="sym">;</span>
+    <span class="kwa">public</span> <span class="kwb">int</span> valeur<span class="sym">;</span>
+    <span class="kwa">public</span> <span class="kwb">int</span> n<span class="sym">;</span>
+    <span class="kwa">public</span> <span class="kwb">int</span> m<span class="sym">;</span>
+    <span class="kwa">public</span> <span class="kwc">Frame</span><span class="sym">(</span><span class="kwb">int</span> i<span class="sym">,</span><span class="kwb">int</span> v<span class="sym">,</span><span class="kwb">int</span> n<span class="sym">,</span><span class="kwb">int</span> m<span class="sym">) {</span>
+	retour <span class="sym">=</span> i<span class="sym">;</span>
+	valeur <span class="sym">=</span> v<span class="sym">;</span>
+	<span class="kwa">this</span><span class="sym">.</span>n <span class="sym">=</span> n<span class="sym">;</span>
+	<span class="kwa">this</span><span class="sym">.</span>m <span class="sym">=</span> m<span class="sym">;</span>
+    <span class="sym">}</span>
+<span class="sym">}</span>
+
+<span class="kwa">class</span> Frame_reduite <span class="sym">{</span>
+    <span class="kwa">public</span> <span class="kwb">int</span> retour<span class="sym">;</span>
+    <span class="kwa">public</span> <span class="kwb">int</span> valeur<span class="sym">;</span>
+    <span class="kwa">public</span> <span class="kwd">Frame_reduite</span><span class="sym">(</span><span class="kwb">int</span> i<span class="sym">,</span><span class="kwb">int</span> v<span class="sym">) {</span>
+	retour <span class="sym">=</span> i<span class="sym">;</span>
+	valeur <span class="sym">=</span> v<span class="sym">;</span>
+    <span class="sym">}</span>
+<span class="sym">}</span>
+
+</pre>
+
+
+
+</body></html>
+<!--HTML generated by highlight 2.4.8, http://www.andre-simon.de/-->

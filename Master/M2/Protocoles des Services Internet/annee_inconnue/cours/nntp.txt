@@ -1,0 +1,1193 @@
+Cours Internet - Cours NNTP
+Le service NNTP
+Les forums, messages...
+Les forums
+Les FAQs
+Les messages
+La distribution de messages
+Le protocole
+Les commandes du protocole
+Les extensions
+Les messages USENET
+Les champs obligatoires
+Les champs optionnels
+Les messages de contr�le
+Les applications clientes
+Bibliographie
+L'auteur de cette page est :
+Jean-Baptiste Yunes
+Les forums, messages...
+Les forums
+USENET est un r�seau de distribution de forums et messages que l'on peut
+comparer � des journaux et articles.
+Les forums sont nomm�s et class�s par cat�gories et sous-cat�gories. Par
+exemple le forum
+comp.os.plan9
+correspond � un
+forum class� parmi ceux dont l'int�r�t le plus g�n�ral est de communiquer �
+propos de l'informatique (
+comp
+uters), plus
+particuli�rement des syst�mes d'exploitation (
+os
+: operating systems) de la famille
+plan9
+. Les
+cat�gories principales couramment distribu�es sont :
+alt
+: contient � peu pr�s n'importe quoi.
+    Cette hi�rarchie est compl�tement libre (ce qui pose beaucoup de
+    probl�mes).
+bionet
+: contient des forums parlant de ce
+    qui a trait � la biologie.
+bit
+: contient des forums li�s au r�seau
+    bitnet.
+biz
+: contient des forums li�s au
+    commerce.
+comp
+: concerne les forums li�s �
+    l'informatique.
+gnu
+: contient les forums li�s au projet
+    gnu.
+ieee
+: contient des forums li�s �
+  l'IEEE.
+misc
+: contient des forums par ailleurs
+    inclassables.
+news
+: contient des forums li�s �
+  USENET.
+rec
+: contient des forums r�cr�atifs.
+sci
+: contient des forums
+  scientifiques.
+soc
+: contient des forums concern�s par
+    les probl�mes de soci�t�.
+talk
+: contient des forums de d�bats.
+Mais on trouve aussi des hi�rarchies propres � de nombreux pays :
+be
+: belgique.
+ch
+: suisse.
+de
+: allemagne.
+es
+: espagne.
+fr
+: france.
+it
+: italie.
+nl
+: pays-bas.
+pl
+: pologne.
+pt
+: portugal.
+qc
+: qu�bec.
+uk
+: royaume-uni.
+La cr�ation de forums ob�it � certaines r�gles (diff�rentes selon la
+hi�rarchie concern�e) par exemple pour la hi�rarchie
+fr
+il faut proc�der par :
+appel � discussion
+d'une dur�e d'environ un mois dont le r�le est de faire �merger un
+      consensus sur la n�cessit� du forum.
+appel � vote
+d'une dur�e d'environ un mois et qui permet de voter sur la cr�ation
+      elle-m�me (les discussions sont alors closes).
+d�pouillement
+sans dur�e mais g�n�ralement tr�s rapide. Des r�gles de comptage sont
+      appliqu�s sur les bulletins.
+publication des r�sultats
+ne doit pas d�passer sept jours apr�s la fin du vote. La liste de
+      votants est publi�e ainsi que les r�sultats.
+Pour la france l'administration de la hi�rarchie est g�r�e par le
+mod�rateur du forum
+fr.announce.newgroups
+.
+Les forums sont en g�n�ral ouverts (on dit non mod�r�s), ce qui signifie
+que chacun peut y poster librement des messages. Les forums mod�r�s ne
+permettent que des postages conditionn�s � l'approbation d'un mod�rateur
+(lequel est charg� de veiller essentiellement � la pertinence des messages
+post�s).
+Les FAQs
+Il existe aussi pour presque tous les forums un document appel� FAQ
+(Frequently Asked Questions, laborieusement traduit en fran�ais par Foire Aux
+Questions) contenant une liste de questions et r�ponses que chacun se pose
+na�vement � propos du th�me du forum. Nous croyons bien souvent �tre des �tres
+originaux mais la consultation de tels documents montrent que bien avant nous
+de nombreuses personnes se sont pos�s les m�mes questions. Ainsi l'existence
+d'un tel document permet, en th�orie, de limiter la bande passante du forum
+aux messages originaux. En th�orie car en pratique il semble bien que peu de
+personnes lisent ces documents. Par exemple on trouvera dans la FAQ du forum
+fr.sci.maths
+la r�ponse � la question
+Est-ce que 0,9999... = 1 ?
+.
+On peut trouver une liste de FAQs sur le site
+Internet FAQ Consortium
+, ou encore � l'
+Institut Pasteur
+.
+Les messages
+Ils constituent simplement des articles que chacun pourra librement
+consulter apr�s diffusion dans le r�seau. Ils sont tr�s souvent organis�s en
+discussion (threads) car un message appelle tr�s souvent, et pas toujours �
+raison, une voire des r�ponses. Les messages sont constitu�s d'un ent�te (voir
+plus bas
+) et d'un corps. Ce dernier est libre de
+contenu mais ob��t g�n�ralement � certaines conventions. Par exemple il est
+fr�quent en r�ponse � un autre message de citer tout ou partie de celui-ci, et
+dans ce cas chaque extrait est pr�fix� par un caract�re permettant de
+retrouver l'imbrication dans la conversation. De plus, on utilise fr�quemment
+une ligne pr�c�dant l'extrait permettant d'identifier l'auteur. Une derni�re
+convention consiste � signer les messages par un ou plusieurs petits mots.
+Attention : il est fr�quent d'abuser de ces conventions, il faut donc
+essayer de s'en tenir � quelque chose de raisonnable. �viter de citer un
+message dans son entier (c'est tellement facile et inutile) est une bonne
+r�gle. Pour la signature, �vitez d'en mettre une tartine en pensant faire de
+l'art (c'est tellement facile et g�n�ralement de mauvais go�t). Voici un corps
+message raisonnable (l'identit� des auteurs a �t� volontairement masqu�e)
+:
+pla@BigNoz.com (Pline l-ancien) nous a dit:
+> 
+> L'origine du mot n'est pas tout a fait celle la. Je crois que c'est un tcheque qui
+> le premier a utilise ce terme pour designer une machine autonome qui effectue
+> des taches pour l'homme. 
+
+Tir� de la FAQ de fr.rec.arts.sf:
+Le mot � robot � est tir� du tch�que pour � travailleur �, et appara�t 
+pour la premi�re fois dans une pi�ce de th��tre de Karel Capek.
+
+-- 
+Plutarque
+Voici un corps de message des plus idiots au moins en ce qui concerne
+Patrick :
+cretin@BigNoz.com (Philippe le Cretin) nous a dit:
+> idiot@LittleFeet.com (Jean le Debile) nous fait savoir:
+> > Bonjour,
+> > 
+> > J'�cris dans ce groupe pour la premi�re fois, s'il vous pla�t soyez gentils!
+> >
+> > Je voudrais savoir s'il est possible d'obtenir la liste des fichiers d'un
+> > r�pertoire sous DOS ?
+> >
+> > --
+> > Jean
+> Salut jean,
+> 
+> Mais oui nous sommes gentils.
+> 
+> Il existe plusieurs fa�on de r�aliser ce que tu demandes. La plus simple est
+> d'utiliser la commande DIR. Par exemple: DIR *.txt. Essayes!
+>
+> --
+> Philippe
+
+H� les gars,
+
+J'esp�re que vous allez bien! Moi aussi ca va.
+
+Philippe! Parle pour toi :-) Je suis pas gentil moi!!!!!!! :-(
+
+Sinon, ouais je suis tout a fait d'accord avec la r�ponse de Philippe. Il a vachement
+raison. C'est la bonne fa�on. Enfin autant que je saches car je n'ai jamais essay�.
+
+Allez, salut et � demain.
+--
+Patrick "Cool" Abruti ;-)
+"Il est n�cessaire de croire en l'homme pour bien faire ses courses"
+  Voltaire in "les belles phrases".
+Consultez mon super-site web ultra cool http://blurp.net/trash/cool.htm
+int main(int argc,char *argv[]) { printf("Patrick \"Cool\" Abruti\n"); }
+Il existe de nombreux documents d�crivent les r�gles d'usage en vigueur sur
+USENET :
+Conseils
+pour une meilleure utilisation des News
+de Marc Schaefer,
+Savoir communiquer sur
+USENET
+,
+Emily
+Postnews r�pond � vos questions
+de Brad Templeton et traduit par divers
+auteurs,
+Les
+bonnes mani�res sur Usenet-fr
+,
+L'art
+et la mani�re de ne pas r�pondre sur Usenet
+,
+La
+netiquette
+de Corinne Gacon et Philippe Ladame,
+R�pondre
+par courrier ou dans les news
+,
+La distribution de messages
+USENET est un graphe dirig� dans lequel chaque noeud est une machine et
+chaque arc un canal de transmission �tiquet� par une liste de forums �
+redistribuer.
+USENET est un ensemble de sous-r�seaux nomm�s (par exemple :
+comp
+ou
+alt
+). Chacun de
+ses sous-r�seaux est connexe, ainsi que USENET lui-m�me (du moins en
+th�orie).
+Un message � diffuser sur une liste de forums entre dans le r�seau (on dit
+qu'il est post�) par l'interm�diaire d'une des machines du r�seau USENET,
+laquelle est charg�e de le redistribuer sur tous les canaux dont l'�tiquette
+correspond au moins � l'un des forums. Chacun des voisins faisant alors de
+m�me jusqu'� ce que le message soit diffus� sur l'ensemble du r�seau.
+Le protocole
+Le protocole de transfert de forums est d�crit par la
+RFC 977
+datant de 1986. Depuis, certaines
+extensions ont �t� implant�es dans divers logiciels et la
+RFC 2980
+(datant de l'ann�e 2000) propose
+d'en faire la liste. Le format des messages �chang�s est d�crit par deux
+autres documents :
+RFC 822
+et
+RFC 1036
+.
+Les commandes du protocole
+ARTICLE
+peut prendre trois formes possibles :
+ARTICLE
+retrouve le message courant du forum courant.
+ARTICLE
+identificateur-de-message
+retrouve le message identifi� par son
+identificateur-de-message
+.
+ARTICLE
+num�ro-de-message
+retrouve le message de num�ro
+num�ro-de-message
+dans le forum courant.
+Les r�ponses possibles sont :
+220
+num�ro-de-message
+identificateur-de-message
+ce message est suivi par l'ent�te du message, une ligne blanche,
+            le corps du message, puis une ligne ne contenant que le caract�re
+.
+.
+412
+indique qu'aucun forum courant n'est s�lectionn�
+420
+indique qu'aucun message courant n'est s�lectionn�
+423
+indique qu'aucun message ne poss�de un tel
+num�ro-de-message
+430
+indique qu'aucun message n'est identifi� par cet
+identificateur-de-message
+BODY
+peut prendre trois formes possibles :
+BODY
+retrouve le corps du message courant du forum courant.
+BODY
+identificateur-de-message
+retrouve le corps du message identifi� par son
+identificateur-de-message
+.
+BODY
+num�ro-de-message
+retrouve le corps du message de num�ro
+num�ro-de-message
+dans le forum courant.
+Les r�ponses possibles sont :
+222
+num�ro-de-message
+identificateur-de-message
+ce message est suivi par le corps du message, puis une ligne ne
+            contenant que le caract�re
+.
+.
+412
+indique qu'aucun forum courant n'est s�lectionn�
+420
+indique qu'aucun message courant n'est s�lectionn�
+423
+indique qu'aucun message ne poss�de un tel
+num�ro-de-message
+430
+indique qu'aucun message n'est identifi� par cet
+identificateur-de-message
+HEAD
+peut prendre trois formes possibles :
+HEAD
+retrouve l'ent�te du message courant du forum courant.
+HEAD
+identificateur-de-message
+retrouve l'ent�te du message identifi� par son
+identificateur-de-message
+.
+HEAD
+num�ro-de-message
+retrouve l'ent�te du message de num�ro
+num�ro-de-message
+dans le forum courant.
+Les r�ponses possibles sont :
+221
+num�ro-de-message
+identificateur-de-message
+ce message est suivi par l'ent�te du message, puis une ligne ne
+            contenant que le caract�re
+.
+.
+412
+indique qu'aucun forum courant n'est s�lectionn�
+420
+indique qu'aucun message courant n'est s�lectionn�
+423
+indique qu'aucun message ne poss�de un tel
+num�ro-de-message
+430
+indique qu'aucun message n'est identifi� par cet
+identificateur-de-message
+STAT
+peut prendre trois formes possibles :
+STAT
+permet de r�cup�rer le statut du message courant du forum
+            courant.
+STAT
+identificateur-de-message
+r�cup�re le statut du message identifi� par son
+identificateur-de-message
+.
+STAT
+num�ro-de-message
+r�cup�re le statut du message de num�ro
+num�ro-de-message
+dans le forum courant.
+Les r�ponses possibles sont :
+223
+num�ro-de-message
+identificateur-de-message
+indique que le message existe et doit �tre lu par une autre
+            m�thode
+412
+indique qu'aucun forum courant n'est s�lectionn�
+420
+indique qu'aucun message courant n'est s�lectionn�
+423
+indique qu'aucun message ne poss�de un tel
+num�ro-de-message
+430
+indique qu'aucun message n'est identifi� par cet
+identificateur-de-message
+GROUP
+dont la syntaxe est :
+GROUP
+forum
+permet de s�lectionner le
+forum
+comme forum courant.
+Les r�ponses possibles sont :
+211
+nombre
+premier
+dernier
+forum
+indique que le
+forum
+existe bien qu'il
+            contient au plus
+nombre
+messages dont les
+            num�ros sont compris entre
+premier
+et
+dernier
+411
+indique qu'aucun
+forum
+de ce nom l�
+            n'existe.
+HELP
+permet d'obtenir de la liste des commandes support�es par le serveur.
+La seule r�ponse possible est :
+100
+suivie d'un texte librement formatt� termin� par une ligne ne
+            contenant que le caract�re
+.
+IHAVE
+dont la syntaxe est :
+IHAVE
+identificateur-de-message
+permet d'informer le
+      serveur que le client poss�de un message identifi� par
+identificateur-de-message
+afin que le serveur puisse
+      en r�clamer le contenu s'il le d�sire.
+Cette commande n'est pas � l'usage des applications de consultation
+      de forums mais r�serv�e aux serveurs afin de distribuer les messages
+      dans le r�seau USENET.
+Outre les causes d'erreur diverses et vari�es possibles (place
+      disque, mauvais format, etc.) les r�ponses suivantes sont distingu�es
+      :
+235
+indique que le transfert a correctement abouti.
+335
+indique que le serveur d�sire maintenant recevoir le message.
+            Lequel doit �tre termin� par une ligne ne contenant que le
+            caract�re
+.
+435
+indique que le serveur ne d�sire pas recevoir ce message
+436
+indique que le transfert a �chou� mais que le transfert pourra
+            sans doute aboutir un peu plus tard
+437
+indique que le message est rejet� et qu'il ne faut pas tenter de
+            le renvoyer
+LAST
+permet de positionner le pointeur de message sur le message pr�c�dent
+      dans le forum courant.
+Les r�ponses possibles sont :
+223
+num�ro-de-message
+identificateur-de-message
+indique que l'article a �t� retrouv� et qu'il faut utiliser une
+            autre commande pour le consulter
+412
+indique qu'aucun forum courant n'a �t� s�lectionn�
+420
+indique qu'aucun message courant n'est s�lectionn�
+422
+indique qu'il n'existe pas de message pr�c�dant le message
+            courant
+LIST
+permet de retrouver la liste des forums disponibles ainsi que
+      certaines informations les concernant. La liste est une suite de lignes
+      chacune au format suivant :
+forum
+dernier
+premier
+y|n
+La liste est termin�e � la r�ception d'une ligne ne contenant que le
+      caract�re
+.
+.
+Pour chaque
+forum
+sont indiqu�s les num�ros
+      des
+dernier
+et
+premier
+messages (dans le cas o�
+dernier
+est plus petit
+      que
+premier
+cela signifie qu'il n'y a pas de
+      messages � consulter dans le forum).
+Le dernier caract�re indique s'il est permis de poster ou non un
+      message dans le forum. Mais attention le postage peut �tre par ailleurs
+      interdit (voir la commande
+POST
+).
+La seule r�ponse possible est :
+215
+indiquant que la liste suit (termin�e par une ligne ne contenant
+            que le caract�re
+.
+)
+NEWGROUPS
+dont la syntaxe est :
+NEWGROUPS
+date
+heure
+[GMT] [<
+distributions
+>]
+permet de retrouver la
+      liste de forums cr��s depuis la
+date
+et l'
+heure
+indiqu�s.
+La
+date
+doit �tre repr�sent�e sur 6
+      caract�res (
+AAMMJJ
+) et l'
+heure
+sur 6 caract�res (
+HHMMSS
+). L'heure �tant exprim�e relativement au
+      fuseau horaire du serveur sauf si l'on pr�cise
+GMT
+.
+Une liste de
+distributions
+peut �tre
+      pr�cis�e afin de limiter la recherche (ex:
+<fr,comp>
+limite la recherche aux forums
+      distribu�s sous
+comp
+et
+fr
+.
+La seule r�ponse possible est :
+231
+indique que la liste suit (termin�e par une ligne ne contenant
+            que le caract�re
+.
+)
+NEWNEWS
+dont la syntaxe est :
+NEWNEWS
+forums
+date
+heure
+[GMT] [<
+distributions
+>]
+permet de recevoir la liste
+      des messages re�us par le serveur dans les
+forums
+appartenant aux
+distributions
+depuis la
+date
+et l'
+heure
+indiqu�s (l'heure est relative au
+      fuseau horaire du serveur sauf si l'on pr�cise
+GMT
+).
+Les
+forums
+peuvent �tre sp�cifi�s en
+      utilisant l'op�rateur
+,
+pour indiquer une
+      alternative,
+*
+pour indiquer un morceau
+      quelconque et
+!
+pour indiquer une n�gation. Par
+      exemple :
+fr.*,comp.*,!*.rec.*
+correspond
+      � l'ensemble des forums dont le nom commence par
+fr.
+ou
+comp.
+mais
+      ne contenant pas
+.rec.
+.
+Les formats de
+date
+, d'
+heure
+et de
+distributions
+sont identiques � ceux de la commande
+NEWGROUPS
+.
+La seule r�ponse possible est :
+230
+indique que la liste des identificateurs de messages suit
+            (termin�e par une ligne ne contenant que le caract�re�
+.
+)
+NEXT
+permet de positionner le pointeur de message sur le message suivant
+      dans le forum courant.
+Les r�ponses possibles sont :
+223
+num�ro-de-message
+identificateur-de-message
+indique que l'article a �t� retrouv� et qu'il faut utiliser une
+            autre commande pour le consulter
+412
+indique qu'aucun forum courant n'a �t� s�lectionn�
+420
+indique qu'aucun message courant n'est s�lectionn�
+412
+indique qu'il n'existe pas de message pr�c�dant le message
+            courant
+POST
+permet de poster un nouveau message dont le format doit �tre conforme
+      � la
+RFC 1036
+. Si une ligne du
+      texte � transmettre commence par le caract�re
+.
+celui-ci doit �tre doubl�.
+Les r�ponses possibles sont :
+240
+indique que le message a bien �t� re�u et post�.
+340
+indique que le serveur est pr�t � recevoir le message.
+440
+indique que le postage est interdit.
+441
+indique que le postage a �chou�.
+Le postage peut �tre globalement autoris� ou interdit au
+      client. Ceci est indiqu� par le message obtenu du serveur lors de la
+      connexion initiale (
+200
+autorise le
+      postage sauf indication contraire dans le forum.
+201
+interdit le postage quelque soit
+      l'indication ult�rieure du forum).
+SLAVE
+permet d'indiquer au serveur que le client n'est pas une application
+      destin�e � un utilisateur mais un serveur esclave. Si la s�mantique
+      n'est pas pr�cis�e, il est possible d'imaginer par exemple que le
+      serveur puisse servir en priorit� les requ�tes d'un serveur esclave.
+La seule r�ponse possible est :
+202
+indique que le serveur a bien not� la demande de changement de
+            statut
+QUIT
+permet d'indiquer une fin de session.
+La seule r�ponse possible est :
+205
+indique que le serveur va fermer la connexion
+Les extensions
+LIST ACTIVE
+dont la syntaxe est :
+LIST ACTIVE [
+motif
+]
+permet de recevoir la liste des forums
+      correspondant au
+motif
+sp�cifi�. Celui-ci peut
+      contenir certains caract�res magiques comme
+*
+,
+?
+,
+[]
+,
+^
+et
+\
+. Le r�sultat est
+      identique � celui renvoy� par la commande standard
+LIST
+.
+LIST ACTIVE.TIMES
+permet de recevoir le liste des forums disponibles sur le serveur
+      ainsi que la date de cr�ation (exprim�e en secondes �coul�es depuis le 1
+      Janvier 1970 � 0 heures 0 minutes 0 secondes) et l'identit� du cr�ateur.
+      Par exemple :
+fr.rec.photo.numerique 953560868 Newsmaster@jussieu.fr.
+fr.soc.environnement 953560868 Newsmaster@jussieu.fr.
+fr.comp.integration 953560869 Newsmaster@jussieu.fr.
+fr.sci.psychologie 953560869 Newsmaster@jussieu.fr.
+fr.rec.arts.musique.variete 953560870 Newsmaster@jussieu.fr.
+LIST DISTRIBUTIONS
+permet d'obtenir des informations d�taill�es sur les valeur possibles
+      du champ
+Distribution
+. Chaque ligne du r�sultat
+      contient deux champs : le premier �tant la valeur possible et le second
+      un court message explicitant la s�mantique de la valeur.
+LIST DISTRIB.PATS
+permet d'obtenir une m�thode de calcul � appliquer pour mettre � jour
+      le champ
+Distribution
+. Les lignes de r�sultat sont
+      form�es de trois champs s�par�s par des
+:
+, le
+      premier sp�cifiant un poids, le second un motif d�crivant un ensemble de
+      forums et le troisi�me la valeur du champ
+Distribution
+. Lors du postage d'un article
+      dans un forum, le client doit de pr�f�rence utiliser la valeur pour
+      laquelle le poids le plus fort est obtenu. Ceci n'est donn� qu'a titre
+      informatif.
+LIST
+  NEWSGROUPS
+dont la syntaxe est :
+LIST NEWSGROUPS [
+motif
+]
+permet d'obtenir pour chaque forum
+      un court message descriptif. Par exemple :
+fr.rec.moto             Pour les amateurs de moto.
+fr.rec.oracle           Le Grand Oracle francophone. (Moderated)
+fr.rec.peche            Discussions et informations sur la p�che � la ligne.
+fr.rec.peche-chasse             Pour les amateurs de chasse et de peche.
+fr.rec.philatelie       Discussions sur les timbres et l'histoire postale.
+fr.rec.photo            Discussions sur la photographie.
+fr.rec.plongee          Plongee sous-marine.
+LIST OVERVIEW.FMT
+permet d'obtenir la liste ordonn�e des champs utilis�s par le serveur
+      � des fins d'indexation.
+LIST SUBSCRIPTIONS
+permet d'obtenir une liste de forums auxquels le serveur recommande de
+      s'abonner par d�faut.
+LISTGROUP
+dont la syntaxe est :
+LISTGROUP
+forum
+permet d'obtenir la liste des num�ros de
+      message du forum en question. De plus cette commande positionne le
+      pointeur de message courant au premier de la liste.
+MODE READER
+permet d'indiquer au serveur que le client est une application
+      destin�e � des utilisateurs. Ainsi le serveur pourra �ventuellement
+      prendre en consid�ration cette information afin de se comporter en
+      cons�quence vis-�-vis du client (voir
+SLAVE
+)
+.
+XGTITLE
+dont la syntaxe est
+XGTITLE [
+motif
+]
+permet de retrouver pour chaque forum
+      un court message descriptif. Cette commande est tout � fait identique �
+LIST NEWSGROUPS
+sauf
+      en ce qui concerne les codes de retour.
+XHDR
+dont la syntaxe est
+XHDR
+champ
+[
+rang
+|<
+identificateur-de-message
+>]
+permet de
+      retrouver la valeur du
+champ
+d'ent�te des
+      messages sp�cifi�s. Par exemple la commande
+XHDR
+      Subject 43640-43650
+renvoie :
+43640 Re: Pompe sur batterie pour circulation chauffe-eau solaire
+43641 Re: Ou est...
+43642 Re: O� trouver les consignes Promotelec
+43643 Re: Comparaison tonne de gaz
+43644 Re: Pompe sur batterie pour circulation chauffe-eau solaire
+43645 Re: chauffe eau 380 tri
+43646 Re: vitesse de cuve de b�tonniere ?
+43647 Re: Plafond cave
+43648 lexan est-ce du plastique ??
+43649 Pb de chauffage te c'est bientot l'hiver
+43650 Re: =?iso-8859-1?Q?b=E9ton?= cellulaire
+XOVER
+dont la syntaxe est
+XOVER [
+rang
+]
+renvoie les informations d'indexation
+      des messages sp�cifi�s.
+XPAT
+dont la syntaxe est
+XPAT
+champ
+rang
+|<
+identificateur-de-message
+>
+motif
+[
+motif
+...]
+permet de retrouver les messages dont le num�ros sont sp�cifi�s et pour
+      lesquels le
+champ
+contient les diff�rents
+motif
+s. Par exemple la commande
+XPAT Subject 43640-44000 *batterie*
+renvoie :
+43640 Re: Pompe sur batterie pour circulation chauffe-eau solaire 
+43644 Re: Pompe sur batterie pour circulation chauffe-eau solaire 
+43669 Re: Pompe sur batterie pour circulation chauffe-eau solaire 
+43677 Re: Pompe sur batterie pour circulation chauffe-eau solaire 
+43706 Re: Pompe sur batterie pour circulation chauffe-eau solaire 
+43710 Re: Pompe sur batterie pour circulation chauffe-eau solaire 
+43796 Re: Pompe sur batterie pour circulation chauffe-eau solaire
+XPATH
+dont la syntaxe est
+XPATH <
+identificateur-de-message
+>
+permet de
+      retrouver le fichier contenant le message.
+AUTHINFO
+permet de r�aliser l'authentification de l'utilisateur.
+DATE
+permet de retrouver la date et l'heure courante du serveur au format
+AAAAMMJJHHMMSS
+mesur�e par rapport au
+      m�ridien de Greenwich.
+Les messages USENET
+C'est la
+RFC 1036
+qui d�finit le
+format des messages distribu�s dans les forums USENET. En r�alit� ce document
+ne fait que restreindre la s�mantique ou l'utilisation de certains champs des
+messages �lectroniques tels qu'ils sont d�finis dans la
+RFC 822
+.
+Il faut pr�ciser que si de nombreux champs sont obligatoires pour qu'un
+message circule correctement sur USENET, seuls quelques-uns d'entre eux
+doivent �tre fournis par l'application cliente; c'est ensuite le serveur qui
+ajoute les champs qu'il juge n�cessaires. Certains serveurs sont capables de
+fournir un mod�le d'ent�te.
+Les champs obligatoires
+From
+ce champ doit contenir l'adresse �lectronique de l'envoyeur, et de
+      fa�on optionnelle (entre parenth�ses et � la suite ou au d�but mais avec
+      une adresse entre crochets) le nom complet de la personne en question.
+      Soit par exemple :
+From: Jimi.Hendrix@electric.ladyland�(James�Marshall�Hendrix)
+ou
+From: James�Marshall�Hendrix�<Jimi.Hendrix@electric.ladyland>
+Date
+sp�cifie la date � laquelle le message a �t� post� sur USENET. Le
+      format des dates est plut�t compliqu� mais le suivant est accept� :
+JDS
+,
+JJ
+MMM
+AA
+HH
+:
+MM
+:
+SS
+TMZ
+. Par exemple :
+Date: Tue, 17 Oct 2000 01:08:30 +0200
+Newsgroups
+ce champ sp�cifie le forum (ou la liste des forums) dans lequel
+      (lesquels) ce message doit �tre distribu� ou dans lequel (lesquels) il a
+      un int�r�t (voir
+Followup-To
+).
+Subject
+sp�cifie un titre pour le message. Celui-ci doit �tre suffisamment
+      suggestif afin que les lecteurs soient aid�s dans leur d�cision de le
+      lire ou l'ignorer. Si ce message est une r�ponse � un autre message
+      alors le titre du message originel doit �tre conserv� et pr�fix� par
+Re:
+, un champ
+References
+doit �tre sp�cifi� et il est
+      recommand� d'utiliser
+Summary
+.
+Message-ID
+ce champ permet d'identifier de fa�on unique le message. Les
+      identificateurs de messages doivent avoir une dur�e de vie d'au minimum
+      deux ans. La syntaxe conforme � la
+RFC
+      822
+est :
+<
+identificateur
+@
+domaine-d'entr�e
+>
+.
+Path
+ce champ permet de tracer le chemin utilis� par le message pour sa
+      diffusion dans le r�seau USENET. � chaque fois qu'un serveur distribue
+      une message il doit y ajouter, en t�te, son propre nom. Soit par exemple
+      :
+Path:�jussieu.fr!bidule.net!trucmuche!be.bop.a.lula�@news.gateway.zorglub
+Tout autre caract�re qu'une lettre, chiffre, point ou tiret y est
+      consid�r� comme s�parateur. La valeur de ce champ ne doit jamais �tre
+      utilis�e pour retrouver une quelconque adresse �lectronique. Son
+      utilisation est enti�rement r�serv�e � la distribution et permet
+      principalement d'�viter aux messages de tourner sans fin dans le
+      r�seau.
+Les champs optionnels
+Reply-To
+de m�me format que le champ
+From
+, il
+      permet de joindre l'auteur du message en priv� (par courrier
+      �lectronique). Si ce champ est absent c'est l'adresse fournie dans le
+      champ
+From
+qui doit �tre utilis�e.
+Sender
+ce champ n'existe que si l'envoyeur a d�j� fournit un champ
+From
+. Il contient l'adresse de l'envoyeur r�el.
+      Par exemple, si Jimi d�cide de poster un message en utilisant le compte
+      de son ami Mitch les champs doivent contenir les informations suivantes
+      :
+From: Jimi.Hendrix@electric.ladyland (James Marshall Hendrix)
+Sender: Mitch.Mitchell@are.you.experienced (Mitch Mitchell)
+Followup-To
+de m�me format que
+Newsgroups
+sp�cifie
+      la liste des forums dans lesquels les r�ponses au message devront �tre
+      distribu�es. En son absence les r�ponses seront distribu�es en utilisant
+      la liste pr�sente dans
+Newsgroups
+. Il est pr�f�rable de ne pas
+      mettre plus d'un forum dans la liste.
+Si ce champ est positionn� � la valeur
+poster
+aucune r�ponse � ce message ne doit �tre
+      post� sur USENET : un courrier �lectronique doit �tre envoy� � l'auteur
+      en lieu et place.
+Pour couper court � une discussion il est toujours possible
+      d'utiliser le forum poubelle
+junk
+.
+Expires
+ce champ doit contenir une date correctement formatt�e sp�cifiant une
+      date d'expiration pour le message.
+References
+ce champ doit contenir la liste des identificateurs de messages
+      auxquels celui-ci se r�f�re (dans le cas d'une r�ponse). Il ne doit
+      jamais appara�tre lorsque le message est un nouveau sujet de discussion.
+L'utilisation courante de ce champ est le regroupement de messages en
+      conversations. Si le message d'origine poss�de d�j� un tel champ alors
+      la r�ponse que l'on y fait doit aussi contenir ce champ avec la m�me
+      valeur plus l'identificateur du message d'origine en question. Il est
+      permis d'enlever quelques identificateurs lorsque l'imbrication des
+      r�ponses est d�raisonnable.
+Control
+lorsque ce champ est pr�sent c'est que le message est un message de
+      contr�le. Ces derniers ne sont qu'� l'usage des serveurs et ne doivent
+      normalement pas �tre lus par les utilisateurs. Il existe d'autres formes
+      de messages de contr�le mais uniquement � des fins de compatibilit�. La
+      valeur du champ est la commande de contr�le que l'on d�sire r�aliser
+      (voir
+les messages de contr�le)
+.
+Distribution
+permet de limiter la visibilit� du message. Sa pr�sence limite la
+      diffusion du message aux serveurs diffusant les forums en question et
+      adh�rant � la distribution sp�cifi�e. Par exemple, si l'on d�sire (en
+      th�orie) limiter la diffusion d'une petite annonce de vente d'un
+      v�hicule sur le territoire fran�ais on peut imaginer l'ent�te suivant :
+Newsgroups: rec.autos.forsale,fr.automobile.petites-annonces,misc.vehicule.forsale
+Distribution: fr
+� condition que les serveurs soient d'accord sur les valeurs possibles
+      (ce qui est loin d'�tre le cas).
+On recommande parfois d'utiliser
+local
+(pour ne pas redistribuer le message) ou
+world
+pour le diffuser sur la plan�te.
+Organization
+permet de pr�ciser (� titre informatif) � quel genre d'utilisateur
+      l'adresse �lectronique de l'�metteur fait r�f�rence car celles-ci sont
+      souvent ind�chiffrables. Par exemple:
+Organization: BigNoze Computing Machinery
+Keywords
+sp�cifie une liste de mots-cl�s permettant d'identifier les sujets
+      couverts par le message.
+Summary
+contient normalement un bref r�sum� du contenu du message.
+Approved
+ce champ n'est pr�sent que pour des messages post�s sur des forums
+      mod�r�s et approuv�s. La valeur est l'adresse �lectronique du
+      mod�rateur. Certains messages de contr�le utilisent aussi ce champ.
+Lines
+sp�cifie la longueur du corps du message exprim�e en nombre de
+    lignes.
+Xref
+contient le nom d'une machine suivit par une liste de couples
+      forums/num�ros de messages. Cette information est purement locale au
+      serveur. Par exemple :
+Xref: news-server fr.rec.bricolage:403 fr.soc.politique:4589
+indique que ce message est disponible sur la machine
+news-server
+dans le forum
+fr.rec.bricolage
+sous le num�ro
+403
+ainsi que dans le forum
+fr.soc.politique
+sous le num�ro
+4589
+.
+Voici un exemple de message :
+Path: jussieu.fr!not-for-mail
+From: Jean-Baptiste.Yunes@liafa.jussieu.fr
+Newsgroups: fr.test
+Subject: Un petit essai
+Date: 2 Nov 2000 10:07:42 GMT
+Organization: LIAFA - Universite Paris 7 - France
+Lines: 5
+Message-ID: <8trede$sgl$2@vishnu.jussieu.fr>
+NNTP-Posting-Host: verif.liafa.jussieu.fr
+Mime-Version: 1.0
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 8bit
+X-Trace: vishnu.jussieu.fr 973159662 29205 132.227.81.70 (2 Nov 2000 10:07:42 GMT)
+X-Complaints-To: Newsmaster@jussieu.fr.
+NNTP-Posting-Date: 2 Nov 2000 10:07:42 GMT
+Summary: Une chanson celebre
+Keywords: mai, fleurs, vent
+User-Agent: tin/pre-1.4-19990805 ("Preacher Man") (UNIX) (SunOS/5.6 (sun4u))
+Xref: jussieu.fr fr.test:64322
+
+Voici le moi de mai,
+O� les fleurs volent au vent,
+-- 
+ Yunes Jean-Baptiste,     LIAFA, Universite Paris 7 Denis Diderot.    France
+                                         http://www.liafa.jussieu.fr/~yunes/
+Les messages de contr�le
+Il faut rappeler que les messages de contr�le sont ceux qui poss�dent un
+champ
+Control
+dont la valeur est l'une des
+commandes suivantes :
+cancel <
+identificateur-de-message>
+si le message est pr�sent sur le serveur celui-ci doit �tre supprim�,
+      dans le cas contraire rien d'autre ne doit �tre fait (et surtout pas
+      retransmettre cette commande sur le r�seau USENET). Normalement seul
+      l'auteur du message et l'administrateur du serveur sont autoris�s �
+      effectuer une telle requ�te.
+ihave|sendme <
+liste-d'identificateurs-de-messages
+> [
+syst�me
+]
+permet la distribution de messages entre serveurs en lieu et place de
+      la commande
+IHAVE
+du
+      protocole.
+newgroup <
+forum
+>
+  [moderated]
+permet de cr�er un nouveau
+forum
+(�ventuellement mod�r�). Dans ce type de message le corps du message
+      doit �tre utilis� pour contenir la charte du forum � cr�er.
+rmgroup <
+forum>
+permet de supprimer un
+forum
+.
+sendsys
+permet de recevoir des informations relatives � la connectivit� USENET
+      du serveur.
+version
+permet de recevoir des informations relatives � l'application
+    serveur.
+checkgroups
+permet de recevoir une liste des forums officiellement distribu�s par
+      le serveur.
+Les applications clientes
+Il existe de tr�s nombreuses applications permettant de consulter les
+forums USENET. En voici une liste non-exhaustive :
+TIN
+navigateur USENET en mode texte disponible sur
+tin.org
+.
+Netscape Communicator
+qui permet de naviguer sur USENET en utilisant l'URL
+news:
+ou
+news:
+forum
+par exemple
+news:fr.rec.bricolage
+.
+Internet Explorer avec Outlook
+  Express
+qui permet de naviguer sur USENET en utilisant l'URL
+news:
+ou
+news:
+forum
+par exemple
+news:fr.rec.bricolage
+.
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/nntp/
+
+Liens de la page :
+Les forums, messages... : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/nntp/#Forums1
+Les forums : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/nntp/#forums
+Les FAQs : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/nntp/#FAQs
+Les messages : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/nntp/#Messages
+La distribution de messages : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/nntp/#distributi
+Le protocole : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/nntp/#protocole
+Les commandes du protocole : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/nntp/#commandes
+Les extensions : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/nntp/#extensions
+Les messages USENET : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/nntp/#messages
+Les champs obligatoires : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/nntp/#Lignes
+Les champs optionnels : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/nntp/#champs
+Les messages de contr�le : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/nntp/#messages1
+Les applications clientes : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/nntp/#applicatio
+Bibliographie : https://yunes.informatique.univ-paris-diderot.fr/~yunes/biblios/internet.html
+Internet FAQ Consortium : http://www.faqs.org/
+Institut Pasteur : http://www.pasteur.fr/infosci/FAQ/
+plus bas : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/nntp/#messages
+Conseils
+pour une meilleure utilisation des News : http://www.cict.fr/sys/Securite/utiliser-les-news.txt
+Savoir communiquer sur
+USENET : http://usenet-fr.news.eu.org/fr-chartes/savoir-communiquer.html
+Emily
+Postnews r�pond � vos questions : http://usenet-fr.news.eu.org/fr-chartes/emily-postnews.html
+Les
+bonnes mani�res sur Usenet-fr : http://www.faqs.org/faqs/fr/usenet/bonnes-manieres-sur-usenet-fr/
+L'art
+et la mani�re de ne pas r�pondre sur Usenet : http://www.faqs.org/faqs/fr/usenet/ne-pas-repondre/
+La
+netiquette : http://fr.wikipedia.org/wiki/Netiquette
+R�pondre
+par courrier ou dans les news : http://www.usenet-fr.net/fur/usenet/reponse-news.html
+RFC 977 : https://yunes.informatique.univ-paris-diderot.fr/~yunes/biblios/internet.html#rfc9771
+RFC 2980 : https://yunes.informatique.univ-paris-diderot.fr/~yunes/biblios/internet.html#rfc29801
+RFC 822 : https://yunes.informatique.univ-paris-diderot.fr/~yunes/biblios/internet.html#David
+RFC 1036 : https://yunes.informatique.univ-paris-diderot.fr/~yunes/biblios/internet.html#rfc10361
+POST : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/nntp/#post
+NEWGROUPS : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/nntp/#newgroups
+RFC 1036 : https://yunes.informatique.univ-paris-diderot.fr/~yunes/biblios/internet.html#rfc10361
+LIST : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/nntp/#LIST
+Distribution : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/nntp/#Distributi
+Distribution : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/nntp/#Distributi
+Distribution : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/nntp/#Distributi
+SLAVE : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/nntp/#slave
+LIST NEWSGROUPS : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/nntp/#LIST1
+RFC 1036 : https://yunes.informatique.univ-paris-diderot.fr/~yunes/biblios/internet.html#rfc10361
+RFC 822 : https://yunes.informatique.univ-paris-diderot.fr/~yunes/biblios/internet.html#David
+Followup-To : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/nntp/#Followup-T
+RFC
+      822 : https://yunes.informatique.univ-paris-diderot.fr/~yunes/biblios/internet.html#David
+Newsgroups : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/nntp/#Newsgroups
+les messages de contr�le) : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/nntp/#messages1
+IHAVE : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/nntp/#IHAVE
+tin.org : http://www.tin.org/

@@ -1,0 +1,39 @@
+De6FacesAffiche.java
+public
+class
+De6FacesAffiche
+extends
+De6Faces
+{
+public
+int
+jet
+()
+{
+// redéfinition avec modification du comportement d'origine
+int
+j
+=
+super
+.
+jet
+();
+System
+.
+out
+.
+println
+(
+"Le dé a tiré le nombre "
++
+j
+);
+return
+j
+;
+}
+}
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/POOIG/c3/De6FacesAffiche.java.html
+
+Liens de la page :

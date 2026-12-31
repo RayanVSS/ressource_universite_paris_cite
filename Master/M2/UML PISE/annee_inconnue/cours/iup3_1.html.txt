@@ -1,0 +1,86 @@
+XCROL : un �diteur graphique en Java
+in honor of Tristan Crolard
+XCROL : un �diteur graphique en Java
+in honor of Tristan Crolard
+Jean-Baptiste Yun�s
+R�sum�:
+Ce  projet a  pour but  de  r�aliser  un   logiciel de manipulation
+  d'objets graphiques en mode vectoriel.
+Les objets graphiques
+Chaque objet sera identifi� de mani�re unique par un nom.
+Les objets primitifs
+les points,
+les segments born�s, semi-born�s ou non-born�s,
+les rectangles,
+les segments bris�s.
+L'espace de travail abstrait
+La grille de r�f�rence
+La grille de r�f�rence est d�finie par l'unit� de mesure de  r�f�rence.
+Pour  affiner un dessin    l'utilisateur  pourra recourir,  lorsque  cela
+  est possible, au  raffinement de la r�solution de  la grille de  r�f�rence.
+  Cette op�ration  consiste essentiellement en  une division de  l'unit�  de
+  mesure de r�f�rence par un entier.
+La grille magn�tique
+La  grille magn�tique d�finit des  contraintes de positionnement sur la
+  grille de r�f�rence.
+La grille magn�tique a pour propri�t� d'être  d�finie relativement
+  à la grille de r�f�rence et  son unit� de  mesure est un  multiple de
+  l'unit� de mesure de r�f�rence. Cette unit�  de mesure est celle utilis�e
+  pour r�aliser toutes les op�rations (translation, etc.).
+La construction d'un objet est effectu�e  relativement à la grille
+  magn�tique, mais  sa   d�finition   est toujours relative   à    la
+  grille  de  r�f�rence.
+L'espace de travail concret
+L'espace de travail concret est une fenêtre  sur l'espace de travail
+  abstrait. L'utilisateur n'en verra, la plupart du temps, qu'une partie.
+Le facteur de grossissement
+Le facteur  de  grossissement d�finit la  taille  à l'affichage de
+  l'unit�  de mesure magn�tique.
+Les fonctionnalit�s
+Au lancement
+L'utilisateur sera interrog� afin de connaître ses intentions
+  premi�res. Il devra, en autres, pr�ciser la taille de sa grille de
+  r�f�rence.
+Au cours de l'ex�cution
+Un langage de description de dessin devra être sp�cifi� afin de
+  pouvoir sauver puis relire des dessins. D'autre part l'application devra
+  être dynamiquement param�trable (par exemple : table des couleurs
+  disponibles, nombre de couleurs, etc.).
+L'utilisateur pourra recourir à l'utilisation de menus pour :
+lire un fichier de description de dessin,
+enregistrer le dessin courant dans un fichier,
+quitter l'application,
+consulter les valeurs des param�tres courants de l'application,
+modifier les valeurs des param�tres de l'application (r�solution des
+    diff�rentes grilles).
+Une boîte à outil doît être à la disposition de l'utilisateur afin de :
+cr�er un nouvel   objet, qui devra être le   seul objet de la
+    s�lection courante,
+s�lectionner un objet,
+supprimer la selection courante,
+d�faire  une op�ration qui  permet de revenir  en « arri�re »
+    dans la liste des derni�res op�rations effectu�es.
+translater la s�lection,
+Ce qui doît être r�alis�
+En premier
+analyser le probl�me afin d'identifier les classes et leurs
+  relations.
+sp�cifier le langage de description de dessin,
+sp�cifier l'interface,
+r�diger un rapport complet.
+En second
+r�aliser le logiciel dans l'environnement du langage java. le code devra
+    être correctement comment� en utilisant l'outil javadoc,
+r�diger un manuel d'utilisation en HTML.
+Pour les courageux
+Diverses extensions peuvent être envisag�es :
+permettre de grouper des objets afin de les manipuler,
+permettre de refaire ce qui a �t� d�fait (undo/redo),
+permettre d'autres op�rations g�om�triques (sym�tries, rotations,
+  etc.),
+permettre la modification des attributs d'un objet (couleur, �paisseur,
+  etc.),
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/PROGJAVA/iup3_1.html
+
+Liens de la page :

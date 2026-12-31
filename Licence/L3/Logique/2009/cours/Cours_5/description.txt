@@ -1,0 +1,2 @@
+Le système de Gentzen pour le calcul des
+prédicats

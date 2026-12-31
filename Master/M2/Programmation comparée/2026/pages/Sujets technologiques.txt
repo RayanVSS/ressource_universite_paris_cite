@@ -1,0 +1,93 @@
+IF4CE245_*Programmation comparée: Sujets technologiques | MoodleUP
+https://moodle2025.u-pariscite.fr/mod/page/view.php?id=1711822
+
+Conditions d’achèvement
+ Unikernels : MirageOS vs. OSv
+   En quoi les unikernels diffèrent-t-ils des noyaux de systèmes d'exploitation
+   traditionnels ? Quel impact a l'adoption d'un unikernel sur l'application à
+   déployer sur celui-ci ? En particulier, quel impact de Mirage OS ? Et d'OSv ?
+Langages pour la JVM : Kotlin vs. Scala
+   Quelle est l'histoire de la /Java Virtual Machine/ ? Quelles sont ses
+   caractéristiques techniques essentielles ? Pourquoi a-t-on vu l'essor
+   d'alternatives à Java ces quinze dernières années ? Quels sont les points
+   communs de Kotlin et Scala ? Leurs différences ? Peut-on identifier des
+   points forts ou faibles pour chaque langage ?
+Virtualisation : QEMU vs. Firecracker
+   Quelle est l'architecture logicielle de chacune de ces deux solutions de
+   virtualisation ? QEMU et Firecracker reposent-ils sur les mêmes techniques
+   pour virtualiser un jeu d'instruction ? Comment est-ce que leurs choix
+   techniques favorisent ou au contraire découragent certaines utilisations ?
+Programmation objet pour les GUI : Gtkmm/C++ vs. lablgtk/OCaml
+   Pourquoi les bibliothèques de /widgets/ graphiques sont-elles presque
+   toujours des bibliothèques objets ? Que se passe-t-il lorsqu'on doit
+   interfacer des modèles objets différents, comme ici GObject, le modèle C++ et
+   le modèle OCaml ? Comment est-ce que cela influe sur l'utilisation de la
+   bibliothèque en C++ et en OCaml ? Les solutions adoptées semblent-elles
+   simples ou complexes du point de vue de l'utilisateur ? Et du mainteneur de
+   la bibliothèque ?
+Programmation événementielle pour les GUI : Gtkmm vs. Qt
+   Qu'est-ce que la programmation événementielle ? Pourquoi les bibliothèques de
+   GUI reposent sur cette approche ? Quelles sont les similarités et les
+   différences des systèmes d'événements employés en C++ par les bibliothèques
+   Gtk (sous la forme du binding Gtkmm) et Qt ? Quels avantages et inconvénients
+   en termes de facilité d'utilisation, performance, génie logiciel, etc. ?
+ Calcul parallèle : OpenMP vs. Cilk
+   Qu'est-ce qu'un programme parallèle, par opposition à concurrent ? Dans quels
+   domaines d'application ces programmes interviennent-ils ? Comment ces deux
+   solutions se distinguent à l'usage ?
+Programmation web backend : Node vs. Spring
+   Comment se distinguent ces deux solutions du point de vue de l'utilisateur ?
+   Et du développeur du framework ? Ont-elles des domaines d'application où
+   elles sont particulièrement populaires pour des raisons techniques ?
+Isolation des moteurs JavaScript : Firefox vs. Chromium
+   De quoi isole-t-on le moteur JavaScript d'un navigateur ? Pourquoi ? Comment
+   est-ce réalisé dans Chromium ? Dans Firefox ? Éventuellement dans d'autres
+   navigateurs ? Pouvez-vous décrire les solutions employées dans le code de
+   chacun de ces navigateurs ?
+Web client : HTML/CSS/JS avec ou sans bibliothèques JS modernes (Vue/React/...)
+Programmation iOS : Flutter vs. React Native vs. Swift
+APIs webs : REST vs. GraphQL vs. SOAP
+Numpy vs Julia: code scientifique
+Les IAs pour générer du code: Claude code vs copilot.
+Programmation iOS : Flutter vs. React Native vs. Swift
+Focus : Rust dans le noyau Linux
+   Quel est l'intérêt ? Quels problèmes spécifiques a-t-il fallu résoudre pour
+   permettre le développement Rust dans le noyau Linux ? S'agit-il de
+   modifications importantes à l'infrastructure du noyau ? Peut-on développer
+   n'importe quelle partie du noyau en Rust, ou bien y a-t-il des secteurs
+   privilégiés ? Si oui, lesquels ?
+Focus : preuve de programme genéraliste en SPARK Ada
+   Qu'est-ce que la variante SPARK du langage Ada ? Pourquoi l'utiliser ? Quels
+   programmes l'utilisent ? Pour quel genre de programme peut-on l'exploiter ?
+Configuration : Puppet vs. Chef
+   Quel est le modèle d'utilisation de ces outils ? Comment sont-ils implémentés
+   ? Quels sont les avantages et inconvénients de ces approches ?
+Exécutables portables sous Linux : Flatpak vs. Snap
+   Comment ces technologies fonctionnent-elles ? Comment les utilise-t-on en
+   tant que développeur ? Comment se comparent-elles à d'autres approches pour
+   produire des binaires portables, notamment celle du compilateur Go ?
+Libc : glibc vs. musl
+   Compatibilité, tailles, sécurité, communautés, etc. ?
+Authentification fédérée : OAuth2 vs OpenID Connect vs SAML
+   Pourquoi ces standards ont-ils émergé ? Quels usages pour chacun et quels sont leurs défis ?
+Approches "Serverless" : AWS Lambda vs Google Cloud Functions vs Azure Functions
+   Quels avantages les architectures serverless apportent-elles ? Comment se distinguent ces plateformes cloud majeures ?
+Frameworks front-end : React vs Vue.js vs Angular
+   Que signifie l’injection de dépendances ? Qu'est-ce qu'un DOM virtuel ? Qu'est-ce que le data binding bi-directionnel ?
+Systèmes de build récents: gradle, bazel, dune, cargo...
+Cf. article "Build Systems à la Carte"
+
+Debugging: printf vs gdb vs rr
+
+Les outils de profiling de performance
+
+Les outils de test d'interfaces graphiques
+
+MapReduce, Spark, Hadoop
+
+Gestion des secrets: comment ne pas mettre les secrets dans le dépôt git, comment gérer les secrets:  HashiCorp,
+OpenBao, ...
+
+Les moteurs de jeu: Unity, Unreal Engine, Godot, Löve...
+
+Modifié le: mardi 6 janvier 2026, 09:46

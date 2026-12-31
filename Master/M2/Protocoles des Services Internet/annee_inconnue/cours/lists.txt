@@ -1,0 +1,936 @@
+Cours Internet - Les listes de diffusion
+Les listes de diffusion
+Le courrier �lectronique
+Les alias
+Les listes de diffusion
+Terminologie
+Principes
+Majordomo
+resend
+majordomo
+.config
+Bibliographie
+L'auteur de cette page est :
+Jean-Baptiste Yunes
+Le courrier �lectronique
+Le service d'�change de courrier est normalis� depuis 1982 par la
+RFC 821
+et la
+RFC 822
+. Il existe de tr�s nombreux autres
+documents d�crivant diverses extensions. On peut citer notamment les
+extensions relatives � la description du contenu du courrier connues sous le
+nom d'extension MIME (Multipurpose Internet Mail Extension) :
+RFC 2045
+,
+RFC 2046
+,
+RFC 2047
+,
+RFC 2048
+et
+RFC 2049
+.
+Ce service permet d'�changer des messages (couramment appel�s courriers
+�lectroniques, m�ls ou email) entre utilisateurs � travers un r�seau de
+distribution constitu� de serveurs se passant le message de proche en proche.
+Chaque destinataire �tant identifi� par une adresse �lectronique prenant
+g�n�ralement la forme suivante :
+Destinataire
+@
+Adresse
+par
+exemple
+Jean-Baptiste.Yunes@liafa.jussieu.fr
+.
+Chaque courrier est constitu� d'un ent�te et d'un corps. L'ent�te contient une
+liste de couples champ/valeur qui permettent au r�seau de distribution de
+transporter le message et au destinataire de le consulter. Voici un exemple de
+courrier :
+From pincemi@chambre.premieretage.fr.fr Tue Nov  7 13:38:56 2000
+Received: from mail.couloir.fr (mail.couloir.fr [xxx.xxx.xxx.xxx])
+          by salleamanger.rezdechausse.fr (8.8.8+Sun/8.8.8) with ESMTP id NAA27800
+          for <pincemoi@salleamanger.rezdechaussee.fr>; Tue, 7 Nov 2000 13:38:56 +0100 (MET)
+Received: from escalier.fr (IDENT:root@escalier.fr [xxx.xxx.xxx.xxx])
+          by mail.couloir.fr (8.9.3/jtpda-5.3.2) with ESMTP id NAA11960
+          for <pincemoi@salleamanger.rezdechaussee.fr>; Tue, 7 Nov 2000 13:38:56 +0100 (MET)
+Received: from premieretage.fr (mailhost.premieretage.fr [xxx.xxx.xxx.xxx])
+          by escalier.fr (8.9.3/jtpda-5.3.2) with ESMTP id NAA20082
+          for <pincemoi@salleamanger.rezdechaussee.fr>; Tue, 7 Nov 2000 13:38:54 +0100
+Received: from chambre (chambre.premieretage.fr [xxx.xxx.xxx.xxx])
+          by premieretage.fr (8.10.0/8.10.0) with SMTP id eA7CVAx02165
+          for <pincemoi@salleamanger.rezdechaussee.fr>; Tue, 7 Nov 2000 13:31:10 +0100 (MET)
+Message-Id: <200011071231.eA7CVAx02165@premieretage.fr>
+To: pincemoi@salleamanger.rezdechaussee.fr
+Subject: Une question
+Date: Tue, 7 Nov 2000 13:38:49 +0100
+From: Joe Pincemi <pincemi@chambre.premieretage.fr>
+Reply-To: pincemi@chambre.premieretage.fr
+X-Mailer: by Apple MailViewer (2.106)
+Content-Length: 41
+
+Tu tombes � l'eau. Je reste ?
+A plus
+Joe
+On peut y suivre le passage du courrier envoy� par
+pincemi
+depuis
+chambre.premieretage.fr
+� destination de
+pincemoi@salleamanger.rezdechaussee.fr
+:
+chambre
+,
+premieretage
+,
+escalier
+,
+couloir
+et enfin
+salleamanger
+. Il circule � la mani�re
+d'un courrier postal habituel.
+Les alias
+Si une partie importante d'�change de courrier est constitu�e de messages
+envoy�s par un utilisateur � un autre utilisateur, il est possible de pr�ciser
+plusieurs destinataires. Ce qui constitue une forme primitive de diffusion de
+courrier.
+Lorsque la liste des destinataires est longue ou difficile � maintenir
+(imaginez que chaque personne concern�e par la diffusion soit oblig�e de
+mettre � jour la liste des destinataires) il est possible de d�finir un
+alias
+dans le fichier
+syst�me de distribution de courrier. Par exemple :
+mescopains: joe, jack, william@jail.wisconsin.us, averell@jail.missouri.us
+sauveurs: zorro, lucky.luke@daisytown.texas.us
+Toute tentative d'envoi de courrier � l'adresse
+mescopains
+ou
+sauveurs
+(sur la machine consid�r�e) redistribuera ce dernier � chacune des adresses
+contenues dans la liste. Dans ce cas la gestion de la liste est centralis�e.
+Mais ce m�canisme comporte, au moins, deux d�fauts.
+Tout d'abord la mise � jour d'une telle liste fait g�n�ralement appel au
+super-utilisateur. On peut s'y prendre autrement (en demandant � inclure une
+liste contenue dans un fichier) mais ce n'est pas d'usage courant
+essentiellement pour des raisons de s�curit�.
+Ensuite, un courrier envoy� � une telle liste est marqu� de fa�on que les
+r�ponses soient faites � l'envoyeur et non � la liste elle-m�me. On peut
+modifier ce comportement manuellement mais ce n'est pas pratique et surtout
+cela ne peut �tre fait automatiquement.
+Les listes de diffusion
+Pour r�soudre les diff�rents probl�mes il existe de nombreux logiciels de
+gestion de liste permettant d'obtenir � peu pr�s tous les effets voulus. On
+peut citer :
+Majordomo
+,
+Mailman
+et
+Tulp
+.
+Pour appara�tre dans une liste de diffusion il faut y souscrire (subscribe)
+et pour en dispara�tre annuler sa souscription (unsubscribe). Ces deux
+commandes �tant normalement adress�es au destinataire g�n�rique
+liste
+-request
+. Ces proc�dures
+pouvant �tre soumises � l'approbation du gestionnaire de la liste (lequel ne
+doit pas en principe refuser d'annuler un abonnement).
+Appara�tre dans une liste ne signifie pas que l'on a le droit d'y poster un
+message mais simplement qu'on les recevra. Car le postage peut �tre restreint
+de diverses mani�res. Principalement par autorisation explicite ou par
+mod�ration. Car les listes peuvent en g�n�ral �tre mod�r�es, signifiant que le
+contenu des messages peut �tre filtr�. Dans ce cas le mod�rateur est un
+intervenant interm�diaire entre le processus de gestion de courriers entrant
+et le processus de diffusion. De plus certaines listes autorisent le postage
+quand bien m�me l'envoyeur n'est pas lui-m�me membre de la liste : on parle
+parfois de listes ouvertes.
+Terminologie
+owner
+c'est le propri�taire de la liste. En g�n�ral son cr�ateur.
+subscriber
+destinataire des messages post�s sur la liste.
+subscription
+processus d'inscription sur la liste des destinataires de la
+    liste.
+open subscription
+proc�dure d'inscription non restreinte.
+closed subscription
+proc�dure d'inscription soumise � l'approbation.
+moderation
+proc�dure de censure.
+moderator
+le censeur responsable du filtrage des messages post�s
+moderated list
+liste sur laquelle le postage est soumis � l'approbation du
+      mod�rateur.
+administrator
+personne charg�e d'administrer la liste.
+open list
+liste dans laquelle le postage est autoris� � toute personne (inscrite
+      ou non).
+restricted list
+liste dans laquelle le postage est restreint (explicitement autoris� �
+      certaines personnes membres ou non de la liste).
+closed list
+liste dans laquelle le postage est limit� aux seuls membres.
+bounces
+courrier dont la d�livrance conduit � un cycle.
+archive
+m�canisme permettant d'archiver les messages post�s.
+digest
+m�canisme permettant de fournir aux membres de la liste un condens�
+      des messages post�s pendant une p�riode donn�e.
+member
+membre de la liste.
+post
+action de postage d'un message.
+Principes
+Ces diverses applications fonctionnent reposent toutes sur les m�mes
+m�canismes. On y adresse un courrier par l'interm�diaire d'une adresse
+g�n�rique (portant le nom de la liste), celui-ci est receptionn� par
+l'application qui effectuera un certain nombre de traitements � la fois sur
+l'ent�te et le corps du message, puis le redistribuera aux destinataires. Il
+est aussi possible d'archiver les messages et/ou d'en fabriquer des
+condens�s.
+L'adresse g�n�rique est un alias de la forme suivante :
+liste
+: "|
+ex�cutable
+"
+permettant de fournir en entr�e du programme
+ex�cutable
+le message � diffuser sur la
+liste
+. Par exemple pour Majordomo on a :
+essai: "|/utils/majordomo/wrapper resend -l essai -r essai essai-outgoing"
+owner-essai: \joe
+essai-owner: owner-essai
+essai-approval: \joe
+essai-request: "|/utils/majordomo/wrapper request-answer essai"
+essai-outgoing: :include:/utils/majordomo/lists/essai
+ou pour Mailman :
+test:                    "|/utils/mailman/mail/wrapper post test"
+test-admin:              "|/utils/mailman/mail/wrapper mailowner test"
+test-request:            "|/utils/mailman/mail/wrapper mailcmd test"
+test-owner:              test-admin
+Chacune de ces applications prend en charge le courrier pour lui appliquer
+diverses politiques de gestion afin de le redistribuer.
+Majordomo
+Le logiciel
+Majordomo
+est disponible aupr�s de
+GreatCircle
+. Il s'agit d'un ensemble de
+scripts �crits en Perl. Son principal d�faut est de ne pas r�aliser la
+cr�ation de liste automatiquement, l'essentiel de la proc�dure doit �tre
+ex�cut�e � la main.
+Les outils fournis sont :
+bounce
+,
+digest
+,
+majordomo
+et
+resend
+.
+resend
+Ce script est charg� de la redistribution des messages entrants sur une
+liste donn�e. On l'utilise g�n�ralement avec les options
+-l
+et
+-r
+.
+L'option
+-l
+permet de pr�ciser de quelle
+liste il s'agit.
+L'option
+-r
+permet de modifier le champ
+Reply-To
+.
+Dans l'
+exemple pr�c�dent
+la redistribution des
+messages entrant sur l'adresse
+essai
+est donc
+faite en utilisant la configuration de la liste
+essai
+. Les messages seront redistribu�s � l'ensemble
+des adresses pr�sentes donn�es par
+essai-outgoing
+en utilisant la valeur
+essai@
+machine
+pour le champ
+Reply-To
+. Ici
+essai-outgoing
+fait r�f�rence � une liste contenue
+dans le fichier
+/utils/majordomo/lists/essai
+.
+majordomo
+Ce script est charg� de traiter les requ�tes d'administration. On s'y
+adresse g�n�ralement par l'interm�diaire des adresses suivantes :
+majordomo: "|/utils/majordomo/wrapper majordomo"
+owner-majordomo: \joe
+majordomo-owner: owner-majordomo
+Les requ�tes doivent �tre encapsul�es dans le corps du message envoy�.
+Elles sont les suivantes :
+subscribe
+dont la syntaxe est
+subscribe
+liste
+[
+adresse
+]
+permet de r�clamer une inscription sur la
+liste
+pour l'
+adresse
+pr�cis�e si tel est le cas, ou
+      pour l'envoyeur sinon. On peut donc utiliser cette commande pour tenter
+      d'inscrire quelqu'un d'autre que soi-m�me.
+unsubscribe
+dont la syntaxe est
+unsubscribe
+liste
+[
+adresse
+]
+permettant de r�aliser l'op�ration inverse.
+auth
+dont la syntaxe est
+auth
+mot-cl�
+subscribe
+liste
+[
+adresse
+]
+permet de confirmer une
+      requ�te d'inscription lorsque la liste est configur�e pour cela (
++confirm
+). Ceci permet au moins de v�rifier que
+      le destinataire est bien d'accord.
+get
+dont la syntaxe est
+get
+liste
+fichier
+permet
+      de recevoir le
+fichier
+attach�e � la
+liste
+.
+index
+dont la syntaxe est
+index
+liste
+permet de retrouver la liste des
+      fichiers attach�s � la
+liste
+.
+which
+dont la syntaxe est
+which [
+adresse
+]
+permet de retrouver l'ensemble des
+      listes auxquelles on ou
+adresse
+est
+    abonn�.
+who
+dont la syntaxe est
+who
+liste
+permet de retrouver l'ensemble des
+      membres de la
+liste
+.
+info
+dont la syntaxe est
+info
+liste
+permet de recevoir des informations
+      d'ordre g�n�rales sur la
+liste
+.
+intro
+dont la syntaxe est
+intro
+liste
+permet de recevoir le message
+      introductif de la
+liste
+. Ce message est
+      normalement r�serv� aux membres.
+lists
+permet de recevoir l'ensemble des listes g�r�es par ce serveur.
+help
+permet de recevoir une documentation du serveur.
+end
+permet de clore la liste des commandes envoy�es (le reste du message
+      est alors simplement ignor�).
+En plus de ces messages il en existe certains autres � l'usage des
+administrateurs :
+approve
+dont la syntaxe est
+approve
+mot-de-passe
+subscribe
+|unsubscribe
+liste
+adresse
+permet d'approuver la requ�te
+      d'inscription ou d'annulation d'un utilisateur. Le
+mot
+      de passe
+normalement connu du seul administrateur circule en
+      clair sur le r�seau, ce qui signifie entre autres que ce m�canisme tout
+      sauf s�r, mais c'est sans doute mieux que rien.
+newinfo
+dont la syntaxe est
+newinfo
+liste
+mot-de-passe
+permet d'indiquer que le nouveau texte d'informations g�n�rales de la
+liste
+suit imm�diatement la commande. Sa fin
+      est indiqu�e par la pr�sence d'une ligne contenant
+EOF
+(en toutes lettres).
+newintro
+dont la syntaxe est
+newintro
+liste
+mot-de-passe
+r�alise la mise � jour du message d'introduction de la
+liste
+(m�me format que
+newinfo
+).
+config
+dont la syntaxe est
+config
+liste
+mot-de-passe
+permet de recevoir le fichier de configuration de la
+liste
+.
+newconfig
+dont la syntaxe est
+newconfig
+liste
+mot-de-passe
+permet d'installer une nouvelle configuration pour la
+liste.
+Celle-ci suit imm�diatement la commande et se
+      termine par
+EOF
+(en toutes lettres).
+writeconfig
+dont la syntaxe est
+writeconfig
+liste
+mot-de-passe
+permet de r��crire la configuration au format standard.
+mkdigest
+dont la syntaxe est
+mkdigest
+liste-condens�e
+[
+liste-de-sortie
+]
+mot-de-passe
+permet de forcer la cr�ation d'un
+      nouveau condens�. La
+liste de sortie
+permet de
+      modifier la distribution par d�faut.
+.config
+Chaque liste poss�de un fichier de configuration (normalemment nomm�
+liste
+.config
+). On y trouve les
+directives suivantes (lesquelles peuvent �tre mises � jour � l'aide de la
+commande
+newconfig
+) :
+admin_passwd =
+mot-de-passe
+utilis� par
+majordomo
+positionne la valeur du
+mot de passe
+pour les t�ches
+    administratives.
+administrivia = yes|no
+utilis� par
+resend
+. Si la valeur est positive
+      alors Majordomo renverra les messages contenant des requ�tes
+      d'inscription/annulation post�s sur la liste vers la gestionnaire de la
+      liste.
+advertise
+liste-regexp
+utilis� par
+majordomo
+autorise les personnes
+      dont l'adresse correspond � l'une des
+expressions
+      r�guli�res
+� voir appara�tre la liste en r�ponse � une commande
+lists
+. Attention
+noadvertise
+est prioritaire.
+announcements = yes|no
+utilis� par
+majordomo
+permet dans le cas
+      positif d'envoyer au propri�taire de la liste chaque requ�te
+      d'inscription/annulation.
+approve_passwd =
+mot-de-passe
+utilis� par
+resend
+positionne la valeur du
+mot de passe
+� utiliser par le mod�rateur (voir
+listes mod�r�es
+).
+archive_dir =
+r�pertoire
+non utilis�.
+comments
+texte
+utilis� par
+majordomo
+pour agr�menter les
+      fichiers de configuration.
+date_info = yes|no
+utilis� par
+majordomo
+pour ajouter la date de
+      derni�re modification au fichier d'informations.
+date_intro = yes|no
+utilis� par
+majordomo
+pour ajouter la date de
+      derni�re modification au fichier d'introduction.
+debug = yes|no
+utilis� par
+resend
+permet de simuler la
+      distribution sans l'effectuer (
+yes
+).
+description =
+texte
+utilis� par
+majordomo
+permet de faire
+      appara�tre le
+texte
+(court) en r�ponse � la
+      commande
+lists
+.
+digest_archive =
+r�pertoire
+non utilis�
+digest_issue =
+nombre
+utilis� par
+digest
+num�ro du prochain
+      condens�.
+digest-maxdays =
+nombre
+utilis� par
+digest
+pour r�aliser un condens�
+      lorsque le plus vieux message non condens� est vieux de
+digest-maxdays
+jours.
+digest_maxlines =
+nombre
+utilis� par
+digest
+pour r�aliser un nouveau
+      condens� lorsque le condens� courant d�passe cette limite.
+digest_name =
+identificateur
+utilis� par
+digest
+comme titre du message du
+      condens�. Le num�ro de volume et de s�rie sont utilis�s comme
+    suffixes.
+digest_rm_footer =
+mot
+non utilis�
+digest_rm_fronter =
+mot
+non utilis�
+digest_volume =
+nombre
+utilis� par
+digest
+positionne le num�ro de
+      condens� courant.
+digest_work_dir =
+r�pertoire
+utilis� par
+digest
+pour g�n�rer ses fichiers
+      temporaires.
+get_access =
+  open|closed|list
+utilis� par
+majordomo
+pour contr�ler l'acc�s
+      aux fichiers (voir
+get
+).
+open
+autorise
+      n'importe qui � acc�der aux fichiers attach�s.
+closed
+interdit tout acc�s.
+list
+n'autorise l'acc�s qu'aux membres et
+      seulement � ceux d�finis par
+restrict_post
+si n�cessaire.
+index_access = open|closed|list
+utilis� par majordomo pour contr�ler l'acc�s � la liste des fichiers
+      (voir
+index
+).  Les
+      valeurs ont la m�me s�mantique que celle d�finie pour
+get_access
+.
+info_access = open|closed|list
+utilis� par
+majordomo
+pour contr�ler l'acc�s
+      au fichier d'informations (voir
+info
+). Les valeurs ont la m�me s�mantique
+      que celle d�finie pour
+get_access
+.
+intro_access = open|closed|list
+utilis� par
+majordomo
+pour contr�ler l'acc�s
+      au fichier d'introduction (voir
+intro
+). Les valeurs ont la m�me s�mantique
+      que celle d�finie pour
+get_access
+.
+maxlength =
+nombre
+utilis� par
+resend
+et
+digest
+permet de contr�ler la taille maximale
+      exprim�e en caract�res d'un message non approuv�.
+message_footer
+texte
+utilis� par
+resend
+et
+digest
+pour suffixer chaque message post� sur la
+      liste. On peut utiliser les symboles
+$LIST
+,
+$SENDER
+et
+$VERSION
+pour faire appra�tre les
+      informations correspondantes.
+message_fronter
+texte
+utilis� par
+resend
+et
+digest
+pour pr�fixer chaque message post� sur la
+      liste. Les symboles
+$LIST
+,
+$SENDER
+et
+$VERSION
+sont disponibles. Par exemple :
+message_fronter     <<  END
+Message envoy� par $SENDER sur $LIST :
+END
+message_header
+texte
+utilis� par
+resend
+et
+digest
+pour ajouter des ent�tes pour chaque message
+      post� sur la liste. Les symboles
+$LIST
+,
+$SENDER
+et
+$VERSION
+sont disponibles.
+moderate =
+  yes|no
+utilis� par
+resend
+pour d�terminer si la
+      liste est mod�r�e (voir
+listes
+    mod�r�es
+).
+moderator =
+adresse
+utilis� par
+resend
+pour y renvoyer les
+      messages � approuver, sinon ceux-ci sont automatiquement renvoy�s vers
+liste
+-approval
+(voir
+listes mod�r�es
+).
+mungedomain = yes|no
+utilis� par
+majordomo
+pour d�terminer si une
+      adresse est valide. Par exemple si
+toto@be.bop.fr
+est �quivalent �
+toto@bop.fr
+.
+noadvertise
+liste-regexp
+utilis� par
+majordomo
+pour rendre invisible
+      la liste aux utilisateurs dont l'adresse correspond � l'une des
+expressions r�guli�res
+.
+precedence =
+mot
+utilis� par
+resend
+et
+digest
+pour mettre � jour le champ
+Precedence
+utilis� pour contr�ler le type de
+      distribution. La valeur habituelle est
+bulk
+.
+purge_received = yes|no
+utilis� par
+resend
+pour supprimer les champs
+Received
+qui permettrait de tracer la
+      route d'origine.
+reply_to =
+adresse
+utilis� par
+resend
+et
+digest
+pour remplir le champ
+Reply-To
+. Si le symbole
+$SENDER
+est utilis� alors l'adresse de
+      l'envoyeur y sera plac�e.
+resend_host =
+machine
+utilis� par
+resend
+qui utilisera cette valeur
+      pour l'ajouter � toute adresse sp�cifi�e en argument.
+restrict_post =
+liste-de-fichiers
+utilis� par
+resend
+pour sp�cifier l'ensemble
+      des personnes explicitement autoris�es � poster ou r�aliser certaines
+      op�rations (voir
+get_access
+,
+index_access
+,
+info_access
+,
+intro_access
+,
+which_access
+et
+who_access
+).
+sender =
+adresse
+utilis� par
+majordomo
+,
+resend
+et
+digest
+pour
+      modifier l'adresse de l'envoyeur des messages post�s.
+strip = yes|no
+utilis� par
+majordomo
+pour faire appara�tre
+      ou non les commentaires des champs d'adresse dans la liste des
+    membres.
+subject_prefix =
+texte
+utilis� par
+resend
+pour pr�fixer les titres
+      des messages. Les symboles
+$LIST
+,
+$SENDER
+et
+$VERSION
+sont disponibles.
+subscribe_policy =
+  open|closed|auto[+confirm]
+utilis� par
+majordomo
+permet de contr�ler la
+      politique d'inscription.
+open
+autorise
+      n'importe qui � s'inscrire lui-m�me.
+closed
+requiert l'approbation du gestionnaire.
+auto
+autorise n'importe qui � inscrire
+      n'importe qui.
++confirm
+permet de renvoyer
+      d'abord un message de confirmation � la personne inscrite (voir
+auth
+).
+taboo_body
+liste-regexp
+utilis� par
+resend
+permet de soumettre �
+      l'approbation tout courrier dont le corps correspond � l'une des
+expressions r�guli�res
+.
+taboo_header
+liste-regexp
+utilis� par
+resend
+permet de soumettre �
+      l'approbation tout courrier dont l'un des champs d'ent�te correspond �
+      l'une des
+expressions r�guli�res
+.
+unsubscribe_policy = open|closed|auto
+utilis� par
+majordomo
+pour contr�ler la
+      politique de d�sabonnement.
+open
+permet �
+      chacun de se d�sabonner lui-m�me.
+closed
+soumet toute tentative � l'approbation du gestionnaire.
+auto
+permet � quiconque de d�sabonner n'importe
+      qui.
+welcome = yes|no
+utilis� par
+majordomo
+pour envoyer ou non un
+      message de bienvenue (ainsi que le fichier d'introduction) apr�s toute
+      inscription r�ussie.
+which_access = open|closed|list
+utilis� par
+majordomo
+pour contr�ler l'acc�s
+      � la commande
+which
+.
+      La s�mantique est identique � celle de
+get_access
+.
+who_access = open_closed_list
+utilis� par
+majordomo
+pour contr�ler l'acc�s
+      � la commande
+who
+. La
+      s�mantique est identique � celle de
+get_access
+.
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/lists/
+
+Liens de la page :
+Le courrier �lectronique : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/lists/#courrier
+Les alias : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/lists/#alias
+Les listes de diffusion : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/lists/#listes
+Terminologie : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/lists/#Terminolog
+Principes : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/lists/#Principes
+Majordomo : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/lists/#Majordomo
+resend : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/lists/#resend
+majordomo : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/lists/#majordomo
+.config : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/lists/#config
+Bibliographie : https://yunes.informatique.univ-paris-diderot.fr/~yunes/biblios/internet.html
+RFC 821 : https://yunes.informatique.univ-paris-diderot.fr/~yunes/biblios/internet.html#Jonathan1
+RFC 822 : https://yunes.informatique.univ-paris-diderot.fr/~yunes/biblios/internet.html#David
+RFC 2045 : https://yunes.informatique.univ-paris-diderot.fr/~yunes/biblios/internet.html#Freed12
+RFC 2046 : https://yunes.informatique.univ-paris-diderot.fr/~yunes/biblios/internet.html#Freed11
+RFC 2047 : https://yunes.informatique.univ-paris-diderot.fr/~yunes/biblios/internet.html#Moore1
+RFC 2048 : https://yunes.informatique.univ-paris-diderot.fr/~yunes/biblios/internet.html#Freed21
+RFC 2049 : https://yunes.informatique.univ-paris-diderot.fr/~yunes/biblios/internet.html#Freed31
+alias : http://verif.liafa.jussieu.fr/man/4/aliases
+Majordomo : http://www.greatcircle.com/majordomo/
+Mailman : http://www.gnu.org/software/mailman/mailman.html
+Tulp : http://sources.isc.org/network/mail/tulp-3.0.3.txt
+Majordomo : http://www.greatcircle.com/majordomo/
+GreatCircle : http://www.greatcircle.com/
+bounce : http://verif.liafa.jussieu.fr/man/1/bounce
+digest : http://verif.liafa.jussieu.fr/man/1/digest
+majordomo : http://verif.liafa.jussieu.fr/man/8/majordomo
+resend : http://verif.liafa.jussieu.fr/man/1/resend
+exemple pr�c�dent : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/lists/#essai:
+approve_passwd = mot-de-passe : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/lists/approve.html
+listes mod�r�es : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/lists/approve.html
+get : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/lists/#get
+index : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/lists/#index
+info : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/lists/#info
+intro : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/lists/#intro
+moderate =
+  yes|no : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/lists/approve.html
+listes
+    mod�r�es : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/lists/approve.html
+listes mod�r�es : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/lists/approve.html
+auth : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/lists/#auth
+which : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/lists/#which
+get_access : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/lists/#get_access
+who : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/lists/#who
+get_access : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/lists/#get_access

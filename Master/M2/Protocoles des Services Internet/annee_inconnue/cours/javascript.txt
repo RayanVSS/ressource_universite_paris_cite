@@ -1,0 +1,54 @@
+Cours Internet - Cours JavaScript
+Le langage JavaScript - Cours de Javascript
+Un cours
+Quelques exemples
+L'auteur de cette page est :
+Jean-Baptiste Yun�s
+Un cours
+Un cours de
+JavaScript (PDF)
+.
+Quelques exemples
+Un exemple simple
+La balise
+<SCRIPT>
+peut appara�tre �
+n'importe quel endroit du document. Dans cet
+exemple
+la balise appara�t dans le corps du document.
+L'instruction
+for ... in
+exemple
+L'ajout de propri�t�s � un objet
+exemple
+Fonctions a nombre d'arguments variable
+exemple
+L'utilisation des constructeurs
+exemple
+,
+exemple
+L'utilisation de m�thodes
+exemple
+L'objet document
+exemple
+L'objet window
+exemple
+L'objet navigateur
+exemple
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/javascript/
+
+Liens de la page :
+Un cours : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/javascript/#cours
+Quelques exemples : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/javascript/#exemples
+JavaScript (PDF) : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/javascript/javascript.pdf
+exemple : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/javascript/ex1.html
+exemple : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/javascript/ex2.html
+exemple : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/javascript/ex3.html
+exemple : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/javascript/ex4.html
+exemple : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/javascript/ex5.html
+exemple : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/javascript/ex5bis.html
+exemple : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/javascript/ex6.html
+exemple : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/javascript/ex7.html
+exemple : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/javascript/ex8.html
+exemple : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/javascript/ex9.html

@@ -1,0 +1,308 @@
+\documentclass[a4paper,10pt]{article}
+
+\usepackage{fullpage}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+
+\usepackage{amsthm}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{url}
+%\usepackage[hidelinks]{hyperref}
+\usepackage{hyperref}
+
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage[skins]{tcolorbox}
+
+\newtcolorbox{myframe}[2][]{%
+  enhanced,colback=white,colframe=black,coltitle=black,
+  sharp corners,boxrule=0.4pt,
+  fonttitle=\bfseries,
+  attach boxed title to top left={yshift=-0.3\baselineskip-0.4pt,xshift=2mm},
+  boxed title style={tile,size=minimal,left=0.5mm,right=0.5mm,
+    colback=white,before upper=\strut},
+  title=#2,#1
+}
+
+%#############################################################################################################%
+%#############################################################################################################%
+%#############################################################################################################%
+
+\begin{document}
+\date{}
+
+\begin{center}
+  {\textsf{\textbf{\LARGE Projet Bases de Données (BD6)}}} \\ \large NoiseBook : un réseau social centré sur la musique
+\end{center}
+\vskip 0.5cm
+
+%#############################################################################################################%
+%#############################################################################################################%
+%#############################################################################################################%
+
+Le projet s'effectue par groupe de \underline{2 personnes}. \textbf{Les questions concernant le projet doivent être posées sur le forum moodle dédié et non par mail.} %Vous pouvez contacter vos encadrants aux adresses :
+%\begin{center}
+  %\begin{tabular}{l@{:\qquad}l}
+    %Amélie Gheerbrant  & \verb+amelie@irif.fr+ \\
+    %Florian Horn & \verb+florian.horn@irif.fr,+ \\
+    %Alice Rogier  & \verb+alice.rogier-ext@aphp.fr+ \\
+   %Maud Szusterman  & \verb+maud.szusterman@gmail.com+ \\
+   % Wieslaw Zielonka & \verb+zielonka@irif.fr+
+  %\end{tabular}
+%\end{center}
+La récupération de données existantes (e.g., noms de groupes, genre musicaux, lieux réels) est non seulement autorisée, mais encouragée. En revanche, les règles anti-plagiat de l'Université s'appliquent à votre travail et toute utilisation d'éléments extérieurs devra être explicitement évoquée et sourcée. Vous pouvez discuter des différents aspects du projet avec les autres groupes, mais toute copie partielle ou totale de code entre plusieurs groupes est interdite.
+
+~\\
+\begin{myframe}{Rendu 1 : Modélisation conceptuelle}
+  \begin{tabularx}{\textwidth}{l c X}
+    Date &:& semaine du 3 avril. \\
+    Format &:& Schéma entités-associations à présenter à votre enseignant de TD. \\
+    Consignes &:& Réalisez le modèle conceptuel de données (schéma entités-associations) de votre base de données. Vous présenterez ce modèle pour validation pendant la séance de la semaine du 3 avril (pré-soutenance). Il est recommandé d'attendre que votre modèle soit validé avant de débuter l'implémentation.
+  \end{tabularx}
+\end{myframe}
+
+\begin{myframe}{Rendu 2 : Code}
+  \begin{tabularx}{\textwidth}{l c X}
+    Date   &:& TBA. \\
+    Format &:& Une \emph{unique} archive contenant l'ensemble de vos fichiers de code et un fichier \verb|README.txt| expliquant brièvement à quoi correspond chaque fichier, déposée sur Moodle. Pour créer une archive \verb|MonArchive.tar| à partir d'un dossier \verb|MonCode| utilisez la commande Linux : \verb|tar cvf MonArchive.tar MonCode| \\
+    Consignes &:& Implémentez dans \verb|PostgreSQL| votre base de données et les requêtes permettant de l'utiliser, en utilisant la modélisation effectuée pour le Rendu 1 et les consignes détaillées à partir de la page 2.
+  \end{tabularx}
+\end{myframe}
+
+\begin{myframe}{Rendu 2bis : Rapport}
+  \begin{tabularx}{\textwidth}{l c X}
+    Date   &:& TBA. \\
+    Format &:& Rapport entre 4 et 8 pages au format PDF déposé sur Moodle. Vous pouvez utiliser \url{https://www.freepdfconvert.com/fr} pour convertir en PDF. \\
+  Consignes &:& Vous inclurez votre modèle entités-associations et un schéma relationnel de vos tables. Vous expliquerez les choix qui ont motivé votre modélisation, et les limitations de votre modèle. Vous décrirez également les requêtes que vous avez choisies d'implémenter, et les choix que vous avez faits pour le calcul de l'indice de recommandation (voir Section 4).
+  \end{tabularx}
+\end{myframe}
+
+\begin{myframe}{Rendu 3 : Soutenance}
+  \begin{tabularx}{\textwidth}{l c X}
+    Date    &:& TBA. \\
+    Format  &:& Présentation orale par \emph{tous} les membres du groupe. \\
+  Consignes &:& Vous débuterez votre soutenance par une présentation de votre travail. Nous vous poserons ensuite des questions sur vos choix de modélisation, les contraintes d’intégrité utilisées, les points forts et les points faibles de votre approche, le fonctionnement de vos requêtes, etc.
+  \end{tabularx}
+\end{myframe}
+
+Notez que le premier rendu ne donnera pas lieu à une note. Cette étape vous est proposée dans le seul but de vous aider à ne pas partir dans une mauvaise direction. Si les deux membres d'un même binôme ne font pas partie du même groupe de TD, il sera possible de venir présenter votre diagramme de modélisation à la fin de l'amphi du 7 avril.
+
+%#############################################################################################################%
+%#############################################################################################################%
+
+%Dans ce projet, vous allez réaliser une base de données pour un système de location de vélos en libre-service (de style Vélib'). Les consignes de rendu ont été données à la page précédente (veillez à indiquer vos noms et prénoms dans le nom des documents déposés sur Moodle). Voici la description du sujet :
+
+%#############################################################################################################%
+%#############################################################################################################%
+
+\section{NoiseBook : un réseau social centré sur la musique}
+
+
+Les réseaux sociaux subissent les aléas de la mode (R.I.P. Myspace, Skyblog, bientôt Facebook et Instagram ?) et des contraintes économiques et politiques (au revoir Twitter ?). Le \href{https://www.wired.com/story/tiktok-platforms-cory-doctorow/}{critiquable algorithme de TikTok} impose de plus en plus sa loi aux esprits. Dans ce contexte, il est nécessaire de revenir à une vraie valeur unificatrice : la Musique. 
+Un nouveau réseau social open source, participatif et sans publicité va voir le jour : NoiseBook. Il permettra à ses utilisateurs de découvrir une multitude de nouveaux sons parmi les \href{https://everynoise.com/}{genres} \href{http://archiverlepresent.org/fiche-de-la-collection/every-noise-once}{existants} et d'aller à de vrais concerts écouter de la vraie musique et rencontrer de vrais gens. Dans ce projet, nous vous proposons de participer à la création de la base de données qui sera utilisée par NoiseBook.
+
+Les utilisateurs du réseau social pourront non seulement être des personnes, mais également des groupes, des associations organisant des concerts, des salles de concert, etc. Il sera possible à un utilisateur de suivre ou bien d'être ami avec une autre entité du réseau. Notez que la relation d'amitié est symétrique, mais qu'il est possible que A suive B sans que B suive A (sur le modèle du \emph{follows} de Instagram). Il sera également possible pour les utilisateurs d'annoncer des concerts. Les caractéristiques de ces concerts pourront être listées (lieu si connu et légal, prix, organisateurs, line-up, nombre de places disponibles, besoin en volontaires pour aider l'organisation, cause en soutien duquel le concert aura lieu, espace extérieur, possibilité d'emmener ses enfants, etc.). Les utilisateurs qui sont des personnes pourront indiquer être intéressés ou participer à un évènement (mais pas les deux à la fois). Pour les concerts ayant déjà eu lieu, il sera possible d'archiver un ensemble de données telles que nombre de participants, avis des participants concernant telle performance de tel groupe lors du concert, photos, vidéos, etc. 
+De manière plus générale, les utilisateurs de NoiseBook pourront enregistrer un certain nombre d'avis concernant groupes, morceaux, concerts et lieux. Ces avis pourront être exprimés au moyen de notes, mais aussi de commentaires rédigés qui pourront être tagués par des mots clefs. Ces mots clefs pourront également servir à taguer groupes, lieux et événements. Les genres musicaux et leurs sous genres pourront être utilisés comme mots clefs, mais n'importe quel autre mot pourra également être choisi (sur le modèle des hashtags de Instagram ou Twitter). Attention à bien représenter le concept de sous-catégorie musicale. Un utilisateur cherchant tous les événements à venir relevant du genre \emph{Electronic} doit pouvoir trouver une date taguée  \emph{Freetekno}, qui en est un sous-genre, même si le tag \emph{Electronic} n'est pas directement associé à l'événement. Pour plus d'information, vous pouvez consulter par exemple la classification de \href{https://support.discogs.com/hc/fr/articles/360005055213-Guide-d-Utilisation-de-la-Base-de-Donn%C3%A9es-9-Genres-Styles}{Discogs}. 
+
+Les utilisateurs auront par ailleurs la possibilité d'afficher dix playlists maximum sur leur page, composées chacune d'au plus vingt morceaux. Chaque morceau pourra être assigné une certaine note par tout utilisateur, mais ces notes pourront par la suite être modifiées (un utilisateur pourra ainsi décider que "Je danse le Mia" ne survit pas aussi bien à l'épreuve du temps que "Demain c'est loin"). Les playlists pourront elles aussi être taguées. Notez que les playlists des groupes n'affichent que des morceaux de ces groupes.
+
+Plusieurs services seront proposés aux utilisateurs pour consulter leur historique, ainsi que certaines suggestions (concerts auxquels ils ont assistés, genres voisins qu'ils pourraient explorer, personnes avec lesquelles ils pourraient avoir des affinités, villes dans lesquelles ils pourraient trouver à s'amuser,...).
+
+Concevez une base de données qui permette de gérer NoiseBook. Si vous le souhaitez, vous pourrez vous inspirer des réseaux existants (comme Facebook ou feu Myspace) pour ajouter quelques fonctionnalités (publication de "posts" par exemple), mais aussi ajouter vos propres fonctionnalités. Réfléchissez au préalable aux requêtes que vous serez amenés à implémenter (Section 3 et 4) pour savoir quelles informations seront indispensables dans votre base. Vous commencerez par réaliser le modèle conceptuel de données (schéma entités-associations) pour le Rendu 1, puis vous pourrez passer à l'implémentation dans PostgreSQL pour le Rendu 2. Utilisez les différents outils étudiés en cours et en TP (clés primaires/étrangères, contraintes d'intégrité, types adaptés ...). Expliquez dans le rapport (Rendu 2bis) et lors de la soutenance (Rendu 3) comment vous avez conçu cette base de données, les choix que vous avez effectués, les avantages, limites et améliorations possibles de votre modèle, etc. 
+
+Prenez bien garde à dégager les contraintes externes, i.e., veillez à bien séparer ce qui relèvera du SGBD et ce qui relèvera de l'application et précisez-le dans le rapport. Il est normal que vous ne puissiez pas implémenter toutes les contraintes externes au niveau du SGBD avec ce que nous avons appris pour le moment. Vous êtes libres d'implémenter des triggers si vous le souhaitez, mais ce n'est pas demandé et pas au programme de cette année.
+
+~\\
+\begin{myframe}{Aide à l'utilisation de PostgreSQL}
+  En plus de vos cours et TPs, vous êtes encouragés à consulter la documentation en français de PostgreSQL disponible ici :
+  \begin{center}
+    \url{https://docs.postgresql.fr/current/}
+  \end{center}
+
+  Les sections \texttt{I. Tutoriel} (\url{https://docs.postgresql.fr/current/tutorial.html}) et \texttt{II. Langage SQL} (\url{https://docs.postgresql.fr/current/}) sont les plus pertinentes. Il y est expliqué comment compter, calculer un maximum, ajouter des contraintes lors de la création d'une table (empêcher un attribut d'être négatif par exemple), faire des opérations mathématiques, etc.
+\smallskip
+
+  Vous pouvez également consulter le fichier \texttt{Installation et commandes basiques pour PostgreSQL} %et \texttt{Quelques fonctionnalités PostgreSQL}
+  disponibles sur Moodle :
+    \begin{center}
+    \url{https://moodle.u-paris.fr/course/view.php?id=1655}
+  \end{center}
+  %Vous y trouverez notamment de l'aide sur la création de requêtes interactives (ce qui peut utile pour la présentation orale) et la manipulation des dates.
+\end{myframe}
+
+%#############################################################################################################%
+%#############################################################################################################%
+%#############################################################################################################%
+
+\section{Peuplez vos tables}
+
+Maintenant que vos tables sont créées, vous pouvez les remplir avec les informations adaptées (groupes, albums, utilisateurs, concerts...). Insérez au moins une centaine de tuples au total dans votre base de données. Les tables seront alimentées à partir de fichiers csv. Vous mettrez tous les fichier csv utilisés dans un répertoire nommé CSV afin de ne pas les mélanger avec les scripts sql. Vous pourrez alimenter vos tables avec la technique 
+ qui consiste à :
+\begin{itemize}
+  \item importer les fichier csv avec COPY dans des tables temporaires,
+  \item \og oublier\fg{} les attributs inutiles  en supprimant les colonnes via \texttt{ALTER TABLE ... DROP COLUMN},
+\item alimenter vos tables à partir de ces tables temporaires,   par exemple former des couples nom, prénom à partir de deux tables, une avec des prénoms et une autres avec des noms.
+\end{itemize}
+
+Bien sûr le travail le plus ingrat consiste à produire les fichiers csv avec les données.
+Vous pouvez par exemple écrire dans votre langage de programmation préféré (Java, Python, ...) une boucle for qui affiche des tuples générés automatiquement (avec la syntaxe attendue par PostgreSQL), et les recopier ensuite dans votre code PostgreSQL.
+
+Vous pouvez aussi utiliser directement les structures de contrôle intégrées à PostgreSQL :
+  \begin{center}
+    \url{https://docs.postgresql.fr/current/plpgsql-control-structures.html}
+  \end{center}
+
+Vous pouvez également utiliser des outils de génération de données en ligne tels que :
+
+  \begin{itemize}
+\item \url{https://www.mockaroo.com/},
+\item    \url{https://generatedata.com/},
+\item etc.
+     \end{itemize}
+     
+      Les plus courageux peuvent récupérer des données réelles. Vous pouvez par exemple consulter :
+  \begin{itemize}
+\item \url{https://www.kaggle.com/datasets?search=music}
+\item \url{https://www.kaggle.com/datasets?search=concert}
+\item \url{https://www.kaggle.com/search?q=spotify}
+\item \url{https://data.world/datasets/music}
+\item etc.
+\end{itemize}
+
+Attention, il est irréaliste de trouver sur internet des fichiers parfaitement prêts à être utilisés tels quels. La récupération et le nettoyage de vraies données peut être un exercice fastidieux et se fait d'habitude au moyen de librairies spécialisées (R et Python sont les languages typiquement utilisés pour ces tâches, voir par exemple \url{https://www.simplilearn.com/tutorials/data-analytics-tutorial/spotify-data-analysis-project}). Attention notamment au format des données. Si vous souhaitez vraiment récupérer de vraies données, le plus simple sera probablement de récupérer des données au format csv.% mais vous pouvez tout à fait vous contenter de générer vos tuples automatiquement. 
+%#############################################################################################################%
+%#############################################################################################################%
+%#############################################################################################################%
+
+
+\section{Effectuez des requêtes}
+
+Il est maintenant temps d'utiliser votre base de données pour faire vivre votre réseau social. Imaginez 20 questions sur la base de données que vous avez modélisée, et écrivez
+des requêtes SQL permettant d'y répondre. L’originalité des questions et la difficulté des requêtes (si
+tant est que celle-ci soit nécessaire) seront prises en compte dans la notation.
+Parmi vos requêtes, il faut au minimum :
+\begin{itemize}
+%\item que toutes les requêtes portent sur au moins deux tables ;
+\item une requête qui porte sur au moins trois tables ;
+\item une 'auto jointure' ou 'jointure réflexive' (jointure de deux copies d'une même table)
+\item une sous-requête corrélée ;
+%- une sous-requête dans le SELECT ;
+\item une sous-requête dans le FROM ;
+\item une sous-requête dans le WHERE ;
+\item deux agrégats nécessitant GROUP BY et HAVING ;
+\item une requête impliquant le calcul de deux agrégats (par exemple, les moyennes d'un ensemble de maximums) ;
+\item une \href{https://docs.postgresql.fr/15/tutorial-join.html}{jointure} externe (LEFT JOIN, RIGHT JOIN ou FULL JOIN) ;
+\item deux requêtes équivalentes exprimant une condition de totalité, l'une avec des sous requêtes corrélées et l'autre avec de l'agrégation ;
+\item deux requêtes qui renverraient le même résultat si vos tables ne contenaient pas de nulls, mais qui renvoient des résultats différents ici (vos données devront donc contenir quelques nulls), vous proposerez également de petites modifications de vos requêtes (dans l'esprit de ce qui sera présenté dans le cours sur l'information incomplète) afin qu'elles retournent le même résultat ;
+\item une requête récursive (par exemple, une requête permettant de calculer quel est le prochain jour off d'un groupe actuellement en tournée) ;\\
+Exemple : \href{https://napalmdeath.org/}{Napalm Death} est actuellement en tournée (\href{https://www.mad-tourbooking.de/campaignformusicaldestruction/}{Campagne for Musical Destruction 2023}), ils jouent sans interruption du 28/02 au 05/03, mais ils ont un jour off le 06/03 entre Utrecht (05/03) et Bristol (07/03). En supposant qu'on est aujourd'hui le 28/02, je souhaite connaître leur prochain jour off, qui est donc le 06/03.
+\item une requête utilisant du \href{https://docs.postgresql.fr/15/tutorial-window.html}{fenêtrage} (par exemple, pour chaque mois de 2022, les dix groupes dont les concerts ont eu le plus de succès ce mois-ci, en termes de nombre d'utilisateurs ayant indiqué souhaiter y participer).
+\end{itemize}
+Prenez l’habitude de bien programmer vos requêtes SQL. Structurez vos requêtes et surtout
+indentez-les correctement. N’utilisez pas les sous-requêtes là où une jointure suffirait.
+N’utilisez pas les vues si c'est uniquement dans le but de simplifier l'écriture d'une requête complexe.
+ Enfin, vous pouvez essayer de trouver une requête qui vous semble difficile (ou impossible) à effectuer dans votre modèle, et suggérer une modification de votre modélisation initiale qui faciliterait l'implémentation de cette requête.
+
+%#############################################################################################################%
+%#############################################################################################################%
+%#############################################################################################################%
+
+\section{Vers un algorithme de recommandation d'événements}
+
+Si vous utilisez Facebook, vous avez peut-être déjà expérimenté sa \href{https://www.facebook.com/help/ipad-app/1700858486688792}{fonctionnalité de recommandation d'événements}. En fonction par exemple de votre lieu de résidence et de l'historique des événements suivis par vous-même et votre réseau, des événements à venir susceptibles de vous intéresser peuvent vous être proposés. 
+Vous vous renseignerez d'abord sur les techniques de \href{https://fr.wikipedia.org/wiki/Filtrage_collaboratif}{filtrage collaboratif} utilisées dans les \href{https://fr.wikipedia.org/wiki/Syst%C3%A8me_de_recommandation}{systèmes de recommandation}. Vous concevrez ensuite quelques requêtes sur lesquelles vous pourrez baser vos recommandations (que vous pourrez bien sûr proposer dans la section précédente !). Vous pourrez même proposer un indice de recommandation pour chaque concert à venir en fonction de ces requêtes. Vous calculerez cet indice selon la méthode et les critères de votre choix. Vous pourrez ensuite l'utiliser pour aider à la recommandation d'événements. Ceci pourra par exemple vous permettre de proposer une requête récupérant les n concerts avec l'indice le plus élevé (concerts à suggérer en priorité) pour un utilisateur donné à un moment donné. Expliquez dans le rapport (Rendu 2bis) le fonctionnement de votre indice et les raisons qui vous ont guidées dans votre choix. Détaillez ses points forts, ses limites et comment l'améliorer.
+
+
+
+%#############################################################################################################%
+%#############################################################################################################%
+%#############################################################################################################%
+
+\section{Conseils pour la présentation}
+
+Pour rendre votre projet plus interactif, vous pouvez préparer des requêtes
+dont certains paramètres seront fournis par l'utilisateur. Par exemple, afin de retourner les lieux potentiels dans lesquels on peut organiser des concerts dans une ville donnée, on pourrait considérer la requête suivante :
+\begin{verbatim}
+SELECT lieu
+FROM concert
+WHERE ville='Paris';
+\end{verbatim}
+Mais comment faire si la ville n'est pas
+connue d'avance?
+
+\paragraph{Préparation de requêtes paramétrées}
+
+Vous pouvez créer une requête paramétrée en utilisant la syntaxe suivante.
+
+\begin{verbatim}
+PREPARE recherche_par_ville(VARCHAR) as
+SELECT lieu
+FROM concert
+WHERE ville=$1;
+\end{verbatim}
+
+Vous pouvez ajouter autant de paramètres que vous souhaitez.  Dans la requête,
+vous utiliserez \$1, \$2… pour en obtenir la valeur.  La requête est
+préparée mais pas exécutée.  Pour l'exécuter, on tape sous \texttt{psql}:
+\begin{verbatim}
+EXECUTE recherche_par_ville('Marseille');
+\end{verbatim}
+La requête est alors exécutée avec la valeur `Marseille' à la place
+du paramètre \$1.
+
+\paragraph{Variables d'environnement et prompt }
+La commande {\tt prompt} de \texttt{psql} permet de faire la saisie au
+clavier. La valeur est sauvegardée dans une variable d'environnement ({\tt
+  v\_ville} dans l'exemple qui suit).
+\begin{verbatim}
+\prompt 'Tapez le nom de ville -> ' v_ville
+SELECT lieu
+  FROM concert
+ WHERE ville = :v_ville;
+\end{verbatim}
+
+Lorsque la requête est exécutée, {\tt :v\_ville} prend la valeur de la
+variable d'environnement {\tt v\_ville}.\bigskip
+
+\textbf{Tous ces éléments permettent de faire un script interactif que vous
+  exécuterez au cours de votre présentation.}
+
+\paragraph{Manipulation des dates}
+Le type Postgres {\tt DATE} permet de stocker une date  et le type {\tt TIME} permet
+de stocker l'heure. Il existe également un type {\tt TIMESTAMP} qui contient la date et l'heure.
+
+Une chaîne peut être convertie en type {\tt DATE} avec la fonction {\tt to\_date(chaine\_a\_convertir, format)}, 
+où {\tt format} est une chaîne de la forme {\tt ’YYYYMMDD’} qui indique le format dans lequel est donnée la date.
+On peut aussi écrire {\tt date '2015-03-05'} pour obtenir une date.
+{\em Attention, selon la configuration de postgres, la date '12-11-2015' peut être interprétée
+comme le 12 novembre, ou le 11 décembre.}
+
+On peut ajouter un entier n à une date pour obtenir la date n jours plus tard, ou soustraire 
+une date à une autre pour connaître le nombre de jours entre les deux dates.
+
+Plusieurs fonctions prédéfinies en postgres permettent de manipuler les données de type 
+{\tt DATE, TIME, TIMESTAMP}.\medskip
+
+\noindent
+\begin{tabular}{|l|p{6cm}|p{6cm}|}
+\hline
+Fonction  & Usage & Exemple \\
+\hline
+{\tt EXTRACT} &  extraire un jour/mois/... d'une date ou d'un timestamp & {\tt EXTRACT (DAY FROM madate) }\\
+{\tt INTERVAL} &  préciser une unité de temps (jour/heure/semaine...)& {\tt heureRDV + INTERVAL '2 hours' }\\
+{\tt CURRENT\_DATE} & Obtenir la date du jour &\\
+{\tt CURRENT\_TIME} & Obtenir l'heure actuelle&\\ 
+\hline
+\end{tabular}\medskip
+
+On peut \'enum\'erer des valeurs dans un intervalle avec la fonction {\tt generate\_series}.
+Par exemple, {\tt generate\_series(1,5)} \'enum\`ere les valeurs 1, 2, 3, 4, 5.
+{\tt generate\_series(1,5,2)} \'enum\`ere les valeurs  de 1 \`a 5 avec un pas de 2 : 1, 3,  5.
+{\tt generate\_series(current\_date+time '10:00', current\_date+ time '16:00' , interval '30 minutes')}
+\'enum\`ere les cr\'eneaux de 30 minutes aujourd'hui entre 10h et 16h.
+
+
+
+\end{document}

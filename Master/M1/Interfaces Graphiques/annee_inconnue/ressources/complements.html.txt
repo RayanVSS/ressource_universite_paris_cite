@@ -1,0 +1,36 @@
+Interfaces Graphiques | Compléments
+Interfaces Graphiques | Clic, clic, clic...
+Accueil
+Supports
+Compléments
+Supports Vidéos
+Accueil
+>
+Compléments
+>
+Vous trouverez ici quelques compléments au cours d'interfaces graphiques : code sources et documentations diverses.
+Exemples
+Code source des exemples du cours
+SinLayout
+Un exemple d'implémentation de LayoutManager (package fr.upd.jby)
+Speedometer
+Un exemple de création d'un composant avec ses Look and Feel
+Guide de création d'apparence pour Java
+Le document de référence... pour les designers d'interfaces...
+©2012 Jean-Baptiste Yunès
+Contactez-moi
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/supports/complements.html
+
+Liens de la page :
+Accueil : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/
+Supports : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/supports/supports.html
+Compléments : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/supports/complements.html
+Supports Vidéos : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/videos/page9.html
+Accueil : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/
+Compléments : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/supports/complements.html
+Exemples : https://yunes.informatique.univ-paris-diderot.fr/~yunes/cours/annexes/IG/samples.zip
+SinLayout : https://yunes.informatique.univ-paris-diderot.fr/~yunes/cours/annexes/java/sources/index.html
+Speedometer : https://yunes.informatique.univ-paris-diderot.fr/~yunes/cours/annexes/java/sources/index.html
+Guide de création d'apparence pour Java : http://java.sun.com/products/jlf/
+Contactez-moi : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/supports/complements.html#

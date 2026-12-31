@@ -1,0 +1,125 @@
+<!DOCTYPE html PUBLIC "-//IETF//DTD HTML//EN">
+<html><head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="GENERATOR" content="GNU source-highlight 3.1.4
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite">
+<title>Partiel13Ex2.java</title>
+</head>
+<body bgcolor="white">
+<pre><tt><b><font color="#000080">import</font></b> java<font color="#990000">.</font>util<font color="#990000">.*;</font>
+<i><font color="#9A1900">/**</font></i>
+<i><font color="#9A1900"> * les variables sont :</font></i>
+<i><font color="#9A1900"> * i,j,t statiques (2 entiers, une référence)</font></i>
+<i><font color="#9A1900"> * le tableau de 10 entiers dans le tas (les 10 entiers, et la longueur)</font></i>
+<i><font color="#9A1900"> * i l'entier argument de la fonction affiche dans la pile</font></i>
+<i><font color="#9A1900"> * i, j les entiers arguments de la fonction f dans la pile</font></i>
+<i><font color="#9A1900"> * on oublie args du main et in...</font></i>
+<i><font color="#9A1900"> *</font></i>
+<i><font color="#9A1900"> * il nous faut donc</font></i>
+<i><font color="#9A1900"> * i, j, t, 10+1, max(1 arg,2 args), plus de quoi gérer les appels :</font></i>
+<i><font color="#9A1900"> * valeur de retour pour f et adresse de retour pour affiche et f</font></i>
+<i><font color="#9A1900"> * on doit avoir en tout au moins 18 entiers pour que ce</font></i>
+<i><font color="#9A1900"> * programme puisse fonctionner.</font></i>
+<i><font color="#9A1900"> */</font></i>
+<b><font color="#0000FF">public</font></b> <b><font color="#0000FF">class</font></b> <font color="#008080">Partiel13Ex2</font> <font color="#FF0000">{</font>
+  <b><font color="#0000FF">public</font></b> <b><font color="#0000FF">static</font></b> <font color="#009900">void</font> <b><font color="#000000">main</font></b><font color="#990000">(</font>String <font color="#990000">[]</font>args<font color="#990000">)</font> <font color="#FF0000">{</font>
+    <font color="#009900">int</font> ins<font color="#990000">=</font><font color="#993399">1</font><font color="#990000">;</font>
+    <font color="#008080">Scanner</font> in <font color="#990000">=</font> <b><font color="#0000FF">new</font></b> <b><font color="#000000">Scanner</font></b><font color="#990000">(</font>System<font color="#990000">.</font>in<font color="#990000">);</font>
+    <i><font color="#9A1900">//i:0, j:1, t:2, t.length:3, t[0]...t[9]:4...13</font></i>
+    <font color="#009900">int</font> <font color="#990000">[]</font>mem <font color="#990000">=</font> <b><font color="#0000FF">new</font></b> <font color="#009900">int</font><font color="#990000">[</font><font color="#993399">18</font><font color="#990000">];</font>
+    mem<font color="#990000">[</font><font color="#993399">2</font><font color="#990000">]</font> <font color="#990000">=</font> <font color="#993399">4</font><font color="#990000">;</font> <i><font color="#9A1900">// début tableau</font></i>
+    mem<font color="#990000">[</font>mem<font color="#990000">[</font><font color="#993399">2</font><font color="#990000">]-</font><font color="#993399">1</font><font color="#990000">]</font> <font color="#990000">=</font> <font color="#993399">10</font><font color="#990000">;</font> <i><font color="#9A1900">// length = 10</font></i>
+    <font color="#009900">int</font> pile <font color="#990000">=</font> <font color="#993399">14</font><font color="#990000">;</font> <i><font color="#9A1900">// statique:0..2; tas:3..13, pile:14..17</font></i>
+    <b><font color="#0000FF">while</font></b> <font color="#990000">(</font><b><font color="#0000FF">true</font></b><font color="#990000">)</font> <font color="#FF0000">{</font>
+      <b><font color="#0000FF">switch</font></b><font color="#990000">(</font>ins<font color="#990000">)</font> <font color="#FF0000">{</font>
+      <b><font color="#0000FF">case</font></b> <font color="#993399">1</font><font color="#990000">:</font> <i><font color="#9A1900">// i = nextInt();</font></i>
+        mem<font color="#990000">[</font><font color="#993399">0</font><font color="#990000">]</font> <font color="#990000">=</font> in<font color="#990000">.</font><b><font color="#000000">nextInt</font></b><font color="#990000">();</font>
+        ins<font color="#990000">++;</font> <b><font color="#0000FF">break</font></b><font color="#990000">;</font>
+      <b><font color="#0000FF">case</font></b> <font color="#993399">2</font><font color="#990000">:</font> <i><font color="#9A1900">// affiche(i);</font></i>
+        mem<font color="#990000">[</font>pile<font color="#990000">++]</font> <font color="#990000">=</font> <font color="#993399">3</font><font color="#990000">;</font> <i><font color="#9A1900">// push AR</font></i>
+        mem<font color="#990000">[</font>pile<font color="#990000">++]</font> <font color="#990000">=</font> mem<font color="#990000">[</font><font color="#993399">0</font><font color="#990000">];</font> <i><font color="#9A1900">// push i</font></i>
+        ins <font color="#990000">=</font> <font color="#993399">100</font><font color="#990000">;</font> <i><font color="#9A1900">// call affiche()</font></i>
+        <b><font color="#0000FF">break</font></b><font color="#990000">;</font>
+      <b><font color="#0000FF">case</font></b> <font color="#993399">3</font><font color="#990000">:</font> <i><font color="#9A1900">// for()</font></i>
+        mem<font color="#990000">[</font><font color="#993399">0</font><font color="#990000">]</font> <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> <i><font color="#9A1900">// i=0</font></i>
+        ins<font color="#990000">++;</font> <b><font color="#0000FF">break</font></b><font color="#990000">;</font>
+      <b><font color="#0000FF">case</font></b> <font color="#993399">4</font><font color="#990000">:</font> <i><font color="#9A1900">// if (i&lt;t.length)</font></i>
+        <b><font color="#0000FF">if</font></b> <font color="#990000">(</font>mem<font color="#990000">[</font><font color="#993399">0</font><font color="#990000">]&lt;</font>mem<font color="#990000">[</font>mem<font color="#990000">[</font><font color="#993399">2</font><font color="#990000">]-</font><font color="#993399">1</font><font color="#990000">])</font> ins<font color="#990000">++;</font>
+        <b><font color="#0000FF">else</font></b> ins <font color="#990000">=</font> <font color="#993399">9</font><font color="#990000">;</font>
+        <b><font color="#0000FF">break</font></b><font color="#990000">;</font>
+      <b><font color="#0000FF">case</font></b> <font color="#993399">5</font><font color="#990000">:</font> <i><font color="#9A1900">// then</font></i>
+        pile<font color="#990000">++;</font> <i><font color="#9A1900">// push VR</font></i>
+        mem<font color="#990000">[</font>pile<font color="#990000">++]</font> <font color="#990000">=</font> <font color="#993399">6</font><font color="#990000">;</font> <i><font color="#9A1900">// push AR</font></i>
+        mem<font color="#990000">[</font>pile<font color="#990000">++]</font> <font color="#990000">=</font> <font color="#993399">2</font><font color="#990000">*</font>mem<font color="#990000">[</font><font color="#993399">0</font><font color="#990000">];</font> <i><font color="#9A1900">// push 2*i</font></i>
+        mem<font color="#990000">[</font>pile<font color="#990000">++]</font> <font color="#990000">=</font> <font color="#993399">1</font><font color="#990000">;</font> <i><font color="#9A1900">// push 1</font></i>
+        ins <font color="#990000">=</font> <font color="#993399">200</font><font color="#990000">;</font> <i><font color="#9A1900">// call f();</font></i>
+        <b><font color="#0000FF">break</font></b><font color="#990000">;</font>
+      <b><font color="#0000FF">case</font></b> <font color="#993399">6</font><font color="#990000">:</font>
+        mem<font color="#990000">[</font><font color="#993399">1</font><font color="#990000">]</font> <font color="#990000">=</font> mem<font color="#990000">[</font>pile<font color="#990000">-</font><font color="#993399">1</font><font color="#990000">];</font> <i><font color="#9A1900">// j = VR de f();</font></i>
+        pile<font color="#990000">--;</font> <i><font color="#9A1900">// pop VR</font></i>
+        ins<font color="#990000">++;</font> <b><font color="#0000FF">break</font></b><font color="#990000">;</font>
+      <b><font color="#0000FF">case</font></b> <font color="#993399">7</font><font color="#990000">:</font> <i><font color="#9A1900">// t[i] = j</font></i>
+        mem<font color="#990000">[</font>mem<font color="#990000">[</font><font color="#993399">2</font><font color="#990000">]+</font>mem<font color="#990000">[</font><font color="#993399">0</font><font color="#990000">]]</font> <font color="#990000">=</font> mem<font color="#990000">[</font><font color="#993399">1</font><font color="#990000">];</font>
+        ins<font color="#990000">++;</font>
+        <b><font color="#0000FF">break</font></b><font color="#990000">;</font>
+      <b><font color="#0000FF">case</font></b> <font color="#993399">8</font><font color="#990000">:</font>
+        mem<font color="#990000">[</font><font color="#993399">0</font><font color="#990000">]++;</font> <i><font color="#9A1900">// i++</font></i>
+        ins <font color="#990000">=</font> <font color="#993399">4</font><font color="#990000">;</font> <i><font color="#9A1900">// retour for</font></i>
+        <b><font color="#0000FF">break</font></b><font color="#990000">;</font>
+      <b><font color="#0000FF">case</font></b> <font color="#993399">9</font><font color="#990000">:</font> <i><font color="#9A1900">// for()</font></i>
+        mem<font color="#990000">[</font><font color="#993399">0</font><font color="#990000">]</font> <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> <i><font color="#9A1900">// i = 0</font></i>
+        ins<font color="#990000">++;</font>
+        <b><font color="#0000FF">break</font></b><font color="#990000">;</font>
+      <b><font color="#0000FF">case</font></b> <font color="#993399">10</font><font color="#990000">:</font> <i><font color="#9A1900">// if (i&lt;t.length)</font></i>
+        <b><font color="#0000FF">if</font></b> <font color="#990000">(</font>mem<font color="#990000">[</font><font color="#993399">0</font><font color="#990000">]&lt;</font>mem<font color="#990000">[</font>mem<font color="#990000">[</font><font color="#993399">2</font><font color="#990000">]-</font><font color="#993399">1</font><font color="#990000">])</font> ins<font color="#990000">++;</font>
+        <b><font color="#0000FF">else</font></b> ins <font color="#990000">=</font> <font color="#993399">13</font><font color="#990000">;</font>
+        <b><font color="#0000FF">break</font></b><font color="#990000">;</font>
+      <b><font color="#0000FF">case</font></b> <font color="#993399">11</font><font color="#990000">:</font> <i><font color="#9A1900">// affiche();</font></i>
+        mem<font color="#990000">[</font>pile<font color="#990000">++]</font> <font color="#990000">=</font> <font color="#993399">12</font><font color="#990000">;</font> <i><font color="#9A1900">// push AR</font></i>
+        mem<font color="#990000">[</font>pile<font color="#990000">++]</font> <font color="#990000">=</font> mem<font color="#990000">[</font>mem<font color="#990000">[</font><font color="#993399">2</font><font color="#990000">]+</font>mem<font color="#990000">[</font><font color="#993399">0</font><font color="#990000">]];</font> <i><font color="#9A1900">// push t[i]</font></i>
+        ins <font color="#990000">=</font> <font color="#993399">100</font><font color="#990000">;</font>
+        <b><font color="#0000FF">break</font></b><font color="#990000">;</font>
+      <b><font color="#0000FF">case</font></b> <font color="#993399">12</font><font color="#990000">:</font>
+        mem<font color="#990000">[</font><font color="#993399">0</font><font color="#990000">]++;</font> <i><font color="#9A1900">// i++;</font></i>
+        ins <font color="#990000">=</font> <font color="#993399">10</font><font color="#990000">;</font> <i><font color="#9A1900">// retour for()</font></i>
+        <b><font color="#0000FF">break</font></b><font color="#990000">;</font>
+      <b><font color="#0000FF">case</font></b> <font color="#993399">13</font><font color="#990000">:</font>
+        <b><font color="#0000FF">if</font></b> <font color="#990000">(</font>pile<font color="#990000">!=</font><font color="#993399">14</font><font color="#990000">)</font> System<font color="#990000">.</font>err<font color="#990000">.</font><b><font color="#000000">println</font></b><font color="#990000">(</font><font color="#FF0000">"sortie avec pile non vide..."</font><font color="#990000">);</font>
+        System<font color="#990000">.</font><b><font color="#000000">exit</font></b><font color="#990000">(</font><font color="#993399">1</font><font color="#990000">);</font>
+        <b><font color="#0000FF">break</font></b><font color="#990000">;</font>
+
+        <i><font color="#9A1900">/**</font></i>
+<i><font color="#9A1900">         * la fonction affiche ne nécessite que deux entiers sur la pile</font></i>
+<i><font color="#9A1900">         * l'adresse de retour et l'argument</font></i>
+<i><font color="#9A1900">         */</font></i>
+      <b><font color="#0000FF">case</font></b> <font color="#993399">100</font><font color="#990000">:</font> <i><font color="#9A1900">// AR, param i</font></i>
+        System<font color="#990000">.</font>out<font color="#990000">.</font><b><font color="#000000">println</font></b><font color="#990000">(</font><font color="#FF0000">"J'affiche la valeur "</font><font color="#990000">+</font>mem<font color="#990000">[</font>pile<font color="#990000">-</font><font color="#993399">1</font><font color="#990000">]);</font>
+        ins<font color="#990000">++;</font> <b><font color="#0000FF">break</font></b><font color="#990000">;</font>
+      <b><font color="#0000FF">case</font></b> <font color="#993399">101</font><font color="#990000">:</font>
+        pile<font color="#990000">--;</font> <i><font color="#9A1900">// pop args</font></i>
+        ins <font color="#990000">=</font> mem<font color="#990000">[</font>pile<font color="#990000">-</font><font color="#993399">1</font><font color="#990000">];</font> <i><font color="#9A1900">// retrouve AR</font></i>
+        pile<font color="#990000">--;</font> <i><font color="#9A1900">// pop AR</font></i>
+        <b><font color="#0000FF">break</font></b><font color="#990000">;</font>
+
+        <i><font color="#9A1900">/**</font></i>
+<i><font color="#9A1900">         * la fonction f nécessite quatre entiers sur la pile</font></i>
+<i><font color="#9A1900">         * la valeur de retour, l'adresse de retour et les deux arguments</font></i>
+<i><font color="#9A1900">         */</font></i>
+      <b><font color="#0000FF">case</font></b> <font color="#993399">200</font><font color="#990000">:</font> <i><font color="#9A1900">// VR, AR, param i, param j</font></i>
+        mem<font color="#990000">[</font>pile<font color="#990000">-</font><font color="#993399">4</font><font color="#990000">]</font> <font color="#990000">=</font> mem<font color="#990000">[</font>pile<font color="#990000">-</font><font color="#993399">2</font><font color="#990000">]+</font>mem<font color="#990000">[</font>pile<font color="#990000">-</font><font color="#993399">1</font><font color="#990000">];</font>
+        ins<font color="#990000">++;</font> <b><font color="#0000FF">break</font></b><font color="#990000">;</font>
+      <b><font color="#0000FF">case</font></b> <font color="#993399">201</font><font color="#990000">:</font>
+        pile <font color="#990000">-=</font> <font color="#993399">2</font><font color="#990000">;</font> <i><font color="#9A1900">// pop args;</font></i>
+        ins <font color="#990000">=</font> mem<font color="#990000">[</font>pile<font color="#990000">-</font><font color="#993399">1</font><font color="#990000">];</font> <i><font color="#9A1900">// retrouve AR</font></i>
+        pile <font color="#990000">-=</font> <font color="#993399">1</font><font color="#990000">;</font> <i><font color="#9A1900">// pop AR</font></i>
+        <b><font color="#0000FF">break</font></b><font color="#990000">;</font>
+      <font color="#FF0000">}</font>
+    <font color="#FF0000">}</font>
+  <font color="#FF0000">}</font>
+<font color="#FF0000">}</font>
+</tt></pre>
+
+
+</body></html>

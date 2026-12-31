@@ -1,0 +1,353 @@
+\documentclass[11pt,answers]{exam}
+%\documentclass[11pt]{exam}
+\input{tdmacros}
+\usepackage[utf8]{inputenc}
+%\printanswers
+
+\newcommand{\field}[1]{\mathbb{#1}}
+\newcommand{\R}{\field{R}}
+\newcommand{\C}{\field{C}}
+%\newcommand{\N}{\field{N}}
+%\newcommand{\Z}{\field{Z}}
+\newcommand{\Q}{\field{Q}}
+\newcommand{\EE}{\field{E}}
+\newcommand{\FF}{\field{F}}
+\newcommand{\GG}{\field{G}}
+\renewcommand{\L}{\field{L}}
+
+\newcommand{\G}{{\mathcal G}}
+\newcommand{\e}{{\mathcal E}}
+\newcommand{\F}{{\mathcal F}}
+\newcommand{\Loi}{{\mathcal L}}
+\newcommand{\n}{{\mathcal N}}
+\newcommand{\A}{{\mathcal A}}
+\newcommand{\B}{{\mathcal B}}
+\newcommand{\V}{{\mathcal V}}
+\newcommand{\W}{{\mathcal V}}
+\newcommand{\M}{{\mathcal M}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\CC}{\mathcal{C}}
+\newcommand{\X}{\mathcal{X}}
+
+\newcommand{\set}[1]{\left\{#1\right\}}
+
+\usepackage{fancyvrb}
+
+%\newcommand{\vrai}{\ifcorr \item[$\boxtimes$] \else \item[$\square$] \fi}
+\newcommand{\faux}{\item[$\square$]}
+\newcommand{\vrai}{\item[$\square$]}
+
+\rhead{\textsf{BD6 \\ 2024-2025}} 
+\lhead{{\sf  Examen du 16 mai 2025 \\ 2h \quad \textbf{Documents autoris\'es : trois feuilles A4 recto-verso et personnelles. Les ordinateurs et les t\'el\'ephones mobiles sont interdits.}
+%\notd
+}}
+
+\newif\ifcorr
+\corrtrue % commenter pour enlever correction
+
+\renewcommand{\arraystretch}{1.5}
+\newcommand{\sel}[2]{\sigma_{\tt #1}\left(\tt #2\right)}
+\newcommand{\pro}[2]{\pi_{\tt #1}\left(\tt{\tt #2}\right)}
+\newcommand{\join}[3]{\tt{#2}\bowtie_{\tt #1}\tt{#3}}
+
+\begin{document}
+
+
+
+
+%{\bf
+%	Nom~: \hspace{4cm} Pr\'enom~:%\textbf{SUJET A}
+%}
+
+\vspace{2cm}
+
+\noindent Donnez les r\'eponses sur le sujet que vous joindrez \`a votre copie.\\
+
+
+
+\section*{Réseaux de citations : contraintes et requ\^{e}tes}
+
+Dans tous les exercices suivants, on fixe une base de données utilisée
+pour recenser des articles scientifiques qui se citent mutuellement.. 	
+La base de donn\'ees respecte le sch\'ema ci-dessous, où les clefs primaires sont soulign\'ees et les
+clefs \'etrang\`eres list\'ees \`a la suite.
+
+\medskip
+
+\fbox{
+	\begin{minipage}{0.9\textwidth}
+	{\tt
+        paper(\underline{\smash{idP}}, title, year, venue)\\
+        author(\underline{\smash{idA}}, firstName, lastName, affiliation)\\
+        paperAuthor(\underline{\smash{idP,idA}})\\
+        paperRef(\underline{\smash{idP1, idP2}})
+		%membership(\underline{\smash{idP, idY}})
+	}
+
+	\smallskip
+	Clefs \'etrang\`eres : {\tt idA} dans {\tt paperAuthor} fait r\'ef\'erence \`a {\tt idA} dans {\tt author} ; {\tt idP} dans {\tt paperAuthor} fait r\'ef\'erence \`a {\tt idP} dans {\tt paper} et  {\tt idP1, idP2} dans {\tt paperRef} font tous deux r\'ef\'erence \`a {\tt idP} dans {\tt paper}.
+	\end{minipage}
+}
+
+
+\medskip
+
+
+Les donn\'ees concernant les articles sont stock\'ees dans la table {\tt paper}, avec leur titre, leur année de publication et la plateforme ({\tt venue}) via laquelle l'article a été publié : acte de conférence, livre, page web, etc. Les prénoms, noms et affiliation (Université et laboratoire ou entreprise) des auteurs sont stockés dans la table  {\tt author}. Enfin, la table {\tt paperAuthor} recense les auteurs des différents articles, alors que la table  {\tt paperRef} recense les citations entre articles (où le premier article référencé par le tuple cite le second).
+
+\medskip
+
+
+
+\subsection*{Exercice 1 : sch\'ema relationnel}    
+
+Pour chacune des questions suivantes, \'ecrivez \verb|interdit| si le sch\'ema ne permet pas les situations d\'ecrites, sinon écrivez \verb|autorisé|. Si votre réponse vous permet de déceler quelque chose de problématique, expliquez quels choix faire (contraintes, types de donn\'ees, etc.) 
+\`a la cr\'eation des tables pour corriger le schéma.
+
+La syntaxe SQL pr\'ecise n'est pas obligatoire : indiquez seulement la nature du choix, les tables
+et attributs concern\'es, ainsi que les mots clefs nécessaires.
+
+\medskip
+
+\begin{enumerate}[\bf 1)]
+%\item Un lieu n'a pas de cat\'egorie.
+%\begin{solutionorbox}[0.6cm]  \verb|autoris\'e|  \end{solutionorbox}
+\item Un article peut se citer lui même.
+\begin{solutionorbox}[4cm] 
+Autorisé. Il est possible d'ajouter une contraire de vérification pour interdire cette situation (mot clef \verb|check|).
+  \end{solutionorbox}
+\item Deux auteurs peuvent avoir le même nom, le même prénom et la même affiliation.
+\begin{solutionorbox}[4cm]  
+Autorisé : Il est possible d'ajouter une contrainte d'unicité sur ce triplet d'attributs.\end{solutionorbox}
+%\item Un article publié en 2012 peut citer un article publié en 2024.
+%\begin{solutionorbox}[4cm] Autorisé.  Il est possible d'ajouter une contraire de vérification pour interdire cette situation (mot clef \verb|check|).
+ %\end{solutionorbox}
+\item Un article cité par d'autres articles peut être retiré de la base de données.
+\begin{solutionorbox}[4cm]Interdit si rien n'a été prévu en amont lors de la création de la contrainte de clef étrangère. Peut être autorisé avec \verb|ON DELETE CASCADE|. \end{solutionorbox}
+\item Le type de l'attribut {\tt affiliation} n'est pas le même dans tous les tuples de la table {\tt author} (\verb|varchar| et \verb|text|, par exemple).
+\begin{solutionorbox}[4cm]Interdit, chaque attribut est défini sur un seul et unique type. \end{solutionorbox}
+\end{enumerate}
+
+
+
+
+
+
+\subsection*{Exercice 2 : requ\^{e}tes en alg\`ebre relationnelle}
+
+ Proposez des requ\^{e}tes d'alg\`ebre relationnelle permettant d'extraire les informations demand\'ees.
+\medskip
+
+
+
+\begin{enumerate}[\bf 1)]
+\item  Les identifiants des auteurs qui se sont cités eux-mêmes (tableau r\'esultat : {\tt idA}).
+
+
+\begin{solutionorbox}[11cm] 
+%$$\pi_{nameP}(\sigma_{cityP='Monaco'}(person)) -\pi_{nameP}(person \bowtie membership)$$
+ \end{solutionorbox}
+
+
+
+\item Le prénom et le nom des auteurs qui n'ont écrit que des articles parus avant 2016 (tableau r\'esultat : {\tt firstName, surName}). 
+
+
+\begin{solutionorbox}[10cm]  
+%$$\pi_{idT}((yatchClub \bowtie account)\bowtie_{idA=idA1}transfer)$$
+ \end{solutionorbox}
+
+%\item Les lignes dont toutes les stations sont accessibles aux personnes \`a mobilit\'e r\'eduite. \\
+%(\underline{Indice} : si vous avez compris l'op\'eration alg\'ebrique de division, c'est le moment de l'utiliser. Il est \'egalement possible d'\'ecrire la requ\^{e}te sans cet op\'erateur.)
+%\begin{solutionorbox}[4cm]  1  \end{solutionorbox}
+\end{enumerate}
+
+
+
+%Pour chaque article, calculer le nombre de citations
+%SELECT COUNT(CITATIONS.id) AS citations_count
+%FROM PAPERS
+%LEFT OUTER JOIN CITATIONS ON (PAPERS.id = CITATIONS.paper_id)
+%GROUP BY PAPERS.id
+%ORDER BY citations_count DESC;
+
+
+\medskip
+
+
+
+\subsection*{Exercice 3 : requ\^{e}tes SQL}
+Proposez des requ\^{e}tes SQL permettant d'extraire les informations demand\'ees.
+
+\begin{enumerate}[\bf 1)]
+ 
+
+\medskip
+
+\item Le ou les auteurs {\tt firstName, lastName} ayant publié le plus grand nombre d'articles en 2024.
+
+
+\begin{solutionorbox}[10cm]  
+\begin{verbatim}
+(WITH countPapers AS (
+			SELECT idA, COUNT(*) as nb
+			FROM paper NATURAL JOIN paperAuthor
+			WHERE year = 2024
+			GROUP BY idA)
+	maxi	AS (
+			SELECT idA FROM countPapers WHERE nb >= ALL (SELECT nb FROM countPapers) 	
+
+SELECT firstName, lastName
+FROM author NATURAL JOIN maxi ;
+\end{verbatim}
+\end{solutionorbox}
+
+
+
+\medskip
+
+
+\item Les articles dont tous les auteurs ont publié au moins en article sans co-auteur.
+
+
+\begin{solutionorbox}[10cm]
+\begin{verbatim}
+WITH noCo AS (
+	SELECT idA FROM paperAuthor WHERE idP IN
+	(SELECT idP FROM paperauthor GROUP BY idP HAVING COUNT(*)=1)
+SELECT title
+FROM paper P1
+WHERE NOT EXISTS
+(SELECT *
+FROM (paperAuthor NATURAL JOIN paper) as P2
+WHERE P1.idP=P2.idP
+AND idA NOT IN
+(SELECT idA FROM noCo));
+
+\end{verbatim}
+\end{solutionorbox}
+
+\medskip
+
+
+
+\item  Les paires d'auteurs qui se sont cités autant de fois l'un que l'autre (tableau r\'esultat : {\tt idA1, idA2}). Veillez à ne pas retourner de doublons et à ne pas retourner le couple {\tt(b, a)} si vous avez déjà retourné le couple {\tt(a, b)}. Ne retournez pas non plus les couples triviaux de la forme {\tt(a, a)}. 
+
+\begin{solutionorbox}[10cm]
+\begin{verbatim}
+WITH total AS (SELECT PA1.idA as idA1, PA2.idA as idA2, COUNT(*) as nb
+FROM paperRef RF, paperAuthor PA1, paperAuthor PA2
+WHERE PR.idP1=PA1.idP
+AND PR.idP2=PA2.idP
+GROUP BY (PA1.idA, PA2.idA))
+SELECT idA1, idA2
+FROM total T1
+WHERE idA1 < idA2
+AND nb = ALL (SELECT nb FROM total T2 WHERE T1.idA1=T2.idA2 AND T2.idA1=T1.idA2);
+\end{verbatim} 
+\end{solutionorbox}
+
+\newpage
+
+\end{enumerate}
+
+
+
+
+ 
+
+
+
+\subsection*{Exercice 4 : requ\^{e}tes r\'ecursives avec postgres}
+
+
+On suppose maintenant que notre schéma est enrichi par une vue \verb|coAuthor(idA1, idA2)| close symétriquement (si \verb|(a,b)| est dans le résultat de la vue, alors \verb|(b,a)| l'est aussi) qui recense les couples d'auteurs ayant écrit des articles ensemble. Attention, vous n'avez pas le droit d'utiliser cette vue dans les autres exercices si vous ne l'avez pas définie au préalable !
+\begin{enumerate}[\bf 1)]
+
+\item Le nombre de Erd\"{o}s décrit la distance collaborative minimale entre le mathématicien Paul Erd\"{o}s et tout autre auteur d'article scientifique, mesurée par publication conjointe. Paul Erd\"{o}s est ainsi la seule personne à avoir 0 pour nombre de Erd\"{o}s, ses co-auteurs ont 1, les co-auteurs de ses co-auteurs ont 2, etc.
+La requête suivante a été écrite sur un coin de nappe au restaurant. Elle est encore lisible, malgré de nombreuses taches de vin. Son auteur prétend qu'elle calculera le nombre de Erd\"{o}s de tous les auteurs recensés dans la base de données :
+
+
+\begin{verbatim}
+WITH RECURSIVE ErdosNB (idA, nb) AS 
+		(SELECT idA, 0
+		FROM author
+		WHERE firstName = 'Paul' AND lastName = 'Erdos'
+		UNION
+		SELECT C.idA2, E.nb+1
+		FROM erdosNB E, coAuthor C
+		WHERE E.idA=C.idA1)
+SELECT idA, MIN(nb)
+FROM ErdosNB
+GROUP BY idA ;
+\end{verbatim}
+
+Qu'en pensez-vous ? Son évaluation terminera-t-elle, quel que soit le jeu de données ? Pourquoi ? Dans le cas où vous détecteriez un problème, pouvez-vous proposer quelques idées de solution (sans nécessairement donner de syntaxe précise) ?
+
+\begin{solutionorbox}[11cm]
+L'évaluation ne termine jamais lorsque l'instance de la table paperRef est non vide. En effet, la vue est close symétriquement, ce qui induit un cycle dans le graphe induit par la table \verb|coAuthor| et comme on incrémente le compteur \verb|nb| à chaque itération, de nouveaux tuples seront toujours ajoutés à \verb|ErdosNB| (l'utilisation de \verb|UNION| au lieu de \verb|UNION ALL| ne permet pas d'éviter le problème). Il faudrait stocker les auteurs de la chaîne collaborative dans un tableau ou dans une chaîne de caractères, ce qui permettrait de vérifier à chaque itération si un auteur est déjà présent dans le tableau ou la chaîne de caractères avant de l'ajouter. La requête peut également être critiquée car elle calcule trop de chemins, alors qu'on ne s'intéresse qu'au plus court chemin entre deux auteurs. Il faudrait proposer une implémentation plus efficace, en utilisant par exemple l'algorithme de Dijkstraa.
+ \end{solutionorbox}
+ 
+ \end{enumerate}
+\newpage
+
+\subsection*{Exercice 4 : fonctions fenêtres avec postgres}
+
+Le h-index d'un chercheur est de plus en plus demandé dans les dossiers de soumission aux appels à projet ou dans le cadre d'évaluations de la recherche.
+Pour un chercheur donné, il correspond au nombre maximal \verb|n| de ses articles qui comportent au moins \verb|n| citations. Sur un autre coin de la même table de restaurant que celle de l'exercice précédent, on peut lire la requête suivante :
+
+
+\begin{verbatim}
+
+WITH X As (SELECT P.idA, P.idP, COUNT(PR.idP1) AS nbRef,
+             rank() over (partition by P.idA, P.idP order by count(PR.idP1) desc) AS r
+      FROM paperAuthor P, paperRef PR
+      WHERE P.idP = PR.idP2
+      GROUP BY P.idA, P.idP)
+SELECT idA, count(*) as hIndex
+FROM X
+where r <= nbRef
+GROUP BY idA;
+\end{verbatim}
+
+Pensez-vous qu'elle puisse être utilisée pour le calcul de h-index ? Justifiez votre réponse. En particulier, quelle valeur de hIndex retournera-t-elle pour un auteur \verb|idA| dont les articles n'auraient aucune citation ? Dans le cas où vous détecteriez un problème, pouvez-vous proposer quelques idées de solution (sans nécessairement donner de syntaxe précise) ?
+
+
+
+\begin{solutionorbox}[14cm]
+
+La requête ne retournera rien pour ce type d'auteurs (alors qu'on voudrait 0). Un fix possible utilisant une jointure externe :
+\begin{verbatim}
+WITH X As (SELECT P.idA, P.idP, COUNT(PR.idP1) AS nbRef,
+             rank() over (partition by P.idA, P.idP order by count(PR.idP1) desc) AS r
+      FROM paperAuthor P LEFT OUTER JOIN paperRef PR ON (P.idP = PR.idP2)
+      GROUP BY P.idA, P.idP)
+SELECT idA, count(*)
+FROM X
+where r <= nbRef
+GROUP BY idA;
+\end{verbatim}
+C.f. https://stackoverflow.com/questions/18786156/sql-for-computing-h-score-h-index
+ \end{solutionorbox}
+ 
+ 
+ \newpage
+\section*{Exercice 6 : mod\'elisation, reverse engineering, enrichissement et am\'elioration du sch\'ema}
+
+
+\begin{enumerate}
+\item Proposez une mod\'elisation E/R correspondant au sch\'ema relationnel d\'ecrit pr\'ec\'edemment. Veillez par exemple à ajouter des contraintes de vérification, unicité ou non nullité quand c'est pertinent. On pr\'ecisera les entit\'es, les identifiants, les associations, on indiquera pour chaque association les cardinalit\'es. Listez les contraintes externes avec soin et expliquez comment les impl\'ementer lorsque ceci est possible avec les notions vues en cours. 
+
+
+
+
+\item On d\'ecide de compléter notre modélisation. L'attribut \verb|venue| est trop vague et on souhaite distinguer différents types de publications : journal, acte de conférence ou de workshop, livre, chapitre de livres, contenu accessible en ligne via une url. Lorsque c'est pertinent, on stockera les numéros de page auxquels commence et termine l'article. Lorsqu'il s'agit d'un volume (livre, acte de conférence ou de workshop), on stockera l'éditeur et, lorsqu'il s'agit d'actes, le numéro de volume. 
+On souhaite également avoir des renseignements sur les disciplines scientifiques couvertes par les journaux, conférences et workshops, ainsi que sur les domaines d'expertise des auteurs (ceux-ci sont invités à les renseigner eux même en choisissant parmi un menu déroulant, mais ils sont également inférés automatiquement en fonction de leurs publications). On décide de suivre les directives du Conseil Européen de la Recherche qui structure les disciplines scientifiques en trois domaines disciplinaires : \emph{Sciences Humaines \& Sociales}, \emph{Sciences \& Technologies}, \emph{Vie \& Santé}, eux-même composés de 27 panels (par exemple, les panels  \emph{PE1 Mathématiques} et \emph{PE6 Sciences informatiques et informatique} sont tous deux des panels de \emph{Sciences \& Technologie}). Cette nomenclature cependant manque de raffinement et on décide de considérer également des catégories plus fines comme \emph{Logique}, qui relève à la fois de PE1 et de PE6. Attention néanmoins, une catégorie ne peut relever de panels différents que s'ils relèvent eux-même du même domaine disciplinaire.
+
+Modifiez le sch\'ema E/R que vous avez propos\'e afin d'accommoder ces nouveaux besoins. N'oubliez pas de lister les contraintes externes (il est tout à fait possible que certains aspects du cahier des charges relèvent des contraintes externes !).
+
+ \item Proposez une traduction de votre diagramme dans le mod\`ele relationnel. Pr\'ecisez les clefs primaires et les contraintes r\'ef\'erentielles (en particulier les clefs \'etrang\`eres). Si certaines contraintes du mod\`ele n'ont pas pu \^{e}tre implement\'ees, pr\'ecisez-le.
+
+ \end{enumerate}
+\end{document}
+

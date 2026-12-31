@@ -1,0 +1,967 @@
+Cours Internet - Cours CSS
+Les feuilles de style (CSS1) - Cours CSS
+Pr�liminaires
+Concepts
+Groupage
+H�ritage
+Contexte
+Cascades
+Formatage
+Propri�t�s
+Polices
+Couleurs et fond
+Texte
+Bo�tes
+Cat�gories
+Unit�s
+L'auteur de cette page est :
+Jean-Baptiste Yunes
+Ce document constitue le support d'un cours CSS.
+Pr�liminaires
+Un certain nombre de fonctionnalit�s ici d�crites ne donneront probablement
+aucun r�sultat. Le fait est que les nombreux navigateurs disponibles sont pour
+la plupart incapables d'interpr�ter correctement ou enti�rement les feuilles
+de style CSS1. Le document de r�f�rence est
+Cascading Style Sheets, level 1
+.
+Concepts
+Le langage HTML permet de structurer un document sans se soucier (a priori)
+de la forme qu'il prendra (sa repr�sentation). Mais comme les documents sont
+in-fine repr�sent�s sur un medium il est parfois n�cessaire de pr�ciser
+certains effets de pr�sentation. Il existe donc pour cela un document
+sp�cifiant un langage permettant de d�crire des feuilles de style.
+Il existe plusieurs fa�ons de sp�cifier du style dans un document :
+� l'aide d'un fichier de style externe (
+<LINK
+    rel="stylesheet" type="text/css"
+    href="http://verif.liafa.jussieu.fr/verif.css">
+),
+en utilisant la balise
+<STYLE>
+d�finition
+    du style
+</STYLE>
+en utilisant l'attribut
+style
+des balises
+    HTML.
+Bien sur les combinaisons sont multiples...
+On peut associer a priori � chaque �l�ment structurel d�crit en HTML un
+style de pr�sentation, lequel peut �tre sp�cifi� en utilisant la balise, la
+classe de l'�l�ment (attribut
+class
+), ou
+l'identit� de l'�l�ment (attribut
+id)
+. Par
+exemple :
+H1 { color: red; }
+H1.vert { color: green; }
+H1#x34lk { color: blue; }
+indique que les �l�ments balis�s par
+<H1>
+seront repr�sent�s en rouge, sauf ceux utilisant
+vert
+comme valeur de l'attribut
+class
+qui seront
+repr�sent�s en vert et celui d'identit�
+x32lk
+qui
+sera bleu. Par exemple :
+<H1>Titre</H1>
+<H1 class="vert">Deuxi�me titre</H1>
+<H1 class="vert">Troisi�me titre</H1>
+<H1 class="vert" id="x34lk">Quatri�me titre</H1>
+produit le r�sultat suivant :
+Titre
+Deuxi�me titre
+Troisi�me titre
+Quatri�me titre
+Groupage
+Il est possible de grouper des d�finitions de style afin entre autres de
+r�duire la taille des feuilles de style. Par exemple :
+H1, H2, H3 { color: red; }
+permet de d�finir la couleur de l'encre pour tous les �l�ments
+<H1>
+,
+<H2>
+et
+<H3>
+H�ritage
+Les propri�t�s visuelles d'�l�ments contenus dans d'autres sont
+normalement h�rit�es de fa�on naturelle. Par exemple :
+<H1 style="color:red">Voici <EM>venu</EM> le temps des cerises</H1>
+fait que l'�l�ment
+<EM>
+est affich� en rouge
+:
+Voici
+venu
+le temps des cerises
+Certaines propri�t�s peuvent �tre sp�cifi�es par des mesures relatives. Par
+exemple :
+<STYLE>
+  EM { font-size: 120%; }
+</STYLE>
+<P>Voici <EM>du <EM>texte</EM> bizarre</EM> non ?</P>
+Voici
+du
+texte
+bizarre
+non ?
+Contexte
+Il est possible de d�finir du style pour des �l�ments apparaissant dans un
+certain contexte. Par exemple :
+H1 EM { color: red; }
+d�finit la couleur d'encre rouge pour les �l�ments
+<EM>
+� l'int�rieur d'un �l�ment
+<H1>
+:
+Voici
+venu
+le temps des cerises
+Cascades
+Un document peut utiliser plusieurs feuilles de styles, soit pour
+modulariser les styles, soit pour laisser un certain contr�le � l'utilisateur.
+Les feuilles de style utilisateur sont moins importante ou prioritaire que
+celles de l'auteur. Mais il est possible de modifier les priorit�s en
+utilisant le mot-cl�
+important
+. Par exemple :
+H1 { color: red ! important; }
+.
+Le formatage
+Chaque �l�ment est repr�sent� par une boite de la fa�on suivante :
+Le bourrage est appel� padding, le bord border, et la marge margin. Le
+bourrage est toujours de la m�me couleur de fond que le contenu, et la marge
+toujours transparente. Le bord poss�de des propri�t�s de couleur qui lui sont
+propres.
+Pour une liste on a le diagramme suivant :
+Notez la zone grise qui repr�sente le recouvrement de la marge inf�rieure
+du premier �l�ment avec la marge sup�rieure du second �l�ment.
+Les propri�t�s
+Polices de caract�res
+font-family :
+[[
+famille
+|
+famille-g�n�rique
+],]* [
+famille
+|
+famille-g�n�rique
+]
+une
+famille
+est un nom de police comme
+Helvetica
+ou
+Times
+. Une
+famille-g�n�rique
+peut
+      prendre les valeurs suivantes :
+serif
+,
+sans-serif
+,
+cursive
+,
+fantasy
+ou
+monospace
+. La premi�re famille
+      applicable dans la liste est utilis�e. Par exemple :
+<P style="font-family: 'ma police',Times,serif;">Voici du texte</P>
+produit le r�sultat :
+Voici du texte
+font-style :
+normal
+|
+italic
+|
+oblique
+permet de sp�cifier la d�clinaison de la police. Par exemple :
+<P>Voici <SPAN style="font-style: italic;">du
+<SPAN style="font-style: normal;">texte</SPAN>
+pench�</SPAN> ?</P>
+produit le r�sultat :
+Voici
+du
+texte
+pench�
+?
+font-variant :
+normal
+|
+small-caps
+permet de sp�cifier une variante de la police. La variante
+small-caps
+est la variante dite "petites
+      majuscules". Par exemple :
+<P>Bonjour <SPAN style="font-variant: small-caps;">Jean-Baptiste</SPAN></P>
+qui produit le r�sultat suivant :
+Bonjour
+Jean-Baptiste
+font-weight :
+normal
+|
+bold
+|
+bolder
+|
+lighter
+|
+100
+|
+200
+|
+300
+|
+400
+|
+500
+|
+600
+|
+700
+|
+800
+|
+900
+permet de sp�cifier l'encrage. Par exemple :
+<STYLE>
+  STRONG { font-weight: bolder; }
+</STYLE>
+<P>C'est <STRONG>de <STRONG>plus <STRONG>en <STRONG>plus
+<STRONG>sombre</STRONG></STRONG></STRONG></STRONG></STRONG>.</P>
+qui produit l'effet suivant :
+C'est
+de
+plus
+en
+plus
+sombre
+.
+font-size :
+taille-absolue
+|
+taille-relative
+|
+longueur
+|
+pourcentage
+permet de sp�cifier la taille de la police. Les valeurs d�finies pour
+taille-absolue
+sont :
+xx-small
+,
+x-small
+,
+small
+,
+medium
+,
+large
+,
+x-large
+,
+xx-large
+.
+      Les valeurs d�finies pour
+taille-relative
+sont :
+larger
+et
+smaller
+.
+      Les longueurs sont exprim�es en pt, em ou ex. Pour ces deux derni�res
+      c'est relativement � la taille de l'�l�ment parent.
+font :
+[
+font-style
+||
+font-variant
+||
+font-weight
+]?
+font-size
+[
+/
+line-height
+]?
+font-family
+qui permet de tout sp�cifier d'un seul coup. Par exemple :
+font: italic bold 12pt/14pt Helvetica
+.
+Couleurs et fond
+color :
+couleur
+permet de sp�cifier la
+couleur
+de l'encre. Il existe 16
+      couleurs pr�d�finies :
+aqua
+,
+black
+,
+blue
+,
+fuchsia
+,
+gray
+,
+green
+,
+lime
+,
+maroon
+,
+navy
+,
+olive
+,
+purple
+,
+red
+,
+silver
+,
+teal
+,
+white
+et
+yellow
+. Sinon il est possible d'utiliser le
+      mod�le RGB en 4096 couleurs (3 x 16) ou en 16777216 couleurs (3 x 256).
+      Par exemple:
+EM { color: #ff0000; /* rouge */
+      }
+.
+Les 16 couleurs pr�d�finies
+aqua
+black
+fuchsia
+gray
+green
+lime
+maroon
+navy
+olive
+purple
+red
+silver
+teal
+white
+yellow
+blue
+background-color :
+couleur
+|
+transparent
+permet de sp�cifier la
+couleur
+du fond. La valeur par
+      d�faut est
+transparent
+.
+background-image :
+url
+|
+none
+permet de sp�cifier l'
+url
+de l'image � utiliser comme
+    fond.
+background-repeat :
+repeat
+|
+repeat-x
+|
+repeat-y
+|
+no-repeat
+sp�cifie comment tapisser avec l'image de fond :
+repeat
+permet de tapisser compl�tement,
+repeat-x
+tapisse par recopie horizontale
+      uniquement,
+repeat-y
+par recopie verticale
+      uniquement et
+no-repeat
+ne tapisse
+    pas.
+background-attachment :
+scroll
+|
+fixed
+sp�cifie l'attachement de l'image :
+scroll
+indique qu'elle se d�place avec le texte,
+      sinon qu'elle est
+fix�e
+sur le fond de la
+      fen�tre.
+background-position :
+[
+pourcentage
+|
+longueur
+]{1,2} | [
+top
+|
+center
+|
+bottom
+] || [
+left
+|
+center
+|
+right
+]
+sp�cifie la position initiale de l'image avant application de
+      l'algorithme de tapissage. Le
+pourcentage
+est utilis� pour
+      placer un point relatif de la source (image de fond) dans le point
+      correspondant de la destination (fen�tre). La
+longueur
+est
+      utilis�e pour placer le point sup�rieur gauche de l'image � une certaine
+      position mesur�e depuis le point sup�rieur gauche de la fen�tre. Pour le
+      reste les valeurs sont assez explicites.
+background :
+background-color
+||
+background-image
+||
+background-repeat
+||
+background-attachment
+||
+background-position
+Un
+exemple
+d'utilisation d'une image de fond.
+Les propri�t�s du texte
+word-spacing :
+normal
+|
+longueur
+permet de sp�cifier de l'espacement suppl�mentaire entre mots du
+      texte.
+letter-spacing :
+normal
+|
+longueur
+permet de sp�cifier de l'espacement suppl�mentaire entre
+    caract�res.
+text-decoration :
+none
+| [
+underline
+||
+overline
+||
+line-through
+||
+blink
+]
+permet d'ajouter de la d�coration au texte.
+underline
+permet de souligner,
+overline
+de faire appara�tre une ligne au-dessus
+      du texte,
+line-through
+de barrer et
+blink
+de faire clignoter le texte. Par exemple :
+<span style="text-decoration: blink;">Attention</span>
+<span style="text-decoration: underline;">ceci est tr�s important :</span>
+<span style="text-decoration: overline;">Le ciel nous tombe sur la t�te.</span>
+produit le r�sultat suivant :
+Attention
+ceci est tr�s important
+:
+Le ciel nous tombe sur
+le cr�ne
+la
+      t�te
+.
+vertical-align :
+baseline
+|
+sub
+|
+super
+|
+top
+|
+text-top
+|
+middle
+|
+text-bottom
+|
+bottom
+|
+pourcentage
+permet de sp�cifier le type de l'alignement souhait� pour l'�l�ment.
+      L'alignement peut-�tre relatif � l'element parent :
+baseline
+,
+sub
+,
+super
+,
+text-top
+,
+middle
+et
+text-bottom
+ou aux autres �l�ments de
+      la ligne courante :
+top
+et
+bottom
+. Ce qui donne :
+baseline
+aligne la ligne de base de l'�l�ment avec celle de son
+          anc�tre.
+middle
+aligne le milieu vertical de l'�l�ment avec la ligne de base de
+            son anc�tre additionn�e de la moiti� de la hauteur de sa
+          police.
+sub
+positionne l'�l�ment en "indice".
+super
+positionne l'�l�ment en "puissance".
+text-top
+aligne le plafond de l'�l�ment avec le plafond de la police de
+            son anc�tre.
+text-bottom
+aligne le plancher de l'�l�ment avec le plancher de la police de
+            son anc�tre.
+top
+aligne le plafond de l'�l�ment avec le plus haut plac� des
+            �l�ments de la ligne.
+bottom
+aligne le plancher de l'�l�ment avec le plus bas plac� des
+            �l�ments de la ligne.
+Par exemple :
+text-top :
+text-bottom :
+sub :
+super :
+middle :
+baseline :
+top :
+bottom :
+.
+text-transform :
+capitalize
+|
+uppercase
+|
+lowercase
+|
+none
+permet d'appliquer certaines transformations sur le texte (
+capitalize
+: mise en majuscule de la premi�re
+      lettre de chaque mot,
+uppercase
+: mise en
+      majuscule de toutes les lettres,
+lowercase
+: mise en minuscule de toutes les lettres).
+text-align :
+left
+|
+right
+|
+center
+|
+justify
+permet de sp�cifier l'alignement du texte dans la boite qui le
+      contient. Par exemple :
+text-align : left
+text-align: right
+text-align: center
+text-indent :
+longueur
+|
+pourcentage
+permet de sp�cifier l'indentation de la premi�re ligne de texte. Par
+      exemple :
+Voici un paragraphe indent� de deux centim�tres.
+      Normallement cette indentation ne devrait pas appara�tre dans les lignes
+      suivantes... Mais sait-on jamais ce que font les navigateurs ?
+line-height :
+normal
+|
+nombre
+|
+longueur
+|
+pourcentage
+permet de sp�cifier la distance entre les lignes de base de deux
+      lignes adjacentes. Le
+nombre
+correspond � un coefficient
+      multiplicateur appliqu� � la taille de la police, de plus c'est le
+      coefficient qui est h�rit� contrairement au
+pourcentage
+.
+Les propri�t�s des bo�tes
+margin-top :
+longueur
+|
+pourcentage
+|
+auto
+permet de sp�cifier la marge sup�rieure.
+margin-right :
+longueur
+|
+pourcentage
+|
+auto
+permet de sp�cifier la marge droite.
+margin-bottom :
+longueur
+|
+pourcentage
+|
+auto
+permet de sp�cifier la marge inf�rieure.
+margin-left :
+longueur
+|
+pourcentage
+|
+auto
+permet de sp�cifier la marge gauche.
+margin :
+[
+longueur
+|
+pourcentage
+|
+auto
+]{1,4}
+permet de sp�cifier les quatre d'un seul coup.
+padding-top :
+longueur
+|
+pourcentage
+|
+auto
+permet de sp�cifier le bourrage sup�rieur.
+padding-right :
+longueur
+|
+pourcentage
+|
+auto
+permet de sp�cifier le bourrage droit.
+padding-bottom :
+longueur
+|
+pourcentage
+|
+auto
+permet de sp�cifier le bourrage inf�rieur.
+padding-left :
+longueur
+|
+pourcentage
+|
+auto
+permet de sp�cifier le bourrage gauche.
+padding :
+[
+longueur
+|
+pourcentage
+|
+auto
+]{1,4}
+permet de sp�cifier les quatre d'un seul coup.
+border-top-width :
+thin
+|
+medium
+|
+thick
+|
+longueur
+permet de sp�cifier le bord sup�rieur.
+border-right-width :
+thin
+|
+medium
+|
+thick
+|
+longueur
+permet de sp�cifier le bord droit.
+border-bottom-width :
+thin
+|
+medium
+|
+thick
+|
+longueur
+permet de sp�cifier le bord inf�rieur.
+border-left-width
+:
+thin
+|
+medium
+|
+thick
+|
+longueur
+permet de sp�cifier le bord gauche.
+border-width :
+[
+thin
+|
+medium
+|
+thick
+|
+longueur
+]{1,4}
+permet de sp�cifier les quatre dimensions pr�c�dentes en une seule
+    ligne.
+border-color :
+couleur
+{1,4}
+permet de sp�cifier les couleurs des quatre bords.
+border-style :
+[
+none
+|
+dotted
+|
+dashed
+|
+solid
+|
+double
+|
+groove
+|
+ridge
+|
+inset
+|
+outset
+]{1,4}
+permet de sp�cifier le style du bord. Par exemple :
+Je suis dans le groove mon pote...
+border-top :
+border-top-width
+||
+border-style
+||
+couleur
+permet de tout sp�cifier pour le bord sup�rieur.
+border-right :
+border-top-width
+||
+border-style
+||
+couleur
+permet de tout sp�cifier pour le bord droit.
+border-bottom :
+border-top-width
+||
+border-style
+||
+couleur
+permet de tout sp�cifier pour le bord inf�rieur.
+border-left :
+border-top-width
+||
+border-style
+||
+couleur
+permet de tout sp�cifier pour le bord gauche.
+border :
+border-width
+||
+border-style
+||
+couleur
+permet de sp�cifier les m�mes valeurs pour les quatre bords.
+width :
+longueur
+|
+pourcentage
+|
+auto
+permet de sp�cifier la largeur de la bo�te.
+height :
+longueur
+|
+pourcentage
+|
+auto
+permet de sp�cifier la hauteur de la bo�te.
+float :
+left
+|
+right
+|
+none
+permet d'indiquer de placer l'�l�ment d'un c�t� ou de l'autre de la
+      fen�tre en laissant le texte s'�tendre de l'autre. Voici un
+exemple
+.
+clear :
+none
+|
+left
+|
+right
+|
+both
+permet d'indiquer que l'on ne d�sire pas d'�l�ment flottant d'un c�t�
+      ou des deux de la bo�te.
+Les cat�gories
+display :
+block
+|
+inline
+|
+list-item
+|
+none
+permet d'indiquer que l'�l�ment est de type bloc (
+block
+), dans le flot normal du texte (
+inline
+), ou un item appartenant � une liste
+      (
+list-item
+).
+white-space :
+normal
+|
+pre
+|
+nowrap
+permet de sp�cifier le traitement � appliquer aux espacements.
+list-style-type :
+disc
+|
+circle
+|
+square
+|
+decimal
+|
+lower-roman
+|
+upper-roman
+|
+lower-alpha
+|
+upper-alpha
+|
+none
+permet de sp�cifier l'apparence des marqueurs d'item dans les
+    listes.
+list-style-image :
+url
+|
+none
+permet de sp�cifier une image comme marqueur d'item dans les
+    listes.
+list-style-position :
+inside
+|
+outside
+permet de sp�cifier si le marqueur d'item est contenu ou non dans
+      l'item.
+list-style :
+list-style-type
+||
+list-style-position
+||
+list-style-position
+permet de tout sp�cifier d'un seul coup.
+Les unit�s
+longueur
+les longueurs sont constitu�es d'un signe optionnel imm�diatement
+      suivi d'un nombre (avec ou sans point) et imm�diatement suivi d'une
+      unit� constitu�e de deux lettres. Il existe deux type de longueur :
+      absolues ou relatives. Les longueurs relatives sont relatives � une
+      dimension de r�f�rence. Les unit�s de longueurs relatives sont :
+em
+repr�sentant la hauteur d'un caract�re de la police.
+ex
+repr�sentant la hauteur du caract�re x de la police.
+px
+repr�sentant des pixels, donc relatif � la finesse du
+            p�riph�rique.
+Les �l�ments contenus dans un �l�ment dimensionn� par une longueur
+        relative n'h�rite que de la valeur apr�s application du calcul
+        relatif.
+Les unit�s de longueur absolues sont :
+in
+le pouce qui vaut 2,54 cm.
+cm
+le centim�tre.
+mm
+le millim�tre.
+pt
+le point qui vaut 1/72 du pouce.
+pc
+le pica qui vaut 12 points.
+pourcentage
+les pourcentages sont constitu�s d'un signe optionnel imm�diatement
+      suivi d'un nombre (avec ou sans point) et imm�diatement suivi du signe
+      %. L'h�ritage ne transmet que la valeur apr�s calcul.
+couleur
+les couleurs peuvent �tre sp�cifi�es en utilisant les 16 symboles
+      pr�d�finis, une repr�sentation h�xd�cimale sur 12 bits ou 24 bits. De
+      plus il est possible d'utiliser la notation rgb(r,v,b) o� r, v et b sont
+      soit des nombres entiers (0-255) soit des pourcentages (0%-100%); mais
+      dans cette notation tout d�passement de capacit� provoquera une
+      troncature.
+url
+les urls sont sp�cifi�es comme suit : url(cha�ne de caract�res).
+      Attention : les urls relatives sont interpr�t�es relativement � l'URL de
+      la feuille de style et non pas � celle du document.
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/css1.html
+
+Liens de la page :
+Pr�liminaires : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/css1.html#Preliminai
+Concepts : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/css1.html#Concepts
+Groupage : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/css1.html#Groupage
+H�ritage : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/css1.html#Heritage
+Contexte : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/css1.html#Contexte
+Cascades : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/css1.html#Cascades
+Formatage : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/css1.html#formatage
+Propri�t�s : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/css1.html#props
+Polices : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/css1.html#Polices
+Couleurs et fond : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/css1.html#Couleurs
+Texte : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/css1.html#proprietes
+Bo�tes : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/css1.html#propboite
+Cat�gories : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/css1.html#categories
+Unit�s : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/css1.html#unites
+Cascading Style Sheets, level 1 : https://yunes.informatique.univ-paris-diderot.fr/~yunes/biblios/internet.html#Cascading
+exemple : http://www.liafa.jussieu.fr/~yunes/internet/http/back.html
+exemple : https://yunes.informatique.univ-paris-diderot.fr/raw/internet/http/float.html

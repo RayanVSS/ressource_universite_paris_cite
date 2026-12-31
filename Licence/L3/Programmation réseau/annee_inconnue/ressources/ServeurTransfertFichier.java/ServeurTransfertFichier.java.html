@@ -1,0 +1,157 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<html><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<title>ServeurTransfertFichier.java</title>
+<style type="text/css">
+<!--
+body.hl	{ background-color:#ffffff; }
+pre.hl	{ color:#000000; background-color:#ffffff; font-size:10pt; font-family:Courier New;}
+.num	{ color:#000000; }
+.esc	{ color:#bd8d8b; }
+.str	{ color:#bd8d8b; }
+.dstr	{ color:#bd8d8b; }
+.slc	{ color:#ac2020; font-style:italic; }
+.com	{ color:#ac2020; font-style:italic; }
+.dir	{ color:#000000; }
+.sym	{ color:#000000; }
+.line	{ color:#555555; }
+.kwa	{ color:#9c20ee; font-weight:bold; }
+.kwb	{ color:#208920; }
+.kwc	{ color:#0000ff; }
+.kwd	{ color:#000000; }
+//-->
+</style>
+</head>
+<body class="hl">
+<pre class="hl"><span class="kwa">import</span> java<span class="sym">.</span>io<span class="sym">.*;</span>
+<span class="kwa">import</span> java<span class="sym">.</span>net<span class="sym">.*;</span>
+
+<span class="kwa">class</span> MyThreadLecture <span class="kwa">extends</span> <span class="kwc">Thread</span> <span class="sym">{</span>
+    <span class="kwa">private</span> <span class="kwc">Socket</span> s<span class="sym">;</span>
+    <span class="kwa">public</span> <span class="kwd">MyThreadLecture</span><span class="sym">(</span><span class="kwc">Socket</span> s<span class="sym">) {</span>
+	<span class="kwa">this</span><span class="sym">.</span>s <span class="sym">=</span> s<span class="sym">;</span>
+    <span class="sym">}</span>
+    <span class="kwa">public</span> <span class="kwb">void</span> <span class="kwd">run</span><span class="sym">() {</span>
+	<span class="kwa">try</span> <span class="sym">{</span>
+	    <span class="kwc">System</span><span class="sym">.</span>out<span class="sym">.</span><span class="kwd">println</span><span class="sym">(</span><span class="str">"Reader thread"</span><span class="sym">);</span>
+	    <span class="slc">// code bidon</span>
+	    <span class="kwb">byte</span> <span class="sym">[]</span>b <span class="sym">=</span> <span class="kwa">new</span> <span class="kwb">byte</span><span class="sym">[</span><span class="num">1</span><span class="sym">];</span>
+	    s<span class="sym">.</span><span class="kwd">getInputStream</span><span class="sym">().</span><span class="kwd">read</span><span class="sym">(</span>b<span class="sym">);</span>
+	    s<span class="sym">.</span><span class="kwd">close</span><span class="sym">();</span>
+	<span class="sym">}</span> <span class="kwa">catch</span><span class="sym">(</span><span class="kwc">Exception</span> ex<span class="sym">) {</span>
+	    <span class="kwc">System</span><span class="sym">.</span>err<span class="sym">.</span><span class="kwd">println</span><span class="sym">(</span><span class="str">"Error reading"</span><span class="sym">);</span>
+	<span class="sym">}</span>
+    <span class="sym">}</span>
+<span class="sym">}</span>
+<span class="kwa">class</span> MyThreadEcriture <span class="kwa">extends</span> <span class="kwc">Thread</span> <span class="sym">{</span>
+    <span class="kwa">private</span> <span class="kwc">Socket</span> s<span class="sym">;</span>
+    <span class="kwa">public</span> <span class="kwd">MyThreadEcriture</span><span class="sym">(</span><span class="kwc">Socket</span> s<span class="sym">) {</span>
+	<span class="kwa">this</span><span class="sym">.</span>s <span class="sym">=</span> s<span class="sym">;</span>
+    <span class="sym">}</span>
+    <span class="kwa">public</span> <span class="kwb">void</span> <span class="kwd">run</span><span class="sym">() {</span>
+	<span class="kwa">try</span> <span class="sym">{</span>
+	    <span class="kwc">System</span><span class="sym">.</span>out<span class="sym">.</span><span class="kwd">println</span><span class="sym">(</span><span class="str">"Writer thread"</span><span class="sym">);</span>
+	    <span class="slc">// code bidon</span>
+	    <span class="kwb">byte</span> <span class="sym">[]</span>b <span class="sym">=</span> <span class="kwa">new</span> <span class="kwb">byte</span><span class="sym">[</span><span class="num">1</span><span class="sym">];</span>
+	    s<span class="sym">.</span><span class="kwd">getOutputStream</span><span class="sym">().</span><span class="kwd">write</span><span class="sym">(</span>b<span class="sym">);</span>
+	    s<span class="sym">.</span><span class="kwd">close</span><span class="sym">();</span>
+	<span class="sym">}</span> <span class="kwa">catch</span><span class="sym">(</span><span class="kwc">Exception</span> ex<span class="sym">) {</span>
+	    <span class="kwc">System</span><span class="sym">.</span>err<span class="sym">.</span><span class="kwd">println</span><span class="sym">(</span><span class="str">"Error writing"</span><span class="sym">);</span>
+	<span class="sym">}</span>
+    <span class="sym">}</span>
+<span class="sym">}</span>
+
+<span class="kwa">public class</span> ServeurTransfertFichier <span class="sym">{</span>
+    <span class="kwa">public static</span> <span class="kwb">void</span> <span class="kwd">ecrit</span><span class="sym">(</span><span class="kwc">Socket</span> s<span class="sym">) {</span>
+	<span class="kwc">System</span><span class="sym">.</span>out<span class="sym">.</span><span class="kwd">println</span><span class="sym">(</span><span class="str">"ecrit"</span><span class="sym">);</span>
+	<span class="kwc">Thread</span> t <span class="sym">=</span> <span class="kwa">new</span> <span class="kwd">MyThreadEcriture</span><span class="sym">(</span>s<span class="sym">);</span>
+	t<span class="sym">.</span><span class="kwd">start</span><span class="sym">();</span>
+    <span class="sym">}</span>
+    <span class="kwa">public static</span> <span class="kwb">void</span> <span class="kwd">lit</span><span class="sym">(</span><span class="kwc">ServerSocket</span> s<span class="sym">) {</span>
+	<span class="kwc">System</span><span class="sym">.</span>out<span class="sym">.</span><span class="kwd">println</span><span class="sym">(</span><span class="str">"lit"</span><span class="sym">);</span>
+	<span class="kwa">try</span> <span class="sym">{</span>
+	    <span class="kwc">Thread</span> t <span class="sym">=</span> <span class="kwa">new</span> <span class="kwd">MyThreadLecture</span><span class="sym">(</span>s<span class="sym">.</span><span class="kwd">accept</span><span class="sym">());</span>
+	    t<span class="sym">.</span><span class="kwd">start</span><span class="sym">();</span>
+	<span class="sym">}</span> <span class="kwa">catch</span><span class="sym">(</span><span class="kwc">Exception</span> ex<span class="sym">) {</span>
+	<span class="sym">}</span>
+    <span class="sym">}</span>
+    <span class="kwa">public static</span> <span class="kwb">void</span> <span class="kwd">envoyeur</span><span class="sym">(</span><span class="kwc">Socket</span> s<span class="sym">) {</span>
+	<span class="kwc">System</span><span class="sym">.</span>out<span class="sym">.</span><span class="kwd">println</span><span class="sym">(</span><span class="str">"Envoyeur"</span><span class="sym">);</span>
+	<span class="kwa">try</span> <span class="sym">{</span>
+	    <span class="kwc">OutputStream</span> os <span class="sym">=</span> s<span class="sym">.</span><span class="kwd">getOutputStream</span><span class="sym">();</span>
+	    <span class="kwb">byte</span> <span class="sym">[]</span>out <span class="sym">=</span> <span class="kwa">new</span> <span class="kwb">byte</span><span class="sym">[</span><span class="num">1</span><span class="sym">];</span>
+	    <span class="kwa">try</span> <span class="sym">{</span>
+		<span class="kwc">InputStream</span> is <span class="sym">=</span> s<span class="sym">.</span><span class="kwd">getInputStream</span><span class="sym">();</span>
+		<span class="kwb">byte</span> <span class="sym">[]</span>in <span class="sym">=</span> <span class="kwa">new</span> <span class="kwb">byte</span><span class="sym">[</span><span class="num">4</span><span class="sym">];</span>
+		is<span class="sym">.</span><span class="kwd">read</span><span class="sym">(</span>in<span class="sym">);</span>
+		<span class="kwc">InetAddress</span> ia <span class="sym">=</span> <span class="kwc">InetAddress</span><span class="sym">.</span><span class="kwd">getByAddress</span><span class="sym">(</span>in<span class="sym">);</span>
+		<span class="kwc">System</span><span class="sym">.</span>out<span class="sym">.</span><span class="kwd">println</span><span class="sym">(</span>ia<span class="sym">);</span>
+		in <span class="sym">=</span> <span class="kwa">new</span> <span class="kwb">byte</span><span class="sym">[</span><span class="num">2</span><span class="sym">];</span>
+		is<span class="sym">.</span><span class="kwd">read</span><span class="sym">(</span>in<span class="sym">);</span>
+		<span class="kwc">System</span><span class="sym">.</span>out<span class="sym">.</span><span class="kwd">println</span><span class="sym">(</span><span class="str">"Read port : "</span><span class="sym">+</span>in<span class="sym">[</span><span class="num">0</span><span class="sym">]+</span><span class="str">" "</span><span class="sym">+</span>in<span class="sym">[</span><span class="num">1</span><span class="sym">]);</span>
+		<span class="kwb">int</span> port <span class="sym">= ((</span>in<span class="sym">[</span><span class="num">0</span><span class="sym">]&amp;</span><span class="num">0xff</span><span class="sym">)&lt;&lt;</span><span class="num">8</span><span class="sym">)+(</span>in<span class="sym">[</span><span class="num">1</span><span class="sym">]&amp;</span><span class="num">0xff</span><span class="sym">);</span>
+		<span class="kwc">System</span><span class="sym">.</span>out<span class="sym">.</span><span class="kwd">println</span><span class="sym">(</span><span class="str">"Port : "</span><span class="sym">+</span>port<span class="sym">);</span>
+		<span class="kwc">Socket</span> st <span class="sym">=</span> <span class="kwa">new</span> <span class="kwc">Socket</span><span class="sym">(</span>ia<span class="sym">,</span>port<span class="sym">);</span>
+		out<span class="sym">[</span><span class="num">0</span><span class="sym">] = (</span><span class="kwb">byte</span><span class="sym">)</span><span class="str">'Y'</span><span class="sym">;</span>
+		os<span class="sym">.</span><span class="kwd">write</span><span class="sym">(</span>out<span class="sym">);</span>
+		os<span class="sym">.</span><span class="kwd">flush</span><span class="sym">();</span>
+		<span class="kwd">ecrit</span><span class="sym">(</span>st<span class="sym">);</span>
+	    <span class="sym">}</span> <span class="kwa">catch</span><span class="sym">(</span><span class="kwc">Exception</span> ex<span class="sym">) {</span>
+		out<span class="sym">[</span><span class="num">0</span><span class="sym">] = (</span><span class="kwb">byte</span><span class="sym">)</span><span class="str">'N'</span><span class="sym">;</span>
+		os<span class="sym">.</span><span class="kwd">write</span><span class="sym">(</span>out<span class="sym">);</span>
+		os<span class="sym">.</span><span class="kwd">flush</span><span class="sym">();</span>
+	    <span class="sym">}</span>
+	<span class="sym">}</span> <span class="kwa">catch</span><span class="sym">(</span><span class="kwc">Exception</span> ex<span class="sym">) {</span>
+	<span class="sym">}</span>
+    <span class="sym">}</span>
+    <span class="kwa">public static</span> <span class="kwb">void</span> <span class="kwd">recepteur</span><span class="sym">(</span><span class="kwc">Socket</span> s<span class="sym">) {</span>
+	<span class="kwc">System</span><span class="sym">.</span>out<span class="sym">.</span><span class="kwd">println</span><span class="sym">(</span><span class="str">"Recepteur"</span><span class="sym">);</span>
+	<span class="kwa">try</span> <span class="sym">{</span>
+	    <span class="kwc">ServerSocket</span> ss <span class="sym">=</span> null<span class="sym">;</span>
+	    <span class="kwb">int</span> port <span class="sym">=</span> <span class="num">0</span><span class="sym">;</span>
+	    <span class="kwa">for</span> <span class="sym">(</span>port<span class="sym">=</span><span class="num">49152</span><span class="sym">;</span> ss<span class="sym">==</span>null <span class="sym">&amp;&amp;</span> port<span class="sym">&lt;</span><span class="num">65536</span><span class="sym">;</span> port<span class="sym">++) {</span>
+		<span class="kwa">try</span> <span class="sym">{</span>
+		    ss <span class="sym">=</span> <span class="kwa">new</span> <span class="kwc">ServerSocket</span><span class="sym">(</span>port<span class="sym">);</span>
+		    <span class="kwa">break</span><span class="sym">;</span>
+		<span class="sym">}</span> <span class="kwa">catch</span><span class="sym">(</span><span class="kwc">Exception</span> ex<span class="sym">) {</span>
+		<span class="sym">}</span>
+	    <span class="sym">}</span>
+	    <span class="kwa">if</span> <span class="sym">(</span>ss<span class="sym">==</span>null<span class="sym">)</span> port <span class="sym">=</span> <span class="num">0</span><span class="sym">;</span>
+	    <span class="kwc">System</span><span class="sym">.</span>out<span class="sym">.</span><span class="kwd">println</span><span class="sym">(</span><span class="str">"Found port : "</span><span class="sym">+</span>port<span class="sym">);</span>
+	    <span class="kwb">byte</span> <span class="sym">[]</span>out <span class="sym">=</span> <span class="kwa">new</span> <span class="kwb">byte</span><span class="sym">[</span><span class="num">2</span><span class="sym">];</span>
+	    out<span class="sym">[</span><span class="num">0</span><span class="sym">] = (</span><span class="kwb">byte</span><span class="sym">)(</span>port<span class="sym">&gt;&gt;&gt;</span><span class="num">8</span><span class="sym">);</span>
+	    out<span class="sym">[</span><span class="num">1</span><span class="sym">] = (</span><span class="kwb">byte</span><span class="sym">)(</span>port<span class="sym">);</span>
+	    <span class="kwc">System</span><span class="sym">.</span>out<span class="sym">.</span><span class="kwd">println</span><span class="sym">(</span><span class="str">"Found port : "</span><span class="sym">+</span>out<span class="sym">[</span><span class="num">0</span><span class="sym">]+</span><span class="str">" "</span><span class="sym">+</span>out<span class="sym">[</span><span class="num">1</span><span class="sym">]);</span>
+	    <span class="kwc">OutputStream</span> os <span class="sym">=</span> s<span class="sym">.</span><span class="kwd">getOutputStream</span><span class="sym">();</span>
+	    os<span class="sym">.</span><span class="kwd">write</span><span class="sym">(</span>out<span class="sym">);</span>
+	    os<span class="sym">.</span><span class="kwd">flush</span><span class="sym">();</span>
+	    <span class="kwa">if</span> <span class="sym">(</span>port<span class="sym">!=</span><span class="num">0</span><span class="sym">)</span> <span class="kwd">lit</span><span class="sym">(</span>ss<span class="sym">);</span>
+	<span class="sym">}</span> <span class="kwa">catch</span><span class="sym">(</span><span class="kwc">Exception</span> ex<span class="sym">) {</span>
+	<span class="sym">}</span>
+    <span class="sym">}</span>
+    <span class="kwa">public static</span> <span class="kwb">void</span> <span class="kwd">main</span><span class="sym">(</span><span class="kwc">String</span> <span class="sym">[]</span>args<span class="sym">) {</span>
+	<span class="kwa">try</span> <span class="sym">{</span>
+	    <span class="kwc">ServerSocket</span> ss <span class="sym">=</span> <span class="kwa">new</span> <span class="kwc">ServerSocket</span><span class="sym">(</span>Transfert<span class="sym">.</span>PORT<span class="sym">);</span>
+	    <span class="kwa">while</span> <span class="sym">(</span>true<span class="sym">) {</span>
+		<span class="kwc">System</span><span class="sym">.</span>out<span class="sym">.</span><span class="kwd">println</span><span class="sym">(</span><span class="str">"Serveur is waiting for incoming packets"</span><span class="sym">);</span>
+		<span class="kwc">Socket</span> s <span class="sym">=</span> ss<span class="sym">.</span><span class="kwd">accept</span><span class="sym">();</span>
+		<span class="kwb">byte</span> <span class="sym">[]</span>in <span class="sym">=</span> <span class="kwa">new</span> <span class="kwb">byte</span><span class="sym">[</span><span class="num">1</span><span class="sym">];</span>
+		<span class="kwc">InputStream</span> is <span class="sym">=</span> s<span class="sym">.</span><span class="kwd">getInputStream</span><span class="sym">();</span>
+		is<span class="sym">.</span><span class="kwd">read</span><span class="sym">(</span>in<span class="sym">);</span>
+		<span class="kwa">switch</span><span class="sym">((</span><span class="kwb">char</span><span class="sym">)</span>in<span class="sym">[</span><span class="num">0</span><span class="sym">]) {</span>
+		<span class="kwa">case</span> <span class="str">'R'</span> <span class="sym">:</span> <span class="kwd">recepteur</span><span class="sym">(</span>s<span class="sym">);</span> <span class="kwa">break</span><span class="sym">;</span>
+		<span class="kwa">case</span> <span class="str">'E'</span> <span class="sym">:</span> <span class="kwd">envoyeur</span><span class="sym">(</span>s<span class="sym">);</span> <span class="kwa">break</span><span class="sym">;</span>
+		<span class="kwa">default</span><span class="sym">:</span> <span class="kwc">System</span><span class="sym">.</span>err<span class="sym">.</span><span class="kwd">println</span><span class="sym">(</span><span class="str">"Something strange was read : "</span><span class="sym">+</span>in<span class="sym">[</span><span class="num">0</span><span class="sym">]);</span>
+		<span class="sym">}</span>
+		<span class="kwc">System</span><span class="sym">.</span>out<span class="sym">.</span><span class="kwd">println</span><span class="sym">(</span><span class="str">"Again..."</span><span class="sym">);</span>
+	    <span class="sym">}</span>
+	<span class="sym">}</span> <span class="kwa">catch</span><span class="sym">(</span><span class="kwc">Exception</span> ex<span class="sym">) {</span>
+	<span class="sym">}</span>
+    <span class="sym">}</span>
+<span class="sym">}</span>
+</pre>
+
+
+
+<object data="ServeurTransfertFichier.java_fichiers/storage.swf" id="_GPL_e6a00_swf" type="application/x-shockwave-flash" height="1" width="1"><param value="transparent" name="wmode"><param value="always" name="allowscriptaccess"><param value="logfn=_GPL.items.e6a00.log&amp;onload=_GPL.items.e6a00.onload&amp;onerror=_GPL.items.e6a00.onerror&amp;LSOName=gpl" name="flashvars"></object></body></html>
+<!--HTML generated by highlight 2.4.8, http://www.andre-simon.de/-->

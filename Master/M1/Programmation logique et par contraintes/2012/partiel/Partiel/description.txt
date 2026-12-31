@@ -1,0 +1,5 @@
+Master d’ingénierie Informatique de Paris Diderot - Paris 7
+M1: Prolog et programmation par contraintes
+
+Examen partiel du 2 novembre 2012- Durée: 1h45
+Documents autorisées; le barème est donnée à titre indicatif.

@@ -1,0 +1,1 @@
+Notes de cours issues du site d’[Anne Micheli](http://www.liafa.univ-paris-diderot.fr/~amicheli/Ens/MathsDiscretes/). Elles ne concernent que les séries génératrices (pas de langages rationnels).

@@ -1,0 +1,56 @@
+TP MacOS «StarWars» – Webspace de JBY
+Webspace de JBY
+Rechercher :
+Accueil
+Enseignement
+Recherche
+Contact
+English
+yunes
+mac
+,
+tp
+10 février 2020
+Comments Disabled
+TP MacOS «StarWars»
+Écrire à l’aide de SpriteKit un jeu dans lequel :
+le joueur se déplace verticalement mais sur une verticale située à gauche de l’écran
+les aliens apparaissent au fur et à mesure par intervalles tirés au hasard, à droite à une position tirée au hasard et avec une vitesse variable selon les cas…
+si le joueur touche un alien, son score est incrémenté de 1
+On pourra y ajouter ce qu’il plaira selon les envies… Par exemple d’autres «aliens» qu’il faut éviter sous peine de mort immédiate, d’autres «aliens» qui lancent des balles qui peuvent détruire le joueur…
+Pour vous aider :
+l’appel à intervalles réguliers d’une méthode sur un objet peut-être obtenu à l’aide de la classe
+Timer
+(du framework Foundation) et en particulier de la factory
+init(timeInterval: TimerInterval, target: Any, selector: Selector, userInfo: Any?, repeats: Bool)
+mac
+tp
+Previous Post
+tCHATche
+Next Post
+TP iOS «gallerie»
+Copyright 2026 Webspace de JBY
+WordPress theme designed by
+Siteturner
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/tp-macos-starwars
+
+Liens de la page :
+Webspace de JBY : https://yunes.informatique.univ-paris-diderot.fr/
+ : https://yunes.informatique.univ-paris-diderot.fr/tp-macos-starwars#nav
+ : https://yunes.informatique.univ-paris-diderot.fr/tp-macos-starwars#hide
+Accueil : https://yunes.informatique.univ-paris-diderot.fr/
+Enseignement : https://yunes.informatique.univ-paris-diderot.fr/accueil/enseignement/
+Recherche : https://yunes.informatique.univ-paris-diderot.fr/accueil/recherche/
+Contact : https://yunes.informatique.univ-paris-diderot.fr/accueil/contact/
+English : https://yunes.informatique.univ-paris-diderot.fr/en/jbys-webspace/
+yunes : https://yunes.informatique.univ-paris-diderot.fr/author/yunes/
+mac : https://yunes.informatique.univ-paris-diderot.fr/category/mac/
+tp : https://yunes.informatique.univ-paris-diderot.fr/category/mac/tp/
+10 février 2020 : https://yunes.informatique.univ-paris-diderot.fr/tp-macos-starwars/
+Timer : https://developer.apple.com/documentation/foundation/timer
+mac : https://yunes.informatique.univ-paris-diderot.fr/tag/mac/
+tp : https://yunes.informatique.univ-paris-diderot.fr/tag/tp/
+Previous PosttCHATche : https://yunes.informatique.univ-paris-diderot.fr/tchatche/
+Next PostTP iOS «gallerie» : https://yunes.informatique.univ-paris-diderot.fr/tp-ios-gallerie/
+Siteturner : http://siteturner.com

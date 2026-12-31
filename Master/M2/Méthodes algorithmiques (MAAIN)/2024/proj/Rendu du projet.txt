@@ -1,0 +1,8 @@
+IFECY110_*Maain: Rendu du projet | MoodleUP
+https://moodle2025.u-pariscite.fr/mod/assign/view.php?id=785722
+
+Ouvert le : mardi 5 mars 2024, 00:00
+À rendre : mardi 19 mars 2024, 23:59
+
+À rendre : un rapport au format pdf et votre code source (sans les données).
+

@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+
+<html dir="ltr" xml:lang="fr-FR" lang="fr-FR">
+
+  <head>
+    <meta charset="utf8" />
+    <title>Robot explorateur (projet)</title>
+    <meta name="author" content="Christophe Prieur" />
+    <style>
+      article,aside,details,figcaption,figure,
+      footer,header,hgroup,menu,nav,section { 
+        display:block;
+      }
+      
+
+/*__ body __*/
+
+html, body {
+	margin: 0;
+	padding: 0
+}
+
+body {
+	background-color: white;
+	color: #555555; 
+	font-size: small;
+	font-family: sans-serif;
+}
+
+body.doc {
+    padding: 2ex 2em 6ex 2em;
+    text-align: justify;
+}
+
+/*__ Structure __*/
+
+h1, h2, h3 {
+    color: #333;
+}
+
+section h1 {
+    font-size: 1.2em;
+    font-weight: bold;
+}
+
+section.example h1 {
+    margin-bottom: 0;
+    font-size: 1em;
+    font-weight: bold
+}
+
+/*__ blocks __*/
+
+section.intro .text {
+    margin: 0 40% 0 0;
+}
+
+section.intro .illustration {
+    float: right;
+    margin: 0 2em;
+    text-align: center;
+}
+
+/*__ lists __*/
+
+.feed dl dt {
+    font-size: 1em;
+}
+
+li { margin-bottom: 1.2ex; }
+li li { margin-bottom: 0ex; }
+
+li.espace { padding-top: 1.5ex; }
+
+dt {
+    margin: 1ex 0;
+}
+
+dl dt {
+    font-size: 1.2em;
+}
+
+/*__ inline __*/
+a, a:visited {
+    color: #345B9E;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+dfn { font-style: italic; }
+
+table {
+    border-collapse: collapse;
+}
+
+.corr {
+    color: red;
+}
+
+/*__ Code __*/
+
+pre {
+    font-family: Consolas, Menlo, Monaco, monospace, serif;
+    background-color: #eee;
+    padding: 5px;
+    margin-right: 5em;
+    overflow: auto;
+}
+
+      div.algo {
+        border: solid thin gray;
+        width: 70%;
+        padding: 1ex 2em;
+        background-color: #f5fdff;
+     }
+
+/*__ Tables __*/
+
+table, th, td
+{
+    border: solid thin black;
+}
+
+td{ 
+    text-align: right;
+    padding: 0.5ex 0.5em;
+}
+
+td.text, table.text td
+{
+    text-align: left;
+}
+
+/*__ perso __*/
+
+#prieur {
+    vertical-align:middle;
+    height:1.5ex;
+}
+
+footer#signature
+{
+    position: fixed;
+    bottom: 0;
+    right: 0;
+    width: 100%;
+    background-color: white;
+    text-align: right;
+    border-top: 1px solid #ddd; 
+    padding-top: 1ex;
+    padding-right: 1em;
+    font-size: small;
+    font-family: sans-serif;
+    color: gray;
+}
+
+		  body {
+		    padding: 2ex 2em;
+		  }
+
+		  h1 {
+		    margin: 0 0 2ex 0;
+		    border: 0;
+		    padding: 0;
+		  }
+
+		  h1, h2, h3 { color: #345B9E; }
+
+		  dt { 
+		      font-weight: bold;
+		      color: #345B9E;
+		   }
+      
+
+body
+{
+    font-family: sans-serif;
+    color: #333333;
+}
+
+.refs
+{
+    position: fixed;
+    width: 10em;
+    left: 0px;
+    top: 0px;
+    height: 100%;
+    border-right: thin solid gray;
+    padding: 1ex;
+}
+
+.refs h1
+{
+    font-size: larger;
+    font-family: bold;
+    color: #9C2C2C;
+}
+
+.refs ul
+{
+    list-style: none;
+    padding: 0;
+}
+
+.refs ul li
+{
+    margin: 0;
+    padding: 2px;
+    vertical-align: middle;
+}
+
+.refs a
+{
+    text-decoration: none;
+    display: block;
+    line-height: 1.5em;
+}
+.refs a:hover
+{
+    background: #999
+}
+
+body
+{
+    padding-left: 13em;
+}
+
+.exos li
+{
+    margin: 1ex 0;
+}
+
+p.corrige
+{
+    margin: 2em;
+    border: 1px solid #993333;
+    padding: .5em;
+    background-color: #dfdddd;
+}
+
+.update
+{
+    color: red;
+}
+
+.algo .new,
+.update
+{
+    color: red;
+}
+
+.algo .false,
+.update.false
+{
+    text-decoration: line-through;
+    color: red;
+}
+
+div.vrac
+{ display: none; }
+
+div.hint
+{
+    float: right;
+    margin: 0 10em;
+    border: solid thin green;
+    padding: .3ex 1em;
+    color: green;
+}
+
+      .imgsource {
+        font-size: .8em;
+        font-style: italic;
+        font-weight: normal;
+      }
+
+      figure {
+        text-align: center;
+      }
+      figcaption {
+        font-weight: bold;
+      }
+
+    </style>
+  </head>
+
+  <body>
+
+    <nav class="refs">
+      <h1>Ressources</h1>
+      <ul>
+	<li><a href="http://liafa.fr/~prieur/Doc/mindstorm.html">Doc Mindstorm</a></li>
+      </ul>
+    </nav>
+
+    <div class="main">
+
+<h1>Robot explorateur</h1>
+
+<p>
+  L'objectif de ce projet est de programmer un robot pour qu'il
+  parcoure la pièce dans laquelle il se trouve (éventuellement avec
+  l'aide d'un autre robot) et qu'il en établisse
+  une carte, qu'il affichera ensuite sur son écran (et éventuellement sur
+  l'écran d'un ordinateur avec lequel il communique par bluetooth).
+</p>
+
+<h2>Le robot</h2>
+
+<p>
+Le robot est constitué des éléments suivants :
+</p>
+<ul>
+<li>deux roues motrices commandées par deux moteurs synchronisés au
+  moyen de méthodes simples (forward, backward, travel(distance),
+  rotate(angle), etc.)
+</li>
+<li>un capteur à ultrasons pour mesurer la distance entre le robot et
+  le plus proche obstacle.
+</li>
+<li>un moteur pour orienter le capteur à ultrasons autour d'un axe vertical (de 0 à 360°)
+</li>
+<li>un capteur boussole pour déterminer l'orientation du 
+  capteur à ultrasons
+</li>
+<li>en option : un capteur de contact, pour déterminer si le robot touche un
+  obstacle
+</ul>
+
+<h2>La carte</h2>
+
+<p>
+  La manière dont la carte sera représentée dans la mémoire de travail
+  du robot et sur l'écran, est laissée libre.
+</p>
+<p>Une possibilité est d'utiliser une grille, dont chaque case aura
+  l'une des propriétés suivantes :
+<ul>
+  <li>inexplorée</li>
+  <li>libre</li>
+  <li>obstacle</li>
+</ul>
+<p>
+  Il faudra s'accorder sur une condition pour considérer
+  que la pièce a été suffisamment explorée (une proportion de cases
+  explorées, une proportion de cases libres, etc.)
+</p>
+
+<h2>Les ajustements</h2>
+
+<p>
+  Les différents composants du robots se commandent au moyen de méthodes simples.
+  La difficulté principale du travail avec un robot vient de
+  des situations difficiles à anticiper du fait de l'environnement :
+</p>
+<ul>
+  <li>Les erreurs s'accumulent (L'angle de
+    rotation n'est jamais exact, la ligne droite ne l'est jamais tout
+    à fait, les erreurs s'accumulent)</li>
+  <li>Une partie du robot a touché un obstacle sans que les capteurs
+    le détectent, ce qui l'a fortement dévié de la route qu'il a
+    calculée, sans qu'il s'en rende compte</li>
+  <li>etc.</li>
+</ul>
+<p>Il faudra donc mettre au point des stratégies pour vérifier la
+  fiabilité des mesures (repasser plusieurs fois par le même chemin,
+  etc.)  C'est là que l'utilisation d'un deuxième robot peut être très
+  utile : par exemple un robot qui reste immobile et vers lequel le
+  robot explorateur revient régulièrement pour s'assurer qu'il n'a pas
+  trop dévié.
+</p>
+
+<hr>
+    </div>
+
+    <footer id="signature">
+      <address><a href="http://liafa.fr/~prieur">Christophe Prieur</a></address>
+      <!-- hhmts start -->Last modified: Thu Sep 12 09:57:28 CEST 2013 <!-- hhmts end -->
+    </footer>
+  </body>
+	
+</html>

@@ -1,0 +1,7 @@
+- Résiduels 
+
+- Automate minimal
+
+- Minimisation d'un automate fini
+
+Jean-Marie Rifflet - Novembre 2005

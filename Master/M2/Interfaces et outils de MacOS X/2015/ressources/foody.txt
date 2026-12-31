@@ -1,0 +1,57 @@
+Foody – Webspace de JBY
+Webspace de JBY
+Rechercher :
+Accueil
+Enseignement
+Recherche
+Contact
+English
+yunes
+mac
+,
+tp
+2 janvier 2015
+Comments Disabled
+Foody
+Il est demandé d’utiliser SpriteKit pour réaliser un jeu. La vidéo suivante en serait une version primitive :
+Le scénario est qu’une petite bestiole se déplace dans un labyrinthe (celui-ci n’est pas illustré dans la vidéo) et doit aller chercher de quoi manger (ceci augmente son score comme dans la vidéo) mais qu’en chemin il y a des pièges de différentes sortes. Lorsque le joueur n’a plus de points de vie, la partie est finie.
+Les pièges peuvent être :
+des trappes qui le font passer dans un autre labyrinthe (pour aller chercher d’autres choses à manger). Les trappes se rendent visibles pour un temps assez court mais sont normalement invisibles. Elles peuvent aussi changer de place au cours du temps
+des pièges qui amputent la vie du joueur (lorsque la vie s’épuise la partie est terminée)
+La nourriture peut être de différentes sortes :
+de la nourriture simple qui ne fait qu’augmenter le score
+de la nourriture magique qui fait apparaître les trappes
+de la nourriture régénérante qui permet de récupérer quelques points de vie
+On prendra soin d’essayer d’animer si possible agréablement le jeu par différents effets :
+sonores
+graphiques
+mac
+tp
+Previous Post
+VisuImage
+Next Post
+TTTFS — The Tiny Toy File System
+Copyright 2026 Webspace de JBY
+WordPress theme designed by
+Siteturner
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/foody
+
+Liens de la page :
+Webspace de JBY : https://yunes.informatique.univ-paris-diderot.fr/
+ : https://yunes.informatique.univ-paris-diderot.fr/foody#nav
+ : https://yunes.informatique.univ-paris-diderot.fr/foody#hide
+Accueil : https://yunes.informatique.univ-paris-diderot.fr/
+Enseignement : https://yunes.informatique.univ-paris-diderot.fr/accueil/enseignement/
+Recherche : https://yunes.informatique.univ-paris-diderot.fr/accueil/recherche/
+Contact : https://yunes.informatique.univ-paris-diderot.fr/accueil/contact/
+English : https://yunes.informatique.univ-paris-diderot.fr/en/jbys-webspace/
+yunes : https://yunes.informatique.univ-paris-diderot.fr/author/yunes/
+mac : https://yunes.informatique.univ-paris-diderot.fr/category/mac/
+tp : https://yunes.informatique.univ-paris-diderot.fr/category/mac/tp/
+2 janvier 2015 : https://yunes.informatique.univ-paris-diderot.fr/foody/
+mac : https://yunes.informatique.univ-paris-diderot.fr/tag/mac/
+tp : https://yunes.informatique.univ-paris-diderot.fr/tag/tp/
+Previous PostVisuImage : https://yunes.informatique.univ-paris-diderot.fr/visuimage/
+Next PostTTTFS — The Tiny Toy File System : https://yunes.informatique.univ-paris-diderot.fr/tttfs-the-tiny-toy-file-system/
+Siteturner : http://siteturner.com

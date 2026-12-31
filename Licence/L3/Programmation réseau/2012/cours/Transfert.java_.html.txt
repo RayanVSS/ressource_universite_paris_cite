@@ -1,0 +1,15 @@
+Transfert.java
+class
+Transfert
+{
+public static final
+int
+PORT
+=
+45000
+;
+}
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/RESEAU/2012/Transfert.java_.html
+
+Liens de la page :

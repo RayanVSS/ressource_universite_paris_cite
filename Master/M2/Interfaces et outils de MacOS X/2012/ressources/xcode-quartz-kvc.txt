@@ -1,0 +1,147 @@
+xcode, quartz, kvc – Webspace de JBY
+Webspace de JBY
+Rechercher :
+Accueil
+Enseignement
+Recherche
+Contact
+English
+yunes
+mac
+,
+tp
+2 janvier 2012
+Comments Disabled
+xcode, quartz, kvc
+But : réaliser un diaporama pour MacOSX…
+Technologies : Compositions Quartz, KVC
+Première partie : Une composition Quartz
+Lancer
+Quartz Composer
+et créer une composition vierge (de type Basic Composition).
+Ajouter à cette composition un Billboard, à l’aide de l’inspecteur, modifier sa largeur de sorte quelle soit égale à 2.
+Déclarer l’Input de nom image du Billboard comme étant une entrée publique (à l’aide du menu contextuel, Publish Inputs) et choisir un nom adéquat pour cette entrée (disons
+image1
+). Sauver la composition.
+Seconde partie : Intégration d’une composition Quartz dans une application, Application Delegate, Outlets
+Lancer
+xcode
+et créer un projet OSX/Cocoa Application.
+Éditer l’interface pour y ajouter un objet de type
+QCView
+.
+À l’aide de l’inspecteur des propriétés, éditer l’objet
+QCView
+pour qu’il charge la composition Quartz créée, penser à le paramétrer.
+Modifier le code
+AppDelegate.h
+pour y ajouter
+@property (weak) IBOutlet QCView *renderer;
+(un Outlet est une propriété visible de l’éditeur d’interface à laquelle on peut associer un objet, c’est une propriété représentant une association au sens UML). Sauver le fichier.
+Revenir à l’édition de l’interface et tirer un lien entre l’objet
+App Delegate
+et la
+QCView
+, choisir l’outlet
+renderer
+. Désormais l’objet
+App Delegate
+connaît la
+QCView
+de l’interface via la propriété
+renderer
+(ils sont associés).
+Observer les Connections de l’objet
+App Delegate
+et constater que cet objet est connu d’un autre de nom
+File's Owner
+via un Outlet à l’intérieur de celui-ci. Observer l’objet
+File's Owner
+et constater que sa classe est
+NSApplication
+. Utiliser la documentation pour comprendre à quoi ces objets sont utiles. Pour le mécanisme de délégation, vous pouvez interroger les enseignants (ou rechercher sur le web).
+Dans l’interface rajouter un bouton et lui associer le déclenchement de l’action
+play:
+de la
+QCView
+.
+Ajouter une image quelconque au projet (supposons qu’elle s’appelle
+toto.jpg
+).
+Dans l’implémentation
+AppDelegate.m
+modifier le code de la méthode
+applicationDidFinishLaunching:
+(en profiter pour consulter la documentation de cette méthode) en lui rajoutant le code suivant :
+NSImage *image = [NSImage imageNamed:@"toto"];
+[self.renderer setValue:image forKeyPath:@ »patch.image1.value »]
+; On en profitera pour lire la documentation relative à la classe `NSImage`. La seconde instruction correspond à l’association de l’image chargée à l’entrée de la composition Quartz (il peut donc être nécessaire de la modifier en conséquence).
+Compiler (sans oublier de rajouter le framework
+Quartz.framework
+au projet). Et Tester.
+Troisième partie : Une composition Quartz plus complexe
+Modifier la composition Quartz (ou en créer une autre) avec deux Billboards dont les entrées seront toutes deux publiées sous le nom
+image1
+et
+image2
+par exemple.
+Utiliser, Interpolation, Mathematical Expression et deux RGB Color afin de contrôler l’entrée Color des deux Billboards. Paramétrer l’interpolateur pour passer de la valeur 0 à la valeur 1 en trois secondes. Utiliser la sortie de l’inerpolateur pour modifier le canal Alpha (qui représente la transparence dans les couleurs) des deux RGB Color, lorsque l’un sera à la valeur
+x
+, l’autre sera à la la valeur 1-_x_. Les couleurs de sortie des RGB Color seront branchés en entrée des Billboards.
+Tester et mettre au point la compositionen utilisant le visionneur de paramètres (Parameters) afin d’y placer des entrées en test.
+Sauver cette composition.
+Quatrième partie : Un diaporama plus complet (awakeFromNib, subclassing, …)
+Ajouter à l’application précédente une sous-classe de
+QCView
+de votre cru (
+MyQCView
+). Modifier la classe du
+QCView
+de l’interface pour qu’elle soit positionnée à la nouvelle classe créé.
+Ajouter une seconde image à l’application.
+Modifier la nouvelle classe créé en surchargeant la méthode
+startRendering
+afin d’y positionner les deux entrées de la composition Quartz.
+Compiler. Tester
+Cinquième partie : Encore plus complet
+Modifier la sous-classe de
+QCView
+de sorte qu’à son extraction du fichier d’interface, un tableau d’images soit initialisé, avec un ensemble d’images contenues dans le bundle de l’application (surcharger la méthode
+awakeFromNib
+).
+Surcharger la méthode
+renderAtTime:arguments:
+de sorte que les images d’entrée de la composition soient modifiées lorsque nécessaire afin d’obtenir un diaporama de l’ensemble des images chargées (consulter attentivement la documentation de cette méthode).
+Modifier la composition, l’interface et le code de sorte que le temps de défilement entre les images soit un paramètre qui vaut 3 secondes par défaut et soit modifiable en temps réél
+via
+un slider et que les délais puissent varier de 1 à 10 secondes.
+mac
+tp
+Previous Post
+xcode, objc, cocoa, actions
+Next Post
+xcode, quartz (bis)
+Copyright 2026 Webspace de JBY
+WordPress theme designed by
+Siteturner
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/xcode-quartz-kvc
+
+Liens de la page :
+Webspace de JBY : https://yunes.informatique.univ-paris-diderot.fr/
+ : https://yunes.informatique.univ-paris-diderot.fr/xcode-quartz-kvc#nav
+ : https://yunes.informatique.univ-paris-diderot.fr/xcode-quartz-kvc#hide
+Accueil : https://yunes.informatique.univ-paris-diderot.fr/
+Enseignement : https://yunes.informatique.univ-paris-diderot.fr/accueil/enseignement/
+Recherche : https://yunes.informatique.univ-paris-diderot.fr/accueil/recherche/
+Contact : https://yunes.informatique.univ-paris-diderot.fr/accueil/contact/
+English : https://yunes.informatique.univ-paris-diderot.fr/en/jbys-webspace/
+yunes : https://yunes.informatique.univ-paris-diderot.fr/author/yunes/
+mac : https://yunes.informatique.univ-paris-diderot.fr/category/mac/
+tp : https://yunes.informatique.univ-paris-diderot.fr/category/mac/tp/
+2 janvier 2012 : https://yunes.informatique.univ-paris-diderot.fr/xcode-quartz-kvc/
+mac : https://yunes.informatique.univ-paris-diderot.fr/tag/mac/
+tp : https://yunes.informatique.univ-paris-diderot.fr/tag/tp/
+Previous Postxcode, objc, cocoa, actions : https://yunes.informatique.univ-paris-diderot.fr/xcode-objc-cocoa-actions/
+Next Postxcode, quartz (bis) : https://yunes.informatique.univ-paris-diderot.fr/xcode-quartz-bis/
+Siteturner : http://siteturner.com

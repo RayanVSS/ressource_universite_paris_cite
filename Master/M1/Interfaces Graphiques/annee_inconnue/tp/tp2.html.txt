@@ -1,0 +1,107 @@
+Interfaces Graphiques | TP2
+Interfaces Graphiques | Clic, clic, clic...
+Accueil
+Supports
+TP1
+TP2
+TP3
+TP4
+TP5
+Projet 2010—2011
+Projet 2011—2012
+Compléments
+Supports Vidéos
+Buts
+L'association d'un comportement à un composant simple : ActionListener, ActionEvent
+JLabel, JProgressBar, MVC
+Modification dynamique de l'interface
+JComboBox
+AbstractAction
+Accueil
+>
+Supports
+>
+TP2
+>
+Travail pratique n°2
+Exercice n°1
+Reprendre l’exercice du TP précédent sur les
+menu
+s et associer à l’
+option
+« Quitter » la sortie du programme en utilisant un
+ActionListener
+.
+Exercice n°2
+Parmi les
+bouton
+s présents dans la fenêtre principale, en choisir un pour qu’il permette aussi à l’utilisateur de sortir du programme.
+Exercice n°3
+Modifier le code de sorte qu’avant de sortir on affiche si la sortie a été effectuée avec le
+bouton
+ou l’
+option de menu
+en observant les propriétés de l’
+ActionEvent
+.
+Exercice n°4
+Créer une application avec deux boutons (« +1 » et « -1 ») et un
+label
+affichant la valeur d’un compteur, celui-ci pouvant être incrémenté ou décrémenté grâce aux boutons.
+Exercice n°5
+Ajouter une
+JProgressBar
+afin d’afficher la valeur du compteur en parallèle au
+JLabel
+.
+Exercice n°6
+Créer une application permettant d’ajouter ou enlever à volonté un bouton dans la fenêtre principale depuis un menu « Boutons » (options « Ajouter », « Enlever »).
+Exercice n°7
+Modifier l’exercice précédent de sorte que ces deux
+Action
+s puissent être réalisées aussi depuis deux boutons présents dans la fenêtre principale.
+Exercice n°8
+Utiliser des
+Action
+s pour faire en sorte que les boutons ou options de menu associés aux fonctionnalités affichent un texte et une icône (voir les exemples du cours).
+Exercice n°9
+Ajouter un
+JComboBox
+contenant deux (ou plus)
+Action
+s (« English », « Français ») avec les drapeaux associés et permettant de modifier la langue des boutons ou options de menu associés aux fonctionnalités d’ajout et retrait de bouton (exercice 6/7).
+©2012 Jean-Baptiste Yunès
+Contactez-moi
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/supports/tps/tp2.html
+
+Liens de la page :
+Accueil : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/
+Supports : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/supports/supports.html
+TP1 : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/supports/tps/tp1.html
+TP2 : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/supports/tps/tp2.html
+TP3 : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/supports/tps/tp3.html
+TP4 : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/supports/tps/tp4.html
+TP5 : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/supports/tps/tp5.html
+Projet 2010—2011 : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/supports/tps/projet.html
+Projet 2011—2012 : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/supports/tps/projet1112.html
+Compléments : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/supports/complements.html
+Supports Vidéos : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/videos/page9.html
+Accueil : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/
+Supports : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/supports/supports.html
+TP2 : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/supports/tps/tp2.html
+menu : http://www.liafa.jussieu.fr/~yunes/cours/annexes/java/docs/api/javax/swing/JMenu.html
+option : http://www.liafa.jussieu.fr/~yunes/cours/annexes/java/docs/api/javax/swing/JMenuItem.html
+ActionListener : http://www.liafa.jussieu.fr/~yunes/cours/annexes/java/docs/api/java/awt/event/ActionListener.html
+bouton : http://www.liafa.jussieu.fr/~yunes/cours/annexes/java/docs/api/javax/swing/JButton.html
+bouton : http://www.liafa.jussieu.fr/~yunes/cours/annexes/java/docs/api/javax/swing/JButton.html
+option de menu : http://www.liafa.jussieu.fr/~yunes/cours/annexes/java/docs/api/javax/swing/JMenuItem.html
+ActionEvent : http://www.liafa.jussieu.fr/~yunes/cours/annexes/java/docs/api/java/awt/event/ActionEvent.html
+label : http://www.liafa.jussieu.fr/~yunes/cours/annexes/java/docs/api/javax/swing/JLabel.html
+JProgressBar : http://www.liafa.jussieu.fr/~yunes/cours/annexes/java/docs/api/javax/swing/JProgressBar.html
+JLabel : http://www.liafa.jussieu.fr/~yunes/cours/annexes/java/docs/api/javax/swing/JLabel.html
+Action : http://www.liafa.jussieu.fr/~yunes/cours/annexes/java/docs/api/javax/swing/AbstractAction.html
+Action : http://www.liafa.jussieu.fr/~yunes/cours/annexes/java/docs/api/javax/swing/AbstractAction.html
+JComboBox : http://www.liafa.jussieu.fr/~yunes/cours/annexes/java/docs/api/javax/swing/JComboBox.html
+Action : http://www.liafa.jussieu.fr/~yunes/cours/annexes/java/docs/api/javax/swing/AbstractAction.html
+Contactez-moi : https://yunes.informatique.univ-paris-diderot.fr/raw/IHM/supports/tps/tp2.html#

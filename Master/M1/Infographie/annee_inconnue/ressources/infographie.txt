@@ -1,0 +1,267 @@
+Infographie – Webspace de JBY
+Webspace de JBY
+Rechercher :
+Accueil
+Enseignement
+Recherche
+Contact
+English
+Infographie
+Ce cours a été temporairement suspendu pour diverses raisons. Il rouvrira peut-être un jour, qui sait ?
+Supports et suppléments
+2018
+le
+tracé de ligne
+– implémenter l’anti-crénelage surfacique
+le
+tracé de cercles
+– implémenter l’anti-crénelage basique – implémenter le dessin à une position quelconque
+le
+remplissage de formes
+– implémenter le remplissage par balayage
+agrandir ou réduire des images
+– implémenter la rotation d’image
+transformation d’image – Warping – Morphing
+le code d’un
+Morpher par Mesh-Warping
+celui d’un
+Morpher par champ de Beier-Neely
+la
+composition d’images – Gamma Correcton, Porter-Duff
+la
+retaille d’image par couturage
+le
+raycasting et la 2.5D (pseudo 3D)
+le code d’un
+Ray Caster
+un
+modèle d’illumination
+Le
+sujet du projet pour 2018
+.
+< 2018
+en préliminaire du code Java permettant de réaliser des affichages graphiques
+code
+le code d’une
+projection de modèles «fil de fer»
+en coordonnées homogènes
+des
+exercices de travaux pratiques
+sur la projection de modèles en fil de fer
+le
+face culling and illumination model
+le ray tracing
+le code d’un
+Ray Tracer
+Le
+sujet du projet pour 2017
+.
+Suppléments graphiques
+Démo du programme de Morphing (voir cours)
+Démoe du programme de projection (voir cours)
+Démo du programme de face culling (voir cours)
+Démo du programme de ray casting (voir cours)
+Ne croyez pas vos yeux!
+Image générée par le raycaster du cours…
+Oldies <2000 (far back in time)
+Le cours d’infographie était intégré au cursus de la maîtrise d’informatique de Paris 7 (je vous avais prévenus, c’est ancien…). Il était optionnel. Outre les éléments mathématiques nécessaires à l’infographie il contenait aussi une partie algorithmique importante, la description de structures de données afin de représenter des objets à rendre, et une partie de progammation permettant d’utiliser les interfaces graphiques disponibles (essentiellement X11). Dans le désordre complet et dans un état proche de l’Ohio :
+un cours sur
+les mouvements dans l’espace
+et des exercices :
+dans le plan
+et
+dans l’espace
+;
+un cours sur le rendu d’
+image en demi-ton
+;
+un cours sur des modèles de
+représentations de données spatiales
+avec des
+exercices
+;
+la projection d’un espace sur un autre :
+la projection et la fuite
+puis
+la projection sur un écran
+;
+un cours sur l’
+interpolation et l’approximation de courbes
+en références aux techniques de
+Joseph Louis, Comte de Lagrange
+,
+Charles Hermite
+, β-splines,
+Pierre Bézier
+;
+un exercice sur le
+découpage
+à la
+Cohen
+–
+Sutherland
+ou à la Cyrus-Beck;
+un exercice de
+calcul de FFT
+, transformée de
+Fourier
+rapide;
+un exercice de
+tramage d’image
+, utilisant la méthode de
+Floyd
+-Steinberg;
+un exercice sur les
+modèles d’illumination
+d’
+Henri Gouraud
+et
+Bùi Tường Phong
+;
+un exercice de
+lancer de rayon
+;
+un exercice de
+remplissage de forme
+avec la méthode de
+Alvy Ray Smith III
+;
+un exercice de
+calcul de lignes cachées
+avec la méthode de
+Lawrence Gilman Roberts
+, plus connu pour son apport à la création de l’Internet;
+un exercice sur le
+tracé efficace de droite
+par la méthode de
+Jack E. Bresenham
+;
+un exercice sur les
+faces cachées
+par emploi d’un Z-buffer.
+Suppléments culturels…
+S’il est très difficile de réaliser un mélange heureux entre art, informatique et mathématiques; certains y sont parvenus avec bonheur (à mes yeux), dont :
+un pionnier français
+Michel Bret
+et ceux qui ont travaillé avec lui :
+Edmond Couchot
+, Hervé Huitric, Monique Nahas,
+Marie-Hélène Tramus
+;
+Le corps infini
+,
+Synthèse digitale 1
+,
+Les pissenlits
+,
+2016
+,
+Imaphone
+,
+Jump
+,
+1978
+,
+Automappe
+,
+La speakerine de synthèse
+un pionnier japonais
+Yoichiro Kawaguchi
+(河口洋一郎).
+Un reportage ARTE/Tracks
+.
+Un reportage Gentside
+.
+CNews
+.
+Yuri Suzuki
+.
+Embryo
+.
+Interview
+Copyright 2026 Webspace de JBY
+WordPress theme designed by
+Siteturner
+
+Source : https://yunes.informatique.univ-paris-diderot.fr/accueil/enseignement/infographie/
+
+Liens de la page :
+Webspace de JBY : https://yunes.informatique.univ-paris-diderot.fr/
+ : https://yunes.informatique.univ-paris-diderot.fr/accueil/enseignement/infographie/#nav
+ : https://yunes.informatique.univ-paris-diderot.fr/accueil/enseignement/infographie/#hide
+Accueil : https://yunes.informatique.univ-paris-diderot.fr/
+Enseignement : https://yunes.informatique.univ-paris-diderot.fr/accueil/enseignement/
+Recherche : https://yunes.informatique.univ-paris-diderot.fr/accueil/recherche/
+Contact : https://yunes.informatique.univ-paris-diderot.fr/accueil/contact/
+English : https://yunes.informatique.univ-paris-diderot.fr/en/jbys-webspace/
+Infographie : https://yunes.informatique.univ-paris-diderot.fr/accueil/enseignement/infographie/
+tracé de ligne : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/INFOGRAPHIE/01-Lignes.pdf
+tracé de cercles : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/INFOGRAPHIE/02-Cercles.pdf
+remplissage de formes : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/INFOGRAPHIE/03-Remplir.pdf
+agrandir ou réduire des images : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/INFOGRAPHIE/04-Zoom.pdf
+transformation d’image – Warping – Morphing : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/INFOGRAPHIE/05-Warping-Morphing.pdf
+Morpher par Mesh-Warping : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/INFOGRAPHIE/Warper.zip
+Morpher par champ de Beier-Neely : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/INFOGRAPHIE/Morpher.zip
+composition d’images – Gamma Correcton, Porter-Duff : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/INFOGRAPHIE/06-Composition.pdf
+retaille d’image par couturage : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/INFOGRAPHIE/07-Seam-Carving.pdf
+raycasting et la 2.5D (pseudo 3D) : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/INFOGRAPHIE/08-Raycasting.pdf
+Ray Caster : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/INFOGRAPHIE/Ray2.zip
+modèle d’illumination : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/INFOGRAPHIE/09-Illumination.pdf
+sujet du projet pour 2018 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/INFOGRAPHIE/projet2018.pdf
+code : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/INFOGRAPHIE/code.tar.gz
+projection de modèles «fil de fer» : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/INFOGRAPHIE/Projection.zip
+exercices de travaux pratiques : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/INFOGRAPHIE/tdprojection.pdf
+face culling and illumination model : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/INFOGRAPHIE/Face.zip
+Ray Tracer : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/INFOGRAPHIE/RayTracer.zip
+sujet du projet pour 2017 : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/INFOGRAPHIE/projet2017.pdf
+ : https://yunes.informatique.univ-paris-diderot.fr/wp-content/uploads/cours/INFOGRAPHIE/RayTrace.png
+les mouvements dans l’espace : https://yunes.informatique.univ-paris-diderot.fr/raw/infographie.old/3dmoves/index.html
+dans le plan : https://yunes.informatique.univ-paris-diderot.fr/raw/infographie.old/geometrie/index.html
+dans l’espace : https://yunes.informatique.univ-paris-diderot.fr/raw/infographie.old/geometrie3d/index.html
+image en demi-ton : https://yunes.informatique.univ-paris-diderot.fr/raw/infographie.old/cube/index.html
+représentations de données spatiales : https://yunes.informatique.univ-paris-diderot.fr/raw/infographie.old/cube/index.html
+exercices : https://yunes.informatique.univ-paris-diderot.fr/raw/infographie.old/representation/index.html
+la projection et la fuite : https://yunes.informatique.univ-paris-diderot.fr/raw/infographie.old/projection3/index.html
+la projection sur un écran : https://yunes.informatique.univ-paris-diderot.fr/raw/infographie.old/cube/index.html
+interpolation et l’approximation de courbes : https://yunes.informatique.univ-paris-diderot.fr/raw/infographie.old/splines/index.html
+Joseph Louis, Comte de Lagrange : http://fr.wikipedia.org/wiki/Joseph-Louis_Lagrange
+Charles Hermite : http://fr.wikipedia.org/wiki/Charles_Hermite
+Pierre Bézier : http://fr.wikipedia.org/wiki/Pierre_B%C3%A9zier
+découpage : https://yunes.informatique.univ-paris-diderot.fr/raw/infographie.old/decoupage/index.html
+Cohen : http://en.wikipedia.org/wiki/Danny_Cohen_(engineer)
+Sutherland : http://en.wikipedia.org/wiki/Ivan_Sutherland
+calcul de FFT : https://yunes.informatique.univ-paris-diderot.fr/raw/infographie.old/FFT/index.html
+Fourier : http://fr.wikipedia.org/wiki/Joseph_Fourier
+tramage d’image : https://yunes.informatique.univ-paris-diderot.fr/raw/infographie.old/floyd/index.html
+Floyd : http://en.wikipedia.org/wiki/Robert_Floyd
+modèles d’illumination : https://yunes.informatique.univ-paris-diderot.fr/raw/infographie.old/lumiere/index.html
+Henri Gouraud : http://fr.wikipedia.org/wiki/Henri_Gouraud_(chercheur)
+Bùi Tường Phong : http://fr.wikipedia.org/wiki/Bui_Tuong_Phong
+lancer de rayon : https://yunes.informatique.univ-paris-diderot.fr/raw/infographie.old/raytracing/index.html
+remplissage de forme : https://yunes.informatique.univ-paris-diderot.fr/raw/infographie.old/remplissage/index.html
+Alvy Ray Smith III : http://fr.wikipedia.org/wiki/Alvy_Ray_Smith
+calcul de lignes cachées : https://yunes.informatique.univ-paris-diderot.fr/raw/infographie.old/roberts/index.html
+Lawrence Gilman Roberts : http://en.wikipedia.org/wiki/Lawrence_Roberts_(scientist)
+tracé efficace de droite : https://yunes.informatique.univ-paris-diderot.fr/raw/infographie.old/trace/index.html
+Jack E. Bresenham : http://fr.wikipedia.org/wiki/Jack_E._Bresenham
+faces cachées : https://yunes.informatique.univ-paris-diderot.fr/raw/infographie.old/zbuffer/index.html
+Michel Bret : http://fr.wikipedia.org/wiki/Michel_Bret
+Edmond Couchot : http://fr.wikipedia.org/wiki/Edmond_Couchot
+Marie-Hélène Tramus : https://inrev.univ-paris8.fr/spip.php?article1370
+Le corps infini : https://www.youtube.com/watch?v=xO_HEvJBcpI
+Synthèse digitale 1 : https://www.youtube.com/watch?v=rm4pzIxuSYo
+Les pissenlits : https://www.youtube.com/watch?v=Zwz-ov2YHcg
+2016 : https://www.youtube.com/watch?v=p5Uot30m-_Q
+Imaphone : https://www.youtube.com/watch?v=PcyKtiXC0zo
+Jump : https://www.youtube.com/watch?v=MtZe0LevJno
+1978 : https://www.youtube.com/watch?v=a9-DsntTTzM
+Automappe : http://www.archives-video.univ-paris8.fr/video.php?recordID=212
+La speakerine de synthèse : http://www.archives-video.univ-paris8.fr/video.php?recordID=1029
+Yoichiro Kawaguchi : http://en.wikipedia.org/wiki/Yoichiro_Kawaguchi
+Un reportage ARTE/Tracks : https://www.arte.tv/fr/videos/087082-009-A/yoichiro-kawaguchi-et-la-vie-synthetique-tracks/
+Un reportage Gentside : https://www.gentside.com/robot/decouvrez-le-premier-groupe-de-rock-compose-de-robots_art52100.html
+CNews : https://www.cnews.fr/insolite/2013-06-25/un-groupe-de-robots-veut-voler-la-vedette-daft-punk-496004
+Yuri Suzuki : http://yurisuzuki.com/design-studio/z-machines
+Embryo : https://www.youtube.com/watch?v=HDZ6mNYX_-4
+Interview : https://www.youtube.com/watch?v=j67zgdu9QfU
+Siteturner : http://siteturner.com

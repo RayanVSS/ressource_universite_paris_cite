@@ -1,0 +1,226 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html><head>
+<title>ExamJuinIF2.java</title>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<style type="text/css">
+<!--
+body {color: #000000; background-color: #ffffff; font-family: Monospaced}
+table {color: #000000; background-color: #e9e8e2; font-family: Monospaced}
+.ST0 {color: #969696; font-family: Monospaced; font-weight: bold}
+.character {color: #ce7b00}
+.literal {color: #0000e6}
+.comment {color: #969696}
+-->
+</style>
+</head>
+<body>
+<table width="100%"><tbody><tr><td align="center">/Users/hf/NetBeansProjects/examIF2/src/ExamJuinIF2.java</td></tr></tbody></table>
+<pre><span class="comment">/*</span>
+<span class="comment"> * To change this template, choose Tools | Templates</span>
+<span class="comment"> * and open the template in the editor.</span>
+<span class="comment"> */</span>
+
+<span class="comment">/**</span>
+<span class="comment"> *</span>
+<span class="comment"> * </span><span class="ST0">@author</span> <span class="comment">hf</span>
+ <span class="comment">*/</span>
+<span class="literal">class</span> CelluleInt {
+
+    <span class="literal">public</span> <span class="literal">int</span> val;
+    <span class="literal">public</span> CelluleInt suivant;
+
+    <span class="literal">public</span> CelluleInt() {
+        <span class="literal">this</span>(0, <span class="literal">null</span>);
+    }
+
+    <span class="literal">public</span> CelluleInt(<span class="literal">int</span> v) {
+        <span class="literal">this</span>(v, <span class="literal">null</span>);
+    }
+
+    <span class="literal">public</span> CelluleInt(<span class="literal">int</span> v, CelluleInt s) {
+        val = v;
+        suivant = s;
+    }
+}
+
+<span class="literal">interface</span> PileInt {
+    <span class="literal">public</span> <span class="literal">boolean</span> estVide();
+    <span class="literal">public</span> <span class="literal">int</span> sommet();
+    <span class="literal">public</span> PileInt empiler(<span class="literal">int</span> v);
+    <span class="literal">public</span> PileInt depiler();
+    <span class="literal">public</span> <span class="literal">void</span> afficher();
+    <span class="literal">public</span> <span class="literal">void</span> afficherR();
+    <span class="literal">public</span> PileInt concat(PileInt p);
+}
+
+<span class="comment">// cette classe n'était pas indispensable</span>
+<span class="literal">class</span> ListeInt {
+    <span class="literal">public</span> CelluleInt tete;
+    <span class="literal">public</span> ListeInt(CelluleInt l) {
+        tete = l;
+    }
+    <span class="literal">public</span> ListeInt() {
+        tete = <span class="literal">null</span>;
+    }
+    <span class="literal">public</span> ListeInt(ListeInt l) {
+        tete = l.tete;
+    }
+    <span class="literal">public</span> <span class="literal">int</span> valTete() {
+        <span class="literal">return</span> tete.val;
+    }
+    <span class="literal">public</span> <span class="literal">boolean</span> estVide() {
+        <span class="literal">return</span> tete == <span class="literal">null</span>;
+    }
+    <span class="literal">public</span> <span class="literal">void</span> afficher() {
+        CelluleInt tmp = tete;
+        <span class="literal">while</span> (tmp != <span class="literal">null</span>) {
+            System.out.print(tmp.val + <span class="character">"</span> <span class="character">"</span>);
+            tmp = tmp.suivant;
+        }
+        System.out.println();
+    }
+
+    <span class="literal">public</span> <span class="literal">static</span> <span class="literal">void</span> afficher(ListeInt l) {
+        l.afficher();
+    }
+
+    <span class="literal">public</span> ListeInt listeSuivant() {
+        tete = tete.suivant;
+        <span class="literal">return</span> <span class="literal">this</span>;
+    }
+    <span class="literal">public</span> <span class="literal">static</span> ListeInt listeSuivant(ListeInt l) {
+        <span class="literal">return</span> l.listeSuivant();
+    }
+    <span class="literal">public</span> <span class="literal">static</span> ListeInt insererTete(Integer v, ListeInt l) {
+        ListeInt tmp = l;
+        <span class="literal">return</span> tmp.insererTete(v);
+    }
+
+    <span class="literal">public</span> ListeInt insererTete(Integer v) {
+        <span class="literal">if</span> (tete == <span class="literal">null</span>) {
+            tete = <span class="literal">new</span> CelluleInt(v);
+        } <span class="literal">else</span> {
+            tete = <span class="literal">new</span> CelluleInt(v, tete);
+        }
+        <span class="literal">return</span> <span class="literal">this</span>;
+    }
+}
+
+<span class="comment">// cette classe utilise ListeInt</span>
+<span class="comment">// on peut aussi intégrer les diverses méthodes</span>
+<span class="comment">// de LiisteInt à l'intérieur de PileInt</span>
+<span class="literal">class</span> PileIntListe <span class="literal">implements</span> PileInt {
+    ListeInt data;
+    <span class="literal">public</span> PileIntListe() {
+        data = <span class="literal">new</span> ListeInt();
+    }
+
+    <span class="literal">public</span> <span class="literal">boolean</span> estVide() {
+        <span class="literal">return</span> data.estVide();
+    }
+
+    <span class="literal">public</span> <span class="literal">int</span> sommet() {
+        <span class="literal">return</span> data.valTete();
+    }
+
+    <span class="literal">public</span> PileInt depiler() {
+        data = data.listeSuivant();
+        <span class="literal">return</span> <span class="literal">this</span>;
+    }
+
+    <span class="literal">public</span> PileInt empiler(<span class="literal">int</span> v) {
+        data = data.insererTete(v);
+        <span class="literal">return</span> <span class="literal">this</span>;
+    }
+    <span class="literal">public</span> PileInt concat(PileInt l1) {
+        <span class="literal">if</span> (estVide()) {
+            <span class="literal">return</span> l1;
+        } <span class="literal">else</span> {
+            <span class="literal">int</span> tmp = sommet();
+            depiler();
+            <span class="literal">return</span> concat(l1.empiler(tmp));
+        }
+
+    }
+
+    <span class="literal">public</span> <span class="literal">static</span> PileInt concat(PileInt p1, PileInt p2) {
+        <span class="literal">if</span> (p1.estVide()) {
+            <span class="literal">return</span> p2;
+        } <span class="literal">else</span> {
+            <span class="literal">int</span> tmp = p1.sommet();
+            <span class="literal">return</span> concat(p1.depiler(), p2).empiler(tmp);
+
+        }
+    }
+
+    <span class="literal">public</span> <span class="literal">void</span> afficherR() {
+        PileIntListe tmp = <span class="literal">new</span> PileIntListe();
+        <span class="literal">while</span> (!estVide()) {
+            tmp.empiler(sommet());
+            depiler();
+        }
+        <span class="literal">while</span> (!tmp.estVide()) {
+            empiler(tmp.sommet());
+            System.out.print(tmp.sommet() + <span class="character">"</span> <span class="character">"</span>);
+            tmp.depiler();
+        }
+        System.out.println();
+    }
+    <span class="literal">public</span> <span class="literal">static</span> <span class="literal">void</span> split(PileInt l, <span class="literal">int</span> pivot, PileInt inf, PileInt sup) {
+        <span class="literal">for</span> (PileInt tmp = l; !tmp.estVide(); tmp.depiler()) {
+            <span class="literal">if</span> (tmp.sommet() &lt; pivot) {
+                inf.empiler(tmp.sommet());
+            } <span class="literal">else</span> {
+                sup.empiler(tmp.sommet());
+            }
+        }
+
+    }
+
+    <span class="literal">public</span> <span class="literal">void</span> afficher() {
+        data.afficher();
+    }
+
+    <span class="literal">public</span> <span class="literal">static</span> PileInt tri(PileInt l) {
+        <span class="literal">if</span> (l.estVide()) {
+            <span class="literal">return</span> l;
+        }
+        <span class="literal">int</span> val = l.sommet();
+        PileInt inf = <span class="literal">new</span> PileIntListe();
+        PileInt sup = <span class="literal">new</span> PileIntListe();
+        split(l.depiler(), val, inf, sup);
+        <span class="literal">return</span> concat(tri(inf), tri(sup).empiler(val));
+    }
+}
+
+<span class="literal">class</span> ExamjuinIF2 {
+
+    <span class="literal">public</span> <span class="literal">static</span> <span class="literal">void</span> main(String[] args) {
+        <span class="comment">// créer une PileInt à partir d'une PileIntListe</span>
+        PileInt p1= <span class="literal">new</span> PileIntListe();
+        <span class="literal">for</span>(<span class="literal">int</span> i=0;i&lt;6; i++) p1.empiler(i);
+        System.out.println(<span class="character">"</span><span class="character">Pile l1</span><span class="character">"</span>);
+        p1.afficher();
+        PileInt p2= <span class="literal">new</span> PileIntListe();
+        <span class="literal">for</span>(<span class="literal">int</span> i=0;i&lt;5;i++)p2.empiler(i*i);
+        <span class="comment">// essai de afficherR et afficher</span>
+        System.out.println(<span class="character">"</span><span class="character">Pile l2 sommet en fin</span><span class="character">"</span>);
+        p2.afficherR();
+        System.out.println(<span class="character">"</span><span class="character">Pile l1 sommet en tete</span><span class="character">"</span>);
+        p2.afficher();
+        <span class="comment">// essaie de concat</span>
+        (p1.concat(p2)).afficher();
+        PileIntListe p3=<span class="literal">new</span> PileIntListe();
+        <span class="comment">// tir de liste</span>
+        <span class="literal">for</span> (<span class="literal">int</span> i=0; i&lt;100; i++)p3.empiler((<span class="literal">int</span>)(Math.random()*100));
+        System.out.println(<span class="character">"</span><span class="character">trier la liste</span><span class="character">"</span>);
+        p3.afficher();
+        System.out.println(<span class="character">"</span><span class="character">triee:</span><span class="character">"</span>);
+        (PileIntListe.tri(p3)).afficherR();
+    }
+}
+
+
+</pre>
+
+</body></html>

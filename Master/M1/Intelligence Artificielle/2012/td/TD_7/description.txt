@@ -1,0 +1,3 @@
+Algorithme MinMax et élagage α − β
+
+(malgré le titre dans le document, l'enseignant a bien présenté ce fichier comme le TD 7)

@@ -1,0 +1,80 @@
+Cours 2: Arbres, DAG, TopologicalSort
+Extraits de corrections: TD1
+À regarder absolument!
+MakeSimple() 1/2
+MakeSimple() 2/2
+GetNodesConnectedTo()
+GetBfsDistances(): principe
+GetBfsDistances(): code
+Liens directs
+(code source):
+Corrigés TD1
+Cours 2: Arbres, DAG, débuts de programmation dynamique
+Video 1
+: Arbres et Forêts: Définition, Théorème de base.
+Video 2
+: Démonstration du Théorème de base, Contraposée avec M = N - 1
+Video 3
+: Unicité des chemins. Arbre enraciné.
+Video 4
+: Arbres enracinés: orientation des arêtes. Parent, Enfant, Ancêtre, Descendant. Représentation par parent.
+Video 5
+: Représentation des arbres enracinés: par enfants
+Video 6
+: Sous-arbres: Taille et Hauteur.
+Video 7
+: Formule Récursive de la Hauteur, algorithme
+Video 8
+: Parenthèse: Version itérative du calcul des hauteurs (1/2)
+Video 9
+: Parenthèse: Version itérative du calcul des hauteurs (2/2)
+Video 10
+: Aides / Indices pour l'exercice 1 du TD (il faut avoir vu les vidéos de cours précédentes)
+Video 11
+: DAG: Exemple, Définition
+Video 12
+: DAG et ordre/tri topologique
+Video 13
+: DAG: Introduction du TD3: TopologicalSort(), LongestPathInDag()
+Video 14
+: DAG: Tri Topologique, principe
+Video 15
+: DAG: Tri topologique, algorithme. Arrêt prématuré si ce n'est pas un DAG.
+Video 16
+: DAG: LongestPathInDag(), principe et algo.
+Video 17
+: Aides pour le TD, exercice 2 (DAG).
+
+C'est fini! Bonne chance pour le
+TD2
+, que je viens de mettre en ligne.
+Rendu du TD
+: ce soir à 23h59.
+
+Source : http://fabien.viger.free.fr/oc/cours/2.html
+
+Liens de la page :
+MakeSimple() 1/2 : https://youtu.be/SQGHlt7xvAQ
+MakeSimple() 2/2 : https://youtu.be/yWyNcMk03mA
+GetNodesConnectedTo() : https://youtu.be/-AWUadQSruU
+GetBfsDistances(): principe : https://youtu.be/II5-9HLjG3k
+GetBfsDistances(): code : https://youtu.be/L5HUjPgT8xA
+Corrigés TD1 : http://fabien.viger.free.fr/oc/td1/corrige
+Video 1 : https://youtu.be/Crff8jn84a0
+Video 2 : https://youtu.be/WtIJy1Zg7i4
+Video 3 : https://youtu.be/6JQifY86zDg
+Video 4 : https://youtu.be/6fcNbrU5LP4
+Video 5 : https://youtu.be/y4kSoiFyIk4
+Video 6 : https://youtu.be/BXw4r7LZ0CI
+Video 7 : https://youtu.be/mPOFZ2L4sOg
+Video 8 : https://youtu.be/TmroyrQM1kQ
+Video 9 : https://youtu.be/2KJCfj5FKdU
+Video 10 : https://youtu.be/lDnmi93LNxk
+Video 11 : https://youtu.be/ZsgD5QraVE4
+Video 12 : https://youtu.be/Ryc13O3jAtM
+Video 13 : https://youtu.be/KyWYS_o5RLQ
+Video 14 : https://youtu.be/ofEQHcW1MXU
+Video 15 : https://youtu.be/E5Klj1YMdtc
+Video 16 : https://youtu.be/-cUUufWNMlw
+Video 17 : https://youtu.be/E_pIVrWCba8
+TD2 : http://fabien.viger.free.fr/oc/td2

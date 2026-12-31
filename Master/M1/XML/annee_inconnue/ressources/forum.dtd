@@ -1,0 +1,11 @@
+<!ELEMENT forum (message+)>
+<!ATTLIST forum name NMTOKEN #REQUIRED>
+<!ELEMENT message (author,subject?,date,body,replies?)>
+<!ATTLIST message key NMTOKEN #REQUIRED
+									lang (fr | en | alienese) #IMPLIED>
+<!ELEMENT author (#PCDATA)>
+<!ELEMENT subject (#PCDATA)>
+<!ELEMENT date (#PCDATA)>
+<!ATTLIST date format CDATA "MM/dd/yyyy HH:mm:ss">
+<!ELEMENT body (#PCDATA)>
+<!ELEMENT replies (message*)>
