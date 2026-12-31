@@ -1,4 +1,0 @@
-(ocamllex
- (modules lexer))
-(executable
- (name main))

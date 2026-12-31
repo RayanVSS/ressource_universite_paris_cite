@@ -1,1 +1,0 @@
-(executable (name fib) (libraries zarith))
