@@ -15,6 +15,7 @@ il y a beaucoup de ressources essentiellement, ce sont des étudiants volontaire
 
 # Autheur
 Rayan Belhassen 
+
 https://rayanvss.github.io/
 
 discord: rayanvss
@@ -25,9 +26,9 @@ discord: rayanvss
 
 ### Statistiques des fichiers
 
-- **Total : 10 548 fichiers**
+- **Total : 10 638 fichiers**
 - **Licence : 7 533 fichiers**
-- **Master : 3 014 fichiers**
+- **Master : 3 104 fichiers**
 - **Moodle saves : 1 fichier**
 
 <!-- BEGIN GENERATED FOLDER TREE -->
