@@ -38,9 +38,9 @@ git lfs pull
 
 ### Statistiques des fichiers
 
-- **Total : 10 638 fichiers**
-- **Licence : 7 533 fichiers**
-- **Master : 3 104 fichiers**
+- **Total : 11 027 fichiers**
+- **Licence : 7 562 fichiers**
+- **Master : 3 464 fichiers**
 - **Moodle saves : 1 fichier**
 
 <!-- BEGIN GENERATED FOLDER TREE -->
@@ -67,6 +67,7 @@ git lfs pull
     - [Anglais](./Licence/L2/Anglais/)
     - [Automates et langages](./Licence/L2/Automates%20et%20langages/)
     - [Bases de données](./Licence/L2/Bases%20de%20donn%C3%A9es/)
+    - [Combinatoire et Probabilités Discrètes](./Licence/L2/Combinatoire%20et%20Probabilit%C3%A9s%20Discr%C3%A8tes/)
     - [Conduite de Projet](./Licence/L2/Conduite%20de%20Projet/)
     - [Cross Training](./Licence/L2/Cross%20Training/)
     - [Langage C](./Licence/L2/Langage%20C/)
@@ -133,6 +134,7 @@ git lfs pull
     - [Outils Formels pour la Science des Données](./Master/M1/Outils%20Formels%20pour%20la%20Science%20des%20Donn%C3%A9es/)
     - [Preuves assistées par ordinateur](./Master/M1/Preuves%20assist%C3%A9es%20par%20ordinateur/)
     - [Programmation avancée](./Master/M1/Programmation%20avanc%C3%A9e/)
+    - [Programmation des composants mobiles (Android)](./Master/M1/Programmation%20des%20composants%20mobiles%20%28Android%29/)
     - [Programmation fonctionnelle avancée](./Master/M1/Programmation%20fonctionnelle%20avanc%C3%A9e/)
     - [Programmation logique et par contraintes](./Master/M1/Programmation%20logique%20et%20par%20contraintes/)
     - [Programmation système](./Master/M1/Programmation%20syst%C3%A8me/)

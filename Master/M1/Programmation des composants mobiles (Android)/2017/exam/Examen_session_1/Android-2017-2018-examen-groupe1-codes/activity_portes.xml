@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layout_centerHorizontal="true"
+    tools:context="fr.irif.zielonka.examenjanvier2018gr1Exo2.Portes">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="choisissez une porte"
+        android:textSize="10pt"
+        android:id="@+id/choisir"
+        android:layout_above="@+id/portes"
+        android:layout_centerHorizontal="true"
+        android:layout_marginBottom="20sp"
+        />
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:id="@id/portes"
+        android:layout_centerInParent="true"
+        android:orientation="horizontal"
+
+        >
+        <Button
+            android:layout_width="wrap_content"
+            android:id="@+id/g"
+            android:layout_height="wrap_content"
+            android:text="porte gauche"
+            android:layout_gravity="fill_horizontal"/>
+        <Button
+            android:layout_width="wrap_content"
+            android:id="@+id/m"
+            android:layout_height="wrap_content"
+            android:text="porte milieu" />
+        <Button
+            android:layout_width="wrap_content"
+            android:id="@+id/d"
+            android:layout_height="wrap_content"
+            android:text="porte droite" />
+    </LinearLayout>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="10pt"
+        android:id="@+id/gagner"
+        android:layout_below="@id/portes"
+        android:layout_centerHorizontal="true"
+        android:layout_marginBottom="20sp"
+        />
+    <Button android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="12pt"
+        android:text="rejouer"
+        android:layout_alignParentBottom="true"
+        android:layout_alignParentRight="true"
+        android:id="@+id/rejouer"
+        android:onClick="rejouer"
+        />
+
+</RelativeLayout>

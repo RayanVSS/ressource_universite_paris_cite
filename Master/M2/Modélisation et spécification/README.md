@@ -34,6 +34,7 @@
       - [Modelisation-2010-2011-examen.pdf](./2010/exam/Examen_session_1/Modelisation-2010-2011-examen.pdf)
   - [partiel](./2010/partiel/)
     - [Partiel](./2010/partiel/Partiel/)
+      - [Modelisation-2010-2011-partiel.pdf](./2010/partiel/Partiel/Modelisation-2010-2011-partiel.pdf)
       - [modspec-2010-partiel.pdf](./2010/partiel/Partiel/modspec-2010-partiel.pdf)
   - [td](./2010/td/)
     - [TD_1](./2010/td/TD_1/)

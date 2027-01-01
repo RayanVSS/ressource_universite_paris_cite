@@ -102,6 +102,7 @@
     - [PairAPair.pdf](./2011/cours/PairAPair.pdf)
   - [exam](./2011/exam/)
     - [Examen_session_1](./2011/exam/Examen_session_1/)
+      - [PR6-2011-2012-examen.pdf](./2011/exam/Examen_session_1/PR6-2011-2012-examen.pdf)
       - [pr6-2012-examen.pdf](./2011/exam/Examen_session_1/pr6-2012-examen.pdf)
   - [proj](./2011/proj/)
     - [Énoncé_du_projet](./2011/proj/%C3%89nonc%C3%A9_du_projet/)

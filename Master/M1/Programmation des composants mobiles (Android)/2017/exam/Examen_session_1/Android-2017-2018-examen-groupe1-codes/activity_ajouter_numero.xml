@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context="fr.irif.zielonka.exemenjanvier2018gr1exo3.AjouterNumero">
+
+
+    <Spinner
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/spinner"
+        android:layout_alignParentLeft="true"
+        android:layout_marginTop="20dp"
+        android:background="#9FF0"
+        android:popupBackground="#F0F0"
+        />
+
+
+  <EditText
+      android:layout_below="@id/spinner"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_alignParentLeft="true"
+      android:layout_marginTop="20dp"
+      android:hint="nom"
+      android:id="@+id/nom"
+      android:textSize="10pt"
+
+      />
+
+    <EditText
+        android:layout_below="@id/nom"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentLeft="true"
+        android:layout_marginTop="10dp"
+        android:hint="prenom"
+        android:id="@+id/prenom"
+        android:textSize="10pt"
+        />
+    <EditText
+        android:layout_below="@id/prenom"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentLeft="true"
+        android:layout_marginTop="10dp"
+        android:hint="pseudo"
+        android:id="@+id/pseudo"
+        android:textSize="10pt"
+        />
+    <EditText
+        android:layout_below="@id/pseudo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentLeft="true"
+        android:layout_marginTop="10dp"
+        android:hint="numero"
+        android:id="@+id/numero"
+        android:textSize="10pt"
+        />
+    <EditText
+        android:layout_below="@id/numero"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentLeft="true"
+        android:layout_marginTop="10dp"
+        android:hint="note"
+        android:id="@+id/note"
+        android:textSize="10pt"
+        />
+
+
+    <Button
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="ajouter le numéro"
+        android:textSize="10pt"
+        android:onClick="ajouter"
+        android:layout_alignParentBottom="true"
+        android:layout_alignParentRight="true"
+        android:layout_marginBottom="20dp"/>
+
+</RelativeLayout>
