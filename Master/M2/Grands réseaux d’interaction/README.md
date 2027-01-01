@@ -1,0 +1,41 @@
+# Grands réseaux d’interaction
+
+[← Retour au README principal](././README.md)
+
+**Parcours :** Master / M2 / Grands réseaux d’interaction
+
+<!-- BEGIN GENERATED SUBJECT TREE -->
+- [2009](./2009/)
+  - [tp](./2009/tp/)
+    - [TP](./2009/tp/TP/)
+      - [GrandsReseaux-2009-2010-TPFinal.pdf](./2009/tp/TP/GrandsReseaux-2009-2010-TPFinal.pdf)
+- [2014](./2014/)
+  - [cours](./2014/cours/)
+    - [Cours_2](./2014/cours/Cours_2/)
+      - [gri-2015-notes-cours2.pdf](./2014/cours/Cours_2/gri-2015-notes-cours2.pdf)
+    - [Cours_3](./2014/cours/Cours_3/)
+      - [gri-2015-notes-cours3.pdf](./2014/cours/Cours_3/gri-2015-notes-cours3.pdf)
+    - [Cours_4](./2014/cours/Cours_4/)
+      - [gri-2015-cours4.pdf](./2014/cours/Cours_4/gri-2015-cours4.pdf)
+- [2018](./2018/)
+  - [exam](./2018/exam/)
+    - [Examen](./2018/exam/Examen/)
+      - [GRI-2018-2019-examen.pdf](./2018/exam/Examen/GRI-2018-2019-examen.pdf)
+- [2019](./2019/)
+  - [exam](./2019/exam/)
+    - [Examen](./2019/exam/Examen/)
+      - [GRI-2019-2020-examen.pdf](./2019/exam/Examen/GRI-2019-2020-examen.pdf)
+- [2024](./2024/)
+  - [td](./2024/td/)
+    - [td2.pdf](./2024/td/td2.pdf)
+  - [tp](./2024/tp/)
+    - [tp1.pdf](./2024/tp/tp1.pdf)
+    - [tp3_GR1.pdf](./2024/tp/tp3_GR1.pdf)
+    - [Travaux pratiques sur la diffusion dinformations.pdf](./2024/tp/Travaux%20pratiques%20sur%20la%20diffusion%20dinformations.pdf)
+- [2025](./2025/)
+  - [pages](./2025/pages/)
+    - [Devoirs à uploader.txt](./2025/pages/Devoirs%20%C3%A0%20uploader.txt)
+    - [Graphons et grands réseaux d'interaction.txt](./2025/pages/Graphons%20et%20grands%20r%C3%A9seaux%20d%27interaction.txt)
+  - [tp](./2025/tp/)
+    - [TP à rendre (2nd groupe).txt](./2025/tp/TP%20%C3%A0%20rendre%20%282nd%20groupe%29.txt)
+<!-- END GENERATED SUBJECT TREE -->

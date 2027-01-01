@@ -15,6 +15,8 @@ README = ROOT / "README.md"
 RESOURCE_ROOTS = ("Licence", "Master", "Moodle saves")
 START = "<!-- BEGIN GENERATED FOLDER TREE -->"
 END = "<!-- END GENERATED FOLDER TREE -->"
+SUBJECT_START = "<!-- BEGIN GENERATED SUBJECT TREE -->"
+SUBJECT_END = "<!-- END GENERATED SUBJECT TREE -->"
 
 
 def markdown_label(name: str) -> str:
@@ -42,7 +44,12 @@ def count_files(path: Path) -> int:
     total = 0
     for current, directories, files in os.walk(path, followlinks=False):
         directories[:] = [name for name in directories if not name.startswith(".")]
-        total += len(files)
+        total += sum(
+            name != "README.md"
+            or SUBJECT_START
+            not in (Path(current) / name).read_text(encoding="utf-8", errors="ignore")
+            for name in files
+        )
     return total
 
 
@@ -92,6 +99,93 @@ def render_tree(max_depth: int) -> str:
     return "\n".join(lines)
 
 
+def subject_directories() -> list[Path]:
+    subjects = []
+    for root_name in RESOURCE_ROOTS[:2]:
+        root = ROOT / root_name
+        if not root.is_dir():
+            continue
+        for level in child_directories(root):
+            subjects.extend(child_directories(level))
+    return subjects
+
+
+def render_subject_tree(subject: Path) -> str:
+    def subject_folder_url(path: Path) -> str:
+        relative = path.relative_to(subject).as_posix()
+        return "./" + quote(relative, safe="/") + "/"
+
+    lines = [
+        f"# {markdown_label(subject.name)}",
+        "",
+        "[← Retour au README principal](../../../README.md)",
+        "",
+        f"**Parcours :** {markdown_label(subject.parent.parent.name)} / "
+        f"{markdown_label(subject.parent.name)} / {markdown_label(subject.name)}",
+        "",
+        SUBJECT_START,
+    ]
+
+    def add_children(parent: Path, depth: int) -> None:
+        for child in child_directories(parent):
+            lines.append(
+                f"{'  ' * depth}- [{markdown_label(child.name)}]({subject_folder_url(child)})"
+            )
+            add_children(child, depth + 1)
+        try:
+            files = sorted(
+                (
+                    item
+                    for item in parent.iterdir()
+                    if item.is_file()
+                    and not item.name.startswith(".")
+                    and item.name != "README.md"
+                ),
+                key=lambda item: (item.name.casefold(), item.name),
+            )
+        except OSError as error:
+            raise RuntimeError(f"Impossible de lire le dossier {parent}: {error}") from error
+        for item in files:
+            relative = item.relative_to(subject).as_posix()
+            lines.append(
+                f"{'  ' * depth}- [{markdown_label(item.name)}]"
+                f"({quote('./' + relative, safe='./')})"
+            )
+
+    add_children(subject, 0)
+    if not child_directories(subject) and not any(
+        item.is_file() and item.name != "README.md" and not item.name.startswith(".")
+        for item in subject.iterdir()
+    ):
+        lines.append("- Aucun contenu.")
+    lines.extend([SUBJECT_END, ""])
+    return "\n".join(lines)
+
+
+def update_subject_readme(subject: Path, max_depth: int) -> None:
+    readme = subject / "README.md"
+    generated = render_subject_tree(subject)
+    if not readme.exists():
+        readme.write_text(generated, encoding="utf-8", newline="\n")
+        return
+
+    original = readme.read_text(encoding="utf-8")
+    if SUBJECT_START in original or SUBJECT_END in original:
+        if SUBJECT_START not in original or SUBJECT_END not in original:
+            raise RuntimeError(f"Marqueurs incomplets dans {readme}")
+        start = original.index(SUBJECT_START)
+        end = original.index(SUBJECT_END, start) + len(SUBJECT_END)
+        generated_start = generated.index(SUBJECT_START) + len(SUBJECT_START)
+        generated_end = generated.index(SUBJECT_END, generated_start)
+        body = generated[generated_start:generated_end]
+        original = original[:start] + SUBJECT_START + body + SUBJECT_END + original[end:]
+        readme.write_text(original, encoding="utf-8", newline="\n")
+        return
+
+    # Keep existing author-written README content and append the generated tree.
+    readme.write_text(original.rstrip() + "\n\n" + generated, encoding="utf-8", newline="\n")
+
+
 def replace_section(readme: str, generated: str) -> str:
     if START in readme or END in readme:
         if START not in readme or END not in readme:
@@ -124,8 +218,8 @@ def main() -> None:
     parser.add_argument(
         "--depth",
         type=int,
-        default=8,
-        help="profondeur affichée à partir de Licence/Master (défaut : 8)",
+        default=3,
+        help="profondeur affichée à partir de Licence/Master (défaut : 3)",
     )
     args = parser.parse_args()
     if args.depth < 1:
@@ -134,7 +228,13 @@ def main() -> None:
     original = README.read_text(encoding="utf-8")
     updated = replace_section(original, render_tree(args.depth))
     README.write_text(updated, encoding="utf-8", newline="\n")
-    print(f"Arborescence actualisée dans {README.relative_to(ROOT)} (profondeur {args.depth}).")
+    subjects = subject_directories()
+    for subject in subjects:
+        update_subject_readme(subject, args.depth)
+    print(
+        f"Arborescence actualisée dans {README.relative_to(ROOT)} et "
+        f"{len(subjects)} README de matières (profondeur {args.depth})."
+    )
 
 
 if __name__ == "__main__":

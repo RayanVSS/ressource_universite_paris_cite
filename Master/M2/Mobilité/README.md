@@ -1,0 +1,43 @@
+# Mobilité
+
+[← Retour au README principal](././README.md)
+
+**Parcours :** Master / M2 / Mobilité
+
+<!-- BEGIN GENERATED SUBJECT TREE -->
+- [2007](./2007/)
+  - [exam](./2007/exam/)
+    - [Examen](./2007/exam/Examen/)
+      - [Mobilite-2007-2008-examen.pdf](./2007/exam/Examen/Mobilite-2007-2008-examen.pdf)
+- [2008](./2008/)
+  - [cours](./2008/cours/)
+    - [Cours](./2008/cours/Cours/)
+      - [plancoursmobilite.pdf](./2008/cours/Cours/plancoursmobilite.pdf)
+  - [exam](./2008/exam/)
+    - [Examen](./2008/exam/Examen/)
+      - [Mobilite-2008-2009-examen.pdf](./2008/exam/Examen/Mobilite-2008-2009-examen.pdf)
+- [2010](./2010/)
+  - [exam](./2010/exam/)
+    - [Examen](./2010/exam/Examen/)
+      - [Mobilite-2010-2011-examen.pdf](./2010/exam/Examen/Mobilite-2010-2011-examen.pdf)
+- [2012](./2012/)
+  - [exam](./2012/exam/)
+    - [Examen](./2012/exam/Examen/)
+      - [Mobilite-2012-2013-examen.pdf](./2012/exam/Examen/Mobilite-2012-2013-examen.pdf)
+- [2014](./2014/)
+  - [exam](./2014/exam/)
+    - [Examen](./2014/exam/Examen/)
+      - [Mobilite-2014-2015-examen.pdf](./2014/exam/Examen/Mobilite-2014-2015-examen.pdf)
+- [2016](./2016/)
+  - [exam](./2016/exam/)
+    - [Examen](./2016/exam/Examen/)
+      - [Mobilite-2016-2017-examen.pdf](./2016/exam/Examen/Mobilite-2016-2017-examen.pdf)
+- [2017](./2017/)
+  - [exam](./2017/exam/)
+    - [Examen](./2017/exam/Examen/)
+      - [Mobilite-2017-2018-examen.pdf](./2017/exam/Examen/Mobilite-2017-2018-examen.pdf)
+- [2018](./2018/)
+  - [exam](./2018/exam/)
+    - [Examen](./2018/exam/Examen/)
+      - [Mobilite-2018-2019-examen.pdf](./2018/exam/Examen/Mobilite-2018-2019-examen.pdf)
+<!-- END GENERATED SUBJECT TREE -->

@@ -1,0 +1,41 @@
+# Formats de documents et compression
+
+[← Retour au README principal](././README.md)
+
+**Parcours :** Master / M2 / Formats de documents et compression
+
+<!-- BEGIN GENERATED SUBJECT TREE -->
+- [2005](./2005/)
+  - [exam](./2005/exam/)
+    - [Examen_session_1](./2005/exam/Examen_session_1/)
+      - [compression-examen-12-05.pdf](./2005/exam/Examen_session_1/compression-examen-12-05.pdf)
+- [2009](./2009/)
+  - [exam](./2009/exam/)
+    - [Examen_session_1](./2009/exam/Examen_session_1/)
+      - [m2formats-examen-s1-2009.pdf](./2009/exam/Examen_session_1/m2formats-examen-s1-2009.pdf)
+  - [exam_corr](./2009/exam_corr/)
+    - [Examen](./2009/exam_corr/Examen/)
+      - [Formats-2009-2010-examen-correction.pdf](./2009/exam_corr/Examen/Formats-2009-2010-examen-correction.pdf)
+    - [Examen_session_1_corrigé](./2009/exam_corr/Examen_session_1_corrig%C3%A9/)
+      - [m2formats-examen-s1-2009-corr.pdf](./2009/exam_corr/Examen_session_1_corrig%C3%A9/m2formats-examen-s1-2009-corr.pdf)
+- [2011](./2011/)
+  - [cours](./2011/cours/)
+    - [Cours](./2011/cours/Cours/)
+      - [m2formats-cours-2012.pdf](./2011/cours/Cours/m2formats-cours-2012.pdf)
+  - [exam](./2011/exam/)
+    - [Examen](./2011/exam/Examen/)
+      - [Formats-2011-2012-examen.pdf](./2011/exam/Examen/Formats-2011-2012-examen.pdf)
+- [2012](./2012/)
+  - [exam](./2012/exam/)
+    - [Examen](./2012/exam/Examen/)
+      - [Formats-2012-2013-examen.pdf](./2012/exam/Examen/Formats-2012-2013-examen.pdf)
+- [annee_inconnue](./annee_inconnue/)
+  - [ressources](./annee_inconnue/ressources/)
+    - [compression-ccitt.txt](./annee_inconnue/ressources/compression-ccitt.txt)
+    - [compression-du-web.txt](./annee_inconnue/ressources/compression-du-web.txt)
+    - [compression-rle.txt](./annee_inconnue/ressources/compression-rle.txt)
+    - [euint.15000.txt.zip](./annee_inconnue/ressources/euint.15000.txt.zip)
+    - [format-de-documents-et-compression.txt](./annee_inconnue/ressources/format-de-documents-et-compression.txt)
+    - [Image001.pgm_.gz](./annee_inconnue/ressources/Image001.pgm_.gz)
+    - [www.data_.zip](./annee_inconnue/ressources/www.data_.zip)
+<!-- END GENERATED SUBJECT TREE -->

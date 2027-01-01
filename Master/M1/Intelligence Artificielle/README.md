@@ -1,0 +1,40 @@
+# Intelligence Artificielle
+
+[← Retour au README principal](././README.md)
+
+**Parcours :** Master / M1 / Intelligence Artificielle
+
+<!-- BEGIN GENERATED SUBJECT TREE -->
+- [2012](./2012/)
+  - [exam](./2012/exam/)
+    - [Examen_session_1](./2012/exam/Examen_session_1/)
+      - [m1-ia-examen-2012-s1.pdf](./2012/exam/Examen_session_1/m1-ia-examen-2012-s1.pdf)
+    - [Examen_session_2](./2012/exam/Examen_session_2/)
+      - [m1-ia-exam-2012-s2.pdf](./2012/exam/Examen_session_2/m1-ia-exam-2012-s2.pdf)
+  - [partiel](./2012/partiel/)
+    - [Partiel_du_16](./2012/partiel/Partiel_du_16/)
+      - [11](./2012/partiel/Partiel_du_16/11/)
+        - [12](./2012/partiel/Partiel_du_16/11/12/)
+          - [description.txt](./2012/partiel/Partiel_du_16/11/12/description.txt)
+          - [IA_partiel_2013.pdf](./2012/partiel/Partiel_du_16/11/12/IA_partiel_2013.pdf)
+  - [td](./2012/td/)
+    - [TD_1](./2012/td/TD_1/)
+      - [description.txt](./2012/td/TD_1/description.txt)
+      - [IA_td1_2013.pdf](./2012/td/TD_1/IA_td1_2013.pdf)
+    - [TD_2](./2012/td/TD_2/)
+      - [ia-2012-td2.pdf](./2012/td/TD_2/ia-2012-td2.pdf)
+    - [TD_3](./2012/td/TD_3/)
+      - [description.txt](./2012/td/TD_3/description.txt)
+      - [IA_td3_2013.pdf](./2012/td/TD_3/IA_td3_2013.pdf)
+    - [TD_4](./2012/td/TD_4/)
+      - [ia-2012-td4.pdf](./2012/td/TD_4/ia-2012-td4.pdf)
+    - [TD_5](./2012/td/TD_5/)
+      - [description.txt](./2012/td/TD_5/description.txt)
+      - [IA_td5_2013.pdf](./2012/td/TD_5/IA_td5_2013.pdf)
+    - [TD_6](./2012/td/TD_6/)
+      - [description.txt](./2012/td/TD_6/description.txt)
+      - [IA_td6_2013.pdf](./2012/td/TD_6/IA_td6_2013.pdf)
+    - [TD_7](./2012/td/TD_7/)
+      - [description.txt](./2012/td/TD_7/description.txt)
+      - [IA_td7_2013.pdf](./2012/td/TD_7/IA_td7_2013.pdf)
+<!-- END GENERATED SUBJECT TREE -->
