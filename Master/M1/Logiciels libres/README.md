@@ -87,4 +87,9 @@
     - [TD 4 (rendu).txt](./2025/td/TD%204%20%28rendu%29.txt)
     - [TD 5 (rendu).txt](./2025/td/TD%205%20%28rendu%29.txt)
     - [TD 6 (rendu).txt](./2025/td/TD%206%20%28rendu%29.txt)
+- [2026](./2026/)
+  - [exam](./2026/exam/)
+    - [exam-alternatif.pdf](./2026/exam/exam-alternatif.pdf)
+  - [proj](./2026/proj/)
+    - [contribution-open-source.pdf](./2026/proj/contribution-open-source.pdf)
 <!-- END GENERATED SUBJECT TREE -->

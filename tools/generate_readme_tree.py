@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import os
 import re
+import tempfile
 from pathlib import Path
 from urllib.parse import quote
 
@@ -17,6 +18,27 @@ START = "<!-- BEGIN GENERATED FOLDER TREE -->"
 END = "<!-- END GENERATED FOLDER TREE -->"
 SUBJECT_START = "<!-- BEGIN GENERATED SUBJECT TREE -->"
 SUBJECT_END = "<!-- END GENERATED SUBJECT TREE -->"
+
+
+def write_text(path: Path, content: str) -> None:
+    """Atomically write UTF-8 text next to its destination."""
+    temporary_path: Path | None = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="w",
+            encoding="utf-8",
+            newline="\n",
+            dir=path.parent,
+            prefix=f".{path.name}.",
+            suffix=".tmp",
+            delete=False,
+        ) as temporary_file:
+            temporary_path = Path(temporary_file.name)
+            temporary_file.write(content)
+        os.replace(temporary_path, path)
+    finally:
+        if temporary_path is not None:
+            temporary_path.unlink(missing_ok=True)
 
 
 def markdown_label(name: str) -> str:
@@ -166,7 +188,7 @@ def update_subject_readme(subject: Path, max_depth: int) -> None:
     readme = subject / "README.md"
     generated = render_subject_tree(subject)
     if not readme.exists():
-        readme.write_text(generated, encoding="utf-8", newline="\n")
+        write_text(readme, generated)
         return
 
     original = readme.read_text(encoding="utf-8")
@@ -178,12 +200,13 @@ def update_subject_readme(subject: Path, max_depth: int) -> None:
         generated_start = generated.index(SUBJECT_START) + len(SUBJECT_START)
         generated_end = generated.index(SUBJECT_END, generated_start)
         body = generated[generated_start:generated_end]
-        original = original[:start] + SUBJECT_START + body + SUBJECT_END + original[end:]
-        readme.write_text(original, encoding="utf-8", newline="\n")
+        updated = original[:start] + SUBJECT_START + body + SUBJECT_END + original[end:]
+        if updated != original:
+            write_text(readme, updated)
         return
 
     # Keep existing author-written README content and append the generated tree.
-    readme.write_text(original.rstrip() + "\n\n" + generated, encoding="utf-8", newline="\n")
+    write_text(readme, original.rstrip() + "\n\n" + generated)
 
 
 def replace_section(readme: str, generated: str) -> str:
@@ -227,7 +250,8 @@ def main() -> None:
 
     original = README.read_text(encoding="utf-8")
     updated = replace_section(original, render_tree(args.depth))
-    README.write_text(updated, encoding="utf-8", newline="\n")
+    if updated != original:
+        write_text(README, updated)
     subjects = subject_directories()
     for subject in subjects:
         update_subject_readme(subject, args.depth)

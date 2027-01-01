@@ -1,6 +1,6 @@
 # Langage C
 
-[← Retour au README principal](././README.md)
+[← Retour au README principal](../../../README.md)
 
 **Parcours :** Licence / L2 / Langage C
 

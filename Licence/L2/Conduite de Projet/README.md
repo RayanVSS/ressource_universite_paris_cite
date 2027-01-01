@@ -5,6 +5,9 @@
 **Parcours :** Licence / L2 / Conduite de Projet
 
 <!-- BEGIN GENERATED SUBJECT TREE -->
+- [2022](./2022/)
+  - [exam](./2022/exam/)
+    - [DOC-20231023-WA0023.pdf](./2022/exam/DOC-20231023-WA0023.pdf)
 - [2024](./2024/)
   - [ressources](./2024/ressources/)
     - [cc_blanc_2024.pdf](./2024/ressources/cc_blanc_2024.pdf)
@@ -17,6 +20,7 @@
     - [Dépôt du rapport.txt](./2026/pages/D%C3%A9p%C3%B4t%20du%20rapport.txt)
 - [annee_inconnue](./annee_inconnue/)
   - [ressources](./annee_inconnue/ressources/)
+    - [CC2-Git-Scrum-correction.pdf](./annee_inconnue/ressources/CC2-Git-Scrum-correction.pdf)
     - [main.pdf](./annee_inconnue/ressources/main.pdf)
   - [tp](./annee_inconnue/tp/)
     - [sujet-TP-tests.pdf](./annee_inconnue/tp/sujet-TP-tests.pdf)

@@ -33,6 +33,8 @@
   - [ressources](./annee_inconnue/ressources/)
     - [cheatsheet_asm.txt](./annee_inconnue/ressources/cheatsheet_asm.txt)
     - [ssh.pdf](./annee_inconnue/ressources/ssh.pdf)
+  - [td_corr](./annee_inconnue/td_corr/)
+    - [lecture1_correc.pdf](./annee_inconnue/td_corr/lecture1_correc.pdf)
   - [tp](./annee_inconnue/tp/)
     - [tp-buffer-overflow-stack-1.md](./annee_inconnue/tp/tp-buffer-overflow-stack-1.md)
     - [tp-reversing.md](./annee_inconnue/tp/tp-reversing.md)

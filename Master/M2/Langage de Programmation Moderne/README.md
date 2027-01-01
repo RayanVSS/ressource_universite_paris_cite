@@ -81,5 +81,8 @@
     - [Projet.pdf](./2026/proj/Projet.pdf)
 - [annee_inconnue](./annee_inconnue/)
   - [cours](./annee_inconnue/cours/)
+    - [CoursGo.pdf](./annee_inconnue/cours/CoursGo.pdf)
     - [CoursGoLPMPGF.pdf](./annee_inconnue/cours/CoursGoLPMPGF.pdf)
+  - [ressources](./annee_inconnue/ressources/)
+    - [mail_261107_010331.pdf](./annee_inconnue/ressources/mail_261107_010331.pdf)
 <!-- END GENERATED SUBJECT TREE -->

@@ -48,4 +48,7 @@
     - [TD6_Outils_Formels.pdf](./2025/td/TD6_Outils_Formels.pdf)
     - [TD7_Outils_Formels.pdf](./2025/td/TD7_Outils_Formels.pdf)
     - [TD8_Outils_Formels_2025_2026.pdf](./2025/td/TD8_Outils_Formels_2025_2026.pdf)
+- [annee_inconnue](./annee_inconnue/)
+  - [ressources](./annee_inconnue/ressources/)
+    - [main.pdf](./annee_inconnue/ressources/main.pdf)
 <!-- END GENERATED SUBJECT TREE -->

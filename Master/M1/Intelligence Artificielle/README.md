@@ -171,4 +171,6 @@
   - [exam](./2020/exam/)
     - [Examen_session_1](./2020/exam/Examen_session_1/)
       - [IA_EXAM_17122020.pdf](./2020/exam/Examen_session_1/IA_EXAM_17122020.pdf)
+  - [ressources](./2020/ressources/)
+    - [dm_2020.pdf](./2020/ressources/dm_2020.pdf)
 <!-- END GENERATED SUBJECT TREE -->

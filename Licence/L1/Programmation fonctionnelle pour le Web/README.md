@@ -11,6 +11,7 @@
       - [cours1.pdf](./2022/cours/Cours_1/cours1.pdf)
     - [Cours_2](./2022/cours/Cours_2/)
       - [cours2.pdf](./2022/cours/Cours_2/cours2.pdf)
+    - [cours1.pdf](./2022/cours/cours1.pdf)
   - [partiel](./2022/partiel/)
     - [Partiel](./2022/partiel/Partiel/)
       - [pfweb-partiel-22-23.pdf](./2022/partiel/Partiel/pfweb-partiel-22-23.pdf)

@@ -108,6 +108,7 @@
   - [exam](./2023/exam/)
     - [Examen_session_1](./2023/exam/Examen_session_1/)
       - [examen-compilation-2023-S1-sujet.pdf](./2023/exam/Examen_session_1/examen-compilation-2023-S1-sujet.pdf)
+    - [compilation_note.pdf](./2023/exam/compilation_note.pdf)
 - [2024](./2024/)
   - [cours](./2024/cours/)
     - [cours-fermetures](./2024/cours/cours-fermetures/)

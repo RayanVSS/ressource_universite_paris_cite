@@ -101,6 +101,7 @@
     - [Rendez-vous, projets AD.txt](./2026/proj/Rendez-vous%2C%20projets%20AD.txt)
     - [Rendez-vous, projets CB.txt](./2026/proj/Rendez-vous%2C%20projets%20CB.txt)
     - [Rendez-vous, projets VP.txt](./2026/proj/Rendez-vous%2C%20projets%20VP.txt)
+    - [Sujet_Skyjo.pdf](./2026/proj/Sujet_Skyjo.pdf)
 - [annee_inconnue](./annee_inconnue/)
   - [proj](./annee_inconnue/proj/)
     - [tchu-tchu](./annee_inconnue/proj/tchu-tchu/)
@@ -405,5 +406,4 @@
       - [Compte rendu.pdf](./annee_inconnue/proj/tchu-tchu/Compte%20rendu.pdf)
       - [run.bat](./annee_inconnue/proj/tchu-tchu/run.bat)
       - [run.sh](./annee_inconnue/proj/tchu-tchu/run.sh)
-    - [Sujet_Skyjo.pdf](./annee_inconnue/proj/Sujet_Skyjo.pdf)
 <!-- END GENERATED SUBJECT TREE -->

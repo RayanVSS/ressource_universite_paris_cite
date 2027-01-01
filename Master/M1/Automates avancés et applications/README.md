@@ -9,6 +9,9 @@
   - [cours](./2008/cours/)
     - [Cours](./2008/cours/Cours/)
       - [AutoAv-2008-2009-cours.pdf](./2008/cours/Cours/AutoAv-2008-2009-cours.pdf)
+  - [partiel_corr](./2008/partiel_corr/)
+    - [Partiel_corrigé](./2008/partiel_corr/Partiel_corrig%C3%A9/)
+      - [partiel2k9corrigescan.pdf](./2008/partiel_corr/Partiel_corrig%C3%A9/partiel2k9corrigescan.pdf)
 - [2009](./2009/)
   - [exam](./2009/exam/)
     - [Examen_session_1](./2009/exam/Examen_session_1/)
@@ -81,5 +84,4 @@
 - [annee_inconnue](./annee_inconnue/)
   - [partiel_corr](./annee_inconnue/partiel_corr/)
     - [Partiel_corrigé](./annee_inconnue/partiel_corr/Partiel_corrig%C3%A9/)
-      - [partiel2k9corrigescan.pdf](./annee_inconnue/partiel_corr/Partiel_corrig%C3%A9/partiel2k9corrigescan.pdf)
 <!-- END GENERATED SUBJECT TREE -->

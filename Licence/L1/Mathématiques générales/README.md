@@ -298,4 +298,5 @@
       - [Corrigés manuscrits TD2.pdf](./annee_inconnue/td_corr/TD2/Corrig%C3%A9s%20manuscrits%20TD2.pdf)
     - [TD3](./annee_inconnue/td_corr/TD3/)
       - [Corrigés manuscrits TD3.pdf](./annee_inconnue/td_corr/TD3/Corrig%C3%A9s%20manuscrits%20TD3.pdf)
+    - [Polynomes_Pascal_Laine.pdf](./annee_inconnue/td_corr/Polynomes_Pascal_Laine.pdf)
 <!-- END GENERATED SUBJECT TREE -->
