@@ -21,6 +21,18 @@ https://rayanvss.github.io/
 discord: rayanvss
 
 
+# Télécharger les fichiers Git LFS
+
+Certains fichiers du dépôt sont stockés avec Git LFS. Pour récupérer leur contenu
+complet après avoir cloné le dépôt, installez [Git LFS](https://git-lfs.com/),
+puis lancez ces commandes depuis le dossier du dépôt :
+
+```bash
+git lfs install
+git lfs pull
+```
+
+
 # Fichier
 
 
