@@ -38,9 +38,9 @@ git lfs pull
 
 ### Statistiques des fichiers
 
-- **Total : 11 215 fichiers**
-- **Licence : 7 642 fichiers**
-- **Master : 3 572 fichiers**
+- **Total : 11 335 fichiers**
+- **Licence : 7 688 fichiers**
+- **Master : 3 646 fichiers**
 - **Moodle saves : 1 fichier**
 
 <!-- BEGIN GENERATED FOLDER TREE -->
